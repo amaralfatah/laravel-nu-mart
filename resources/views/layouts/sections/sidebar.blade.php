@@ -18,12 +18,34 @@
 
     <ul class="menu-inner py-1">
         <!-- Dashboard -->
-        <li class="menu-item active">
-            <a href="#!" class="menu-link">
+        <li class="menu-item {{ Request::is('admin/dashboard') ? 'active' : false }}">
+            <a href="{{ route('admin.index') }}" class="menu-link">
                 <i data-feather="bar-chart-2" class="menu-icon"></i>
                 <div data-i18n="Analytics">Dashboard</div>
             </a>
         </li>
+        <!-- Dashboard -->
+
+        <!-- Manajemen Pesanan -->
+        <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="monitor" class="menu-icon"></i>
+                <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Kasir">Kasir</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!-- Manajemen Pesanan -->
 
         <!-- Manajemen Produk -->
         <li class="menu-item">
@@ -49,6 +71,7 @@
                 </li>
             </ul>
         </li>
+        <!-- Manajemen Produk -->
 
         <!-- Manajemen Inventori -->
         <li class="menu-item">
@@ -74,6 +97,7 @@
                 </li>
             </ul>
         </li>
+        <!-- Manajemen Inventori -->
 
         <!-- Manajemen Pengguna -->
         <li class="menu-item">
@@ -94,26 +118,7 @@
                 </li>
             </ul>
         </li>
-
-        <!-- Manajemen Pesanan -->
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="monitor" class="menu-icon"></i>
-                <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
-                        <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
-                        <div data-i18n="Kasir">Kasir</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+        <!-- Manajemen Pengguna -->
 
         <!--  Pengaturan -->
         <li class="menu-item">
@@ -145,6 +150,7 @@
 
             </ul>
         </li>
+        <!--  Pengaturan -->
 
     </ul>
 
@@ -155,8 +161,8 @@
             <img src="https://github.com/mdo.png" alt="profile picture" width="32" height="32"
                 class="rounded-circle me-2">
             <div class="d-flex flex-column">
-                <span class="fw-bold">Olivia Ryhe</span>
-                <span class="text-muted fs-6">olivia@example.com</span>
+                <span class="fw-bold">Fahmy</span>
+                <span class="text-muted fs-6">fahmy@example.com</span>
             </div>
         </a>
         <a href="#!" class="text-decoration-none link-secondary ms-auto">

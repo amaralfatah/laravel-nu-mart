@@ -1,6 +1,6 @@
 <?php
 
-
+use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -33,4 +33,8 @@ Route::prefix('auth')->group(function () {
 
     Route::get('/reset-password', [ResetPasswordController::class, 'index'])->name('resetPassword.index');
     Route::post('/reset-password', [ResetPasswordController::class, 'handleResetPassword'])->name('resetPassword.process');
+});
+
+Route::prefix('admin')->group(function () {
+    Route::get('/dashboard', DashboardController::class)->name('admin.index');
 });
