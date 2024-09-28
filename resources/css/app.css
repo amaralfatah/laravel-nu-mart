@@ -1,0 +1,59 @@
+/* custom */
+
+.btn-primary-custom {
+    color: #fff;
+    background-color: #039855; /* Hijau */
+    border-color: #039855; /* Hijau */
+    box-shadow: 0 0.125rem 0.25rem 0 rgba(3, 152, 85, 0.4); /* Hijau */
+}
+.btn-primary-custom:hover {
+    color: #fff;
+    background-color: #027a46; /* Hijau lebih gelap */
+    border-color: #027a46; /* Hijau lebih gelap */
+    transform: translateY(-1px);
+}
+.btn-check:focus + .btn-primary-custom,
+.btn-primary-custom:focus,
+.btn-primary-custom.focus {
+    color: #fff;
+    background-color: #027a46; /* Hijau lebih gelap */
+    border-color: #027a46; /* Hijau lebih gelap */
+    transform: translateY(0);
+    box-shadow: none;
+}
+.btn-check:checked + .btn-primary-custom,
+.btn-check:active + .btn-primary-custom,
+.btn-primary-custom:active,
+.btn-primary-custom.active,
+.show > .btn-primary-custom.dropdown-toggle {
+    color: #fff;
+    background-color: #026c3d; /* Hijau lebih gelap lagi */
+    border-color: #026c3d; /* Hijau lebih gelap lagi */
+}
+.btn-check:checked + .btn-primary-custom:focus,
+.btn-check:active + .btn-primary-custom:focus,
+.btn-primary-custom:active:focus,
+.btn-primary-custom.active:focus,
+.show > .btn-primary-custom.dropdown-toggle:focus {
+    box-shadow: none;
+}
+.btn-primary-custom.disabled,
+.btn-primary-custom:disabled {
+    box-shadow: none;
+}
+
+.text-primary-custom {
+    color: #039855;
+}
+
+/* Custom link styling */
+.text-primary-custom {
+    color: #039855;
+    transition: color 0.3s ease-in-out;
+}
+
+.text-primary-custom:hover,
+.text-primary-custom:focus,
+.text-primary-custom:active {
+    color: #027a46; /* Warna hijau yang lebih gelap ketika di-hover, focus, atau active */
+}

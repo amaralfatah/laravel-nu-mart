@@ -1,5 +1,9 @@
 <?php
 
+
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,4 +22,15 @@ Route::get('/', function () {
 });
 Route::get('/dashboard', function () {
     return view('dashboard');
+});
+
+Route::prefix('auth')->group(function () {
+    Route::get('/login', [LoginController::class, 'index'])->name('login.index');
+    Route::post('/login', [LoginController::class, 'handleLogin'])->name('login.process');
+
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'handleForgotPassword'])->name('forgotPassword.process');
+
+    Route::get('/reset-password', [ResetPasswordController::class, 'index'])->name('resetPassword.index');
+    Route::post('/reset-password', [ResetPasswordController::class, 'handleResetPassword'])->name('resetPassword.process');
 });

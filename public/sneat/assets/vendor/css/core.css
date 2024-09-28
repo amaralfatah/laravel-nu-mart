@@ -2207,9 +2207,9 @@ progress {
 .form-control:focus {
   color: #697a8d;
   background-color: #fff;
-  border-color: rgba(249, 249, 255, 0.54);
+  border-color: #039855;;
   outline: 0;
-  box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+  box-shadow:  0 0 0.25rem 0.05rem rgba(3, 152, 85, 0.25);
 }
 .form-control::-webkit-date-and-time-value {
   height: 1.53em;
@@ -2383,9 +2383,9 @@ textarea.form-control-lg {
   }
 }
 .form-select:focus {
-  border-color: rgba(249, 249, 255, 0.54);
+  border-color: #039855;
   outline: 0;
-  box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+  box-shadow: 0 0 0.25rem 0.05rem rgba(3, 152, 85, 0.25);
 }
 .form-select[multiple], .form-select[size]:not([size="1"]) {
   padding-right: 0.875rem;
@@ -2453,9 +2453,9 @@ textarea.form-control-lg {
   filter: brightness(90%);
 }
 .form-check-input:focus {
-  border-color: rgba(249, 249, 255, 0.54);
+  border-color: #039855;
   outline: 0;
-  box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+  box-shadow: 0 0 0.25rem 0.05rem rgba(3, 152, 85, 0.25);
 }
 .form-check-input:checked {
   background-color: rgba(105, 108, 255, 0.08);
@@ -4039,7 +4039,7 @@ textarea.form-control-lg {
 }
 .accordion-button:focus {
   z-index: 3;
-  border-color: rgba(249, 249, 255, 0.54);
+  border-color: #039855;
   outline: 0;
   box-shadow: none;
 }
@@ -7680,7 +7680,7 @@ button:focus {
 }
 
 .input-group:focus-within {
-  box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+  box-shadow: 0 0 0.25rem 0.05rem rgba(3, 152, 85, 0.25);
 }
 .input-group:focus-within .form-control,
 .input-group:focus-within .input-group-text {
