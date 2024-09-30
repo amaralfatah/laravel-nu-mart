@@ -70,12 +70,13 @@
                                     <td><span>{{ $product->price }}</span></td>
                                     <td><span>{{ $product->stock }}</span></td>
                                     <td>
-                                        <a href="{{ route('products.edit', $product->slug) }}"><span><i
-                                                    data-feather="edit-2"></i></span></a>
-                                        <span data-bs-toggle="modal" data-bs-target="#basicModal"><i
+                                        <a href="{{ route('products.show', $product->slug) }}" class="text-secondary">
+                                            <span><i data-feather="eye"></i></span></a>
+                                        <a href="{{ route('products.edit', $product->slug) }}"
+                                            class="text-secondary"><span><i data-feather="edit-2"></i></span></a>
+                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
                                                 data-feather="trash-2"></i></span>
-                                        <a href="{{ route('products.show', $product->slug) }}"> <span><i
-                                                    data-feather="eye"></i></span></a>
+
                                     </td>
                                     {{-- modal --}}
                                     @include('admin-gudang.product.partials.modal-confirmation')

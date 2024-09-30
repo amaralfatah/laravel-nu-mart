@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -42,6 +43,9 @@ Route::prefix('admin')->group(function () {
     // dashboard
     Route::get('/dashboard', DashboardController::class)->name('admin.index');
 
-    // product
+    // products
     Route::resource('products', ProductController::class);
+
+    // collections
+    Route::resource('collections', CollectionController::class)->except(['show', 'edit', 'create']);
 });

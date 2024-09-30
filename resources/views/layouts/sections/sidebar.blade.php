@@ -54,7 +54,9 @@
                 <div data-i18n="Manajemen Produk">Manajemen Produk</div>
             </a>
             <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
-            <ul class="menu-sub {{ Request::is('admin/products') ? 'open' : '' }}">
+            <ul
+                class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
+
                 <li class="menu-item {{ Request::is('admin/products') ? 'active' : '' }}">
                     <a href="{{ route('products.index') }}" class="menu-link">
                         <div data-i18n="Produk">Produk</div>
@@ -65,8 +67,8 @@
                         <div data-i18n="Tambah Produk">Tambah Produk</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/collections') ? 'active' : '' }}">
+                    <a href="{{ route('collections.index') }}" class="menu-link">
                         <div data-i18n="Koleksi">Koleksi</div>
                     </a>
                 </li>
