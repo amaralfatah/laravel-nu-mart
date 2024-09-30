@@ -34,7 +34,7 @@
             </a>
             <ul class="menu-sub">
                 <li class="menu-item">
-                    <a href="#" class="menu-link">
+                    <a href="#!" class="menu-link">
                         <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                     </a>
                 </li>
@@ -48,19 +48,20 @@
         <!-- Manajemen Pesanan -->
 
         <!-- Manajemen Produk -->
-        <li class="menu-item">
+        <li class="menu-item {{ Request::is('admin/products*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="layers" class="menu-icon"></i>
-                <div data-i18n="Manjemen Produk">Manajemen Produk</div>
+                <div data-i18n="Manajemen Produk">Manajemen Produk</div>
             </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+            <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
+            <ul class="menu-sub {{ Request::is('admin/products') ? 'open' : '' }}">
+                <li class="menu-item {{ Request::is('admin/products') ? 'active' : '' }}">
+                    <a href="{{ route('products.index') }}" class="menu-link">
                         <div data-i18n="Produk">Produk</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item  {{ Request::is('admin/products/create') ? 'active' : '' }}">
+                    <a href="{{ route('products.create') }}" class="menu-link">
                         <div data-i18n="Tambah Produk">Tambah Produk</div>
                     </a>
                 </li>

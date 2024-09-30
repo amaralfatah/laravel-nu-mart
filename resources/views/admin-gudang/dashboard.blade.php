@@ -4,7 +4,7 @@
 @section('content')
     <!-- / Content -->
     <div class="container-xxl flex-grow-1 container-p-y">
-        <div class="row"></div>
+
         <!-- / statistik -->
         <div class="row g-6 mb-5">
             <h3 class="fw-bold fs-1 text-black">Selamat datang kembali, Fahmy</h3>
@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <!-- / chart penjualan -->
+        <!-- / table produk terlaris -->
         <div class="card mt-5">
             <h5 class="card-header">Produk Terlaris</h5>
             <div class="table-responsive text-nowrap">
@@ -106,6 +106,7 @@
                 </table>
             </div>
         </div>
+        <!-- / table produk terlaris -->
 
     </div>
     <!-- / Content -->

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminGudang\DashboardController;
+use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -24,6 +25,7 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 });
 
+// authentication
 Route::prefix('auth')->group(function () {
     Route::get('/login', [LoginController::class, 'index'])->name('login.index');
     Route::post('/login', [LoginController::class, 'handleLogin'])->name('login.process');
@@ -35,6 +37,11 @@ Route::prefix('auth')->group(function () {
     Route::post('/reset-password', [ResetPasswordController::class, 'handleResetPassword'])->name('resetPassword.process');
 });
 
+//  admin gudang
 Route::prefix('admin')->group(function () {
+    // dashboard
     Route::get('/dashboard', DashboardController::class)->name('admin.index');
+
+    // product
+    Route::resource('products', ProductController::class);
 });
