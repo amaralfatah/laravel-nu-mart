@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
+use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -52,4 +53,7 @@ Route::prefix('admin')->group(function () {
 
     //buyying supplies atau membeli persediaan
     Route::resource('buying-supplies', BuyingSuppliesController::class);
+
+    // stock report
+    Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);
 });

@@ -83,14 +83,14 @@
                 <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
             </a>
             <ul
-                class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/collections*') ? 'open' : '' }}">
+                class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'open' : '' }}">
                 <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
                     <a href="{{ route('buying-supplies.index') }}" class="menu-link">
                         <div data-i18n="Pembelian">Pembelian</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
+                    <a href="{{ route('stock-report.index') }}" class="menu-link">
                         <div data-i18n="Laporan Stok">Laporan Stok</div>
                     </a>
                 </li>
