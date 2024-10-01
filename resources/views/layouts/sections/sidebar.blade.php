@@ -77,14 +77,15 @@
         <!-- Manajemen Produk -->
 
         <!-- Manajemen Inventori -->
-        <li class="menu-item">
+        <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="box" class="menu-icon"></i>
                 <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
             </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+            <ul
+                class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/collections*') ? 'open' : '' }}">
+                <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
+                    <a href="{{ route('buying-supplies.index') }}" class="menu-link">
                         <div data-i18n="Pembelian">Pembelian</div>
                     </a>
                 </li>

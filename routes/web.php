@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
@@ -48,4 +49,7 @@ Route::prefix('admin')->group(function () {
 
     // collections
     Route::resource('collections', CollectionController::class)->except(['show', 'edit', 'create']);
+
+    //buyying supplies atau membeli persediaan
+    Route::resource('buying-supplies', BuyingSuppliesController::class);
 });
