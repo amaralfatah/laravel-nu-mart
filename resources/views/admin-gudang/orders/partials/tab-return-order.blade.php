@@ -1,0 +1,106 @@
+       <!-- / table supplies -->
+       <div class="table-responsive text-nowrap">
+           <table class="table-striped table" id="returnOrder">
+               <thead>
+                   <tr>
+                       <th>Invoice</th>
+                       <th>Produk</th>
+                       <th>Total Harga</th>
+                       <th>Tanggal</th>
+                       <th>Status</th>
+                       <th>Pembeli</th>
+                       <th></th>
+                   </tr>
+               </thead>
+               <tbody class="table-border-bottom-0">
+                   <!-- proudct -->
+                   <tr>
+                       <td>#12344294</td>
+                       <td>
+                           <div class="d-flex justify-content-start align-items-center text-nowrap">
+                               <div class="avatar-wrapper">
+                                   <div class="avatar avatar-sm me-3"><img
+                                           src="{{ asset('sneat') }}/assets/img/elements/2.jpg" alt="product-Wooden Chair"
+                                           class="rounded-2"></div>
+                               </div>
+                               <div class="d-flex flex-column">
+                                   <h6 class="text-heading mb-0">Wooden Chair <small>+2 Lainnya</small></h6>
+                                   <small>Warna: Putih</small>
+                               </div>
+                           </div>
+                       </td>
+                       <td>Rp. 520.000</td>
+                       <td>10-08-2024</td>
+                       <td><span class="badge rounded-pill bg-label-dark">Dikembalikan</span></td>
+                       <td>
+                           <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
+                               class="rounded-circle" width="35px">
+                           <span>Layla</span>
+                       </td>
+                       <td>
+                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                       </td>
+                   </tr>
+
+                   <!-- proudct -->
+                   <tr>
+                       <td>#12344294</td>
+                       <td>
+                           <div class="d-flex justify-content-start align-items-center text-nowrap">
+                               <div class="avatar-wrapper">
+                                   <div class="avatar avatar-sm me-3"><img
+                                           src="{{ asset('sneat') }}/assets/img/elements/2.jpg"
+                                           alt="product-Wooden Chair" class="rounded-2"></div>
+                               </div>
+                               <div class="d-flex flex-column">
+                                   <h6 class="text-heading mb-0">Iphone Pro Max 12</h6>
+                                   <small>Warna: Putih</small>
+                               </div>
+                           </div>
+                       </td>
+                       <td>Rp. 520.000</td>
+                       <td>10-08-2024</td>
+                       <td><span class="badge rounded-pill bg-label-dark">Dikembalikan</span></td>
+                       <td>
+                           <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
+                               class="rounded-circle" width="35px">
+                           <span>Alucard</span>
+                       </td>
+                       <td>
+                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                       </td>
+                   </tr>
+
+                   <!-- product -->
+                   <tr>
+                       <td>#12344295</td>
+                       <td>
+                           <div class="d-flex justify-content-start align-items-center text-nowrap">
+                               <div class="avatar-wrapper">
+                                   <div class="avatar avatar-sm me-3"><img
+                                           src="{{ asset('sneat') }}/assets/img/elements/2.jpg"
+                                           alt="product-Wooden Chair" class="rounded-2"></div>
+                               </div>
+                               <div class="d-flex flex-column">
+                                   <h6 class="text-heading mb-0">Iphone Pro Max 12</h6>
+                                   <small>Warna: Putih</small>
+                               </div>
+                           </div>
+                       </td>
+                       <td>Rp. 600.000</td>
+                       <td>12-08-2024</td>
+                       <td><span class="badge rounded-pill bg-label-dark">Dikembalikan</span></td>
+
+
+                       <td>
+                           <img src="{{ asset('sneat') }}/assets/img/avatars/6.png" alt="gambar pengguna"
+                               class="rounded-circle" width="35px">
+                           <span>Lancelot</span>
+                       </td>
+                       <td>
+                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                       </td>
+                   </tr>
+               </tbody>
+           </table>
+       </div>

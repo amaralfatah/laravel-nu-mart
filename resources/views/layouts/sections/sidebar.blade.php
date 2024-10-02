@@ -27,14 +27,14 @@
         <!-- Dashboard -->
 
         <!-- Manajemen Pesanan -->
-        <li class="menu-item">
+        <li class="menu-item {{ Request::is('admin/orders*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="monitor" class="menu-icon"></i>
                 <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
             </a>
             <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#!" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/orders*') ? 'active' : '' }}">
+                    <a href="{{ route('orders.index') }}" class="menu-link">
                         <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                     </a>
                 </li>

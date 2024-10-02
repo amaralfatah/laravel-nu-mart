@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -60,6 +61,9 @@ Route::prefix('admin')->group(function () {
 
     // stock report
     Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);
+
+    // orderan masuk
+    Route::resource('orders', OrderController::class);
 });
 
 // myprofile
