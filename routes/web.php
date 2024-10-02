@@ -61,3 +61,6 @@ Route::prefix('admin')->group(function () {
     // stock report
     Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);
 });
+
+// myprofile
+Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit');

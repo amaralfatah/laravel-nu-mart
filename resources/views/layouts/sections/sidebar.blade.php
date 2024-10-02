@@ -169,11 +169,11 @@
         </a>
         <ul class="dropdown-menu text-small shadow" aria-labelledby="dropdownUser2" style="">
 
-            <li><a class="dropdown-item" href="#">My Profile</a></li>
+            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">My Profile</a></li>
             <li>
                 <hr class="dropdown-divider">
             </li>
-            <li><a class="dropdown-item" href="#">Ubah Password</a></li>
+            <li><a class="dropdown-item" href="{{ route('login.index') }}">Logout</a></li>
         </ul>
     </div>
 </aside>
