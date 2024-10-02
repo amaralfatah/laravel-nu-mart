@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Lupa Kata Sandi - Nu Mart')
+@section('title', 'Lupa Kata Sandi - NU MART')
 
 @section('content')
     <!-- Forgot Password -->
@@ -17,16 +17,33 @@
                     <h3 class="fw-bold mb-2">Lupa Kata Sandi?</h3>
                     <p class="mb-4">Masukan Email yang terdaftar untuk mengatur ulang kata sandi</p>
                 </div>
-                <form id="formAuthentication" class="mb-3" action="#!" method="POST">
+                <form id="formAuthentication" class="mb-3" action="{{ route('forgotPassword.process') }}" method="POST">
+                    @csrf
+                    @if (Session::has('message'))
+                        @component('components.alert', [
+                            'message'   =>  Session::get('message'),
+                            'type'      => 'success'
+                        ]);
+                        @endcomponent
+                    @endif
+                    @if ($errors->any())
+                        @foreach ($errors->all() as $error)
+                            @component('components.alert', [
+                                'message'   =>  $error,
+                                'type'      => 'danger'
+                            ]);
+                            @endcomponent
+                        @endforeach
+                    @endif
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email"
+                        <input type="email" class="form-control" id="email" value="{{ old('email') }}" name="email"
                             placeholder="Enter your email" autofocus />
                     </div>
-                    <div class="d-flex justify-content-between">
+                    {{-- <div class="d-flex justify-content-between">
                         <p>Tidak menerima email?</p>
-                        <a href="#!" class="text-decoration-none text-primary-custom">Kirim ulang tautan</a>
-                    </div>
+                        <a href="{{ route('forgotPassword.repeat') }}" class="text-decoration-none text-primary-custom">Kirim ulang tautan</a>
+                    </div> --}}
                     <button class="btn btn-primary-custom d-grid w-100">Dapatkan tautan</button>
                 </form>
                 <div class="text-center">
