@@ -1,0 +1,98 @@
+ <!-- / nama pengguna -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="name">Nama</label>
+     <div class="col-sm-10 col-md-8">
+         <input type="text" class="form-control" id="name" name="name" placeholder="">
+     </div>
+ </div>
+
+ <!-- / pilih Peran -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="role">Peran</label>
+     <div class="col-sm-10 col-md-8">
+         <select class="form-select js-example-templating" name="role">
+             <option selected disabled>Pilih Peran</option>
+             <option value="Admin Gudang">Admin Gudang</option>
+             <option value="Keuangan">Keuangan</option>
+             <option value="Kasir">Kasir</option>
+             <option value="Pemasok">Pemasok</option>
+             <option value="Investor">Investor</option>
+             <option value="Manajer">Manajer</option>
+             <option value="Customer">Customer</option>
+         </select>
+     </div>
+ </div>
+
+ <!-- / email pengguna -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="email">Alamat Email</label>
+     <div class="col-sm-10 col-md-8">
+         <div class="input-group input-group-merge">
+             <span class="input-group-text" id="email"><i data-feather="mail"></i></span>
+             <input type="text" class="form-control" placeholder="nu-mart@example.com"
+                 aria-label="nu-mart@example.com" aria-describedby="email">
+         </div>
+     </div>
+ </div>
+
+ <!-- / no hp atau whatsapp pengguna -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="phone">No HP / Whatsapp</label>
+     <div class="col-sm-10 col-md-8">
+         <div class="input-group input-group-merge">
+             <span class="input-group-text" id="phone"><i data-feather="phone"></i></span>
+             <input type="text" class="form-control" placeholder="081234567890" aria-label="081234567890"
+                 aria-describedby="phone">
+         </div>
+     </div>
+ </div>
+
+ <!-- / banned pengguna -->
+ @if (Route::currentRouteName() == 'users.edit')
+     <div class="row mb-3">
+         <label class="col-sm-2 fw-semibold text-black" for="phone">Status </label>
+         <div class="col-sm-10 col-md-8">
+             <select name="status" id="status" class="form-select">
+                 <option value="Aktif">Aktif</option>
+                 <option value="Tidak Aktif">Tidak Aktif</option>
+             </select>
+         </div>
+     </div>
+ @endif
+
+ <!-- / password pengguna -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="password">Password</label>
+     <div class="col-sm-10 col-md-8 form-password-toggle">
+         <div class="input-group input-group-merge">
+             <input type="password" id="password" class="form-control" name="password"
+                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
+                 aria-describedby="password" />
+             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+         </div>
+     </div>
+ </div>
+
+ <!-- / password confirmation pengguna -->
+ <div class="row mb-3">
+     <label class="col-sm-2 fw-semibold text-black" for="password_confirmation">Password Konfirmasi</label>
+     <div class="col-sm-10 col-md-8 form-password-toggle">
+         <div class="input-group input-group-merge">
+             <input type="password" id="password_confirmation" class="form-control" name="password_confirmation"
+                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
+                 aria-describedby="password" />
+             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+         </div>
+     </div>
+ </div>
+
+
+
+ <hr class="my-4">
+ <!-- / save or cancel -->
+ <div class="row mb-3">
+     <div class="col-sm-10 col-md-10 d-flex justify-content-end">
+         <a href="{{ route('users.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
+         <button type="button" class="btn btn-primary">Simpan</button>
+     </div>
+ </div>

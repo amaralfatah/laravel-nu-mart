@@ -94,29 +94,24 @@
                         <div data-i18n="Laporan Stok">Laporan Stok</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
-                        <div data-i18n="Penyesuaian Stok">Penyesuaian Stok</div>
-                    </a>
-                </li>
             </ul>
         </li>
         <!-- Manajemen Inventori -->
 
         <!-- Manajemen Pengguna -->
-        <li class="menu-item">
+        <li class="menu-item {{ Request::is('admin/users*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="users" class="menu-icon"></i>
                 <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
             </a>
             <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/users') ? 'active' : '' }}">
+                    <a href="{{ route('users.index') }}" class="menu-link">
                         <div data-i18n="Daftar Pengguna">Daftar Pengguna</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/users/create') ? 'active' : '' }}">
+                    <a href="{{ route('users.create') }}" class="menu-link">
                         <div data-i18n="Tambah Pengguna">Tambah Pengguna</div>
                     </a>
                 </li>
