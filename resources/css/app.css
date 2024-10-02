@@ -1,0 +1,153 @@
+/* custom */
+
+.btn-primary-custom {
+    color: #fff;
+    background-color: #039855; /* Hijau */
+    border-color: #039855; /* Hijau */
+    box-shadow: 0 0.125rem 0.25rem 0 rgba(3, 152, 85, 0.4); /* Hijau */
+}
+.btn-primary-custom:hover {
+    color: #fff;
+    background-color: #027a46; /* Hijau lebih gelap */
+    border-color: #027a46; /* Hijau lebih gelap */
+    transform: translateY(-1px);
+}
+.btn-check:focus + .btn-primary-custom,
+.btn-primary-custom:focus,
+.btn-primary-custom.focus {
+    color: #fff;
+    background-color: #027a46; /* Hijau lebih gelap */
+    border-color: #027a46; /* Hijau lebih gelap */
+    transform: translateY(0);
+    box-shadow: none;
+}
+.btn-check:checked + .btn-primary-custom,
+.btn-check:active + .btn-primary-custom,
+.btn-primary-custom:active,
+.btn-primary-custom.active,
+.show > .btn-primary-custom.dropdown-toggle {
+    color: #fff;
+    background-color: #026c3d; /* Hijau lebih gelap lagi */
+    border-color: #026c3d; /* Hijau lebih gelap lagi */
+}
+.btn-check:checked + .btn-primary-custom:focus,
+.btn-check:active + .btn-primary-custom:focus,
+.btn-primary-custom:active:focus,
+.btn-primary-custom.active:focus,
+.show > .btn-primary-custom.dropdown-toggle:focus {
+    box-shadow: none;
+}
+.btn-primary-custom.disabled,
+.btn-primary-custom:disabled {
+    box-shadow: none;
+}
+
+.text-primary-custom {
+    color: #039855;
+}
+
+/* Custom link styling */
+.text-primary-custom {
+    color: #039855;
+    transition: color 0.3s ease-in-out;
+}
+
+.text-primary-custom:hover,
+.text-primary-custom:focus,
+.text-primary-custom:active {
+    color: #027a46; /* Warna hijau yang lebih gelap ketika di-hover, focus, atau active */
+}
+.ck-editor__editable {
+    min-height: 200px;
+}
+
+/* dropzone *//* Membuat thumbnail dalam grid yang akan pindah ke baris baru setelah 4 gambar */
+.dz-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dz-preview {
+    width: calc(25% - 10px); /* Mengatur lebar untuk menampilkan 4 item per baris */
+    max-width: 150px;
+    position: relative;
+}
+
+/* Jika layar lebih kecil, sesuaikan jumlah gambar per baris */
+@media (max-width: 1200px) {
+    .dz-preview {
+        width: calc(33.333% - 10px); /* 3 item per baris untuk layar sedang */
+    }
+}
+
+@media (max-width: 768px) {
+    .dz-preview {
+        width: calc(50% - 10px); /* 2 item per baris untuk layar kecil */
+    }
+}
+
+@media (max-width: 576px) {
+    .dz-preview {
+        width: 100%; /* 1 item per baris untuk layar sangat kecil */
+    }
+}
+
+/* Tambahkan style untuk gambar yang diunggah */
+.dz-thumbnail {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.dz-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #dc3545;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+}
+
+/* dropzone vidio */
+/* Style untuk Foto Produk */
+
+.dz-thumbnail.photo {
+    width: 100%; /* Mengatur lebar thumbnail foto */
+    height: auto; /* Menjaga rasio aspek */
+}
+
+
+
+.dz-thumbnail.video {
+    width: 350px; /* Mengatur lebar thumbnail video */
+    height: auto; /* Tinggi tetap untuk video */
+}
+
+.dz-delete-vidio {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #dc3545;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+}
+
+/* signature box */
+.signature-box{
+    border: 1px solid #ccc; width: 200px; height: 100px; display: flex; align-items: center; justify-content: center;
+}

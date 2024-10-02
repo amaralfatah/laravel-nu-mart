@@ -1,0 +1,179 @@
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo">
+        <a href="#!" class="app-brand-link">
+
+            <span class="app-brand-logo demo">
+                <img src="{{ asset('assets/images/logo-koperasi.svg') }}" alt="logo koperasi nahdatul ulama">
+
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2">NU Mart</span>
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large d-xl-none ms-auto">
+                <i class="bx bx-chevron-left bx-sm d-flex align-items-center justify-content-center"></i>
+            </a>
+
+        </a>
+    </div>
+
+    <div class="menu-inner-shadow"></div>
+
+    <ul class="menu-inner py-1">
+        <!-- Dashboard -->
+        <li class="menu-item {{ Request::is('admin/dashboard') ? 'active' : false }}">
+            <a href="{{ route('admin.index') }}" class="menu-link">
+                <i data-feather="bar-chart-2" class="menu-icon"></i>
+                <div data-i18n="Analytics">Dashboard</div>
+            </a>
+        </li>
+        <!-- Dashboard -->
+
+        <!-- Manajemen Pesanan -->
+        <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="monitor" class="menu-icon"></i>
+                <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item">
+                    <a href="#!" class="menu-link">
+                        <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Kasir">Kasir</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!-- Manajemen Pesanan -->
+
+        <!-- Manajemen Produk -->
+        <li class="menu-item {{ Request::is('admin/products*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="layers" class="menu-icon"></i>
+                <div data-i18n="Manajemen Produk">Manajemen Produk</div>
+            </a>
+            <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
+            <ul
+                class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
+
+                <li class="menu-item {{ Request::is('admin/products') ? 'active' : '' }}">
+                    <a href="{{ route('products.index') }}" class="menu-link">
+                        <div data-i18n="Produk">Produk</div>
+                    </a>
+                </li>
+                <li class="menu-item  {{ Request::is('admin/products/create') ? 'active' : '' }}">
+                    <a href="{{ route('products.create') }}" class="menu-link">
+                        <div data-i18n="Tambah Produk">Tambah Produk</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/collections') ? 'active' : '' }}">
+                    <a href="{{ route('collections.index') }}" class="menu-link">
+                        <div data-i18n="Koleksi">Koleksi</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!-- Manajemen Produk -->
+
+        <!-- Manajemen Inventori -->
+        <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="box" class="menu-icon"></i>
+                <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
+            </a>
+            <ul
+                class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'open' : '' }}">
+                <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
+                    <a href="{{ route('buying-supplies.index') }}" class="menu-link">
+                        <div data-i18n="Pembelian">Pembelian</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
+                    <a href="{{ route('stock-report.index') }}" class="menu-link">
+                        <div data-i18n="Laporan Stok">Laporan Stok</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!-- Manajemen Inventori -->
+
+        <!-- Manajemen Pengguna -->
+        <li class="menu-item {{ Request::is('admin/users*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="users" class="menu-icon"></i>
+                <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item {{ Request::is('admin/users') ? 'active' : '' }}">
+                    <a href="{{ route('users.index') }}" class="menu-link">
+                        <div data-i18n="Daftar Pengguna">Daftar Pengguna</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/users/create') ? 'active' : '' }}">
+                    <a href="{{ route('users.create') }}" class="menu-link">
+                        <div data-i18n="Tambah Pengguna">Tambah Pengguna</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!-- Manajemen Pengguna -->
+
+        <!--  Pengaturan -->
+        <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i data-feather="settings" class="menu-icon"></i>
+                <div data-i18n="Pengaturan">Pengaturan</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Kupon">Kupon</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Konten">Konten</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Banner Promosi">Banner Promosi</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <div data-i18n="Toko">Toko</div>
+                    </a>
+                </li>
+
+            </ul>
+        </li>
+        <!--  Pengaturan -->
+
+    </ul>
+
+    <hr>
+    <div class="d-flex align-items-center dropdown p-2">
+        <a href="#" class="d-flex align-items-center link-dark text-decoration-none dropdown-toggle"
+            id="dropdownUser2" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="https://github.com/mdo.png" alt="profile picture" width="32" height="32"
+                class="rounded-circle me-2">
+            <div class="d-flex flex-column">
+                <span class="fw-bold">Fahmy</span>
+                <span class="text-muted fs-6">fahmy@example.com</span>
+            </div>
+        </a>
+        <a href="#!" class="text-decoration-none link-secondary ms-auto">
+            <i data-feather="log-out"></i>
+        </a>
+        <ul class="dropdown-menu text-small shadow" aria-labelledby="dropdownUser2" style="">
+
+            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">My Profile</a></li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="{{ route('login.index') }}">Logout</a></li>
+        </ul>
+    </div>
+</aside>

@@ -1,0 +1,73 @@
+@extends('layouts.app')
+
+@section('title', 'Koleksi - Nu Mart')
+
+@section('content')
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="d-flex justify-content-between">
+            <h3 class="fw-bold fs-1 text-black">Koleksi</h3>
+
+            <span class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold"
+                data-bs-toggle="modal" data-bs-target="#modalEdit">
+                <i data-feather="plus" class="me-2"></i>
+                Tambah Koleksi
+            </span>
+
+        </div>
+
+        <!-- / table product -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <div class="table-responsive text-nowrap">
+                    <table class="table-striped table" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Koleksi</th>
+                                <th>Slug</th>
+                                <th>Produk</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0">
+
+                            @forelse ($collections as $collection)
+                                <tr>
+                                    <td>
+                                        <img src="{{ asset('sneat') }}/assets/img/{{ $collection['image'] }}"
+                                            alt="gambar produk" class="rounded-circle" width="35px">
+                                        <span>{{ $collection['name'] }}</span>
+                                    </td>
+                                    <td><span>{{ $collection['slug'] }}</span></td>
+                                    <td><span>{{ $collection['total_product'] }}</span></td>
+
+                                    <td>
+                                        <span data-bs-toggle="modal" data-bs-target="#modalEdit"><i
+                                                data-feather="edit-2"></i></span>
+                                        <span data-bs-toggle="modal" data-bs-target="#basicModal"><i
+                                                data-feather="trash-2"></i></span>
+
+                                    </td>
+                                    {{-- modal --}}
+                                    @include('admin-gudang.collection.partials.modal-confirmation')
+                                    @include('admin-gudang.collection.partials.modal-edit-form-control')
+                                    @include('admin-gudang.collection.partials.modal-add-form-control')
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4">
+                                        <p class="text-center">Tidak ada data</p>
+                                    </td>
+                                </tr>
+                            @endforelse
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <!-- / table product -->
+
+    </div>
+@endsection

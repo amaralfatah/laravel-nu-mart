@@ -1,5 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
+use App\Http\Controllers\AdminGudang\CollectionController;
+use App\Http\Controllers\AdminGudang\DashboardController;
+use App\Http\Controllers\AdminGudang\ProductController;
+use App\Http\Controllers\AdminGudang\StockReportController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +25,42 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/dashboard', function () {
+    return view('dashboard');
+});
+
+// authentication
+Route::prefix('auth')->group(function () {
+    Route::get('/login', [LoginController::class, 'index'])->name('login.index');
+    Route::post('/login', [LoginController::class, 'handleLogin'])->name('login.process');
+
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'handleForgotPassword'])->name('forgotPassword.process');
+
+    Route::get('/reset-password', [ResetPasswordController::class, 'index'])->name('resetPassword.index');
+    Route::post('/reset-password', [ResetPasswordController::class, 'handleResetPassword'])->name('resetPassword.process');
+});
+
+//  admin gudang
+Route::prefix('admin')->group(function () {
+    // users
+    Route::resource('users', UserController::class);
+
+    // dashboard
+    Route::get('/dashboard', DashboardController::class)->name('admin.index');
+
+    // products
+    Route::resource('products', ProductController::class);
+
+    // collections
+    Route::resource('collections', CollectionController::class)->except(['show', 'edit', 'create']);
+
+    //buyying supplies atau membeli persediaan
+    Route::resource('buying-supplies', BuyingSuppliesController::class);
+
+    // stock report
+    Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);
+});
+
+// myprofile
+Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit');
