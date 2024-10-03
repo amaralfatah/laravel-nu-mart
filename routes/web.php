@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
+use App\Http\Controllers\AdminGudang\CashierController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
@@ -64,6 +65,9 @@ Route::prefix('admin')->group(function () {
 
     // orderan masuk
     Route::resource('orders', OrderController::class);
+
+    // kasir pos
+    Route::get('cashier', [CashierController::class, 'index'])->name('cashier.index');
 });
 
 // myprofile

@@ -1,4 +1,7 @@
 /* custom */
+.bg-secondary-custom {
+    background-color: #f9fafb;
+}
 
 .btn-primary-custom {
     color: #fff;

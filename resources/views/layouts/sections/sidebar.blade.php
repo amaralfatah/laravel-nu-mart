@@ -27,7 +27,7 @@
         <!-- Dashboard -->
 
         <!-- Manajemen Pesanan -->
-        <li class="menu-item {{ Request::is('admin/orders*') ? 'active open' : '' }}">
+        <li class="menu-item {{ Request::is('admin/orders*') || Request::is('admin/cashier*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="monitor" class="menu-icon"></i>
                 <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
@@ -38,8 +38,8 @@
                         <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/cashier*') ? 'active' : '' }}">
+                    <a href="{{ route('cashier.index') }}" class="menu-link">
                         <div data-i18n="Kasir">Kasir</div>
                     </a>
                 </li>
