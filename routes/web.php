@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminGudang\ArticleController;
+use App\Http\Controllers\AdminGudang\BannerController;
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CashierController;
 use App\Http\Controllers\AdminGudang\CollectionController;
@@ -78,6 +79,9 @@ Route::prefix('admin')->group(function () {
 
     //content artikel
     Route::resource('articles', ArticleController::class);
+
+    // banner
+    Route::resource('banners', BannerController::class);
 });
 
 // myprofile
