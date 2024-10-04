@@ -57,6 +57,35 @@
     color: #039855;
 }
 
+.article-image {
+    width: 100%;
+    height: 500px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar akan dipotong sesuai area yang ada */
+    border-radius: 8px;
+}
+
+.bg-label-like-custom {
+    background-color: #ddd5e9 !important;
+    color: #6941c6 !important;
+}
+
+.bg-label-comment-custom {
+    background-color: #c3cee2 !important;
+    color: #3538cd !important;
+}
+
+.bg-label-share-custom {
+    background-color: #f5d8ed !important;
+    color: #c11574 !important;
+}
+
 /* Custom link styling */
 .text-primary-custom {
     color: #039855;
@@ -71,73 +100,8 @@
 .ck-editor__editable {
     min-height: 200px;
 }
-
-/* dropzone */ /* Membuat thumbnail dalam grid yang akan pindah ke baris baru setelah 4 gambar */
-.dz-preview-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.dz-preview {
-    width: calc(
-        25% - 10px
-    ); /* Mengatur lebar untuk menampilkan 4 item per baris */
-    max-width: 150px;
-    position: relative;
-}
-
-/* Jika layar lebih kecil, sesuaikan jumlah gambar per baris */
-@media (max-width: 1200px) {
-    .dz-preview {
-        width: calc(33.333% - 10px); /* 3 item per baris untuk layar sedang */
-    }
-}
-
-@media (max-width: 768px) {
-    .dz-preview {
-        width: calc(50% - 10px); /* 2 item per baris untuk layar kecil */
-    }
-}
-
-@media (max-width: 576px) {
-    .dz-preview {
-        width: 100%; /* 1 item per baris untuk layar sangat kecil */
-    }
-}
-
-/* Tambahkan style untuk gambar yang diunggah */
-.dz-thumbnail {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 10px;
-}
-
-.dz-delete {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background: #dc3545;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    cursor: pointer;
-}
-
 /* dropzone vidio */
 /* Style untuk Foto Produk */
-
-.dz-thumbnail.photo {
-    width: 100%; /* Mengatur lebar thumbnail foto */
-    height: auto; /* Menjaga rasio aspek */
-}
-
 .dz-thumbnail.video {
     width: 350px; /* Mengatur lebar thumbnail video */
     height: auto; /* Tinggi tetap untuk video */
@@ -157,6 +121,7 @@
     color: white;
     cursor: pointer;
 }
+*/
 
 /* signature box */
 .signature-box {

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\ArticleController;
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CashierController;
 use App\Http\Controllers\AdminGudang\CollectionController;
@@ -74,6 +75,9 @@ Route::prefix('admin')->group(function () {
     Route::resource('discounts', DiscountController::class)->except(['create']);
     Route::get('discounts/create/product', [DiscountController::class, 'createDiscountProduct'])->name('discounts.create.product');
     Route::get('discounts/create/voucher', [DiscountController::class, 'createDiscountVoucher'])->name('discounts.create.voucher');
+
+    //content artikel
+    Route::resource('articles', ArticleController::class);
 });
 
 // myprofile
