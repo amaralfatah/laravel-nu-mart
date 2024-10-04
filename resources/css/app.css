@@ -3,6 +3,14 @@
     background-color: #f9fafb;
 }
 
+.btn-voucher-custom {
+    background-color: #ecfdf3;
+    border-color: #ecfdf3;
+    color: #16a34a;
+    /* font-weight: 600; */
+    /* box-shadow: 0 0.125rem 0.25rem 0 rgba(22, 163, 74, 0.4); */
+}
+
 .btn-primary-custom {
     color: #fff;
     background-color: #039855; /* Hijau */

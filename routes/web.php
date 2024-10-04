@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CashierController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
+use App\Http\Controllers\AdminGudang\DiscountController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -68,6 +69,11 @@ Route::prefix('admin')->group(function () {
 
     // kasir pos
     Route::get('cashier', [CashierController::class, 'index'])->name('cashier.index');
+
+    // diskon 
+    Route::resource('discounts', DiscountController::class)->except(['create']);
+    Route::get('discounts/create/product', [DiscountController::class, 'createDiscountProduct'])->name('discounts.create.product');
+    Route::get('discounts/create/voucher', [DiscountController::class, 'createDiscountVoucher'])->name('discounts.create.voucher');
 });
 
 // myprofile

@@ -120,15 +120,15 @@
         <!-- Manajemen Pengguna -->
 
         <!--  Pengaturan -->
-        <li class="menu-item">
+        <li class="menu-item {{ Request::is('admin/discounts*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="settings" class="menu-icon"></i>
                 <div data-i18n="Pengaturan">Pengaturan</div>
             </a>
             <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
-                        <div data-i18n="Kupon">Kupon</div>
+                <li class="menu-item {{ Request::is('admin/discounts*') ? 'active' : '' }}">
+                    <a href="{{ route('discounts.index') }}" class="menu-link">
+                        <div data-i18n="Diskon">Diskon</div>
                     </a>
                 </li>
                 <li class="menu-item">
