@@ -5,51 +5,23 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="imgProduk">Foto Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <div class="form-group mb-4">
-                        <label class="form-label text-muted opacity-75 fw-medium" for="formImage" id="fileCounter">Image
-                            0/9</label>
-                        <!-- Menambahkan gambar yang sudah ada -->
-                        @if (isset($product->images) && count($product->images) > 0)
-                            @foreach ($product->images as $image)
-                                <div class="dz-preview dz-file-preview photo">
-                                    <div class="dz-photo">
-                                        <img class="dz-thumbnail photo" data-dz-thumbnail
-                                            src="{{ asset($image->path) }}">
-                                    </div>
-                                    <button class="dz-delete border-0 p-0" type="button" data-dz-remove>
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
-                                            <path fill="#FFFFFF"
-                                                d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z">
-                                            </path>
-                                        </svg>
-                                    </button>
+                    <div class="card">
+                        <h5 class="card-header" id="file-count">0/9</h5>
+                        <div class="card-body">
+                            <div action="/upload" class="dropzone needsclick" id="dropzone-multi">
+                                <div class="dz-message needsclick">
+                                    Drop files here or click to upload
+                                    <span class="note needsclick">(This is just a demo dropzone. Selected files are
+                                        <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
-                            @endforeach
-                        @else
-                            <div class="dropzone overflow-visible p-0 dropzone-drag-area form-control photo"
-                                id="previews">
-                                <div class="dz-default dz-message text-muted opacity-50" data-dz-message>
-                                    <span>Drag file here to upload</span>
-                                </div>
-                                <div class="d-none" id="dzPreviewContainer">
-                                    <div class="dz-preview dz-file-preview photo">
-                                        <div class="dz-photo">
-                                            <img class="dz-thumbnail photo" data-dz-thumbnail>
-                                        </div>
-                                        <button class="dz-delete border-0 p-0" type="button" data-dz-remove>
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
-                                                <path fill="#FFFFFF"
-                                                    d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z">
-                                                </path>
-                                            </svg>
-                                        </button>
-                                    </div>
+                                <div class="fallback">
+                                    <input name="file" type="file" />
                                 </div>
                             </div>
-                            <div class="invalid-feedback fw-bold">Please upload an image.</div>
-                        @endif
+                        </div>
                     </div>
                 </div>
+
             </div>
 
             <!-- / video produk -->
@@ -158,15 +130,18 @@
             </div>
 
             <!-- / pemasok -->
+            <!-- / pilih supplier -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select" name="supplier">
-                        <option disabled {{ old('supplier') ? '' : 'selected' }}>
-                            {{ old('collection') ? $product->supplier : 'Pilih Pemasok' }}</option>
-                        @foreach ($suppliers as $supplier)
-                            <option value="{{ $supplier->name }}">{{ $supplier->name }}</option>
-                        @endforeach
+                    <select class="form-select js-example-templating" name="supplier">
+                        <option disabled selected> cari...</option>
+                        <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/2.jpg">
+                            Reza Arab</option>
+                        <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/elements/3.jpg"> Upin
+                        </option>
+                        <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/elements/4.jpg"> Ipin
+                        </option>
                     </select>
                 </div>
             </div>

@@ -10,7 +10,7 @@
         </div>
         <hr>
 
-        <form action="{{ route('products.store') }}" id="formDropzone" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @include('admin-gudang.product.partials.form-control')
         </form>
@@ -21,13 +21,16 @@
     <!-- / ckEditor -->
     <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.1.1/ckeditor5.css" />
 
-    <!-- / select2js -->
-    {{-- <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.css" /> --}}
+    <!-- / select2 -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/bootstrap-select/bootstrap-select.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     {{-- / Dropzone --}}
-    <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/dropzone/dropzone.css" />
 @endpush
 
 @push('scripts')
@@ -60,93 +63,11 @@
     </script>
 
 
-    <!-- / https://medium.com/@eriktailor/laravel-10-dropzone-image-upload-with-other-form-fields-and-validation-3727ca08e746 -->
     <!-- / dropzone -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.7.2/min/dropzone.min.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/dropzone/dropzone.js"></script>
 
-    <!-- / img produk -->
-
-    <script>
-        Dropzone.autoDiscover = false;
-
-        /**
-         * Setup dropzone
-         */
-        $('#formDropzone').dropzone({
-            previewTemplate: $('#dzPreviewContainer').html(),
-            url: '/form-submit',
-            addRemoveLinks: true,
-            autoProcessQueue: false,
-            uploadMultiple: true,
-            parallelUploads: 1,
-            maxFiles: 9,
-            acceptedFiles: '.jpeg, .jpg, .png, .gif',
-            thumbnailWidth: 900,
-            thumbnailHeight: 600,
-            previewsContainer: "#previews",
-            timeout: 0,
-            init: function() {
-                myDropzone = this;
-
-                // when file is dragged in
-                this.on('addedfile', function(file) {
-                    updateFileCounter();
-                    if (myDropzone.files.length > 9) {
-                        myDropzone.removeFile(file); // Menghapus file jika lebih dari 9
-                        alert('You can only upload a maximum of 9 files.');
-                    }
-                    $('.dropzone-drag-area').removeClass('is-invalid').next('.invalid-feedback').hide();
-                });
-
-                // Memperbarui counter ketika file dihapus
-                this.on('removedfile', function(file) {
-                    updateFileCounter(); // Update jumlah file
-                });
-            },
-            success: function(file, response) {
-                // hide form and show success message
-                $('#formDropzone').fadeOut(600);
-                setTimeout(function() {
-                    $('#successMessage').removeClass('d-none');
-                }, 600);
-            }
-        });
-
-        // Fungsi untuk memperbarui counter file
-        function updateFileCounter() {
-            var count = myDropzone.files.length; // Jumlah file saat ini
-            $('#fileCounter').text('Image ' + count + '/9'); // Update teks label
-        }
-
-        /**
-         * Form on submit
-         */
-        $('#formSubmit').on('click', function(event) {
-            event.preventDefault();
-            var $this = $(this);
-
-            // show submit button spinner
-            $this.children('.spinner-border').removeClass('d-none');
-
-            // validate form & submit if valid
-            if ($('#formDropzone')[0].checkValidity() === false) {
-                event.stopPropagation();
-
-                // show error messages & hide button spinner    
-                $('#formDropzone').addClass('was-validated');
-                $this.children('.spinner-border').addClass('d-none');
-
-                // if dropzone is empty show error message
-                if (!myDropzone.getQueuedFiles().length > 0) {
-                    $('.dropzone-drag-area').addClass('is-invalid').next('.invalid-feedback').show();
-                }
-            } else {
-
-                // if everything is ok, submit the form
-                myDropzone.processQueue();
-            }
-        });
-    </script>
+    <!-- Page JS -->
+    <script src="{{ asset('sneat') }}/assets/js/forms-file-upload.js"></script>
 
     <!-- / vidio produk -->
     <script>
@@ -193,13 +114,38 @@
     </script>
 
 
-    <!-- / select2js -->
-    <script type="text/javascript">
-        // Inisialisasi Select2
+    <!-- / select2 -->
+    <script>
         $(document).ready(function() {
-            $(".select2").select2({
-                tags: true
+
+            $(".js-example-templating").select2({
+                templateResult: formatState,
+                theme: 'bootstrap-5'
             });
+
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID, kembalikan teks saja
+                }
+
+                // Cek apakah ada atribut data-image
+                var imageUrl = $(state.element).data('image');
+
+                if (imageUrl) {
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
         });
     </script>
 
@@ -219,7 +165,7 @@
                     priceInputContainer.style.display = 'none';
                 } else {
                     variantTableContainer.style.display = 'none';
-                    priceInputContainer.style.display = 'flex';
+                    priceInputContainer.style.display = 'block';
                 }
             });
         });
