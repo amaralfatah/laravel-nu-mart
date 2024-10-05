@@ -121,7 +121,7 @@
 
         <!--  Pengaturan -->
         <li
-            class="menu-item {{ Request::is('admin/discounts*') || Request::is('admin/articles*') || Request::is('admin/banners*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::is('admin/discounts*') || Request::is('admin/articles*') || Request::is('admin/banners*') || Request::is('admin/setting-store*') ? 'active open' : '' }} ">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="settings" class="menu-icon"></i>
                 <div data-i18n="Pengaturan">Pengaturan</div>
@@ -142,8 +142,8 @@
                         <div data-i18n="Banner Promosi">Banner Promosi</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link">
+                <li class="menu-item {{ Request::is('admin/setting-store*') ? 'active' : '' }}">
+                    <a href="{{ route('setting-store.edit') }}" class="menu-link">
                         <div data-i18n="Toko">Toko</div>
                     </a>
                 </li>

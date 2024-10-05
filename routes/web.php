@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\DiscountController;
 use App\Http\Controllers\AdminGudang\ProductController;
+use App\Http\Controllers\AdminGudang\SettingStoreController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -82,6 +83,10 @@ Route::prefix('admin')->group(function () {
 
     // banner
     Route::resource('banners', BannerController::class);
+
+    // setting toko
+    Route::get('/setting-store', [SettingStoreController::class, 'edit'])->name('setting-store.edit');
+    Route::put('/setting-store', [SettingStoreController::class, 'update'])->name('setting-store.update');
 });
 
 // myprofile
