@@ -41,17 +41,25 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
+                            <!-- product -->
                             <tr>
                                 <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/elements/1.jpg" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Reza Arab</span>
+                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar avatar-sm me-3"><img
+                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
+                                                    alt="product-Wooden Chair" class="rounded-2"></div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <h6 class="text-heading mb-0">Macbook Pro M1</h6>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>Makanan</td>
                                 <td>
                                     <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                         class="rounded-circle" width="35px">
-                                    <span>Macbook Pro M4</span>
+                                    <span>Ipin</span>
                                 </td>
                                 <td>10</td>
                                 <td>63</td>
@@ -60,17 +68,26 @@
                                                 data-feather="eye"></i></span></a>
                                 </td>
                             </tr>
+
+                            <!-- product -->
                             <tr>
                                 <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/elements/2.jpg" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Mesi</span>
+                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar avatar-sm me-3"><img
+                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
+                                                    alt="product-Wooden Chair" class="rounded-2"></div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <h6 class="text-heading mb-0">Macbook Pro M1</h6>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>Elektronik</td>
                                 <td>
                                     <img src="{{ asset('sneat') }}/assets/img/avatars/5.png" alt="gambar produk"
                                         class="rounded-circle" width="35px">
-                                    <span>Peyeum</span>
+                                    <span>Upin</span>
                                 </td>
                                 <td>10</td>
                                 <td>42</td>
@@ -79,11 +96,20 @@
                                                 data-feather="eye"></i></span></a>
                                 </td>
                             </tr>
+
+                            <!-- product -->
                             <tr>
                                 <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/elements/3.jpg" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Sampeu</span>
+                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar avatar-sm me-3"><img
+                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
+                                                    alt="product-Wooden Chair" class="rounded-2"></div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <h6 class="text-heading mb-0">Macbook Pro M2</h6>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>Elektronik</td>
                                 <td>
@@ -112,12 +138,13 @@
 
 @push('styles')
     <!-- data table -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css">
 @endpush
 
 @push('scripts')
     <!-- Script DataTable dan Filter -->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable

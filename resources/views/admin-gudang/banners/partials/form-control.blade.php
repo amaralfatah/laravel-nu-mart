@@ -69,14 +69,17 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <textarea id="description" class="form-control" rows="5">{{ old('description') }}</textarea>
+                    <div id="description">
+                        <p>Hai</p>
+                    </div>
+                    {{-- <textarea id="" class="" rows="5">{{ old('description') }}</textarea> --}}
                 </div>
             </div>
 
             <hr>
             <!-- / button submit dan cancel -->
             <div class="row mb-3">
-                <div class="col-sm-12 col-md-10 d-flex  justify-content-end">
+                <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
                     <a href="{{ route('banners.index') }}" type="button" class="btn btn-outline-dark">Batal</a>
                     <button type="submit" class="btn btn-primary-custom ms-2">Simpan</button>
                 </div>

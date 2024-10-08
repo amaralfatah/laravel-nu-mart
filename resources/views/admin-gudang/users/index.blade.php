@@ -7,7 +7,7 @@
             <h3 class="fw-bold fs-1 text-black">Daftar Pengguna</h3>
 
             <a href="{{ route('users.create') }}"
-                class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold">
+                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                 <i data-feather="plus" class="me-2"></i>
                 Tambah Pengguna
             </a>
@@ -15,7 +15,6 @@
 
         <!-- / table product -->
         <div class="card mt-4">
-
             <div class="card-body">
 
                 <div>
@@ -37,7 +36,7 @@
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
                         <div class="col-md-3">
-                            <select id="role-filter" class="form-select">
+                            <select id="role-filter" class="form-select js-example-templating">
                                 <option value="">Semua Peran</option>
                                 <option value="Admin Gudang">Admin Gudang</option>
                                 <option value="Keuangan">Keuangan</option>
@@ -71,7 +70,7 @@
                                     <span>Reza Arab</span>
                                 </td>
                                 <td>Admin Gudang</td>
-                                <td><span class="badge bg-label-success">Aktif</span></td>
+                                <td><span class="badge bg-label-order-finish-custom">Aktif</span></td>
                                 <td>
                                     <a href="{{ route('users.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -88,7 +87,7 @@
                                     <span>Ronaldo</span>
                                 </td>
                                 <td>Kasir</td>
-                                <td><span class="badge bg-label-success">Aktif</span></td>
+                                <td><span class="badge bg-label-order-finish-custom">Aktif</span></td>
                                 <td>
                                     <a href="{{ route('users.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -105,7 +104,7 @@
                                     <span>Layla</span>
                                 </td>
                                 <td>Kasir</td>
-                                <td><span class="badge bg-label-success">Aktif</span></td>
+                                <td><span class="badge bg-label-order-finish-custom">Aktif</span></td>
                                 <td>
                                     <a href="{{ route('users.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -136,7 +135,6 @@
                     </table>
                 </div>
             </div>
-
         </div>
 
     </div>
@@ -144,12 +142,17 @@
 
 @push('styles')
     <!-- data table -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css">
+
+    <!-- / select2 -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
 @endpush
 
 @push('scripts')
     <!-- Script DataTable dan Filter -->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable
@@ -166,6 +169,65 @@
                     table.column(1).search('').draw(); // Tampilkan semua jika tidak ada pilihan
                 }
             });
+
+        });
+    </script>
+
+
+    <!-- Vendors JS -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.js"></script>
+    <!-- / select2 -->
+    <script>
+        $(document).ready(function() {
+
+            $(".js-example-templating").select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                theme: 'bootstrap-5'
+            });
+
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID, kembalikan teks saja
+                }
+
+                // Cek apakah ada atribut data-image
+                var imageUrl = $(state.element).data('image');
+
+                if (imageUrl) {
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
+            // Fungsi untuk menampilkan gambar di opsi yang dipilih
+            function formatSelection(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
+                }
+
+                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
+                if (imageUrl) {
+                    var $state = $(
+                        '<span><img src="' + imageUrl +
+                        '" class="rounded-circle me-2" width="30px" />' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
 
         });
     </script>

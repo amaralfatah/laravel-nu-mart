@@ -69,7 +69,6 @@
                                 <thead>
                                     <tr>
                                         <th>Produk</th>
-                                        <th>Koleksi</th>
                                         <th>Varian</th>
                                         <th>Kuantitas</th>
                                         <th>Harga</th>
@@ -77,52 +76,49 @@
                                     </tr>
                                 </thead>
                                 <tbody class="table-border-bottom-0">
+                                    <!-- / produk -->
                                     <tr>
                                         <td>
                                             <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                                 class="rounded-circle" width="35px">
                                             <span>Macbook Pro M1</span>
                                         </td>
-                                        <td>Elektronik</td>
                                         <td>Varian</td>
                                         <td>20</td>
                                         <td>Rp 200.000</td>
                                         <td>Rp. 5000.000</td>
                                     </tr>
+                                    <!-- / produk -->
                                     <tr>
-
                                         <td>
                                             <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                                 class="rounded-circle" width="35px">
                                             <span>Macbook Pro M1</span>
                                         </td>
-                                        <td>Elektronik</td>
                                         <td>Varian</td>
                                         <td>20</td>
                                         <td>Rp 200.000</td>
                                         <td>Rp. 5000.000</td>
                                     </tr>
+                                    <!-- / produk -->
                                     <tr>
-
                                         <td>
                                             <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                                 class="rounded-circle" width="35px">
                                             <span>Macbook Pro M1</span>
                                         </td>
-                                        <td>Elektronik</td>
                                         <td>Varian</td>
                                         <td>20</td>
                                         <td>Rp 200.000</td>
                                         <td>Rp. 5000.000</td>
                                     </tr>
+                                    <!-- / produk -->
                                     <tr>
-
                                         <td>
                                             <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                                 class="rounded-circle" width="35px">
                                             <span>Macbook Pro M1</span>
                                         </td>
-                                        <td>Elektronik</td>
                                         <td>Varian</td>
                                         <td>20</td>
                                         <td>Rp 200.000</td>

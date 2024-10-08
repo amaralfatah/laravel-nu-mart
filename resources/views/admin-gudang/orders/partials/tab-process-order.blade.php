@@ -31,7 +31,7 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-primary">DiProses</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-process-custom">DiProses</span></td>
 
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
@@ -64,7 +64,7 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-primary">DiProses</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-process-custom">DiProses</span></td>
 
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
@@ -97,7 +97,7 @@
                        </td>
                        <td>Rp. 600.000</td>
                        <td>12-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-primary">DiProses</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-process-custom">DiProses</span></td>
 
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/6.png" alt="gambar pengguna"

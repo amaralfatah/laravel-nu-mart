@@ -28,7 +28,8 @@
             <div class="modal-footer d-flex justify-content-between">
                 <button type="button" class="btn btn-outline-secondary  flex-fill me-2"
                     data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary-custom flex-fill">Lanjut</button>
+                <button type="button" class="btn btn-primary-custom flex-fill" data-bs-toggle="modal"
+                    data-bs-target="#modalSuccesPayment">Lanjut</button>
             </div>
 
         </div>

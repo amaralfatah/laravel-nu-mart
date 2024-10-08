@@ -162,7 +162,7 @@
                     <hr>
                     <!-- / button submit dan cancel -->
                     <div class="row mb-3">
-                        <div class="col-sm-12 col-md-10 d-flex  justify-content-end">
+                        <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
                             <a href="{{ route('banners.index') }}" type="button" class="btn btn-outline-dark">Kembali</a>
                         </div>
                     </div>

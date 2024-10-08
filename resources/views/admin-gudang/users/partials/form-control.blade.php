@@ -91,8 +91,8 @@
  <hr class="my-4">
  <!-- / save or cancel -->
  <div class="row mb-3">
-     <div class="col-sm-10 col-md-10 d-flex justify-content-end">
-         <a href="{{ route('users.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
+     <div class="col-sm-10 col-md-12 d-flex justify-content-end">
+         <a href="{{ route('users.index') }}" type="button" class="btn btn-outline-secondary me-2">Batal</a>
          <button type="button" class="btn btn-primary">Simpan</button>
      </div>
  </div>

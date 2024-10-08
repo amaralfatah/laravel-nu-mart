@@ -31,7 +31,8 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-warning">Menunggu Konfirmasi</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-waiting-custom">Menunggu Konfirmasi</span>
+                       </td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                class="rounded-circle" width="35px">
@@ -62,7 +63,8 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-warning">Menunggu Konfirmasi</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-waiting-custom">Menunggu Konfirmasi</span>
+                       </td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                class="rounded-circle" width="35px">
@@ -93,7 +95,8 @@
                        </td>
                        <td>Rp. 600.000</td>
                        <td>12-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-warning">Menunggu Konfirmasi</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-waiting-custom">Menunggu Konfirmasi</span>
+                       </td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/6.png" alt="gambar pengguna"
                                class="rounded-circle" width="35px">

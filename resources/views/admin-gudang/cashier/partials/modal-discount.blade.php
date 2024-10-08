@@ -12,7 +12,7 @@
                     <label for="kode_discount" class="form-label">Kode Diskon</label>
                     <div class="col">
                         <input type="number" id="code_discount" name="code_discount" class="form-control"
-                            placeholder="qty">
+                            placeholder="Kode Diskon">
                     </div>
                 </div>
 
@@ -20,7 +20,7 @@
                 <div class="row mb-3">
                     <label for="potongan_harga" class="form-label">Potongan Harga</label>
                     <div class="col">
-                        <select class="form-select" name="potongan_harga" width="100%">
+                        <select class="form-select" id="potongan_harga" name="potongan_harga">
                             <option disabled selected> Rp atau %</option>
                             <option value="rupiah">Rp</option>
                             <option value="percent">%</option>
@@ -32,7 +32,21 @@
                 <div class="row g-6">
                     <div class="col mb-0">
                         <label for="banyak_potongan" class="form-label">Banyaknya Potongan</label>
-                        <input type="number" id="banyak_potongan" class="form-control" placeholder="banyak_potongan">
+
+                        <!-- Input untuk potongan dalam bentuk Rupiah -->
+                        <div class="input-group" id="fixed_discount">
+                            <span class="input-group-text" id="basic-addon11">Rp</span>
+                            <input type="text" class="form-control rupiah-input" placeholder="10.000"
+                                aria-label="10.000" aria-describedby="basic-addon11" id="discount_fixed">
+                        </div>
+
+                        <!-- Input untuk potongan dalam bentuk Persentase -->
+                        <div class="input-group d-none" id="percentage_discount">
+                            <input type="number" class="form-control" placeholder="30"
+                                aria-describedby="basic-default-password2" name="banyak_potongan"
+                                id="discount_percentage">
+                            <span id="basic-default-password2" class="input-group-text cursor-pointer">%</span>
+                        </div>
                     </div>
                 </div>
             </div>

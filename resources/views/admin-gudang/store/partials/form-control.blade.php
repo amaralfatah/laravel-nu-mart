@@ -179,11 +179,20 @@
         </div>
     </div>
 </div>
-
-
-
 <!-- /Form Repeater -->
 
+<hr class="my-4">
+<div class="row mb-3">
+    <label class="col-sm-2 fw-semibold text-black" for="phone">Fitur Toko Libur</label>
+    <div class="col-sm-10 col-md-8">
+        <div class="form-check form-switch">
+            <input class="form-check-input check" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+        </div>
+        <p>Aktifkan Fitur Toko Libur agar Pembeli tidak dapat membuat pesanan. Pesanan yang ada tetap harus
+            diselesaikan. Kamu akan tetap menerima permintaan pengembalian/pembatalan, mohon tetap membalas permintaan
+            tersebut. Perubahan akan memerlukan waktu 1 jam.</p>
+    </div>
+</div>
 <hr class="my-4">
 <!-- / save or cancel -->
 <div class="row mb-3">

@@ -69,7 +69,9 @@
 
             </div>
             <div class="modal-footer d-flex justify-content-between">
-                <button type="button" class="btn btn-primary-custom w-100" data-bs-dismiss="modal">Akhiri</button>
+                <button type="button" class="btn btn-outline-secondary flex-fill" data-bs-dismiss="modal"
+                    aria-label="Close">Tutup</button>
+                <button type="button" class="btn btn-primary-custom  flex-fill" data-bs-dismiss="modal">Akhiri</button>
             </div>
         </div>
     </div>

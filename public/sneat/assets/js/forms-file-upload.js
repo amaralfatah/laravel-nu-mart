@@ -30,6 +30,36 @@
       });
   }
 
+    // Inisialisasi untuk #dropzone-basic-video
+    var dropzoneBasicVideo = document.querySelector("#dropzone-basic-video");
+  var fileCountVideoLabel = document.getElementById('file-count-video');
+    if (dropzoneBasicVideo) {
+        new Dropzone(dropzoneBasicVideo, {
+            previewTemplate: previewTemplate,
+            parallelUploads: 1,
+            maxFilesize: 10, // dalam MB
+            addRemoveLinks: true,
+            maxFiles: 1, // Maksimal satu file
+            acceptedFiles: 'video/*',
+
+          init: function() {
+            var dz = this;
+
+            // Event listener ketika file ditambahkan
+            dz.on('addedfile', function() {
+                fileCount++;
+                fileCountVideoLabel.textContent = fileCount + " / 1"; // Update label dengan jumlah file
+            });
+
+            // Event listener ketika file dihapus
+            dz.on('removedfile', function() {
+                fileCount--;
+                fileCountVideoLabel.textContent = fileCount + " / 1";  // Update label dengan jumlah file
+            });
+        }
+        });
+    }
+
   // Inisialisasi untuk #dropzone-multi
   var dropzoneMulti = document.querySelector("#dropzone-multi");
   var fileCountLabel = document.getElementById('file-count');

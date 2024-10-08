@@ -48,7 +48,8 @@
         <!-- Manajemen Pesanan -->
 
         <!-- Manajemen Produk -->
-        <li class="menu-item {{ Request::is('admin/products*') ? 'active open' : '' }}">
+        <li
+            class="menu-item {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="layers" class="menu-icon"></i>
                 <div data-i18n="Manajemen Produk">Manajemen Produk</div>
@@ -57,7 +58,8 @@
             <ul
                 class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
 
-                <li class="menu-item {{ Request::is('admin/products') ? 'active' : '' }}">
+                <li
+                    class="menu-item {{ Request::is('admin/products') || Request::is('admin/products/edit') ? 'active' : '' }}">
                     <a href="{{ route('products.index') }}" class="menu-link">
                         <div data-i18n="Produk">Produk</div>
                     </a>
@@ -77,7 +79,8 @@
         <!-- Manajemen Produk -->
 
         <!-- Manajemen Inventori -->
-        <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active open' : '' }}">
+        <li
+            class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="box" class="menu-icon"></i>
                 <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>

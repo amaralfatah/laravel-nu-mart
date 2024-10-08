@@ -69,8 +69,10 @@
             </div>
             <div class="row mb-3">
                 <div class="col-sm-12 col-md-12 d-flex justify-content-end">
-                    <a href="{{ route('discounts.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
-                    <button type="button" class="btn btn-primary-custom me-3">Lanjut</button>
+                    <a href="{{ route('discounts.index') }}" type="button"
+                        class="btn btn-outline-secondary me-2">Batal</a>
+                    <button type="button" class="btn btn-primary-custom me-3" data-bs-dismiss="modal"
+                        id="btn_simpan_pilih_produk">Simpan</button>
                 </div>
             </div>
         </div>

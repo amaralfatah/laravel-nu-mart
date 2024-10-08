@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <span class="badge rounded-pill bg-label-dark me-2">Menunggu Konfirmasi</span>
+                <span class="badge rounded-pill bg-label-order-waiting-custom me-2">Menunggu Konfirmasi</span>
                 <span class="me-3">#NOINVOICE-12345</span>
                 <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk" class="rounded-circle me-3"
                     width="35px">
@@ -80,7 +80,7 @@
             </div>
             <div class="modal-footer d-flex justify-content-between">
                 <h5 class="fw-bold fs-5">Total: Rp. 5000</h5>
-                <button type="button" class="btn btn-primary">Konfirmasi</button>
+                <button type="button" class="btn btn-primary-custom">Konfirmasi</button>
             </div>
         </div>
     </div>

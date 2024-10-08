@@ -97,11 +97,10 @@
 
             <hr class="my-4">
             <!-- / save or cancel -->
+            <!-- / save or cancel -->
             <div class="row mb-3">
-                <label for="" class="col-sm-2"></label>
-                <div class="col-sm-10 col-md-10 d-flex justify-content-start">
-                    <a href="{{ route('users.index') }}" type="button" class="btn btn-secondary me-2"><span><i
-                                data-feather="arrow-left"></i></span> Kembali</a>
+                <div class="col-sm-10 col-md-12 d-flex justify-content-end">
+                    <a href="{{ route('users.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
                 </div>
             </div>
 

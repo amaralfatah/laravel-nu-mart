@@ -6,7 +6,7 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Banner Promosi</h3>
             <a href="{{ route('banners.create') }}"
-                class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold">
+                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                 <i data-feather="plus" class="me-2"></i>
                 Tambah Banner
             </a>
@@ -167,12 +167,13 @@
 
 @push('styles')
     <!-- data table -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css">
 @endpush
 
 @push('scripts')
     <!-- Script DataTable dan Filter -->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable

@@ -25,18 +25,21 @@
 
 
 @push('styles')
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <!-- Date Range Picker -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/moment/moment.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.css">
 
     <!-- / datatables -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
-    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/5.0.2/css/fixedColumns.dataTables.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/select/2.1.0/css/select.dataTables.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/fixedColumns.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/select.datatables.css">
 @endpush
 
 @push('scripts')
+    <script src="{{ asset('sneat') }}/assets/js/extended-ui-perfect-scrollbar.js"></script>
+
     <script>
         // Fungsi untuk menampilkan atau menyembunyikan input kode voucher
         document.addEventListener('DOMContentLoaded', function() {
@@ -68,12 +71,11 @@
         });
     </script>
 
-    <!-- / datatables pilih produk-->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
-    <script src="https://cdn.datatables.net/fixedcolumns/5.0.2/js/dataTables.fixedColumns.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/select.dataTables.js"></script>
+    <!-- / datatables -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/fixedColumns.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.select.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/select.datatables.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable
@@ -134,8 +136,47 @@
                 var allChecked = $('.row-checkbox:checked').length === $('.row-checkbox').length;
                 $('#select-all').prop('checked', allChecked);
             });
+
+            // Tombol Simpan diklik
+            $('#btn_simpan_pilih_produk').on('click', function() {
+                // Kosongkan table sebelumnya
+                $('#selectedProductTable tbody').empty();
+
+                // Loop semua checkbox yang dicentang di modal
+                $('#pembelianSupplier tbody tr').each(function() {
+                    if ($(this).find('.row-checkbox').is(':checked')) {
+                        // Ambil data produk dari baris yang dicentang
+                        var productName = $(this).find('span').text(); // Nama produk
+                        var productImage = $(this).find('img').attr('src'); // Gambar produk
+
+                        // Tambahkan data ke tabel di luar modal
+                        var newRow = `
+                    <tr>
+                        <td>
+                            <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                <div class="avatar-wrapper">
+                                    <div class="avatar avatar-sm me-3"><img src="${productImage}" alt="${productName}" class="rounded-2"></div>
+                                </div>
+                                <div>
+                                    <h6 class="text-heading mb-0">${productName}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <a href="#!" class="text-secondary"><i data-feather="trash-2"></i></a>
+                        </td>
+                    </tr>`;
+                        $('#selectedProductTable tbody').append(newRow);
+                    }
+                });
+
+                // Tampilkan table yang sebelumnya tersembunyi
+                $('#selectedProductTableContainer').removeClass('d-none');
+            });
         });
     </script>
+
+
 
     <!-- daterange picker -->
     <script>
@@ -148,6 +189,16 @@
                     format: 'M/DD hh:mm A'
                 }
             });
+        });
+    </script>
+
+    <script>
+        // Batasi input persentase
+        document.getElementById('field_persen_diskon').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, ''); // Menghapus karakter non-digit
+            if (this.value > 99) {
+                this.value = 99; // Maksimal 2 digit
+            }
         });
     </script>
 @endpush

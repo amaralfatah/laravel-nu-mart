@@ -96,20 +96,20 @@
                             </tbody>
                         </table>
 
-                        <div class="d-flex justify-content-end align-items-center m-5 mb-3">
-                            <div class="order-calculations">
-                                <div class="d-flex justify-content-start mb-2">
-                                    <span class="w-px-100 text-heading">Subtotal:</span>
-                                    <h6 class="mb-0">Rp 50.000</h6>
-                                </div>
-                                <div class="d-flex justify-content-start mb-2">
-                                    <span class="w-px-100 text-heading">Discount:</span>
-                                    <h6 class="mb-0">Rp 1000</h6>
-                                </div>
-                                <div class="d-flex justify-content-start fw-bold">
-                                    <h6 class="w-px-100 mb-0">Total:</h6>
-                                    <h6 class="mb-0">Rp 49.000</h6>
-                                </div>
+                    </div>
+                    <div class="d-flex justify-content-end align-items-center m-5 mb-4">
+                        <div class="order-calculations">
+                            <div class="d-flex justify-content-start mb-2">
+                                <span class="w-px-100 text-heading">Subtotal:</span>
+                                <h6 class="mb-0">Rp 50.000</h6>
+                            </div>
+                            <div class="d-flex justify-content-start mb-2">
+                                <span class="w-px-100 text-heading">Discount:</span>
+                                <h6 class="mb-0">Rp 1000</h6>
+                            </div>
+                            <div class="d-flex justify-content-start fw-bold">
+                                <h6 class="w-px-100 mb-0">Total:</h6>
+                                <h6 class="mb-0">Rp 49.000</h6>
                             </div>
                         </div>
                     </div>
@@ -221,16 +221,19 @@
 
                 <!-- Alamat Pengiriman -->
                 <div class="card mb-5">
-                    <div class="card-header d-flex justify-content-between">
+                    <div class="card-header">
                         <h5 class="card-title m-0">Alamat Pengiriman</h5>
                     </div>
                     <div class="card-body">
-                        <p class="mb-2">Provinsi : Jawa Barat <br>Kabupaten: Purwakarta <br>Kecamtan: Pesawahan
-                            <br>Kelurahan: Pesawahan Kidul
-                        </p>
-                        <p>Detail: Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, quia dolorem. Quis
-                            et
-                            libero perferendis voluptatum quam, dolorem ipsa similique!</p>
+                        <div class="mb-3">
+                            <p class="mb-1">Provinsi: Jawa Barat</p>
+                            <p class="mb-1">Kabupaten: Purwakarta</p>
+                            <p class="mb-1">Kecamatan: Pesawahan</p>
+                            <p class="mb-1">Kelurahan: Pesawahan Kidul</p>
+                            <p class="mb-1">Kode Pos: 123456</p>
+                        </div>
+
+                        <p>Detail: Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, adipisci.</p>
                     </div>
                 </div>
             </div>

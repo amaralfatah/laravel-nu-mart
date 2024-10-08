@@ -86,6 +86,24 @@
     color: #c11574 !important;
 }
 
+.bg-label-order-waiting-custom {
+    background-color: #f9edcb !important;
+    color: #b54708 !important;
+}
+.bg-label-order-process-custom {
+    background-color: #c6d1f3 !important;
+    color: #363f72 !important;
+}
+.bg-label-order-sent-custom {
+    background-color: #c7d2f4 !important;
+    color: #175cd3 !important;
+}
+
+.bg-label-order-finish-custom {
+    background-color: #cef7d2 !important;
+    color: #039855 !important;
+}
+
 /* Custom link styling */
 .text-primary-custom {
     color: #039855;
@@ -121,7 +139,14 @@
     color: white;
     cursor: pointer;
 }
-*/
+*/ .signature {
+    border: 1px solid #ccc;
+    width: 200px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 /* signature box */
 .signature-box {

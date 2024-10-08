@@ -7,7 +7,7 @@
             <h3 class="fw-bold fs-1 text-black">Histori Pembelian</h3>
 
             <a href="{{ route('buying-supplies.create') }}"
-                class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold">
+                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                 <i data-feather="plus" class="me-2"></i>
                 Tambah Order Pembelian
             </a>
@@ -17,7 +17,6 @@
         <div class="card mt-4">
 
             <div class="card-body">
-
                 <!-- alert -->
                 <div>
                     @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
@@ -28,23 +27,30 @@
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
                         <div class="col-md-3">
-                            <select id="purchase-status-filter" class="form-select">
+                            <select id="purchase-status-filter" class="form-select js-example-templating">
                                 <option value="">Semua Status</option>
                                 <option value="proses">proses</option>
                                 <option value="selesai">selesai</option>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <select id="supplier-filter" class="form-select">
-                                <option value="">Semua Pemasok</option>
-                                <option value="Reza Arab">Reza Arab</option>
-                                <option value="Ayu Tinting">Ayu Tinting</option>
-                                <option value="Dedy Corbuzer">Dedy Corbuzer</option>
+                            <select id="supplier-filter" class="form-select js-example-templating" name="supplier">
+                                <option selected value=""> Semua Pemasok</option>
+                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/avatars/6.png">
+                                    Reza Arab</option>
+                                <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Dedy
+                                    Core
+                                </option>
+                                <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/avatars/7.png"> Ipin
+                                </option>
                             </select>
                         </div>
                         <div class="col-md-3">
                             <input type="text" name="dates" class="form-control" placeholder="Pilih Rentang Tanggal"
                                 readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" id="reset-filters" class="btn btn-primary-custom">Reset Filter</button>
                         </div>
                     </div>
                 </form>
@@ -73,7 +79,7 @@
                                 </td>
                                 <td>Rp. 1.000.000</td>
                                 <td>03-10-2024</td>
-                                <td><span class="badge bg-label-info">Proses</span></td>
+                                <td><span class="badge bg-label-order-process-custom">Proses</span></td>
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -92,7 +98,7 @@
                                 </td>
                                 <td>Rp. 2.500.000</td>
                                 <td>28-09-2024</td>
-                                <td><span class="badge bg-label-success">Selesai</span></td>
+                                <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -111,7 +117,7 @@
                                 </td>
                                 <td>Rp. 4.500.000</td>
                                 <td>30-09-2024</td>
-                                <td><span class="badge bg-label-success">Selesai</span></td>
+                                <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
@@ -135,56 +141,179 @@
 
 @push('styles')
     <!-- data table -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css">
+
+    <!-- daterangepicker -->
+    <link rel="stylesheet" type="text/css"
+        href="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.css" />
 @endpush
 
 @push('scripts')
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <!-- / select2 -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
+    <!-- daterangepicker -->
+    <script type="text/javascript" src="{{ asset('sneat') }}/assets/vendor/libs/moment/moment.js"></script>
+    <script type="text/javascript" src="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.min.js">
+    </script>
+
 
     <!-- Script DataTable dan Filter -->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable
-            var table = $('#myTable').DataTable();
+            var table = $('#myTable').DataTable({
+                theme: 'bootstrap-5',
+            });
+            // Event listener untuk filter berdasarkan koleksi
+            $('#purchase-status-filter').on('change', function() {
+                var collection = $(this).val();
+
+                // Filter berdasarkan kolom ke-2 (index ke-1) yang merupakan kolom "Nama Pemasok"
+                if (collection) {
+                    table.column(4).search(collection).draw();
+                } else {
+                    table.column(4).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                }
+            });
+
+            // Event listener untuk filter berdasarkan supplier
+            $('#supplier-filter').on('change', function() {
+                var collection = $(this).val();
+
+                // Filter berdasarkan kolom ke-3 (index ke-2) yang merupakan kolom "Nama Pemasok"
+                if (collection) {
+                    table.column(1).search(collection).draw();
+                } else {
+                    table.column(1).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                }
+            });
+
+            // Event listener untuk reset filter
+            $('#reset-filters').on('click', function() {
+                // Reset dropdown ke nilai default
+                $('#purchase-status-filter').val('');
+                $('#supplier-filter').val('');
+                $('input[name="dates"]').val('');
+
+                // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
+                $('#purchase-status-filter').trigger('change');
+                $('#supplier-filter').trigger('change');
+
+                // Hapus semua filter dan tampilkan semua data
+                table.search('').columns().search('').draw();
+            });
 
             // Inisialisasi Daterangepicker
             $('input[name="dates"]').daterangepicker({
                 opens: 'left',
+                autoUpdateInput: false,
                 locale: {
                     format: 'DD-MM-YYYY',
-                    cancelLabel: 'Clear' // Label untuk tombol Clear
+                    cancelLabel: 'Clear', // Label untuk tombol Clear
+                    placeholder: 'Pilih Rentang Tanggal'
                 }
             }, function(start, end) {
                 // Diperlukan saat pengguna memilih rentang tanggal
                 table.draw(); // Refresh DataTable
             });
 
+
             // Filter custom untuk DataTable
             $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
                 // Ambil tanggal dari kolom ke-4 (indeks 3)
-                var date = data[3];
-                var dateParts = date.split('-');
+                var date = data[3]; // Ambil data tanggal dari kolom
                 var formattedDate = moment(date, 'DD-MM-YYYY'); // Format tanggal menjadi objek moment
 
                 // Dapatkan rentang tanggal dari Daterangepicker
                 var startDate = $('input[name="dates"]').data('daterangepicker').startDate;
                 var endDate = $('input[name="dates"]').data('daterangepicker').endDate;
 
+                // Cek apakah input date kosong (cancel atau clear)
+                if (!$('input[name="dates"]').val()) {
+                    return true; // Jika kosong, tampilkan semua data
+                }
+
                 // Jika ada rentang tanggal yang dipilih
                 if (startDate && endDate) {
                     // Return true jika tanggal berada di dalam rentang
                     return formattedDate.isBetween(startDate, endDate, undefined, '[]');
                 }
+
                 return true; // Tampilkan semua jika tidak ada filter tanggal
             });
 
             // Listener untuk memperbarui DataTable saat tanggal dipilih
             $('input[name="dates"]').on('apply.daterangepicker', function(ev, picker) {
+                $(this).val(picker.startDate.format('DD-MM-YYYY') + ' - ' + picker.endDate.format(
+                    'DD-MM-YYYY'));
                 table.draw();
             });
+
+            $('input[name="dates"]').on('cancel.daterangepicker', function(ev, picker) {
+                $(this).val('');
+                table.draw(); // Tampilkan semua data setelah clear
+
+            });
+        });
+    </script>
+
+    <!-- / select2 -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+
+            $(".js-example-templating").select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                theme: 'bootstrap-5'
+            });
+
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID, kembalikan teks saja
+                }
+
+                // Cek apakah ada atribut data-image
+                var imageUrl = $(state.element).data('image');
+
+                if (imageUrl) {
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
+            // Fungsi untuk menampilkan gambar di opsi yang dipilih
+            function formatSelection(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
+                }
+
+                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
+                if (imageUrl) {
+                    var $state = $(
+                        '<span><img src="' + imageUrl +
+                        '" class="rounded-circle me-2" width="30px" />' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
         });
     </script>
 @endpush

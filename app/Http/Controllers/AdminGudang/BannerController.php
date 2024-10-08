@@ -44,7 +44,7 @@ class BannerController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('admin-gudang.banners.edit');
     }
 
     /**

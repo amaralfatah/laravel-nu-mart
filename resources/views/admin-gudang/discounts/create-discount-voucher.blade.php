@@ -21,10 +21,11 @@
 
 
 @push('styles')
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <!-- Date Range Picker -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/moment/moment.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/daterangepicker/daterangepicker.css">
 @endpush
 
 @push('scripts')
@@ -55,6 +56,21 @@
                     inputRupiahVoucher.classList.add('d-none'); // Tambahkan d-none untuk menampilkan
                     inputPersenVoucher.classList.remove('d-none'); // Tambahkan d-none untuk sembunyikan
                     fieldRupiahVoucher.value = ''; // Reset (kosongkan) input rupiah disko
+                }
+            });
+        });
+    </script>
+
+
+    <!-- daterange picker -->
+    <script>
+        $(function() {
+            $('input[name="voucher_periode"]').daterangepicker({
+                timePicker: true,
+                startDate: moment().startOf('hour'),
+                endDate: moment().startOf('hour').add(32, 'hour'),
+                locale: {
+                    format: 'M/DD hh:mm A'
                 }
             });
         });
@@ -97,6 +113,15 @@
                     format: 'M/DD hh:mm A'
                 }
             });
+        });
+    </script>
+    <script>
+        // Batasi input persentase
+        document.getElementById('field_persen_diskon').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, ''); // Menghapus karakter non-digit
+            if (this.value > 99) {
+                this.value = 99; // Maksimal 2 digit
+            }
         });
     </script>
 @endpush

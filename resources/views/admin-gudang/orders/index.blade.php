@@ -99,15 +99,12 @@
 @endsection
 
 @push('styles')
-    <!-- data table -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.css">
 @endpush
 
 @push('scripts')
     <!-- Script DataTable dan Filter -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.bootstrap5.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.js"></script>
     <script>
         $(document).ready(function() {
             // Periksa apakah DataTable sudah diinisialisasi sebelumnya

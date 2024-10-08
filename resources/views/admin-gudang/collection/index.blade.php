@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Koleksi</h3>
 
-            <span class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold"
+            <span class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
                 data-bs-toggle="modal" data-bs-target="#modalEdit">
                 <i data-feather="plus" class="me-2"></i>
                 Tambah Koleksi
@@ -48,7 +48,6 @@
 
                                     </td>
                                     {{-- modal --}}
-                                    @include('admin-gudang.collection.partials.modal-confirmation')
                                     @include('admin-gudang.collection.partials.modal-edit-form-control')
                                     @include('admin-gudang.collection.partials.modal-add-form-control')
                                 </tr>
@@ -70,4 +69,11 @@
         <!-- / table product -->
 
     </div>
+    <!-- modal -->
+    @component('components.confirmation-modal', [
+        'modalId' => 'basicModal',
+        'title' => 'Konfirmasi Hapus Koleksi',
+        'message' => 'Apakah anda yakin ingin menghapus koleksi ini?',
+    ])
+    @endcomponent
 @endsection

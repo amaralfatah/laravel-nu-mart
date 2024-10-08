@@ -122,7 +122,7 @@
                                 <!-- / uang diterima -->
                                 <div class="d-flex justify-content-start fw-bold mb-4">
                                     <h6 class="w-px-200 mb-0">Uang Diterima</h6>
-                                    <input type="number" name="uang_diterima" class="form-control w-px-150">
+                                    <input type="text" name="uang_diterima" class="form-control rupiah-input w-px-150">
                                 </div>
 
                                 <!-- / uang kembalian -->
@@ -140,7 +140,7 @@
                 <!-- / button -->
                 <div class="row mb-3">
                     <div class="col d-flex justify-content-end gap-2">
-                        <button class="btn btn-secondary">Batal</button>
+                        <button class="btn btn-outline-secondary">Batal</button>
                         <button class="btn btn-primary-custom" data-bs-toggle="modal"
                             data-bs-target="#modalSelectPayment">Metode
                             Lainnya</button>
@@ -148,11 +148,8 @@
                             data-bs-target="#modalSuccesPayment">Bayar</button>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- / modal -->
@@ -164,26 +161,24 @@
 
 @push('styles')
     <!-- / datatables -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
-    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/5.0.2/css/fixedColumns.dataTables.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/select/2.1.0/css/select.dataTables.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/fixedColumns.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/select.datatables.css">
 
     <!-- / select2 -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
-
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
 @endpush
 
 @push('scripts')
     <!-- / datatables -->
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
-    <script src="https://cdn.datatables.net/fixedcolumns/5.0.2/js/dataTables.fixedColumns.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/dataTables.select.js"></script>
-    <script src="https://cdn.datatables.net/select/2.1.0/js/select.dataTables.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/fixedColumns.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.select.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/select.datatables.js"></script>
+
+    <!-- / select2 -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.js"></script>
     <script>
         $(document).ready(function() {
             // Inisialisasi DataTable
@@ -252,7 +247,8 @@
                 // Inisialisasi Select2 dengan template custom
                 $(".js-example-templating").select2({
                     templateResult: formatState,
-                    theme: 'bootstrap-5'
+                    theme: 'bootstrap-5',
+                    closeOnSelect: false,
                 });
 
                 // Fungsi untuk memformat tampilan dropdown Select2 dengan gambar
@@ -294,7 +290,7 @@
                         '</div>' +
                         '</div>', // Kolom produk dengan gambar
                         'Kategori', // Dummy kategori (ubah sesuai kebutuhan)
-                        '<select class="form-select"><option>Pilih variasi</option></select>', // Dropdown variasi
+                        '<select class="form-select"><option>Pilih variasi</option><option>Merah - M</option><option>Merah - L</option><option>Merah - XL</option></select>', // Dropdown variasi
                         '<input type="number" name="qty" value="1" class="form-control">', // Kuantitas
                         'Rp. 1.000.000', // Harga (dummy)
                         'Rp. 1.000.000', // Total Harga (dummy)
@@ -317,7 +313,7 @@
         });
     </script>
 
-    <!-- select method payment -->
+    <!-- / pilih metode pembyaran -->
     <script>
         // JavaScript untuk membuat <tr> klik memilih radio button terkait
         document.querySelectorAll('.selectable-row').forEach(function(row) {
@@ -325,6 +321,42 @@
                 var radioButton = document.getElementById(this.getAttribute('data-method'));
                 radioButton.checked = true;
             });
+        });
+    </script>
+
+    <!-- / pilih discount -->
+    <script>
+        document.getElementById('potongan_harga').addEventListener('change', function() {
+            var selectedValue = this.value;
+
+            // Ambil elemen input
+            var fixedDiscount = document.getElementById('fixed_discount');
+            var percentageDiscount = document.getElementById('percentage_discount');
+            var discountFixedInput = document.getElementById('discount_fixed');
+            var discountPercentageInput = document.getElementById('discount_percentage');
+
+            // Tampilkan input sesuai dengan pilihan
+            if (selectedValue === 'rupiah') {
+                fixedDiscount.classList.remove('d-none');
+                percentageDiscount.classList.add('d-none');
+
+                // Kosongkan input persentase
+                discountPercentageInput.value = '';
+            } else if (selectedValue === 'percent') {
+                fixedDiscount.classList.add('d-none');
+                percentageDiscount.classList.remove('d-none');
+
+                // Kosongkan input rupiah
+                discountFixedInput.value = '';
+            }
+        });
+
+        // Batasi input persentase
+        document.getElementById('discount_percentage').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, ''); // Menghapus karakter non-digit
+            if (this.value > 99) {
+                this.value = 99; // Maksimal 2 digit
+            }
         });
     </script>
 @endpush

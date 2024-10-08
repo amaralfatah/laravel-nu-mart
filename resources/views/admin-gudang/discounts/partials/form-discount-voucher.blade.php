@@ -66,8 +66,9 @@
                   </label>
                   <div class="input-group" id="input_rupiah_voucher">
                       <span class="input-group-text">Rp</span>
-                      <input type="number" class="form-control" placeholder="Potongan Rupiah" aria-label="Username"
-                          aria-describedby="basic-addon11" name="rupiah_diskon" id="field_rupiah_voucher">
+                      <input type="text" class="form-control rupiah-input" placeholder="Potongan Rupiah"
+                          aria-label="Username" aria-describedby="basic-addon11" name="rupiah_diskon"
+                          id="field_rupiah_voucher">
                   </div>
               </div>
               <!-- Radio button untuk Produk Tertentu, trigger modal -->
@@ -79,15 +80,15 @@
                   </label>
                   <div class="d-flex d-none" id="input_persen_voucher">
                       <div class="input-group input-group-merge speech-to-text me-2">
-                          <input type="number" class="form-control" placeholder="Dalam persen"
-                              id="field_persen_voucher" name="persen_diskon">
+                          <input type="number" class="form-control" placeholder="Dalam persen" id="field_persen_diskon"
+                              name="persen_diskon">
                           <span class="input-group-text" id="text-to-speech-addon">
                               %
                           </span>
                       </div>
                       <div class="input-group">
                           <span class="input-group-text">Rp</span>
-                          <input type="number" class="form-control" placeholder="Maksimal Potongan"
+                          <input type="text" class="form-control rupiah-input" placeholder="Maksimal Potongan"
                               aria-label="Username" aria-describedby="basic-addon11" id="field_max_potongan_diskon"
                               name="max_potongan">
                       </div>
@@ -104,7 +105,7 @@
   <div class="row mb-3">
       <label class="col-sm-2 fw-semibold text-black" for="minimum_pembelian">Minimum Pembelian</label>
       <div class="col-sm-10 col-md-8">
-          <input type="number" class="form-control" id="minimum_pembelian" name="minimum_pembelian"
+          <input type="text" class="form-control rupiah-input" id="minimum_pembelian" name="minimum_pembelian"
               placeholder="Minimum pembelian">
       </div>
   </div>
@@ -124,7 +125,7 @@
 
   <div class="row mb-3">
       <div class="col-sm-12 col-md-12 d-flex justify-content-end">
-          <a href="{{ route('discounts.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
+          <a href="{{ route('discounts.index') }}" type="button" class="btn btn-outline-secondary me-2">Batal</a>
           <button type="button" class="btn btn-primary-custom">Buat Diskon</button>
       </div>
   </div>

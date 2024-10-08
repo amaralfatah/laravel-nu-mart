@@ -31,7 +31,8 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-warning">Menunggu Konfirmasi</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-waiting-custom">Menunggu Konfirmasi</span>
+                       </td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                class="rounded-circle" width="35px">
@@ -39,7 +40,7 @@
                        </td>
                        <td>
                            <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
-                           <a href="#!" class="text-primary-custom" data-bs-toggle="modal"
+                           <a href="#!" class="text-primary-custom fw-bold" data-bs-toggle="modal"
                                data-bs-target="#confirmationOrder">Konfirmasi</a>
                        </td>
                    </tr>
@@ -61,7 +62,7 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>10-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-primary">DiProses</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-process-custom">DiProses</span></td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                class="rounded-circle" width="35px">
@@ -69,7 +70,7 @@
                        </td>
                        <td>
                            <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
-                           <a href="#!" class="text-primary-custom fw-bold me-3" data-bs-toggle="modal"
+                           <a href="#!" class="text-primary-custom fw-bold" data-bs-toggle="modal"
                                data-bs-target="#confirmationSent">Kirim</a>
                        </td>
                    </tr>
@@ -91,7 +92,8 @@
                        </td>
                        <td>Rp. 600.000</td>
                        <td>12-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-warning">Menunggu Konfirmasi</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-waiting-custom">Menunggu Konfirmasi</span>
+                       </td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/6.png" alt="gambar pengguna"
                                class="rounded-circle" width="35px">
@@ -99,7 +101,7 @@
                        </td>
                        <td>
                            <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
-                           <a href="#!" class="text-primary-custom" data-bs-toggle="modal"
+                           <a href="#!" class="text-primary-custom fw-bold" data-bs-toggle="modal"
                                data-bs-target="#confirmationOrder">Konfirmasi</a>
                        </td>
                    </tr>
@@ -121,7 +123,7 @@
                        </td>
                        <td>Rp. 480.000</td>
                        <td>15-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-info">Dikirim</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-sent-custom">Dikirim</span></td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/5.png" alt="gambar pengguna"
                                class="rounded-circle" width="35px">
@@ -150,7 +152,7 @@
                        </td>
                        <td>Rp. 520.000</td>
                        <td>18-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-success">Selesai</span></td>
+                       <td><span class="badge rounded-pill bg-label-order-finish-custom">Selesai</span></td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/7.png" alt="gambar pengguna"
                                class="rounded-circle" width="35px">
@@ -187,6 +189,8 @@
                        </td>
                        <td>
                            <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                           <a href="#!" class="text-primary-custom fw-bold" data-bs-toggle="modal"
+                               data-bs-target="#confirmationReturnOrder">Konfirmasi</a>
                        </td>
                    </tr>
 
@@ -208,7 +212,7 @@
                        </td>
                        <td>Rp. 510.000</td>
                        <td>22-08-2024</td>
-                       <td><span class="badge rounded-pill bg-label-dark">Dikembalikan</span></td>
+                       <td><span class="badge rounded-pill bg-label-danger">Dikembalikan</span></td>
                        <td>
                            <img src="{{ asset('sneat') }}/assets/img/avatars/6.png" alt="gambar pengguna"
                                class="rounded-circle" width="35px">
