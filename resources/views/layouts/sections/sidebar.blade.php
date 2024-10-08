@@ -80,7 +80,7 @@
 
         <!-- Manajemen Inventori -->
         <li
-            class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') || Request::is('admin/stock-changes') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="box" class="menu-icon"></i>
                 <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
@@ -92,9 +92,14 @@
                         <div data-i18n="Pembelian">Pembelian</div>
                     </a>
                 </li>
+                <li class="menu-item {{ Request::is('admin/stock-changes') ? 'active' : '' }}">
+                    <a href="{{ route('stock-changes.index') }}" class="menu-link">
+                        <div data-i18n="Histori Perubahan stok">Histori Perubahan stok</div>
+                    </a>
+                </li>
                 <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
                     <a href="{{ route('stock-report.index') }}" class="menu-link">
-                        <div data-i18n="Laporan Stok">Laporan Stok</div>
+                        <div data-i18n="Laporan stok">Laporan Stok</div>
                     </a>
                 </li>
             </ul>

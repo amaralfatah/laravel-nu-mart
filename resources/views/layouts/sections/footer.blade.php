@@ -7,8 +7,8 @@
                  document.write(new Date().getFullYear());
              </script>
              , made with ❤️ by
-             <a href="https://www.instagram.com/bisamediacorp/" target="_blank" class="footer-link fw-bolder">Bisa Media
-                 Corp</a>
+             <a href="https://www.instagram.com/bisamediacorp/" target="_blank" class="footer-link fw-bolder">Bisa
+                 Media</a>
          </div>
      </div>
      </div>

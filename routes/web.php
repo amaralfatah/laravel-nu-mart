@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\DiscountController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\SettingStoreController;
+use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -66,6 +67,9 @@ Route::prefix('admin')->group(function () {
 
     // stock report
     Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);
+
+    // histori perubahan stok
+    Route::resource('stock-changes', StockChangeController::class)->only(['index', 'store']);
 
     // orderan masuk
     Route::resource('orders', OrderController::class);
