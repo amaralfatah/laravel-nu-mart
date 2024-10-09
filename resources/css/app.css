@@ -236,7 +236,7 @@
     height: 0.75rem;
     width: 0.75rem;
     border-radius: 50%;
-    background-color: #696cff;
+    background-color: #039855;
     box-shadow: 0 0 0 10px #fff;
 }
 .timeline .timeline-item.timeline-item-transparent .timeline-event {
@@ -257,7 +257,7 @@ html:not([dir="rtl"])
 .timeline.timeline-outline .timeline-item .timeline-point {
     outline: unset;
     background-color: #fff !important;
-    border: 2px solid #696cff;
+    border: 2px solid #039855;
 }
 .timeline.timeline-center .timeline-end-indicator {
     bottom: -1.4rem;

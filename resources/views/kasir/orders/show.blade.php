@@ -11,14 +11,19 @@
             <div class="col-12 col-lg-8">
                 <!-- table product -->
                 <div class="card mb-5">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex justify-content-between">
                         <div>
                             <h5 class="card-title mb-2">Detail Pesanan</h5>
                             <p class="mb-0">Invoice: #349324342</p>
                             <p class="mb-1">Tanggal Pemesanan: 10 Agustus 2024</p>
                             <p class="mb-1">Metode Bayar: QRIS</p>
-                            <p class="mb-1">Pengiriman: QRIS</p>
+                            <p class="mb-1">Pengiriman: JNT Cargo</p>
 
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#modalResi"><i data-feather="file-text"></i> Lihat
+                                Resi</button>
                         </div>
                     </div>
                     <div class="table-responsive text-nowrap">
@@ -95,7 +100,6 @@
                                 </tr>
                             </tbody>
                         </table>
-
                     </div>
                     <div class="d-flex justify-content-end align-items-center m-5 mb-4">
                         <div class="order-calculations">
@@ -242,4 +246,69 @@
     </div>
     <!-- / Content -->
 
+    <!-- modal -->
+    @include('kasir.orders.partials.modal-resi')
 @endsection
+
+@push('styles')
+    <style>
+        .container {
+            border: 1px dashed #000;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header img {
+            height: 30px;
+        }
+
+        .barcode {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .barcode img {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .info div {
+            width: 48%;
+        }
+
+        .product-info {
+            border-top: 1px dashed #000;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .product-info table {
+            width: 100%;
+        }
+
+        .product-info table th,
+        .product-info table td {
+            text-align: left;
+            padding: 5px 0;
+        }
+
+        .note {
+            border: 1px solid #000;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+    </style>
+@endpush
