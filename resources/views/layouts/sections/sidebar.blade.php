@@ -193,6 +193,17 @@
         @endif
         <!-- laporan penjualan -->
 
+        <!-- Dashboard -->
+        @if (Request::is('finance*'))
+            <li class="menu-item {{ Request::is('finance/dashboard') ? 'active' : false }}">
+                <a href="{{ route('finance.dashboard') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Analytics">Dashboard</div>
+                </a>
+            </li>
+        @endif
+        <!-- Dashboard -->
+
     </ul>
 
     <hr>
