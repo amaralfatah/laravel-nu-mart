@@ -204,6 +204,17 @@
         @endif
         <!-- Dashboard -->
 
+        <!-- Dashboard -->
+        @if (Request::is('finance*'))
+            <li class="menu-item {{ Request::is('finance/transactions') ? 'active' : false }}">
+                <a href="{{ route('transactions.create') }}" class="menu-link">
+                    <i data-feather="shuffle" class="menu-icon"></i>
+                    <div data-i18n="Analytics"></i> Transaksi</div>
+                </a>
+            </li>
+        @endif
+        <!-- Dashboard -->
+
     </ul>
 
     <hr>

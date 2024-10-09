@@ -18,6 +18,7 @@ use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
 use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\Keuangan\DashboardController as KeuanganDashboardController;
+use App\Http\Controllers\Keuangan\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -108,6 +109,10 @@ Route::prefix('cashier')->group(function () {
 Route::prefix('finance')->group(function () {
     //dashboard
     Route::get('/dashboard', KeuanganDashboardController::class)->name('finance.dashboard');
+
+    // transaksi
+    Route::get('/transactions', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
 });
 
 // myprofile
