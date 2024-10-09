@@ -14,6 +14,6 @@ class LoginController extends Controller
 
     public function handleLogin()
     {
-        dd('test login');
+        return redirect(route('admin.index'));
     }
 }

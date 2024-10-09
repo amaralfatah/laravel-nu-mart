@@ -56,7 +56,7 @@
         <div class="card mb-5">
             <h5 class="card-header">Produk Terjual Bulan ini</h5>
             <div class="card-body">
-                <canvas id="myChart"></canvas>
+                <canvas id="myChart" height="100"></canvas>
             </div>
         </div>
 
