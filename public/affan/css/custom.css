@@ -1,0 +1,13 @@
+body {
+    font-family: 'Inter', sans-serif !important;
+    /* background-color: #FFFFFF !important; */
+}
+
+
+.custom-bg-icon {
+    background-color: #ECFDF3 !important;
+}
+
+.custom-icon-label {
+    font-size: 14;
+}

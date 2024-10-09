@@ -8,6 +8,8 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\User\CollectionController as UserCollectionController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,3 +66,14 @@ Route::prefix('admin')->group(function () {
 
 // myprofile
 Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit');
+
+
+
+
+
+// user - mobile
+// create prefix for route user
+Route::prefix('users')->group(function () {
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
+    Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
+});
