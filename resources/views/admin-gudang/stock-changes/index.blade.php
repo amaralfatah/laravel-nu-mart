@@ -156,117 +156,21 @@
 @push('scripts')
     <!-- / select2 -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.js"></script>
-    <script>
-        $(document).ready(function() {
-
-            $(".js-example-templating").select2({
-                templateResult: formatState,
-                templateSelection: formatSelection,
-                theme: 'bootstrap-5'
-            });
-
-            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
-            function formatState(state) {
-                if (!state.id) {
-                    return state.text; // Jika tidak ada ID, kembalikan teks saja
-                }
-
-                // Cek apakah ada atribut data-image
-                var imageUrl = $(state.element).data('image');
-
-                if (imageUrl) {
-                    // Jika ada gambar, tampilkan gambar dan teks
-                    var $state = $(
-                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
-                        state.text + '</span>'
-                    );
-                } else {
-                    // Jika tidak ada gambar, tampilkan teks saja
-                    var $state = $('<span>' + state.text + '</span>');
-                }
-
-                return $state;
-            }
-
-            // Fungsi untuk menampilkan gambar di opsi yang dipilih
-            function formatSelection(state) {
-                if (!state.id) {
-                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
-                }
-
-                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
-                if (imageUrl) {
-                    var $state = $(
-                        '<span><img src="' + imageUrl +
-                        '" class="rounded-circle me-2" width="30px" />' +
-                        state.text + '</span>'
-                    );
-                } else {
-                    var $state = $('<span>' + state.text + '</span>');
-                }
-
-                return $state;
-            }
-        });
-    </script>
-
-    <!-- Script DataTable dan Filter -->
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
-    <script>
-        $(document).ready(function() {
-            // Inisialisasi DataTable
-            var table = $('#myTable').DataTable();
-            // Event listener untuk filter berdasarkan koleksi
-            $('#alasan-filter').on('change', function() {
-                var alasan = $(this).val();
-
-                // Filter berdasarkan kolom ke-2 (index ke-1) yang merupakan kolom "Nama Pemasok"
-                if (alasan) {
-                    table.column(1).search(alasan).draw();
-                } else {
-                    table.column(1).search('').draw(); // Tampilkan semua jika tidak ada pilihan
-                }
-            });
-
-            // Event listener untuk filter berdasarkan supplier
-            $('#status-filter').on('change', function() {
-                var status = $(this).val();
-
-                // Filter berdasarkan kolom ke-3 (index ke-2) yang merupakan kolom "Nama Pemasok"
-                if (status) {
-                    table.column(2).search(status).draw();
-                } else {
-                    table.column(2).search('').draw(); // Tampilkan semua jika tidak ada pilihan
-                }
-            });
-
-            // Event listener untuk reset filter
-            $('#reset-filters').on('click', function() {
-                // Reset dropdown ke nilai default
-                $('#collection-filter').val('');
-                $('#supplier-filter').val('');
-
-                // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
-                $('#collection-filter').trigger('change');
-                $('#supplier-filter').trigger('change');
-
-                // Hapus semua filter dan tampilkan semua data
-                table.search('').columns().search('').draw();
-            });
-        });
-    </script>
 
     <!-- / jquery repeater -->
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
         $(document).ready(function() {
             //repeater
             $('.form-repeater').repeater({
-                isFirstItemUndeletable: true,
+
                 defaultValues: {
                     'text-input': ''
                 },
+                repeaters: [{
+                    selector: '.inner-repeater',
+                    isFirstItemUndeletable: true,
+                }],
 
                 show: function() {
                     $(this).slideDown();
@@ -285,10 +189,9 @@
                     });
 
                 },
-                ready: function(setIndexes) {
+                ready: function(setIndexes) {},
 
-                    // Atur variabel variantCount
-                },
+
             });
 
             // select2
@@ -354,16 +257,51 @@
                 return $state;
             }
 
-            // Event ketika tombol Simpan diklik
-            $('#btn_save_multiple').on('click', function() {
-                // Reset semua elemen repeater
-                $('[data-repeater-item]').slice(1).empty();
+        });
+    </script>
+
+    <!-- Script DataTable dan Filter -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Inisialisasi DataTable
+            var table = $('#myTable').DataTable();
+            // Event listener untuk filter berdasarkan koleksi
+            $('#alasan-filter').on('change', function() {
+                var alasan = $(this).val();
+
+                // Filter berdasarkan kolom ke-2 (index ke-1) yang merupakan kolom "Nama Pemasok"
+                if (alasan) {
+                    table.column(1).search(alasan).draw();
+                } else {
+                    table.column(1).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                }
             });
 
-            // Event ketika tombol batal diklik
-            $('#btn_cancel_multiple').on('click', function() {
-                // Reset semua elemen repeater
-                $('[data-repeater-item]').slice(1).empty();
+            // Event listener untuk filter berdasarkan supplier
+            $('#status-filter').on('change', function() {
+                var status = $(this).val();
+
+                // Filter berdasarkan kolom ke-3 (index ke-2) yang merupakan kolom "Nama Pemasok"
+                if (status) {
+                    table.column(2).search(status).draw();
+                } else {
+                    table.column(2).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                }
+            });
+
+            // Event listener untuk reset filter
+            $('#reset-filters').on('click', function() {
+                // Reset dropdown ke nilai default
+                $('#collection-filter').val('');
+                $('#supplier-filter').val('');
+
+                // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
+                $('#collection-filter').trigger('change');
+                $('#supplier-filter').trigger('change');
+
+                // Hapus semua filter dan tampilkan semua data
+                table.search('').columns().search('').draw();
             });
         });
     </script>
