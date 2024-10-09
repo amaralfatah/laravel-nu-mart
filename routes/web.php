@@ -113,6 +113,10 @@ Route::prefix('finance')->group(function () {
     // transaksi
     Route::get('/transactions', [TransactionController::class, 'create'])->name('transactions.create');
     Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+
+    Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('transactions.sales-transaction-report');
+    Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('transactions.income-transaction-report');
+    Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('transactions.expense-transaction-report');
 });
 
 // myprofile

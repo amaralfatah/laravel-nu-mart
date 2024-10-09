@@ -16,4 +16,21 @@ class TransactionController extends Controller
     {
         // todo : store data
     }
+
+    // laporan transaksi penjualan
+    public function salesTransactionReport()
+    {
+        return view('keuangan.transactions.sales-transaction-report');
+    }
+
+    // laporan transaksi pemasukan
+    public function incomeTransactionReport()
+    {
+        return view('keuangan.transactions.income-transaction-report');
+    }
+
+    public function expenseTransactionReport()
+    {
+        return view('keuangan.transactions.expense-transaction-report');
+    }
 }

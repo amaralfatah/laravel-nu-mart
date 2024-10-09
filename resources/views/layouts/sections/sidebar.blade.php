@@ -204,7 +204,7 @@
         @endif
         <!-- Dashboard -->
 
-        <!-- Dashboard -->
+        <!-- transaksi -->
         @if (Request::is('finance*'))
             <li class="menu-item {{ Request::is('finance/transactions') ? 'active' : false }}">
                 <a href="{{ route('transactions.create') }}" class="menu-link">
@@ -213,7 +213,36 @@
                 </a>
             </li>
         @endif
-        <!-- Dashboard -->
+        <!-- transaksi -->
+
+        <!-- Laporan -->
+        @if (Request::is('finance*'))
+            <li class="menu-item {{ Request::is('finance/transactions/*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="file-text" class="menu-icon"></i>
+                    <div data-i18n="Laporan">Laporan</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ Request::is('finance/transactions/sales') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.sales-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Penjualan">Transaksi Penjualan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('finance/transactions/incomes') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.income-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Penjualan">Transaksi Pemasukan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('finance/transactions/expense') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.expense-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Pengeluaran">Transaksi Pengeluaran</div>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
+        @endif
+        <!-- Manajemen Pesanan -->
 
     </ul>
 
