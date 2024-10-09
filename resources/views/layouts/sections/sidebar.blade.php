@@ -182,6 +182,17 @@
         @endif
         <!-- Manajemen Pesanan -->
 
+        <!-- laporan penjualan -->
+        @if (Request::is('cashier*'))
+            <li class="menu-item {{ Request::is('cashier/sales-report') ? 'active' : false }}">
+                <a href="{{ route('sales-report.index') }}" class="menu-link">
+                    <i data-feather="file-text" class="menu-icon"></i>
+                    <div data-i18n="Analytics">Laporan Penjualan</div>
+                </a>
+            </li>
+        @endif
+        <!-- laporan penjualan -->
+
     </ul>
 
     <hr>

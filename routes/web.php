@@ -16,6 +16,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
+use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -99,6 +100,8 @@ Route::prefix('cashier')->group(function () {
 
     // kasir pos
     Route::get('/cashier', [CashierController::class, 'index'])->name('cashier.index');
+
+    Route::get('/sales-report', [SalesReportController::class, 'index'])->name('sales-report.index');
 });
 
 // myprofile
