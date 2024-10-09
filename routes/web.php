@@ -3,7 +3,6 @@
 use App\Http\Controllers\AdminGudang\ArticleController;
 use App\Http\Controllers\AdminGudang\BannerController;
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
-use App\Http\Controllers\AdminGudang\CashierController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\DiscountController;
@@ -14,7 +13,9 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Kasir\CashierController;
+use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
+use App\Http\Controllers\Kasir\OrderController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect(route('login.index'));
 });
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -71,12 +72,6 @@ Route::prefix('admin')->group(function () {
     // histori perubahan stok
     Route::resource('stock-changes', StockChangeController::class)->only(['index', 'store']);
 
-    // orderan masuk
-    Route::resource('orders', OrderController::class);
-
-    // kasir pos
-    Route::get('cashier', [CashierController::class, 'index'])->name('cashier.index');
-
     // diskon 
     Route::resource('discounts', DiscountController::class)->except(['create']);
     Route::get('discounts/create/product', [DiscountController::class, 'createDiscountProduct'])->name('discounts.create.product');
@@ -91,6 +86,19 @@ Route::prefix('admin')->group(function () {
     // setting toko
     Route::get('/setting-store', [SettingStoreController::class, 'edit'])->name('setting-store.edit');
     Route::put('/setting-store', [SettingStoreController::class, 'update'])->name('setting-store.update');
+});
+
+
+// kasir
+Route::prefix('cashier')->group(function () {
+    //dashboard
+    Route::get('/dashboard', KasirDashboardController::class)->name('cashier.dashboard');
+
+    // orderan masuk
+    Route::resource('orders', OrderController::class);
+
+    // kasir pos
+    Route::get('/cashier', [CashierController::class, 'index'])->name('cashier.index');
 });
 
 // myprofile

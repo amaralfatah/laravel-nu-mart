@@ -18,96 +18,81 @@
 
     <ul class="menu-inner py-1">
         <!-- Dashboard -->
-        <li class="menu-item {{ Request::is('admin/dashboard') ? 'active' : false }}">
-            <a href="{{ route('admin.index') }}" class="menu-link">
-                <i data-feather="bar-chart-2" class="menu-icon"></i>
-                <div data-i18n="Analytics">Dashboard</div>
-            </a>
-        </li>
+        @if (Request::is('admin*'))
+            <li class="menu-item {{ Request::is('admin/dashboard') ? 'active' : false }}">
+                <a href="{{ route('admin.index') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Analytics">Dashboard</div>
+                </a>
+            </li>
+        @endif
         <!-- Dashboard -->
 
-        <!-- Manajemen Pesanan -->
-        <li class="menu-item {{ Request::is('admin/orders*') || Request::is('admin/cashier*') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="monitor" class="menu-icon"></i>
-                <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ Request::is('admin/orders*') ? 'active' : '' }}">
-                    <a href="{{ route('orders.index') }}" class="menu-link">
-                        <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/cashier*') ? 'active' : '' }}">
-                    <a href="{{ route('cashier.index') }}" class="menu-link">
-                        <div data-i18n="Kasir">Kasir</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-        <!-- Manajemen Pesanan -->
-
         <!-- Manajemen Produk -->
-        <li
-            class="menu-item {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="layers" class="menu-icon"></i>
-                <div data-i18n="Manajemen Produk">Manajemen Produk</div>
-            </a>
-            <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
-            <ul
-                class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
+        @if (Request::is('admin*'))
+            <li
+                class="menu-item {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="layers" class="menu-icon"></i>
+                    <div data-i18n="Manajemen Produk">Manajemen Produk</div>
+                </a>
+                <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
+                <ul
+                    class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
 
-                <li
-                    class="menu-item {{ Request::is('admin/products') || Request::is('admin/products/edit') ? 'active' : '' }}">
-                    <a href="{{ route('products.index') }}" class="menu-link">
-                        <div data-i18n="Produk">Produk</div>
-                    </a>
-                </li>
-                <li class="menu-item  {{ Request::is('admin/products/create') ? 'active' : '' }}">
-                    <a href="{{ route('products.create') }}" class="menu-link">
-                        <div data-i18n="Tambah Produk">Tambah Produk</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/collections') ? 'active' : '' }}">
-                    <a href="{{ route('collections.index') }}" class="menu-link">
-                        <div data-i18n="Koleksi">Koleksi</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+                    <li
+                        class="menu-item {{ Request::is('admin/products') || Request::is('admin/products/edit') ? 'active' : '' }}">
+                        <a href="{{ route('products.index') }}" class="menu-link">
+                            <div data-i18n="Produk">Produk</div>
+                        </a>
+                    </li>
+                    <li class="menu-item  {{ Request::is('admin/products/create') ? 'active' : '' }}">
+                        <a href="{{ route('products.create') }}" class="menu-link">
+                            <div data-i18n="Tambah Produk">Tambah Produk</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/collections') ? 'active' : '' }}">
+                        <a href="{{ route('collections.index') }}" class="menu-link">
+                            <div data-i18n="Koleksi">Koleksi</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
         <!-- Manajemen Produk -->
 
         <!-- Manajemen Inventori -->
-        <li
-            class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') || Request::is('admin/stock-changes') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="box" class="menu-icon"></i>
-                <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
-            </a>
-            <ul
-                class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'open' : '' }}">
-                <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
-                    <a href="{{ route('buying-supplies.index') }}" class="menu-link">
-                        <div data-i18n="Pembelian">Pembelian</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/stock-changes') ? 'active' : '' }}">
-                    <a href="{{ route('stock-changes.index') }}" class="menu-link">
-                        <div data-i18n="Histori Perubahan stok">Histori Perubahan stok</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
-                    <a href="{{ route('stock-report.index') }}" class="menu-link">
-                        <div data-i18n="Laporan stok">Laporan Stok</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+        @if (Request::is('admin*'))
+            <li
+                class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') || Request::is('admin/stock-changes') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="box" class="menu-icon"></i>
+                    <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
+                </a>
+                <ul
+                    class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'open' : '' }}">
+                    <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
+                        <a href="{{ route('buying-supplies.index') }}" class="menu-link">
+                            <div data-i18n="Pembelian">Pembelian</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/stock-changes') ? 'active' : '' }}">
+                        <a href="{{ route('stock-changes.index') }}" class="menu-link">
+                            <div data-i18n="Histori Perubahan stok">Histori Perubahan stok</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
+                        <a href="{{ route('stock-report.index') }}" class="menu-link">
+                            <div data-i18n="Laporan stok">Laporan Stok</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
         <!-- Manajemen Inventori -->
 
         <!-- Manajemen Pengguna -->
-        <li class="menu-item {{ Request::is('admin/users*') ? 'active open' : '' }}">
+        {{-- <li class="menu-item {{ Request::is('admin/users*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i data-feather="users" class="menu-icon"></i>
                 <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
@@ -124,41 +109,78 @@
                     </a>
                 </li>
             </ul>
-        </li>
+        </li> --}}
         <!-- Manajemen Pengguna -->
 
         <!--  Pengaturan -->
-        <li
-            class="menu-item {{ Request::is('admin/discounts*') || Request::is('admin/articles*') || Request::is('admin/banners*') || Request::is('admin/setting-store*') ? 'active open' : '' }} ">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="settings" class="menu-icon"></i>
-                <div data-i18n="Pengaturan">Pengaturan</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ Request::is('admin/discounts*') ? 'active' : '' }}">
-                    <a href="{{ route('discounts.index') }}" class="menu-link">
-                        <div data-i18n="Diskon">Diskon</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/articles*') ? 'active' : '' }}">
-                    <a href="{{ route('articles.index') }}" class="menu-link">
-                        <div data-i18n="Konten">Konten</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/banners*') ? 'active' : '' }}">
-                    <a href="{{ route('banners.index') }}" class="menu-link">
-                        <div data-i18n="Banner Promosi">Banner Promosi</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/setting-store*') ? 'active' : '' }}">
-                    <a href="{{ route('setting-store.edit') }}" class="menu-link">
-                        <div data-i18n="Toko">Toko</div>
-                    </a>
-                </li>
+        @if (Request::is('admin*'))
+            <li
+                class="menu-item {{ Request::is('admin/discounts*') || Request::is('admin/articles*') || Request::is('admin/banners*') || Request::is('admin/setting-store*') ? 'active open' : '' }} ">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="settings" class="menu-icon"></i>
+                    <div data-i18n="Pengaturan">Pengaturan</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ Request::is('admin/discounts*') ? 'active' : '' }}">
+                        <a href="{{ route('discounts.index') }}" class="menu-link">
+                            <div data-i18n="Diskon">Diskon</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/articles*') ? 'active' : '' }}">
+                        <a href="{{ route('articles.index') }}" class="menu-link">
+                            <div data-i18n="Konten">Konten</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/banners*') ? 'active' : '' }}">
+                        <a href="{{ route('banners.index') }}" class="menu-link">
+                            <div data-i18n="Banner Promosi">Banner Promosi</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('admin/setting-store*') ? 'active' : '' }}">
+                        <a href="{{ route('setting-store.edit') }}" class="menu-link">
+                            <div data-i18n="Toko">Toko</div>
+                        </a>
+                    </li>
 
-            </ul>
-        </li>
+                </ul>
+            </li>
+        @endif
         <!--  Pengaturan -->
+
+        <!-- Dashboard -->
+        @if (Request::is('cashier*'))
+            <li class="menu-item {{ Request::is('cashier/dashboard') ? 'active' : false }}">
+                <a href="{{ route('cashier.dashboard') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Analytics">Dashboard</div>
+                </a>
+            </li>
+        @endif
+        <!-- Dashboard -->
+
+        <!-- Manajemen Pesanan -->
+        @if (Request::is('cashier*'))
+            <li
+                class="menu-item {{ Request::is('cashier/orders*') || Request::is('cashier/cashier*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="monitor" class="menu-icon"></i>
+                    <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ Request::is('cashier/orders*') ? 'active' : '' }}">
+                        <a href="{{ route('orders.index') }}" class="menu-link">
+                            <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('cashier/cashier*') ? 'active' : '' }}">
+                        <a href="{{ route('cashier.index') }}" class="menu-link">
+                            <div data-i18n="Kasir">Kasir</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
+        <!-- Manajemen Pesanan -->
 
     </ul>
 

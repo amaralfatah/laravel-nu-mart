@@ -153,10 +153,10 @@
     </div>
 
     <!-- / modal -->
-    @include('admin-gudang.cashier.partials.modal-discount')
-    @include('admin-gudang.cashier.partials.modal-succes-payment')
-    @include('admin-gudang.cashier.partials.modal-select-payment-method')
-    @include('admin-gudang.cashier.partials.modal-payment')
+    @include('kasir.cashier.partials.modal-discount')
+    @include('kasir.cashier.partials.modal-succes-payment')
+    @include('kasir.cashier.partials.modal-select-payment-method')
+    @include('kasir.cashier.partials.modal-payment')
 @endsection
 
 @push('styles')

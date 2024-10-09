@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Kasir;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -11,7 +12,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        return view('admin-gudang.orders.index');
+        return view('kasir.orders.index');
     }
 
     /**
@@ -35,7 +36,7 @@ class OrderController extends Controller
      */
     public function show(string $id)
     {
-        return view('admin-gudang.orders.show');
+        return view('kasir.orders.show');
     }
 
     /**

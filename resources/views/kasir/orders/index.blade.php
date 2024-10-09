@@ -48,37 +48,37 @@
                 <div class="tab-content">
                     <!-- Tab Semua Order -->
                     <div class="tab-pane fade show active" id="nav-all-order" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-all-order')
+                        @include('kasir.orders.partials.tab-all-order')
                     </div>
 
                     <!-- Tab Menunggu Konfirmasi Order -->
                     <div class="tab-pane fade" id="navs-waiting-for-confirmation" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-waiting-confirmation-order')
+                        @include('kasir.orders.partials.tab-waiting-confirmation-order')
                     </div>
 
                     <!-- Tab Diproses Order -->
                     <div class="tab-pane fade" id="navs-in-the-process" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-process-order')
+                        @include('kasir.orders.partials.tab-process-order')
                     </div>
 
                     <!-- Tab Dikirim Order -->
                     <div class="tab-pane fade" id="navs-sent" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-sent-order')
+                        @include('kasir.orders.partials.tab-sent-order')
                     </div>
 
                     <!-- Tab Selesai Order -->
                     <div class="tab-pane fade" id="navs-finish" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-finish-order')
+                        @include('kasir.orders.partials.tab-finish-order')
                     </div>
 
                     <!-- Tab Dibatalkan Order -->
                     <div class="tab-pane fade" id="navs-cancel" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-cancel-order')
+                        @include('kasir.orders.partials.tab-cancel-order')
                     </div>
 
                     <!-- Tab Dikembalikan Order -->
                     <div class="tab-pane fade" id="navs-return" role="tabpanel">
-                        @include('admin-gudang.orders.partials.tab-return-order')
+                        @include('kasir.orders.partials.tab-return-order')
                     </div>
                 </div>
             </div>
@@ -86,8 +86,8 @@
     </div>
 
     <!-- modals -->
-    @include('admin-gudang.orders.partials.modal-confirmation-order')
-    @include('admin-gudang.orders.partials.modal-confirmation-return-order')
+    @include('kasir.orders.partials.modal-confirmation-order')
+    @include('kasir.orders.partials.modal-confirmation-return-order')
 
     <!-- component confirmation sent -->
     @component('components.confirmation-modal', [
