@@ -6,22 +6,26 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Daftar Produk</h3>
 
-            <a href="{{ route('products.create') }}"
-                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
-                <i data-feather="plus" class="me-2"></i>
-                Tambah Produk
-            </a>
+            @if (Request::is('admin*'))
+                <a href="{{ route('products.create') }}"
+                    class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
+                    <i data-feather="plus" class="me-2"></i>
+                    Tambah Produk
+                </a>
+            @endif
 
         </div>
 
         <!-- / table product -->
         <div class="card mt-4">
             <div class="card-body">
-                @component('components.alert', [
-                    'type' => 'success',
-                    'message' => 'Good Job!',
-                ])
-                @endcomponent
+                @if (Request::is('admin*'))
+                    @component('components.alert', [
+                        'type' => 'success',
+                        'message' => 'Good Job!',
+                    ])
+                    @endcomponent
+                @endif
                 <!-- filter -->
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
@@ -91,10 +95,14 @@
                                     <td>
                                         <a href="{{ route('products.show', $product->slug) }}" class="text-secondary me-2">
                                             <span><i data-feather="eye"></i></span></a>
-                                        <a href="{{ route('products.edit', $product->slug) }}"
-                                            class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
-                                        <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
-                                            class="text-secondary"><i data-feather="trash-2"></i></a>
+
+                                        @if (Request::is('admin*'))
+                                            <a href="{{ route('products.edit', $product->slug) }}"
+                                                class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
+                                            <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
+                                                class="text-secondary"><i data-feather="trash-2"></i></a>
+                                        @endif
+
                                     </td>
                                 </tr>
                             @empty

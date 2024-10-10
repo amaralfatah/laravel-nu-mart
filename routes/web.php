@@ -174,4 +174,11 @@ Route::prefix('manager')->group(function () {
 
     // edit my profil
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
+
+    // products
+    Route::resource('products', ProductController::class)->only(['index', 'show']);
+
+    // collections
+    Route::resource('collections', CollectionController::class)->only(['index']);
 });

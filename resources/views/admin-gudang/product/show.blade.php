@@ -113,25 +113,54 @@
                                             <table class="table table-striped" id="dynamicTable">
                                                 <thead>
                                                     <tr>
-                                                        <th>Varian</th>
+                                                        <th>Warna</th>
+                                                        <th>Ukuran</th>
                                                         <th>Harga Beli</th>
                                                         <th>Harga Jual</th>
                                                         <th>Stok</th>
-                                                        <th>Kode Variasi</th>
-                                                        <th></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    @foreach ($product->variants as $variant)
-                                                        <tr>
-                                                            <td>{{ $variant['name'] }}</td>
-                                                            <td>{{ $variant['purchase_price'] }}</td>
-                                                            <td>{{ $variant['selling_price'] }}</td>
-                                                            <td>{{ $variant['stock'] }}</td>
-                                                            <td>{{ $variant['code_product'] }}</td>
-
-                                                        </tr>
-                                                    @endforeach
+                                                    <!-- varian -->
+                                                    <tr>
+                                                        <td rowspan="3">Merah</td>
+                                                        <td>M</td>
+                                                        <td>Rp 500.000</td>
+                                                        <td>Rp. 600.000</td>
+                                                        <td>50</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>L</td>
+                                                        <td>Rp 600.000</td>
+                                                        <td>Rp. 700.000</td>
+                                                        <td>50</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>XL</td>
+                                                        <td>Rp 700.000</td>
+                                                        <td>Rp. 800.000</td>
+                                                        <td>50</td>
+                                                    </tr>
+                                                    <!-- varian -->
+                                                    <tr>
+                                                        <td rowspan="3">Biru</td>
+                                                        <td>M</td>
+                                                        <td>Rp 500.000</td>
+                                                        <td>Rp. 600.000</td>
+                                                        <td>50</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>L</td>
+                                                        <td>Rp 600.000</td>
+                                                        <td>Rp. 700.000</td>
+                                                        <td>50</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>XL</td>
+                                                        <td>Rp 700.000</td>
+                                                        <td>Rp. 800.000</td>
+                                                        <td>50</td>
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
