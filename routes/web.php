@@ -21,6 +21,8 @@ use App\Http\Controllers\Keuangan\DashboardController as KeuanganDashboardContro
 use App\Http\Controllers\Keuangan\FinancialAccountController;
 use App\Http\Controllers\Keuangan\ProfitLossController;
 use App\Http\Controllers\Keuangan\TransactionController;
+use App\Http\Controllers\Pemasok\DashboardController as PemasokDashboardController;
+use App\Http\Controllers\Pemasok\ProductSupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -108,6 +110,7 @@ Route::prefix('cashier')->group(function () {
     Route::get('/sales-report', [SalesReportController::class, 'index'])->name('sales-report.index');
 });
 
+// keuangan
 Route::prefix('finance')->group(function () {
     //dashboard
     Route::get('/dashboard', KeuanganDashboardController::class)->name('finance.dashboard');
@@ -125,6 +128,15 @@ Route::prefix('finance')->group(function () {
 
     // laba rugi
     Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss.index');
+});
+
+// pemasok
+Route::prefix('supplier')->group(function () {
+    //dashboard
+    Route::get('/dashboard', [PemasokDashboardController::class, 'index'])->name('supplier.dashboard');
+    Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
+
+    Route::get('/products', ProductSupplierController::class)->name('supplier.products');
 });
 
 // myprofile

@@ -249,22 +249,45 @@
             <li class="menu-item {{ Request::is('finance/financial-account') ? 'active' : false }}">
                 <a href="{{ route('financial-account.index') }}" class="menu-link">
                     <i data-feather="credit-card" class="menu-icon"></i>
-                    <div data-i18n="Analytics"></i> Akun Keuangan</div>
+                    <div data-i18n="Akun Keuangan"></i> Akun Keuangan</div>
                 </a>
             </li>
         @endif
         <!-- akun keuangan -->
 
-        <!-- akun keuangan -->
+        <!-- laba rugi -->
         @if (Request::is('finance*'))
             <li class="menu-item {{ Request::is('finance/profit-loss') ? 'active' : false }}">
                 <a href="{{ route('profit-loss.index') }}" class="menu-link">
                     <i data-feather="trending-down" class="menu-icon"></i>
-                    <div data-i18n="Analytics"></i> Laba Rugi</div>
+                    <div data-i18n="Laba Rugi"></i> Laba Rugi</div>
                 </a>
             </li>
         @endif
-        <!-- akun keuangan -->
+        <!-- laba rugi -->
+
+
+        <!-- dashboard -->
+        @if (Request::is('supplier*'))
+            <li class="menu-item {{ Request::is('supplier/dashboard') ? 'active' : false }}">
+                <a href="{{ route('supplier.dashboard') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Dashboard"></i> Dashboard</div>
+                </a>
+            </li>
+        @endif
+        <!-- dashboard -->
+
+        <!-- produk -->
+        @if (Request::is('supplier*'))
+            <li class="menu-item {{ Request::is('supplier/products') ? 'active' : false }}">
+                <a href="{{ route('supplier.products') }}" class="menu-link">
+                    <i data-feather="codesandbox" class="menu-icon"></i>
+                    <div data-i18n="Produk"></i> Produk</div>
+                </a>
+            </li>
+        @endif
+        <!-- produk -->
 
     </ul>
 
