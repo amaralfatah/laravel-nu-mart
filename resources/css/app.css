@@ -589,3 +589,43 @@ html:not([dir="rtl"]) .timeline-item {
 .select2-container {
     z-index: 9999;
 }
+
+.badge.badge-dot {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.badge.badge-notifications {
+    position: absolute;
+    top: auto;
+    display: inline-block;
+    margin: 0;
+    transform: translate(-50%, -30%);
+}
+[dir="rtl"] .badge.badge-notifications {
+    transform: translate(50%, -30%);
+}
+.badge.badge-notifications:not(.badge-dot) {
+    padding: 0.05rem 0.2rem;
+    font-size: 0.582rem;
+    line-height: 0.75rem;
+}
+[data-trigger="hover"] {
+    outline: 0;
+}
+
+.badge-pemasukan {
+    background-color: #039855;
+    width: 8px;
+    height: 8px;
+}
+
+.badge-pengeluaran {
+    background-color: rgba(226, 253, 244);
+    width: 8px;
+    height: 8px;
+}

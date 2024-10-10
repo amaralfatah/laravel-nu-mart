@@ -18,6 +18,7 @@ use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
 use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\Keuangan\DashboardController as KeuanganDashboardController;
+use App\Http\Controllers\Keuangan\FinancialAccountController;
 use App\Http\Controllers\Keuangan\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -117,6 +118,9 @@ Route::prefix('finance')->group(function () {
     Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('transactions.sales-transaction-report');
     Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('transactions.income-transaction-report');
     Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('transactions.expense-transaction-report');
+
+    // akun keuangan
+    Route::get('/financial-account', [FinancialAccountController::class, 'index'])->name('financial-account.index');
 });
 
 // myprofile

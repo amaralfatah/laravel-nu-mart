@@ -215,7 +215,7 @@
         @endif
         <!-- transaksi -->
 
-        <!-- Laporan -->
+        <!-- Laporan penjualan -->
         @if (Request::is('finance*'))
             <li class="menu-item {{ Request::is('finance/transactions/*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -242,7 +242,18 @@
                 </ul>
             </li>
         @endif
-        <!-- Manajemen Pesanan -->
+        <!-- laporan penjualan -->
+
+        <!-- akun keuangan -->
+        @if (Request::is('finance*'))
+            <li class="menu-item {{ Request::is('finance/financial-account') ? 'active' : false }}">
+                <a href="{{ route('financial-account.index') }}" class="menu-link">
+                    <i data-feather="credit-card" class="menu-icon"></i>
+                    <div data-i18n="Analytics"></i> Akun Keuangan</div>
+                </a>
+            </li>
+        @endif
+        <!-- akun keuangan -->
 
     </ul>
 
