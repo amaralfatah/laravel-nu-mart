@@ -12,20 +12,22 @@
 
             <div class="card-body">
 
-                <div>
-                    <!-- alert -->
-                    @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                    @endcomponent
+                @if (Request::is('admin'))
+                    <div>
+                        <!-- alert -->
+                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
+                        @endcomponent
 
-                    <!-- modal -->
-                    @component('components.confirmation-modal', [
-                        'message' => 'Apakah yakin menghapus laporan stok ini?',
-                        'modalId' => 'confirmationModal',
-                        'title' => 'Konfirmasi Hapus Laporan Stok',
-                    ])
-                    @endcomponent
-                    @include('admin-gudang.stock-report.partials.modal-add-form-control')
-                </div>
+                        <!-- modal -->
+                        @component('components.confirmation-modal', [
+                            'message' => 'Apakah yakin menghapus laporan stok ini?',
+                            'modalId' => 'confirmationModal',
+                            'title' => 'Konfirmasi Hapus Laporan Stok',
+                        ])
+                        @endcomponent
+                        @include('admin-gudang.stock-report.partials.modal-add-form-control')
+                    </div>
+                @endif
 
                 <!-- / table supplies -->
                 <div class="table-responsive text-nowrap">

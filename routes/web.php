@@ -181,4 +181,13 @@ Route::prefix('manager')->group(function () {
 
     // collections
     Route::resource('collections', CollectionController::class)->only(['index']);
+
+    //buyying supplies atau membeli persediaan
+    Route::resource('buying-supplies', BuyingSuppliesController::class)->only('index', 'show');
+
+    // stock report
+    Route::resource('stock-report', StockReportController::class)->only('index', 'show');
+
+    // histori perubahan stok
+    Route::resource('stock-changes', StockChangeController::class)->only(['index']);
 });

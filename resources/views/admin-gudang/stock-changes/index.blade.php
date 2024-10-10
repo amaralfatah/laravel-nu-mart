@@ -5,12 +5,14 @@
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Histori Perubahaan Stok</h3>
-            <button type="button"
-                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
-                data-bs-toggle="modal" data-bs-target="#modalFormLaporanStokMultiple">
-                <i data-feather="plus" class="me-2"></i>
-                Tambah Penyesuaian Stok
-            </button>
+            @if (Request::is('admin'))
+                <button type="button"
+                    class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
+                    data-bs-toggle="modal" data-bs-target="#modalFormLaporanStokMultiple">
+                    <i data-feather="plus" class="me-2"></i>
+                    Tambah Penyesuaian Stok
+                </button>
+            @endif
         </div>
 
         <!-- / table product -->
@@ -18,20 +20,22 @@
 
             <div class="card-body">
 
-                <div>
-                    <!-- alert -->
-                    @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                    @endcomponent
+                @if (Request::is('admin'))
+                    <div>
+                        <!-- alert -->
+                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
+                        @endcomponent
 
-                    <!-- modal -->
-                    @component('components.confirmation-modal', [
-                        'message' => 'Apakah yakin menghapus laporan stok ini?',
-                        'modalId' => 'confirmationModal',
-                        'title' => 'Konfirmasi Hapus Laporan Stok',
-                    ])
-                    @endcomponent
-                    @include('admin-gudang.stock-changes.partials.modal-add-form-multiple')
-                </div>
+                        <!-- modal -->
+                        @component('components.confirmation-modal', [
+                            'message' => 'Apakah yakin menghapus laporan stok ini?',
+                            'modalId' => 'confirmationModal',
+                            'title' => 'Konfirmasi Hapus Laporan Stok',
+                        ])
+                        @endcomponent
+                        @include('admin-gudang.stock-changes.partials.modal-add-form-multiple')
+                    </div>
+                @endif
 
                 <!-- / table supplies -->
                 <div class="table-responsive text-nowrap">

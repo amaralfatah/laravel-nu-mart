@@ -322,6 +322,7 @@
             </li>
             <!-- Manajemen Pengguna -->
 
+            <!-- Manajemen Produk -->
             <li
                 class="menu-item {{ Request::is('manager/products*') || Request::is('manager/collections*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -341,6 +342,34 @@
                     <li class="menu-item {{ Request::is('manager/collections') ? 'active' : '' }}">
                         <a href="{{ route('collections.index') }}" class="menu-link">
                             <div data-i18n="Koleksi">Koleksi</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <!-- Manajemen Produk -->
+
+            <!-- Manajemen Inventori -->
+            <li
+                class="menu-item {{ Request::is('manager/buying-supplies*') || Request::is('manager/stock-report*') || Request::is('manager/stock-changes') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="box" class="menu-icon"></i>
+                    <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
+                </a>
+                <ul
+                    class="menu-sub {{ Request::is('manager/buying-supplies*') || Request::is('manager/stock-report*') ? 'open' : '' }}">
+                    <li class="menu-item {{ Request::is('manager/buying-supplies*') ? 'active' : '' }}">
+                        <a href="{{ route('buying-supplies.index') }}" class="menu-link">
+                            <div data-i18n="Pembelian">Pembelian</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('manager/stock-changes') ? 'active' : '' }}">
+                        <a href="{{ route('stock-changes.index') }}" class="menu-link">
+                            <div data-i18n="Histori Perubahan stok">Histori Perubahan stok</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('manager/stock-report*') ? 'active' : '' }}">
+                        <a href="{{ route('stock-report.index') }}" class="menu-link">
+                            <div data-i18n="Laporan stok">Laporan Stok</div>
                         </a>
                     </li>
                 </ul>

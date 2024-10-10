@@ -6,22 +6,27 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Histori Pembelian</h3>
 
-            <a href="{{ route('buying-supplies.create') }}"
-                class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
-                <i data-feather="plus" class="me-2"></i>
-                Tambah Order Pembelian
-            </a>
+            @if (Request::is('admin'))
+                <a href="{{ route('buying-supplies.create') }}"
+                    class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
+                    <i data-feather="plus" class="me-2"></i>
+                    Tambah Order Pembelian
+                </a>
+            @endif
         </div>
 
         <!-- / table product -->
         <div class="card mt-4">
 
             <div class="card-body">
+
                 <!-- alert -->
-                <div>
-                    @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                    @endcomponent
-                </div>
+                @if (Request::is('admin'))
+                    <div>
+                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
+                        @endcomponent
+                    </div>
+                @endif
 
                 <!-- filter -->
                 <form class="dt_adv_search">
@@ -83,10 +88,12 @@
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
-                                    <a href="{{ route('buying-supplies.edit', 1) }}" class="text-secondary"><span><i
-                                                data-feather="edit-2"></i></span></a>
-                                    <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                            data-feather="trash-2"></i></span>
+                                    @if (Request::is('admin'))
+                                        <a href="{{ route('buying-supplies.edit', 1) }}" class="text-secondary"><span><i
+                                                    data-feather="edit-2"></i></span></a>
+                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
+                                                data-feather="trash-2"></i></span>
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -102,10 +109,12 @@
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
-                                    <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
-                                                data-feather="edit-2"></i></span></a>
-                                    <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                            data-feather="trash-2"></i></span>
+                                    @if (Request::is('admin'))
+                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="edit-2"></i></span></a>
+                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
+                                                data-feather="trash-2"></i></span>
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -121,10 +130,12 @@
                                 <td>
                                     <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
                                                 data-feather="eye"></i></span></a>
-                                    <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
-                                                data-feather="edit-2"></i></span></a>
-                                    <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                            data-feather="trash-2"></i></span>
+                                    @if (Request::is('admin'))
+                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="edit-2"></i></span></a>
+                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
+                                                data-feather="trash-2"></i></span>
+                                    @endif
                                 </td>
                             </tr>
                             {{-- modal --}}
