@@ -374,6 +374,33 @@
                     </li>
                 </ul>
             </li>
+            <!-- Manajemen Inventori -->
+
+            <!-- Laporan penjualan, pemasukan dan pengeluaran -->
+            <li class="menu-item {{ Request::is('manager/transactions/*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="file-text" class="menu-icon"></i>
+                    <div data-i18n="Laporan">Laporan</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ Request::is('manager/transactions/sales') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.sales-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Penjualan">Transaksi Penjualan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('manager/transactions/incomes') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.income-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Penjualan">Transaksi Pemasukan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('manager/transactions/expense') ? 'active' : '' }}">
+                        <a href="{{ route('transactions.expense-transaction-report') }}" class="menu-link">
+                            <div data-i18n="Transaksi Pengeluaran">Transaksi Pengeluaran</div>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
         @endif
 
     </ul>

@@ -190,4 +190,12 @@ Route::prefix('manager')->group(function () {
 
     // histori perubahan stok
     Route::resource('stock-changes', StockChangeController::class)->only(['index']);
+
+    //transksi
+    Route::get('/transactions', [TransactionController::class, 'create'])->name('transactions.create');
+
+    // sales laporan , pemasokan laporan dan pengeluaran laporan
+    Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('transactions.sales-transaction-report');
+    Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('transactions.income-transaction-report');
+    Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('transactions.expense-transaction-report');
 });
