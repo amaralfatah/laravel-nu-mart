@@ -267,7 +267,7 @@
         <!-- laba rugi -->
 
 
-        <!-- dashboard -->
+        <!-- dashboard pemasok -->
         @if (Request::is('supplier*'))
             <li class="menu-item {{ Request::is('supplier/dashboard') ? 'active' : false }}">
                 <a href="{{ route('supplier.dashboard') }}" class="menu-link">
@@ -276,7 +276,7 @@
                 </a>
             </li>
         @endif
-        <!-- dashboard -->
+        <!-- dashboard pemasok -->
 
         <!-- produk -->
         @if (Request::is('supplier*'))
@@ -288,6 +288,27 @@
             </li>
         @endif
         <!-- produk -->
+
+        <!-- dashboard investor -->
+        @if (Request::is('investor*'))
+            <li class="menu-item {{ Request::is('investor/dashboard') ? 'active' : false }}">
+                <a href="{{ route('investor.dashboard') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Dashboard"></i> Dashboard</div>
+                </a>
+            </li>
+        @endif
+        <!-- dashboard investor -->
+        <!-- laporan penjualan investor -->
+        @if (Request::is('investor*'))
+            <li class="menu-item {{ Request::is('investor/sales-report') ? 'active' : false }}">
+                <a href="{{ route('investor.sales-report') }}" class="menu-link">
+                    <i data-feather="file-text" class="menu-icon"></i>
+                    <div data-i18n="Analytics">Laporan Penjualan</div>
+                </a>
+            </li>
+        @endif
+        <!-- laporan penjualan investor -->
 
     </ul>
 

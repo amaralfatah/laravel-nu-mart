@@ -13,6 +13,7 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\Investor\DashboardController as InvestorDashboardController;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
@@ -137,6 +138,16 @@ Route::prefix('supplier')->group(function () {
     Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
 
     Route::get('/products', ProductSupplierController::class)->name('supplier.products');
+});
+
+// investor
+Route::prefix('investor')->group(function () {
+    //dashboard
+    Route::get('/dashboard', [InvestorDashboardController::class, 'index'])->name('investor.dashboard');
+    Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
+
+
+    Route::get('/sales-report', [InvestorDashboardController::class, 'salesReport'])->name('investor.sales-report');
 });
 
 // myprofile
