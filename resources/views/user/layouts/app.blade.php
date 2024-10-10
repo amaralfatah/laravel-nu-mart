@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Affan - PWA Mobile HTML Template">
+    <meta name="description" content="Dashboard - NU Mart">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="theme-color" content="#039855">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -50,7 +50,3 @@
 </body>
 
 </html>
-
-
-<!-- Header Area-->
-<!-- @include('user.layouts.sections.header') -->

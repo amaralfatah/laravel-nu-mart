@@ -1,13 +1,16 @@
 body {
-    font-family: 'Inter', sans-serif !important;
+    font-family: "Inter", sans-serif !important;
     /* background-color: #FFFFFF !important; */
 }
 
-
 .custom-bg-icon {
-    background-color: #ECFDF3 !important;
+    background-color: #ecfdf3 !important;
 }
 
 .custom-icon-label {
     font-size: 14;
+}
+
+.bg-pink {
+    background-color: #fef3f2 !important;
 }

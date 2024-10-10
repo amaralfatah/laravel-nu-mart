@@ -1,4 +1,4 @@
-<div class="footer-nav-area" id="footerNav">
+<div class="container footer-nav-area" id="footerNav">
     <div class="container px-0">
         <!-- Paste your Footer Content from here-->
         <!-- Footer Content-->
