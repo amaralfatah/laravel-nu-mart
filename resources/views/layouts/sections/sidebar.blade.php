@@ -91,27 +91,6 @@
         @endif
         <!-- Manajemen Inventori -->
 
-        <!-- Manajemen Pengguna -->
-        {{-- <li class="menu-item {{ Request::is('admin/users*') ? 'active open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i data-feather="users" class="menu-icon"></i>
-                <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ Request::is('admin/users') ? 'active' : '' }}">
-                    <a href="{{ route('users.index') }}" class="menu-link">
-                        <div data-i18n="Daftar Pengguna">Daftar Pengguna</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ Request::is('admin/users/create') ? 'active' : '' }}">
-                    <a href="{{ route('users.create') }}" class="menu-link">
-                        <div data-i18n="Tambah Pengguna">Tambah Pengguna</div>
-                    </a>
-                </li>
-            </ul>
-        </li> --}}
-        <!-- Manajemen Pengguna -->
-
         <!--  Pengaturan -->
         @if (Request::is('admin*'))
             <li
@@ -299,6 +278,7 @@
             </li>
         @endif
         <!-- dashboard investor -->
+
         <!-- laporan penjualan investor -->
         @if (Request::is('investor*'))
             <li class="menu-item {{ Request::is('investor/sales-report') ? 'active' : false }}">
@@ -309,6 +289,39 @@
             </li>
         @endif
         <!-- laporan penjualan investor -->
+
+        @if (Request::is('manager*'))
+            <!-- dashboard manajer -->
+            <li class="menu-item {{ Request::is('manager/dashboard') ? 'active' : false }}">
+                <a href="{{ route('manager.dashboard') }}" class="menu-link">
+                    <i data-feather="bar-chart-2" class="menu-icon"></i>
+                    <div data-i18n="Dashboard"></i> Dashboard</div>
+                </a>
+            </li>
+            <!-- dashboard manajer -->
+
+
+            <!-- Manajemen Pengguna -->
+            <li class="menu-item {{ Request::is('manager/users*') ? 'active open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i data-feather="users" class="menu-icon"></i>
+                    <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ Request::is('manager/users') ? 'active' : '' }}">
+                        <a href="{{ route('users.index') }}" class="menu-link">
+                            <div data-i18n="Daftar Pengguna">Daftar Pengguna</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ Request::is('manager/users/create') ? 'active' : '' }}">
+                        <a href="{{ route('users.create') }}" class="menu-link">
+                            <div data-i18n="Tambah Pengguna">Tambah Pengguna</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <!-- Manajemen Pengguna -->
+        @endif
 
     </ul>
 
@@ -326,7 +339,7 @@
         <a href="#!" class="text-decoration-none link-secondary ms-auto">
             <i data-feather="log-out"></i>
         </a>
-        <ul class="dropdown-menu text-small shadow" aria-labelledby="dropdownUser2" style="">
+        <ul class="dropdown-menu text-small shadow m-0" aria-labelledby="dropdownUser2" style="">
 
             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">My Profile</a></li>
             <li>

@@ -67,7 +67,7 @@
                                 <td>
                                     <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
                                         class="rounded-circle" width="35px">
-                                    <span>Reza Arab</span>
+                                    <span>Sendy</span>
                                 </td>
                                 <td>Admin Gudang</td>
                                 <td><span class="badge bg-label-order-finish-custom">Aktif</span></td>

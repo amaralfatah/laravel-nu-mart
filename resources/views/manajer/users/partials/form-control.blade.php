@@ -10,7 +10,7 @@
  <div class="row mb-3">
      <label class="col-sm-2 fw-semibold text-black" for="role">Peran</label>
      <div class="col-sm-10 col-md-8">
-         <select class="form-select js-example-templating" name="role">
+         <select class="form-select js-example-templating" id="role" name="role">
              <option selected disabled>Pilih Peran</option>
              <option value="Admin Gudang">Admin Gudang</option>
              <option value="Keuangan">Keuangan</option>
@@ -20,6 +20,46 @@
              <option value="Manajer">Manajer</option>
              <option value="Customer">Customer</option>
          </select>
+         <div class=" d-none" id="radioOption">
+             <div class="d-flex mt-3">
+                 <!-- Radio button untuk Semua Produk -->
+                 <div class="form-check me-3">
+                     <input name="aplikasi_diskon" class="form-check-input" type="radio" value="semua_produk"
+                         id="semua_produk" checked>
+                     <label class="form-check-label" for="semua_produk">
+                         Semua Produk
+                     </label>
+                 </div>
+
+                 <!-- Radio button untuk Produk Tertentu, trigger modal -->
+                 <div class="form-check" data-bs-toggle="modal" data-bs-target="#modalSelectProduct">
+                     <input name="aplikasi_diskon" class="form-check-input" type="radio" value="produk_tertentu"
+                         id="produk_tertentu">
+                     <label class="form-check-label" for="produk_tertentu">
+                         Produk Tertentu
+                     </label>
+                 </div>
+             </div>
+             <!-- / table product -->
+             <div class="row mb-5 d-none" id="selectedProductTableContainer">
+                 <div class="col">
+                     <div class="col-md-10 col-sm-12">
+                         <div class="card overflow-hidden mb-6" style="height: 300px;">
+                             <div class="card-body" id="vertical-example">
+                                 <div class="table-responsive">
+                                     <table class="table table-striped" id="selectedProductTable">
+                                         <tbody>
+                                             <!--  product -->
+
+                                         </tbody>
+                                     </table>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
      </div>
  </div>
 

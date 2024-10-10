@@ -22,9 +22,11 @@ use App\Http\Controllers\Keuangan\DashboardController as KeuanganDashboardContro
 use App\Http\Controllers\Keuangan\FinancialAccountController;
 use App\Http\Controllers\Keuangan\ProfitLossController;
 use App\Http\Controllers\Keuangan\TransactionController;
+use App\Http\Controllers\Manajer\DashboardController as ManajerDashboardController;
+use App\Http\Controllers\Manajer\UserController;
 use App\Http\Controllers\Pemasok\DashboardController as PemasokDashboardController;
 use App\Http\Controllers\Pemasok\ProductSupplierController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -59,9 +61,6 @@ Route::prefix('auth')->group(function () {
 
 //  admin gudang
 Route::prefix('admin')->group(function () {
-    // users
-    Route::resource('users', UserController::class);
-
     // dashboard
     Route::get('/dashboard', DashboardController::class)->name('admin.index');
 
@@ -94,6 +93,9 @@ Route::prefix('admin')->group(function () {
     // setting toko
     Route::get('/setting-store', [SettingStoreController::class, 'edit'])->name('setting-store.edit');
     Route::put('/setting-store', [SettingStoreController::class, 'update'])->name('setting-store.update');
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 });
 
 
@@ -109,6 +111,9 @@ Route::prefix('cashier')->group(function () {
     Route::get('/cashier', [CashierController::class, 'index'])->name('cashier.index');
 
     Route::get('/sales-report', [SalesReportController::class, 'index'])->name('sales-report.index');
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 });
 
 // keuangan
@@ -129,6 +134,9 @@ Route::prefix('finance')->group(function () {
 
     // laba rugi
     Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss.index');
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 });
 
 // pemasok
@@ -138,6 +146,9 @@ Route::prefix('supplier')->group(function () {
     Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
 
     Route::get('/products', ProductSupplierController::class)->name('supplier.products');
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 });
 
 // investor
@@ -148,7 +159,19 @@ Route::prefix('investor')->group(function () {
 
 
     Route::get('/sales-report', [InvestorDashboardController::class, 'salesReport'])->name('investor.sales-report');
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 });
 
-// myprofile
-Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit');
+// manajer
+Route::prefix('manager')->group(function () {
+    //dashboard
+    Route::get('/dashboard', ManajerDashboardController::class)->name('manager.dashboard');
+
+    // manajemen user
+    Route::resource('users', UserController::class);
+
+    // edit my profil
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+});

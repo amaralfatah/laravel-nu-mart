@@ -100,7 +100,7 @@
             <!-- / save or cancel -->
             <div class="row mb-3">
                 <div class="col-sm-10 col-md-12 d-flex justify-content-end">
-                    <a href="{{ route('users.index') }}" type="button" class="btn btn-secondary me-2">Batal</a>
+                    <a href="{{ route('users.index') }}" type="button" class="btn btn-outline-dark me-2">Kembali</a>
                 </div>
             </div>
 

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Manajer;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -11,7 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        return view('admin-gudang.users.index');
+        return view('manajer.users.index');
     }
 
     /**
@@ -19,7 +20,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin-gudang.users.create');
+        return view('manajer.users.create');
     }
 
     /**
@@ -35,7 +36,7 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        return view('admin-gudang.users.show');
+        return view('manajer.users.show');
     }
 
     /**
@@ -43,7 +44,7 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        return view('admin-gudang.users.edit');
+        return view('manajer.users.edit');
     }
 
     /**
@@ -60,10 +61,5 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         //
-    }
-
-    public function profile()
-    {
-        return view('profile');
     }
 }
