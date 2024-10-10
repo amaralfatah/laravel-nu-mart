@@ -255,6 +255,17 @@
         @endif
         <!-- akun keuangan -->
 
+        <!-- akun keuangan -->
+        @if (Request::is('finance*'))
+            <li class="menu-item {{ Request::is('finance/profit-loss') ? 'active' : false }}">
+                <a href="{{ route('profit-loss.index') }}" class="menu-link">
+                    <i data-feather="trending-down" class="menu-icon"></i>
+                    <div data-i18n="Analytics"></i> Laba Rugi</div>
+                </a>
+            </li>
+        @endif
+        <!-- akun keuangan -->
+
     </ul>
 
     <hr>

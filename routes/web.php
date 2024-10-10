@@ -19,6 +19,7 @@ use App\Http\Controllers\Kasir\OrderController;
 use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\Keuangan\DashboardController as KeuanganDashboardController;
 use App\Http\Controllers\Keuangan\FinancialAccountController;
+use App\Http\Controllers\Keuangan\ProfitLossController;
 use App\Http\Controllers\Keuangan\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -121,6 +122,9 @@ Route::prefix('finance')->group(function () {
 
     // akun keuangan
     Route::get('/financial-account', [FinancialAccountController::class, 'index'])->name('financial-account.index');
+
+    // laba rugi
+    Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss.index');
 });
 
 // myprofile
