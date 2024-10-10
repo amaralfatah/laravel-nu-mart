@@ -401,6 +401,24 @@
 
                 </ul>
             </li>
+
+            <!-- akun keuangan -->
+            <li class="menu-item {{ Request::is('manager/financial-account') ? 'active' : false }}">
+                <a href="{{ route('financial-account.index') }}" class="menu-link">
+                    <i data-feather="credit-card" class="menu-icon"></i>
+                    <div data-i18n="Akun Keuangan"></i> Akun Keuangan</div>
+                </a>
+            </li>
+            <!-- akun keuangan -->
+
+            <!-- laba rugi -->
+            <li class="menu-item {{ Request::is('manager/profit-loss') ? 'active' : false }}">
+                <a href="{{ route('profit-loss.index') }}" class="menu-link">
+                    <i data-feather="trending-down" class="menu-icon"></i>
+                    <div data-i18n="Laba Rugi"></i> Laba Rugi</div>
+                </a>
+            </li>
+            <!-- laba rugi -->
         @endif
 
     </ul>

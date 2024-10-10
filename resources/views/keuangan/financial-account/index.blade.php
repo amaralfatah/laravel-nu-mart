@@ -14,10 +14,13 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BJB <br> 12345678</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
+
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">
@@ -53,10 +56,12 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BNI Syariah <br> 12345678</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">
@@ -92,10 +97,12 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BCA <br> 12345678</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">
@@ -131,10 +138,12 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BNI <br> 93242832</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">
@@ -170,10 +179,12 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BRI <br> 12933823</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">
@@ -209,10 +220,12 @@
                     <div class="card-header">
                         <div class="d-flex justify-content-between">
                             <h5 class="card-title fw-bold">BSI <br> 24557453</h5>
-                            <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalAddTransfer" type="button">
-                                Pemindahan Uang
-                            </button>
+                            @if (Request::is('admin'))
+                                <button class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalAddTransfer" type="button">
+                                    Pemindahan Uang
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column ">

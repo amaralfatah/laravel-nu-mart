@@ -198,4 +198,10 @@ Route::prefix('manager')->group(function () {
     Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('transactions.sales-transaction-report');
     Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('transactions.income-transaction-report');
     Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('transactions.expense-transaction-report');
+
+    // akun keuangan
+    Route::get('/financial-account', [FinancialAccountController::class, 'index'])->name('financial-account.index');
+
+    // laba rugi
+    Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss.index');
 });
