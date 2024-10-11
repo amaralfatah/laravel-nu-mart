@@ -208,11 +208,17 @@
         <!-- Product Description -->
         <div class="col mt-3">
             <span class="fw-bold text-dark">Deskripsi Produk</span>
-            <p class="small text-muted mt-1">
+            <p id="product-description" class="small text-muted mt-1">
                 Boba etiam ut bulla tea est potus dilectus singulari
                 compositione saporum et textuum, quae in Taiwan annis 1980 orta
                 sunt...
-                <a href="#" class="text-primary fw-bold">Baca Selengkapnya</a>
+                <a
+                    href="#"
+                    id="read-more-link"
+                    class="text-primary fw-bold"
+                    onclick="toggleDescription(event)"
+                    >Baca Selengkapnya</a
+                >
             </p>
         </div>
 
@@ -441,6 +447,23 @@
         if (quantity > 1) {
             quantity--;
             document.getElementById("productQuantity").textContent = quantity;
+        }
+    }
+
+    function toggleDescription(event) {
+        event.preventDefault(); // Mencegah reload halaman
+
+        const description = document.getElementById("product-description");
+        const link = document.getElementById("read-more-link");
+
+        const fullText = `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt. Boba refert ad pilas masticas tapiocas in fundo potus inventas, quae typice lacte tea nigro sapiuntur. Boba phaenomenon culturalem globalem facta est, et diversas variae saporum, colorum, et formatorum hodie invenitur...`;
+        const shortText = `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt...`;
+
+        // Mengecek apakah teks saat ini adalah ringkasan atau lengkap
+        if (link.textContent === "Baca Selengkapnya") {
+            description.innerHTML = `${fullText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Tutup</a>`;
+        } else {
+            description.innerHTML = `${shortText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Baca Selengkapnya</a>`;
         }
     }
 </script>
