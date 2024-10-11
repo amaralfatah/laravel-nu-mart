@@ -1,10 +1,11 @@
-<div class="container header-demo-bg shadow-sm p-2">
+<div class="header-area">
     <div class="container">
-        <!-- Header Content-->
+        <!-- Header Content -->
         <div
             class="header-content header-style-six position-relative d-flex align-items-center justify-content-between"
         >
-            <div class="input-group" style="max-width: 100%; height: 44px">
+            <!-- Search Input -->
+            <div class="input-group flex-grow-1">
                 <span class="input-group-text border-end-0 bg-white">
                     <i class="bi bi-search"></i>
                 </span>
@@ -15,12 +16,14 @@
                     aria-label="Cari"
                 />
             </div>
-            <div class="d-flex align-items-center">
-                <i class="bi bi-bell ms-3" style="font-size: 24px"></i>
-                <i class="bi bi-heart ms-3" style="font-size: 24px"></i>
-                <i class="bi bi-cart ms-3" style="font-size: 24px"></i>
+
+            <!-- Icon Group -->
+            <div class="d-flex align-items-center ms-3">
+                <i class="bi bi-bell text-dark"></i>
+                <i class="bi bi-heart text-dark ms-3"></i>
+                <i class="bi bi-cart text-dark ms-3"></i>
             </div>
         </div>
-        <!-- # Header Six Layout End-->
+        <!-- # Header End-->
     </div>
 </div>
