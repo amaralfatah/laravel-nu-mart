@@ -102,3 +102,25 @@ span {
 .modal-footer button {
     border-radius: 1.5rem; /* Rounded untuk tombol */
 }
+
+.single-product-card {
+    transition: transform 0.2s ease-in-out;
+    border: none;
+}
+
+.single-product-card:hover {
+    transform: scale(1.05);
+}
+
+.sale-price .text-decoration-line-through {
+    font-size: 14px;
+}
+
+.carousel-inner .carousel-item img {
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.carousel-inner .carousel-item:hover img {
+    transform: scale(1.05);
+}
