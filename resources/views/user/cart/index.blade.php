@@ -153,113 +153,102 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        <!-- Footer : Total dan Tombol Beli -->
+<div class="container footer-nav-area" id="footerNav" style="height: 64px">
+    <div class="container">
         <div
-            class="container footer-nav-area"
-            id="footerNav"
-            style="height: 64px"
+            class="footer-nav position-relative d-flex justify-content-center align-items-center"
         >
-            <div class="container">
-                <div
-                    class="footer-nav position-relative d-flex justify-content-center align-items-center"
-                >
-                    <div
-                        class="container d-flex justify-content-between align-items-center"
+            <div
+                class="container d-flex justify-content-between align-items-center"
+            >
+                <div class="d-flex flex-column">
+                    <span class="text-muted" style="font-size: 14px"
+                        >Total
+                    </span>
+                    <span class="fw-bold text-dark fs-6"
+                        >Rp&nbsp;<span id="totalPrice">10.000</span></span
                     >
-                        <div class="d-flex flex-column">
-                            <span class="text-muted" style="font-size: 14px"
-                                >Total
-                            </span>
-                            <span class="fw-bold text-dark fs-6"
-                                >Rp&nbsp;<span id="totalPrice"
-                                    >10.000</span
-                                ></span
-                            >
-                        </div>
-                        <button class="btn btn-primary">
-                            Beli (<span id="buyButton" class="text-white"
-                                >0</span
-                            >)
-                        </button>
-                    </div>
                 </div>
+                <button class="btn btn-primary">
+                    Beli (<span id="buyButton" class="text-white">0</span>)
+                </button>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        // Fungsi untuk menghitung total harga dan memperbarui button
-        function updateTotal() {
-            let totalPrice = 0;
-            let itemCount = 0;
+@endsection @push('scripts')
+<script>
+    // Fungsi untuk menghitung total harga dan memperbarui button
+    function updateTotal() {
+        let totalPrice = 0;
+        let itemCount = 0;
 
-            // Loop melalui setiap produk yang dipilih
-            document
-                .querySelectorAll(".product-checkbox:checked")
-                .forEach((checkbox) => {
-                    const productContainer = checkbox.closest(
-                        ".d-flex.align-items-center"
-                    );
+        // Loop melalui setiap produk yang dipilih
+        document
+            .querySelectorAll(".product-checkbox:checked")
+            .forEach((checkbox) => {
+                const productContainer = checkbox.closest(
+                    ".d-flex.align-items-center"
+                );
 
-                    // Mendapatkan elemen kuantitas dan harga
-                    const quantityElement =
-                        productContainer.querySelector(".quantity");
+                // Mendapatkan elemen kuantitas dan harga
+                const quantityElement =
+                    productContainer.querySelector(".quantity");
 
-                    if (quantityElement) {
-                        const price = parseInt(
-                            quantityElement.dataset.price || 0
-                        ); // gunakan 0 jika data-price tidak ditemukan
-                        const quantity = parseInt(
-                            quantityElement.textContent || 0
-                        );
+                if (quantityElement) {
+                    const price = parseInt(quantityElement.dataset.price || 0); // gunakan 0 jika data-price tidak ditemukan
+                    const quantity = parseInt(quantityElement.textContent || 0);
 
-                        // Tambahkan harga berdasarkan kuantitas
-                        totalPrice += price * quantity;
-                        itemCount += quantity;
-                    }
-                });
+                    // Tambahkan harga berdasarkan kuantitas
+                    totalPrice += price * quantity;
+                    itemCount += quantity;
+                }
+            });
 
-            // Update tampilan total harga dan jumlah di tombol Beli
-            document.getElementById("totalPrice").textContent =
-                totalPrice.toLocaleString("id-ID");
-            document.getElementById("buyButton").textContent = itemCount;
-        }
+        // Update tampilan total harga dan jumlah di tombol Beli
+        document.getElementById("totalPrice").textContent =
+            totalPrice.toLocaleString("id-ID");
+        document.getElementById("buyButton").textContent = itemCount;
+    }
 
-        function increment(button) {
-            const quantityElement = button.previousElementSibling;
-            let quantity = parseInt(quantityElement.textContent);
-            quantity++;
+    function increment(button) {
+        const quantityElement = button.previousElementSibling;
+        let quantity = parseInt(quantityElement.textContent);
+        quantity++;
+        quantityElement.textContent = quantity;
+        updateTotal();
+    }
+
+    function decrement(button) {
+        const quantityElement = button.nextElementSibling;
+        let quantity = parseInt(quantityElement.textContent);
+        if (quantity > 1) {
+            quantity--;
             quantityElement.textContent = quantity;
             updateTotal();
         }
+    }
 
-        function decrement(button) {
-            const quantityElement = button.nextElementSibling;
-            let quantity = parseInt(quantityElement.textContent);
-            if (quantity > 1) {
-                quantity--;
-                quantityElement.textContent = quantity;
-                updateTotal();
-            }
-        }
-
-        // Event Listener untuk checkbox "Pilih Semua"
-        document
-            .querySelector(".form-check-input")
-            .addEventListener("change", function () {
-                const isChecked = this.checked;
-                document
-                    .querySelectorAll(".product-checkbox")
-                    .forEach((checkbox) => {
-                        checkbox.checked = isChecked;
-                    });
-                updateTotal();
-            });
-
-        // Event Listener untuk checkbox produk individual
-        document.querySelectorAll(".product-checkbox").forEach((checkbox) => {
-            checkbox.addEventListener("change", updateTotal);
+    // Event Listener untuk checkbox "Pilih Semua"
+    document
+        .querySelector(".form-check-input")
+        .addEventListener("change", function () {
+            const isChecked = this.checked;
+            document
+                .querySelectorAll(".product-checkbox")
+                .forEach((checkbox) => {
+                    checkbox.checked = isChecked;
+                });
+            updateTotal();
         });
-    </script>
-</div>
+
+    // Event Listener untuk checkbox produk individual
+    document.querySelectorAll(".product-checkbox").forEach((checkbox) => {
+        checkbox.addEventListener("change", updateTotal);
+    });
+</script>
+@endpush
