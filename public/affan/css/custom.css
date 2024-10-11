@@ -14,3 +14,14 @@ body {
 .bg-pink {
     background-color: #fef3f2 !important;
 }
+
+.bg-soft-green {
+    background-color: #ecfdf3 !important;
+}
+
+.dashed-line {
+    border: none;
+    border-top: 1px dashed #ccc; /* Warna garis dapat disesuaikan */
+    width: 100%; /* Memenuhi lebar 100% */
+    margin: 0;
+}
