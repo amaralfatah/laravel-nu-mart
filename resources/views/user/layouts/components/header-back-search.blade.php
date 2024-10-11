@@ -25,11 +25,9 @@
 
             <!-- Navbar Content -->
             <div class="navbar-content-wrapper d-flex align-items-center">
-                <a
-                    href="#"
-                    class="bi bi-cart ms-3 text-dark"
-                    style="font-size: 1.2rem"
-                ></a>
+                <a href="{{ route('user.carts') }}">
+                    <i class="bi bi-cart text-dark ms-3"></i>
+                </a>
                 <a
                     href="#"
                     class="bi bi-list ms-3 text-dark"

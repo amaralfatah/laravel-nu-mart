@@ -25,7 +25,9 @@
             <div class="d-flex align-items-center ms-3">
                 <i class="bi bi-bell text-dark"></i>
                 <i class="bi bi-heart text-dark ms-3"></i>
-                <i class="bi bi-cart text-dark ms-3"></i>
+                <a href="{{ route('user.carts') }}">
+                    <i class="bi bi-cart text-dark ms-3"></i>
+                </a>
             </div>
         </div>
         <!-- # Header End-->

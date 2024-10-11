@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\User\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\PromoController;
 use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\UserController;
@@ -70,10 +71,6 @@ Route::prefix('admin')->group(function () {
 // myprofile
 Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit');
 
-
-
-
-
 // user - mobile
 // create prefix for route user
 Route::prefix('user')->group(function () {
@@ -82,4 +79,5 @@ Route::prefix('user')->group(function () {
     Route::get('/promos', [PromoController::class, 'index'])->name('user.promos');
     Route::get('/product-details', [UserProductController::class, 'show'])->name('user.product-details');
     Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
+    Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
 });

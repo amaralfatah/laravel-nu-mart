@@ -1,3 +1,15 @@
+:root {
+    --primary-color: #039855; /* Warna hijau */
+    --secondary-color: #ecfdf3; /* Warna abu-abu */
+    --hover-secondary-color: #d9fce8; /* Warna abu-abu */
+    --background-color: #e9f9f1; /* Warna latar hijau muda */
+    --text-color: #333333; /* Warna teks */
+    --hover-primary-color: #027a44; /* Warna hijau lebih gelap untuk hover */
+    --hover-border-primary-color: #006638; /* Warna hijau lebih gelap untuk hover */
+    --hover-background-color: #d0f5e0; /* Warna latar hover hijau muda */
+    --white-color: #e2e9fe; /* Warna latar hover hijau muda */
+}
+
 body {
     font-family: "Inter", sans-serif !important;
     /* background-color: #FFFFFF !important; */
@@ -57,7 +69,7 @@ body {
 }
 
 span {
-    color: #68656e;
+    color: #323135;
 }
 
 @keyframes fadeInUp {
@@ -123,4 +135,27 @@ span {
 
 .carousel-inner .carousel-item:hover img {
     transform: scale(1.05);
+}
+
+/* BUTTON */
+
+.custom-btn-secondary {
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color) !important;
+}
+
+.custom-btn-secondary:hover {
+    color: var(--primary-color);
+    background-color: var(--hover-secondary-color);
+    border-color: var(--hover-secondary-color);
+}
+
+.text-dark {
+    color: #323135 !important;
+}
+
+.custom-mobile-container {
+    min-height: 100vh !important;
+    /* background-color: #006638; */
 }
