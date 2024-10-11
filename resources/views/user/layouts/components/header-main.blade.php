@@ -1,4 +1,4 @@
-<div class="header-area">
+<div class="header-area container">
     <div class="container">
         <!-- Header Content -->
         <div

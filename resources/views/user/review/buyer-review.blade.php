@@ -1,12 +1,13 @@
-@extends('user.layouts.app') @section('title', 'Dashboard') @section('content')
+@extends('user.layouts.sub-app') @section('title', 'Dashboard')
+@section('content')
 <!-- Header Area-->
 <x-user-header-back-title
     backUrl="{{ route('user.product-details') }}"
     title="Ulasan Pembeli"
 />
 
-<div class="page-content-wrapper">
-    <div class="container bg-white pt-3 pb-5 mb-5">
+<div class="mt-5">
+    <div class="container bg-white pt-3 pb-5">
         <div class="col">
             <!-- Buyser Testimoni 1 -->
             <div class="col mt-3 border-bottom">
@@ -119,6 +120,61 @@
                 </div>
             </div>
             <!-- Buyser Testimoni 3 -->
+            <div class="col mt-3 border-bottom">
+                <div class="d-flex gap-2">
+                    <i
+                        class="bi bi-star-fill text-warning"
+                        style="font-size: 21px"
+                    ></i>
+                    <i
+                        class="bi bi-star-fill text-warning"
+                        style="font-size: 21px"
+                    ></i>
+                    <i
+                        class="bi bi-star-fill text-warning"
+                        style="font-size: 21px"
+                    ></i>
+                    <i
+                        class="bi bi-star-fill text-warning"
+                        style="font-size: 21px"
+                    ></i>
+                    <i
+                        class="bi bi-star-fill text-warning"
+                        style="font-size: 21px"
+                    ></i>
+                </div>
+                <div class="mt-3">
+                    <p>Varian : <span>Hitam - XL</span></p>
+                    <p>
+                        I have been using ShopSnap for a while now, and I'm
+                        impressed with the wide range of products available.
+                    </p>
+                </div>
+                <div class="mt-3 d-flex gap-3">
+                    <img
+                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="User Product Photo"
+                        class="rounded-lg img-fluid"
+                        style="max-width: 48px"
+                    />
+                    <img
+                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="User Product Photo"
+                        class="rounded-lg img-fluid"
+                        style="max-width: 48px"
+                    />
+                    <img
+                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="User Product Photo"
+                        class="rounded-lg img-fluid"
+                        style="max-width: 48px"
+                    />
+                </div>
+                <div class="mt-3">
+                    <p>Shipon Hossain, 10 Mar 2024</p>
+                </div>
+            </div>
+            <!-- Buyser Testimoni 4 -->
             <div class="col mt-3 border-bottom">
                 <div class="d-flex gap-2">
                     <i

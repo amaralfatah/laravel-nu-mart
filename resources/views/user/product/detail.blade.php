@@ -1,7 +1,7 @@
 @extends('user.layouts.sub-app') @section('title', 'Detail Produk')
 @push('styles') @endpush @push('head-scripts') @endpush @section('content')
 
-<div class="header-area">
+<div class="header-area container">
     <div class="container">
         <div
             class="header-content position-relative d-flex align-items-center justify-content-between"

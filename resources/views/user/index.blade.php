@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="{{ asset('affan/css/custom.css') }}" />
 @endpush @push('head-scripts') @endpush @section('content')
 
-<div class="header-area">
+<div class="header-area container">
     <div class="container">
         <!-- Header Content -->
         <div
@@ -34,21 +34,6 @@
 
 <div class="page-content-wrapper">
     <div class="container bg-white pt-3 pb-5 mb-5">
-        <!-- Bagian Pencarian dan Ikon -->
-        <!-- <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="input-group" style="max-width: 100%; height: 44px;">
-                <span class="input-group-text border-end-0 bg-white">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" class="form-control border-start-0" placeholder="Cari" aria-label="Cari">
-            </div>
-            <div class="d-flex align-items-center">
-                <i class="bi bi-bell ms-3" style="font-size: 24px;"></i>
-                <i class="bi bi-heart ms-3" style="font-size: 24px;"></i>
-                <i class="bi bi-cart ms-3" style="font-size: 24px;"></i>
-            </div>
-        </div> -->
-
         <div class="d-flex flex-column">
             <h4 class="fs-6">Koleksi</h4>
             <div
@@ -70,7 +55,7 @@
                             "
                         >
                             <i
-                                class="bi bi-bag text-success"
+                                class="bi bi-bag text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -89,7 +74,7 @@
                             "
                         >
                             <i
-                                class="bi bi-heart text-success"
+                                class="bi bi-heart text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -108,7 +93,7 @@
                             "
                         >
                             <i
-                                class="bi bi-house text-success"
+                                class="bi bi-house text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -127,7 +112,7 @@
                             "
                         >
                             <i
-                                class="bi bi-controller text-success"
+                                class="bi bi-controller text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -146,7 +131,7 @@
                             "
                         >
                             <i
-                                class="bi bi-pencil text-success"
+                                class="bi bi-pencil text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -165,7 +150,7 @@
                             "
                         >
                             <i
-                                class="bi bi-brush text-success"
+                                class="bi bi-brush text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>
@@ -184,7 +169,7 @@
                             "
                         >
                             <i
-                                class="bi bi-phone text-success"
+                                class="bi bi-phone text-primary"
                                 style="font-size: 24px"
                             ></i>
                         </div>

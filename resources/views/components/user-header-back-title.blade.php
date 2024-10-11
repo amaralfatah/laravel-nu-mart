@@ -1,5 +1,5 @@
 <!-- resources/views/components/user-header-back-title.blade.php -->
-<div class="header-area" id="headerArea">
+<div class="header-area container" id="headerArea">
     <div class="container">
         <!-- Header Content-->
         <div
