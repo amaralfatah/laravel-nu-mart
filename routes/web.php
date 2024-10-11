@@ -12,6 +12,7 @@ use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Investor\DashboardController as InvestorDashboardController;
 use App\Http\Controllers\Kasir\CashierController;
@@ -46,14 +47,21 @@ Route::get('/', function () {
 
 // authentication
 Route::prefix('auth')->group(function () {
+    //login
     Route::get('/login', [LoginController::class, 'index'])->name('login.index');
     Route::post('/login', [LoginController::class, 'handleLogin'])->name('login.process');
 
+    // lupa password
     Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
     Route::post('/forgot-password', [ForgotPasswordController::class, 'handleForgotPassword'])->name('forgotPassword.process');
 
+    //reset password
     Route::get('/reset-password', [ResetPasswordController::class, 'index'])->name('resetPassword.index');
     Route::post('/reset-password', [ResetPasswordController::class, 'handleResetPassword'])->name('resetPassword.process');
+
+    // register
+    Route::get('/register', [RegisterController::class, 'index'])->name('register.index');
+    Route::post('/register', [RegisterController::class, 'handleRegister'])->name('register.process');
 });
 
 //  admin gudang
