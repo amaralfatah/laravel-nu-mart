@@ -46,254 +46,215 @@
 
 <div class="page-content-wrapper">
     <div class="container bg-white py-1 pb-5">
+        <!-- Product Carousel -->
         <div class="col mt-2">
-            <!-- Product Carousel -->
             <x-user-product-carousel
                 :images="['affan/img/bg-img/p1.jpg', 'affan/img/bg-img/p2.jpg', 'affan/img/bg-img/p3.jpg']"
             />
+        </div>
 
-            <!-- Product Price -->
-            <div class="d-flex justify-content-between mt-4">
-                <div class="d-flex justify-content-start align-items-center">
-                    <span
-                        class="text-muted me-2"
-                        style="text-decoration: line-through; font-size: 14px"
-                        >Rp 26.000</span
-                    >
-                    <span class="fs-5 text-dark fw-bold">Rp 40.000</span>
-                </div>
-                <div
-                    class="d-flex justify-content-end align-items-center gap-1"
+        <!-- Product Price and Sold Count -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="d-flex align-items-center">
+                <span
+                    class="text-muted me-2"
+                    style="text-decoration: line-through; font-size: 14px"
+                    >Rp 26.000</span
                 >
-                    <span class="fw-bold text-dark" style="font-size: 12px"
-                        >1,2RB Terjual</span
-                    >
-                    <img src="{{ asset('affan/icons/dot.svg') }}" alt="dot" />
-                    <i class="bi bi-heart" style="font-size: 20px"></i>
-                </div>
+                <span class="fs-5 text-dark fw-bold">Rp 40.000</span>
             </div>
-
-            <!-- Product Name -->
-            <div class="col mt-2">
-                <span class="fs-6 text-muted">John Lewis ANYDAY</span>
-                <h5 class="fs-4">Long Sleeve Overshirt, Khaki, 6</h5>
-            </div>
-
-            <!-- Product Variants -->
-            <div class="col">
-                <div class="d-flex justify-content-between">
-                    <div
-                        class="d-flex justify-content-start align-items-center"
-                    >
-                        <p>3 warna</p>
-                        <p>,&nbsp;</p>
-                        <p>2 ukuran</p>
-                    </div>
-                    <div class="d-flex justify-content-end align-items-center">
-                        <i class="bi bi-chevron-right fs-4"></i>
-                    </div>
-                </div>
-                <div
-                    class="d-flex justify-content-start align-items-center gap-1"
+            <div class="d-flex align-items-center gap-2">
+                <span class="text-muted" style="font-size: 12px"
+                    >1,2RB Terjual</span
                 >
-                    <span
-                        class="badge rounded-pill bg-soft-green text-primary fw-light"
-                        style="padding: 6px"
+                <img
+                    src="{{ asset('affan/icons/dot.svg') }}"
+                    alt="dot"
+                    class="dot-icon"
+                />
+                <i
+                    class="bi bi-heart"
+                    style="font-size: 20px; color: var(--primary-color)"
+                ></i>
+            </div>
+        </div>
+
+        <!-- Product Name -->
+        <div class="col mt-3">
+            <span class="text-muted small">John Lewis ANYDAY</span>
+            <h5 class="fw-bold">Long Sleeve Overshirt, Khaki, 6</h5>
+        </div>
+
+        <!-- Product Variants -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex align-items-center gap-1 small text-muted">
+                <span>3 warna</span><span>,</span><span>2 ukuran</span>
+            </div>
+            <i class="bi bi-chevron-right text-dark"></i>
+        </div>
+        <div class="d-flex align-items-center gap-1 mt-2">
+            <span
+                class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2"
+            >
+                <img
+                    class="rounded-circle"
+                    style="max-width: 16px"
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt=""
+                />
+                Merah
+            </span>
+            <span
+                class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2"
+            >
+                <img
+                    class="rounded-circle"
+                    style="max-width: 16px"
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt=""
+                />
+                Kuning
+            </span>
+            <span
+                class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2"
+            >
+                <img
+                    class="rounded-circle"
+                    style="max-width: 16px"
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt=""
+                />
+                Hijau
+            </span>
+        </div>
+
+        <!-- Product Reviews -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fw-bold text-dark">Ulasan Pembeli</span>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted">4.5</span>
+            </div>
+            <a
+                href="{{ route('user.buyer-reviews') }}"
+                class="text-primary small fw-bold"
+                >Lihat Semua</a
+            >
+        </div>
+
+        <!-- Buyer Testimonials -->
+        <div class="col mt-3">
+            <div class="d-flex gap-1">
+                <i
+                    class="bi bi-star-fill text-warning"
+                    style="font-size: 20px"
+                ></i>
+                <i
+                    class="bi bi-star-fill text-warning"
+                    style="font-size: 20px"
+                ></i>
+                <i
+                    class="bi bi-star-fill text-warning"
+                    style="font-size: 20px"
+                ></i>
+                <i
+                    class="bi bi-star-fill text-warning"
+                    style="font-size: 20px"
+                ></i>
+                <i
+                    class="bi bi-star-fill text-warning"
+                    style="font-size: 20px"
+                ></i>
+            </div>
+            <div class="mt-3">
+                <p>Varian: <span>Hitam - XL</span></p>
+                <p>
+                    I have been using ShopSnap for a while now, and I'm
+                    impressed with the wide range of products available.
+                </p>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <img
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt="User Product Photo"
+                    class="rounded img-fluid"
+                    style="max-width: 48px"
+                />
+                <img
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt="User Product Photo"
+                    class="rounded img-fluid"
+                    style="max-width: 48px"
+                />
+                <img
+                    src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                    alt="User Product Photo"
+                    class="rounded img-fluid"
+                    style="max-width: 48px"
+                />
+            </div>
+            <p class="mt-2 small text-muted">Shipon Hossain, 10 Mar 2024</p>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col mt-3">
+            <span class="fw-bold text-dark">Detail Produk</span>
+            <div class="row mt-2">
+                <div class="col-4 small text-muted">Koleksi</div>
+                <div class="col-8 small text-primary fw-bold">Fashion</div>
+            </div>
+        </div>
+
+        <!-- Product Description -->
+        <div class="col mt-3">
+            <span class="fw-bold text-dark">Deskripsi Produk</span>
+            <p class="small text-muted mt-1">
+                Boba etiam ut bulla tea est potus dilectus singulari
+                compositione saporum et textuum, quae in Taiwan annis 1980 orta
+                sunt...
+                <a href="#" class="text-primary fw-bold">Baca Selengkapnya</a>
+            </p>
+        </div>
+
+        <!-- Shipping Info -->
+        <div
+            class="d-flex justify-content-between align-items-center mt-3 p-2 bg-light rounded"
+        >
+            <div class="d-flex align-items-center gap-2">
+                <img
+                    src="{{ asset('affan/icons/car_cargo.svg') }}"
+                    alt="car cargo"
+                    style="width: 24px"
+                />
+                <div>
+                    <span class="d-block text-dark small fw-bold"
+                        >JNT Express (Rp 0)</span
                     >
-                        <img
-                            class="rounded-circle"
-                            style="max-width: 16px"
-                            src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                            alt=""
-                        />&nbsp;Merah
-                    </span>
-                    <span
-                        class="badge rounded-pill bg-soft-green text-primary fw-light"
-                        style="padding: 6px"
-                    >
-                        <img
-                            class="rounded-circle"
-                            style="max-width: 16px"
-                            src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                            alt=""
-                        />&nbsp;Kuning
-                    </span>
-                    <span
-                        class="badge rounded-pill bg-soft-green text-primary fw-light"
-                        style="padding: 6px"
-                    >
-                        <img
-                            class="rounded-circle"
-                            style="max-width: 16px"
-                            src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                            alt=""
-                        />&nbsp;Hijau
-                    </span>
+                    <span class="text-muted small">Estimasi tiba 6-9 Okt</span>
                 </div>
             </div>
+            <i class="bi bi-chevron-right text-dark"></i>
+        </div>
 
-            <!-- Product Testimoni -->
-            <div class="d-flex flex-row mt-3 justify-content-between">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="fs-6 fw-bold text-dark">Ulasan Pembeli</span>
-                    <img src="{{ asset('affan/icons/dot.svg') }}" alt="dot" />
-                    <i class="bi bi-star-fill text-warning"></i>
-                    <span class="fs-6 fw-normal text-dark">4.5</span>
-                </div>
-                <div class="d-flex align-items-center gap-2">
-                    <a
-                        href="{{ route('user.buyer-reviews') }}"
-                        class="fw-bolder text-primary"
-                        style="font-size: 12px"
-                        >Lihat Semua</a
-                    >
-                </div>
-            </div>
+        <hr class="my-4" />
 
-            <!-- Buyser Testimoni -->
-            <div class="col mt-3">
-                <div class="d-flex gap-2">
-                    <i
-                        class="bi bi-star-fill text-warning"
-                        style="font-size: 21px"
-                    ></i>
-                    <i
-                        class="bi bi-star-fill text-warning"
-                        style="font-size: 21px"
-                    ></i>
-                    <i
-                        class="bi bi-star-fill text-warning"
-                        style="font-size: 21px"
-                    ></i>
-                    <i
-                        class="bi bi-star-fill text-warning"
-                        style="font-size: 21px"
-                    ></i>
-                    <i
-                        class="bi bi-star-fill text-warning"
-                        style="font-size: 21px"
-                    ></i>
-                </div>
-                <div class="mt-3">
-                    <p>Varian : <span>Hitam - XL</span></p>
-                    <p>
-                        I have been using ShopSnap for a while now, and I'm
-                        impressed with the wide range of products available.
-                    </p>
-                </div>
-                <div class="mt-3 d-flex gap-3">
-                    <img
-                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                        alt="User Product Photo"
-                        class="rounded-lg img-fluid"
-                        style="max-width: 48px"
-                    />
-                    <img
-                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                        alt="User Product Photo"
-                        class="rounded-lg img-fluid"
-                        style="max-width: 48px"
-                    />
-                    <img
-                        src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                        alt="User Product Photo"
-                        class="rounded-lg img-fluid"
-                        style="max-width: 48px"
+        <!-- Recommended Products -->
+        <div class="mt-4">
+            <h5 class="fs-6">Rekomendasi Untukmu</h5>
+            <div class="row g-2 mt-3">
+                <?php for ($i = 1; $i <= 9; $i++) { ?>
+                <div class="col-6 col-lg-3">
+                    <x-user-product-card
+                        title="Nama Produk {{ $i + 1 }}"
+                        salePrice="{{ rand(5000, 15000) }}"
+                        originalPrice="{{ rand(10000, 20000) }}"
+                        rating="{{ rand(45, 50) / 10 }}"
+                        ratingCount="{{ rand(50, 200) }}"
+                        imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 5) . '.jpg') }}"
+                        link="{{ route('user.product-details') }}"
                     />
                 </div>
-                <div class="mt-3">
-                    <p>Shipon Hossain, 10 Mar 2024</p>
-                </div>
-            </div>
-
-            <!-- Product Detail -->
-            <div class="col mt-3">
-                <div class="row">
-                    <span class="fs-6 fw-bold text-dark">Detail Produk</span>
-                </div>
-                <div class="row mt-2">
-                    <div class="col-4">
-                        <p class="fw-normal" style="font-size: 12px">Koleksi</p>
-                    </div>
-                    <div class="col-8">
-                        <p
-                            class="fw-bolder text-primary"
-                            style="font-size: 14px"
-                        >
-                            Fashion
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product Description -->
-            <div class="col mt-3">
-                <div class="row">
-                    <span class="fs-6 fw-bold text-dark">Deskripsi Produk</span>
-                </div>
-                <div class="row">
-                    <p>
-                        Boba etiam ut bulla tea est potus dilectus singulari
-                        compositione saporum et textuum, quae in Taiwan annis
-                        1980 orta sunt. Boba refert ad pilas masticas tapiocas
-                        in fundo potus inventas, quae typice lacte tea nigro
-                        sapiuntur. Boba phaenomenon...
-                        <a href="#" class="fw-bolder text-primary"
-                            >Baca Selengkapnya</a
-                        >
-                    </p>
-                </div>
-            </div>
-
-            <!-- Jasa Kirim -->
-            <div class="mt-3 d-flex justify-content-between">
-                <div
-                    class="d-flex justify-content-start flex-row align-items-center gap-2 p-0"
-                >
-                    <img
-                        src="{{ asset('affan/icons/car_cargo.svg') }}"
-                        alt="car cargo"
-                        style="width: 22px; height: 18px"
-                    />
-                    <div class="d-flex flex-column">
-                        <span
-                            class="p-0 fw-bold text-dark"
-                            style="font-size: 14px"
-                            >JNT Express (Rp 0)</span
-                        >
-                        <span class="p-0 fw-light" style="font-size: 14px"
-                            >Estimasi tiba 6-9 Okt</span
-                        >
-                    </div>
-                </div>
-                <div class="d-flex justify-content-end align-items-center">
-                    <i class="bi bi-chevron-right fs-4"></i>
-                </div>
-            </div>
-
-            <hr class="dashed-line mt-4" />
-
-            <!-- Rekomendasi Untukmu -->
-            <div class="d-flex flex-column mt-4">
-                <h5 class="fs-6">Rekomendasi Untukmu</h5>
-                <!-- Top Products-->
-                <div class="top-products-area mt-3">
-                    <div class="row g-2">
-                        <?php for ($i = 1; $i <= 9; $i++) { ?>
-                        <div class="col-6 col-sm-6 col-lg-3">
-                            <x-user-product-card
-                                title="Nama Produk {{ $i + 1 }}"
-                                salePrice="{{ rand(5000, 15000) }}"
-                                originalPrice="{{ rand(10000, 20000) }}"
-                                rating="{{ rand(45, 50) / 10 }}"
-                                ratingCount="{{ rand(50, 200) }}"
-                                imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 5) . '.jpg') }}"
-                                link="{{ route('user.product-details') }}"
-                            />
-                        </div>
-                        <?php } ?>
-                    </div>
-                </div>
+                <?php } ?>
             </div>
         </div>
     </div>
@@ -305,33 +266,153 @@
                 class="footer-nav position-relative d-flex justify-content-center align-items-center"
             >
                 <div
-                    class="container d-flex justify-content-between align-items-center gap-3"
+                    class="container d-flex justify-content-between align-items-center gap-2"
                 >
-                    <!-- Tombol chat -->
+                    <!-- Tombol Chat -->
                     <a
                         class="d-flex flex-column justify-content-center align-items-center bg-soft-green"
                         style="width: 40px; height: 40px"
                     >
-                        <i
-                            class="bi bi-chat"
-                            style="width: 20px; height: 20px"
-                        ></i>
+                        <img
+                            src="{{ asset('affan/icons/message-square.svg') }}"
+                            alt="Chat Icon"
+                        />
                     </a>
-                    <!-- Tombol keranjang -->
+
+                    <!-- Tombol Keranjang -->
                     <a
+                        href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#cartModal"
                         class="d-flex flex-column justify-content-center align-items-center bg-soft-green"
                         style="width: 40px; height: 40px"
                     >
-                        <i
-                            class="bi bi-cart"
-                            style="width: 20px; height: 20px"
-                        ></i>
+                        <img
+                            src="{{ asset('affan/icons/shopping-cart.svg') }}"
+                            alt="Cart Icon"
+                        />
                     </a>
                     <!-- Tombol Beli Langsung -->
-                    <button class="btn btn-primary flex-grow-1">
+                    <button
+                        class="btn btn-primary flex-grow-1"
+                        style="height: 40px"
+                    >
                         Beli Sekarang
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div
+    class="modal fade-up"
+    id="cartModal"
+    tabindex="-1"
+    aria-labelledby="bottomModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-bottom">
+        <div class="modal-content rounded-top-lg">
+            <!-- Header Modal -->
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold" id="bottomModalLabel">
+                    Nama Produk
+                </h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="modal-body">
+                <div class="d-flex align-items-center mb-3">
+                    <strong class="text-dark" style="font-size: 16px"
+                        >Merah-S</strong
+                    >
+                    <span class="text-muted ms-auto">Rp 125.000</span>
+                </div>
+
+                <hr />
+
+                <!-- Pilihan Warna -->
+                <span class="fw-bold" style="font-size: 14px">Warna</span>
+                <div class="d-flex gap-2 mt-3">
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >Merah</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >Biru</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >Kayas</span
+                    >
+                </div>
+
+                <hr />
+
+                <!-- Pilihan Ukuran -->
+                <span class="fw-bold" style="font-size: 14px">Ukuran</span>
+                <div class="d-flex gap-2 mt-3">
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >S</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >M</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >L</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >XL</span
+                    >
+                    <span
+                        class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        >XXL</span
+                    >
+                </div>
+
+                <hr />
+
+                <!-- Jumlah Produk -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+                    <div class="d-flex align-items-center">
+                        <button
+                            class="btn btn-sm btn-outline-secondary rounded-circle"
+                            onclick="decrement()"
+                            style="width: 32px; height: 32px"
+                        >
+                            -
+                        </button>
+                        <span class="mx-3" id="productQuantity">1</span>
+                        <button
+                            class="btn btn-sm btn-outline-secondary rounded-circle"
+                            onclick="increment()"
+                            style="width: 32px; height: 32px"
+                        >
+                            +
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="modal-footer border-0">
+                <button class="btn btn-primary rounded-pill w-100 py-2">
+                    Masukan Keranjang
+                </button>
             </div>
         </div>
     </div>
@@ -348,4 +429,19 @@
     integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
     crossorigin="anonymous"
 ></script>
+<script>
+    let quantity = 1;
+
+    function increment() {
+        quantity++;
+        document.getElementById("productQuantity").textContent = quantity;
+    }
+
+    function decrement() {
+        if (quantity > 1) {
+            quantity--;
+            document.getElementById("productQuantity").textContent = quantity;
+        }
+    }
+</script>
 @endpush

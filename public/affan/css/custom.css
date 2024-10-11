@@ -25,3 +25,80 @@ body {
     width: 100%; /* Memenuhi lebar 100% */
     margin: 0;
 }
+
+.modal-dialog-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    max-width: 100%;
+}
+
+.modal-content {
+    border-radius: 1rem 1rem 0 0; /* Rounded only at the top */
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.modal-header .btn-close {
+    position: absolute;
+    right: 10px;
+}
+
+.modal-body .badge {
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+}
+
+span {
+    color: #68656e;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal.fade-up .modal-dialog {
+    transition: none; /* Nonaktifkan transisi bawaan */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    max-width: 100%;
+}
+
+.modal.fade-up.show .modal-dialog {
+    animation: fadeInUp 0.3s ease-out; /* Durasi dan timing animasi */
+}
+
+.modal-content {
+    border-radius: 1rem 1rem 0 0; /* Hanya rounded di bagian atas */
+}
+
+.modal-body span.badge {
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.modal-body span.badge:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-footer button {
+    border-radius: 1.5rem; /* Rounded untuk tombol */
+}
