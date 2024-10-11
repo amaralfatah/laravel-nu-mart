@@ -5,7 +5,7 @@
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Histori Perubahaan Stok</h3>
-            @if (Request::is('admin'))
+            @if (Request::is('admin*'))
                 <button type="button"
                     class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
                     data-bs-toggle="modal" data-bs-target="#modalFormLaporanStokMultiple">
@@ -20,7 +20,7 @@
 
             <div class="card-body">
 
-                @if (Request::is('admin'))
+                @if (Request::is('admin*'))
                     <div>
                         <!-- alert -->
                         @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])

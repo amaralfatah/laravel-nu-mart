@@ -12,7 +12,7 @@
 
             <div class="card-body">
 
-                @if (Request::is('admin'))
+                @if (Request::is('admin*'))
                     <div>
                         <!-- alert -->
                         @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
