@@ -207,7 +207,7 @@
         <div class="mt-4">
             <h5 class="fs-6">Rekomendasi Untukmu</h5>
             <div class="row g-2 mt-3">
-                <?php for ($i = 1; $i <= 9; $i++) { ?>
+                <?php for ($i = 1; $i <= 10; $i++) { ?>
                 <div class="col-6 col-lg-3">
                     <x-user-product-card
                         title="Nama Produk {{ $i + 1 }}"
