@@ -137,7 +137,7 @@
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a
-                    href="#"
+                    href="{{ route('user.buyer-reviews') }}"
                     class="fw-bolder text-primary"
                     style="font-size: 12px"
                     >Lihat Semua</a
@@ -145,7 +145,7 @@
             </div>
         </div>
 
-        <!-- User Testimoni -->
+        <!-- Buyser Testimoni -->
         <div class="col mt-3">
             <div class="d-flex gap-2">
                 <i

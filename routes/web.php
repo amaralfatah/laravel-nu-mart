@@ -12,6 +12,7 @@ use App\Http\Controllers\User\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\PromoController;
+use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -80,4 +81,5 @@ Route::prefix('user')->group(function () {
     Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
     Route::get('/promos', [PromoController::class, 'index'])->name('user.promos');
     Route::get('/product-details', [UserProductController::class, 'show'])->name('user.product-details');
+    Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
 });
