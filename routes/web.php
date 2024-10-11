@@ -43,9 +43,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect(route('login.index'));
 });
-Route::get('/dashboard', function () {
-    return view('dashboard');
-});
 
 // authentication
 Route::prefix('auth')->group(function () {
@@ -61,6 +58,10 @@ Route::prefix('auth')->group(function () {
 
 //  admin gudang
 Route::prefix('admin')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('admin.index'));
+    });
+
     // dashboard
     Route::get('/dashboard', DashboardController::class)->name('admin.index');
 
@@ -101,6 +102,10 @@ Route::prefix('admin')->group(function () {
 
 // kasir
 Route::prefix('cashier')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('cashier.dashboard'));
+    });
+
     //dashboard
     Route::get('/dashboard', KasirDashboardController::class)->name('cashier.dashboard');
 
@@ -118,6 +123,10 @@ Route::prefix('cashier')->group(function () {
 
 // keuangan
 Route::prefix('finance')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('finance.dashboard'));
+    });
+
     //dashboard
     Route::get('/dashboard', KeuanganDashboardController::class)->name('finance.dashboard');
 
@@ -141,6 +150,10 @@ Route::prefix('finance')->group(function () {
 
 // pemasok
 Route::prefix('supplier')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('supplier.dashboard'));
+    });
+
     //dashboard
     Route::get('/dashboard', [PemasokDashboardController::class, 'index'])->name('supplier.dashboard');
     Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
@@ -153,9 +166,13 @@ Route::prefix('supplier')->group(function () {
 
 // investor
 Route::prefix('investor')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('investor.dashboard'));
+    });
+
     //dashboard
     Route::get('/dashboard', [InvestorDashboardController::class, 'index'])->name('investor.dashboard');
-    Route::post('/withdraw', [PemasokDashboardController::class, 'withdraw'])->name('supplier.withdraw');
+    Route::post('/withdraw', [InvestorDashboardController::class, 'withdraw'])->name('investor.withdraw');
 
 
     Route::get('/sales-report', [InvestorDashboardController::class, 'salesReport'])->name('investor.sales-report');
@@ -166,6 +183,10 @@ Route::prefix('investor')->group(function () {
 
 // manajer
 Route::prefix('manager')->group(function () {
+    Route::get('/', function () {
+        return redirect(route('manager.dashboard'));
+    });
+
     //dashboard
     Route::get('/dashboard', ManajerDashboardController::class)->name('manager.dashboard');
 
@@ -177,31 +198,31 @@ Route::prefix('manager')->group(function () {
 
 
     // products
-    Route::resource('products', ProductController::class)->only(['index', 'show']);
+    Route::resource('management-products', ProductController::class)->only(['index', 'show']);
 
     // collections
-    Route::resource('collections', CollectionController::class)->only(['index']);
+    Route::resource('management-collections', CollectionController::class)->only(['index']);
 
     //buyying supplies atau membeli persediaan
-    Route::resource('buying-supplies', BuyingSuppliesController::class)->only('index', 'show');
+    Route::resource('management-buying-supplies', BuyingSuppliesController::class)->only('index', 'show');
 
     // stock report
-    Route::resource('stock-report', StockReportController::class)->only('index', 'show');
+    Route::resource('management-stock-report', StockReportController::class)->only('index', 'show');
 
     // histori perubahan stok
-    Route::resource('stock-changes', StockChangeController::class)->only(['index']);
+    Route::resource('management-stock-changes', StockChangeController::class)->only(['index']);
 
     //transksi
-    Route::get('/transactions', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::get('/transactions', [TransactionController::class, 'create'])->name('management.transactions.create');
 
     // sales laporan , pemasokan laporan dan pengeluaran laporan
-    Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('transactions.sales-transaction-report');
-    Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('transactions.income-transaction-report');
-    Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('transactions.expense-transaction-report');
+    Route::get('/transactions/sales', [TransactionController::class, 'salesTransactionReport'])->name('management-transactions.sales-transaction-report');
+    Route::get('/transactions/incomes', [TransactionController::class, 'incomeTransactionReport'])->name('management-transactions.income-transaction-report');
+    Route::get('/transactions/expense', [TransactionController::class, 'expenseTransactionReport'])->name('management-transactions.expense-transaction-report');
 
     // akun keuangan
-    Route::get('/financial-account', [FinancialAccountController::class, 'index'])->name('financial-account.index');
+    Route::get('/financial-account', [FinancialAccountController::class, 'index'])->name('management-financial-account.index');
 
     // laba rugi
-    Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('profit-loss.index');
+    Route::get('/profit-loss', [ProfitLossController::class, 'index'])->name('management-profit-loss.index');
 });
