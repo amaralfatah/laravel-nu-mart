@@ -263,7 +263,7 @@
         <div class="top-products-area mt-3">
             <div class="row g-3">
                 <?php for ($i = 1; $i <= 9; $i++) { ?>
-                <div class="col-6 col-sm-4 col-lg-3">
+                <div class="col-6 col-sm-6 col-lg-3">
                     <x-user-product-card
                         title="Nama Produk {{ $i + 1 }}"
                         salePrice="{{ rand(5000, 15000) }}"
