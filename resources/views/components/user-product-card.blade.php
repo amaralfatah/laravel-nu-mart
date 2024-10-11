@@ -1,4 +1,4 @@
-<div class="card single-product-card m-2">
+<div class="card single-product-card m-1">
     <a class="product-thumbnail d-block" href="{{ $link }}">
         <img class="bg-cover" src="{{ $imageUrl }}" alt="foto produk" />
         <div class="pt-1 px-3 pb-3">
