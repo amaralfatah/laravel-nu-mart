@@ -299,7 +299,7 @@
                     <strong class="text-dark" style="font-size: 16px"
                         >Merah-S</strong
                     >
-                    <span class="text-muted ms-auto">Rp 125.000</span>
+                    <span class="text-muted ms-auto">Rp 40.000</span>
                 </div>
 
                 <hr />
@@ -355,7 +355,7 @@
                     <span class="fw-bold" style="font-size: 14px">Jumlah</span>
                     <div class="d-flex align-items-center">
                         <button
-                            class="btn btn-sm btn-outline-secondary rounded-circle"
+                            class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
                             onclick="decrement()"
                             style="width: 32px; height: 32px"
                         >
@@ -363,7 +363,7 @@
                         </button>
                         <span class="mx-3" id="productQuantity">1</span>
                         <button
-                            class="btn btn-sm btn-outline-secondary rounded-circle"
+                            class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
                             onclick="increment()"
                             style="width: 32px; height: 32px"
                         >
@@ -375,7 +375,7 @@
 
             <!-- Footer Modal -->
             <div class="modal-footer border-0">
-                <button class="btn btn-primary rounded-pill w-100 py-2">
+                <button class="btn btn-primary rounded-lg w-100 py-2">
                     Masukan Keranjang
                 </button>
             </div>
