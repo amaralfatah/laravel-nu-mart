@@ -1,0 +1,22 @@
+.address-header {
+    font-weight: bold;
+}
+.address-section {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 5px;
+}
+.item-details img {
+    width: 60px;
+    border-radius: 5px;
+}
+.voucher-section,
+.payment-summary {
+    background-color: #e6f5e6;
+    padding: 10px;
+    border-radius: 5px;
+    color: #4caf50;
+}
+.total-section {
+    font-weight: bold;
+}

@@ -299,7 +299,7 @@
                     <strong class="text-dark" style="font-size: 16px"
                         >Merah-S</strong
                     >
-                    <span class="text-muted ms-auto">Rp 40.000</span>
+                    <span class="text-muted ms-auto">Rp 125.000</span>
                 </div>
 
                 <hr />
