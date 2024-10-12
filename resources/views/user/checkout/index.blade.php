@@ -33,7 +33,8 @@
 <div class="mt-5 custom-mobile-container">
     <div class="container bg-white p-4 rounded shadow-sm">
         <!-- Address Section -->
-        <div
+        <a
+            href="{{ route('user.addresses') }}"
             class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg"
         >
             <i class="bi bi-geo-alt-fill text-primary me-2 fs-4"></i>
@@ -44,10 +45,10 @@
                     925 S Chugach St #APT 10, Alas...
                 </div>
             </div>
-            <a href="#" class="ms-auto text-muted"
-                ><i class="bi bi-chevron-right fs-5"></i
-            ></a>
-        </div>
+            <div class="ms-auto text-muted">
+                <i class="bi bi-chevron-right fs-5"></i>
+            </div>
+        </a>
 
         <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg">
             <span class="fs-5 fw-bold text-dark">Produk 1</span>

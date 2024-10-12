@@ -169,3 +169,14 @@ span {
 .header-content a:hover {
     color: var(--primary-color) !important;
 }
+
+.mh-100vh {
+    min-height: 100vh;
+}
+
+.custom-container {
+    min-height: calc(100vh - 48px);
+    padding-top: 16px;
+    margin-top: 48px;
+    background-color: #fff;
+}

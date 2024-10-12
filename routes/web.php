@@ -13,6 +13,7 @@ use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
+use App\Http\Controllers\User\AddressController as UserAddressController;
 use App\Http\Controllers\User\PromoController;
 use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\UserController;
@@ -82,4 +83,5 @@ Route::prefix('user')->group(function () {
     Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
     Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
     Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
+    Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
 });
