@@ -134,9 +134,9 @@
                         >Rp&nbsp;<span id="totalPrice">10.000</span></span
                     >
                 </div>
-                <button class="btn btn-primary">
+                <a href="{{ route('user.checkouts') }}" class="btn btn-primary">
                     Beli (<span id="buyButton" class="text-white">0</span>)
-                </button>
+                </a>
             </div>
         </div>
     </div>
