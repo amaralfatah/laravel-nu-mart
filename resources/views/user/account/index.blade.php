@@ -19,7 +19,7 @@ a:hover {
             <i class="bi bi-chevron-left" style="font-size: 1.5rem;"></i>
 
             <!-- Title -->
-            <h5 class="mb-0 text-center" style="flex-grow: 1; font-weight: bold;">Akun</h5>
+            <h5 class="mb-0 text-center" style="flex-grow: 1;">Akun</h5>
 
             <!-- Notification Icon -->
             <i class="bi bi-bell" style="font-size: 1.5rem;"></i>
@@ -29,12 +29,12 @@ a:hover {
 
 
 
-<div class="page-content-wrapper bg-white" style="min-height: 90vh;">
-    <div class="container bg-white p-0 rounded-lg ">
-        <ul class="list-group list-group-flush">
+<div class="page-content-wrapper">
+    <div class="container bg-white p-0  px-3" style="min-height: 90vh;">
+        <div class="d-flex flex-column">
             <!-- Profil Saya -->
-            <a href="#" class="text-decoration-none text-dark">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+            <a href="#" class="text-decoration-none text-dark border-bottom">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person me-3 text-dark" style="font-size: 1.5rem;"></i>
                         <span>Profil Saya</span>
@@ -44,8 +44,8 @@ a:hover {
             </a>
 
             <!-- Transaksi -->
-            <a href="#" class="text-decoration-none text-dark">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+            <a href="#" class="text-decoration-none text-dark border-bottom">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-receipt me-3 text-dark" style="font-size: 1.5rem;"></i>
                         <span>Transaksi</span>
@@ -55,8 +55,8 @@ a:hover {
             </a>
 
             <!-- Keranjang -->
-            <a href="#" class="text-decoration-none text-dark">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+            <a href="#" class="text-decoration-none text-dark border-bottom">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-cart me-3 text-dark" style="font-size: 1.5rem;"></i>
                         <span>Keranjang</span>
@@ -66,8 +66,8 @@ a:hover {
             </a>
 
             <!-- Favorit -->
-            <a href="#" class="text-decoration-none text-dark">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+            <a href="#" class="text-decoration-none text-dark border-bottom">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-heart me-3 text-dark" style="font-size: 1.5rem;"></i>
                         <span>Favorit</span>
@@ -77,8 +77,8 @@ a:hover {
             </a>
 
             <!-- Pengaturan Akun -->
-            <a href="#" class="text-decoration-none text-dark">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+            <a href="#" class="text-decoration-none text-dark border-bottom">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-gear me-3 text-dark" style="font-size: 1.5rem;"></i>
                         <span>Pengaturan Akun</span>
@@ -89,14 +89,14 @@ a:hover {
 
             <!-- Keluar -->
             <a href="#" class="text-decoration-none">
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center text-danger">
                         <i class="bi bi-power me-3" style="font-size: 1.5rem;"></i>
                         <span>Keluar</span>
                     </div>
                 </li>
             </a>
-        </ul>
+        </div>
     </div>
 
 

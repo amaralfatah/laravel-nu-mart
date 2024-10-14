@@ -1,4 +1,4 @@
-<div class="footer-nav-area" id="footerNav">
+<div class="container footer-nav-area" id="footerNav">
     <div class="container px-0">
         <div class="footer-nav position-relative">
             <ul class="h-100 d-flex align-items-center justify-content-between ps-0">
