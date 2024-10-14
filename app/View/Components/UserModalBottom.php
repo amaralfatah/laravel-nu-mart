@@ -15,10 +15,9 @@ class UserModalBottom extends Component
      *
      * @return void
      */
-    public function __construct($title, $hasFooter = false, $id = 'customModal')
+    public function __construct($title,  $id = 'customModal')
     {
         $this->title = $title;
-        $this->hasFooter = $hasFooter;
         $this->id = $id; // This allows you to pass a dynamic ID
     }
 

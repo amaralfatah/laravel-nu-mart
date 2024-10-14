@@ -14,12 +14,7 @@
                 {{ $slot }}
             </div>
 
-            <!-- Optional Footer -->
-            @if ($hasFooter)
-            <div class="modal-footer">
-                {{ $footer }}
-            </div>
-            @endif
+
         </div>
     </div>
 </div>

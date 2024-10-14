@@ -13,6 +13,6 @@ class ProductController extends Controller
 
     public function show()
     {
-        return view('user.product.detail');
+        return view('user.product.show');
     }
 }

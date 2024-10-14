@@ -137,7 +137,7 @@
                         originalPrice="{{ rand(10000, 20000) }}" rating="{{ rand(45, 50) / 10 }}"
                         ratingCount="{{ rand(50, 200) }}"
                         imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 5) . '.jpg') }}"
-                        link="{{ route('user.product-details') }}" />
+                        link="{{ route('user.products.show') }}" />
                 </div>
                 <?php } ?>
             </div>
@@ -162,9 +162,9 @@
                         <img src="{{ asset('affan/icons/shopping-cart.svg') }}" alt="Cart Icon" />
                     </a>
                     <!-- Tombol Beli Langsung -->
-                    <button class="btn btn-primary flex-grow-1" style="height: 40px">
+                    <a href="{{route('user.checkouts')}}" class="btn btn-primary flex-grow-1" style="height: 40px">
                         Beli Sekarang
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -173,7 +173,7 @@
 
 <!-- Modal -->
 
-<x-user-modal-bottom title="Nama Produk" :hasFooter="true" id="cartModal">
+<x-user-modal-bottom title="Nama Produk" id="cartModal">
     <div class="d-flex align-items-center mb-3">
         <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
         <span class="text-muted ms-auto">Rp 125.000</span>

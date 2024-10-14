@@ -79,7 +79,7 @@ Route::prefix('user')->group(function () {
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
     Route::get('/promos', [PromoController::class, 'index'])->name('user.promos');
-    Route::get('/product-details', [UserProductController::class, 'show'])->name('user.product-details');
+    Route::get('/products/show', [UserProductController::class, 'show'])->name('user.products.show');
     Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
     Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
     Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');

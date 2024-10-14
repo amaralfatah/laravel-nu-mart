@@ -54,14 +54,14 @@
             </div>
 
             <!-- Shipping Method Section -->
-            <div class="d-flex align-items-center">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal" class="d-flex align-items-center">
                 <i class="bi bi-truck me-2 fs-4"></i>
                 <div>
                     <span class="fw-bold">JNT Express (Rp 0)</span><br />
                     <small class="text-muted">Estimasi tiba 6-9 Okt</small>
                 </div>
                 <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
-            </div>
+            </a>
 
             <!-- Note to Seller Section -->
             <div class="d-flex align-items-center">
@@ -129,7 +129,7 @@
     </div>
 </div>
 
-<x-user-modal-bottom title="Pilih Voucher" :hasFooter="false" id="voucherModal">
+<x-user-modal-bottom title="Pilih Voucher" id="voucherModal">
     <!-- Body Content -->
     <div class="voucher-item border rounded mb-3 p-3">
         <div class="d-flex justify-content-between w-100">
@@ -154,6 +154,22 @@
     <!-- <x-slot name="footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
     </x-slot> -->
+</x-user-modal-bottom>
+
+<x-user-modal-bottom title="Metode Pengiriman" id="courierModal">
+    <!-- Body Content -->
+    <div class="voucher-item border rounded mb-3 p-3">
+
+        <div class="d-flex flex-column">
+            <span class="fw-bold" style="font-size: 14px;">SiCepat Gokil (<span>Rp 14.000</span>)</span>
+            <small class="text-muted">Estimasi tiba <small>12-14 Okt</small></small>
+        </div>
+    </div>
+
+
+    <div class="border border-top">
+        <button type="submit" class="btn btn-primary rounded-lg w-100" data-bs-dismiss="modal">Simpan</button>
+    </div>
 </x-user-modal-bottom>
 
 
