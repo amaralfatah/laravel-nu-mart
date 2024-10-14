@@ -83,5 +83,9 @@ Route::prefix('user')->group(function () {
     Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
     Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
     Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
+
+    //addresses
     Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
+    Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
+    Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 });

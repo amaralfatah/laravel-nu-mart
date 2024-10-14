@@ -1,4 +1,4 @@
-@extends('user.layouts.sub-app') @section('title', 'Dashboard') @push('styles')
+@extends('user.layouts.sub-app') @section('title', 'Alamat') @push('styles')
 <style>
 .bg-light-green {
     background-color: #e6f7e6;
@@ -25,11 +25,11 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-#searchAddress {
+/* #searchAddress {
     border-radius: 20px;
     padding: 0.75rem 1rem;
     border: 1px solid #dfe3e8;
-}
+} */
 
 .custom-mobile-container {
     max-width: 600px;
@@ -73,7 +73,7 @@
     <div class="mb-4 d-flex align-items-center">
         <input type="text" id="searchAddress" class="form-control flex-grow-1" placeholder="Cari Alamat"
             onkeyup="filterAddress()" />
-        <a href="#" class="delete-icon rounded-circle ms-2 p-2 d-flex align-items-center justify-content-center fs-3"
+        <a class="delete-icon rounded-lg ms-2 p-2 d-flex align-items-center justify-content-center fs-3"
             style="width: 44px; height: 44px">
             +
         </a>
@@ -94,9 +94,10 @@
             <i class="bi bi-check-circle-fill text-primary ms-auto check-icon"></i>
         </div>
         <div class="d-flex align-items-center mt-2" style="height: 36px">
-            <button class="btn btn-outline-primary btn-sm flex-grow-1 h-100">
+            <a href="{{route('user.addresses.edit')}}"
+                class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
                 Ubah Alamat
-            </button>
+            </a>
             <a href="#" class="delete-icon ms-2 h-100 p-2">
                 <i class="bi bi-trash"></i>
             </a>
