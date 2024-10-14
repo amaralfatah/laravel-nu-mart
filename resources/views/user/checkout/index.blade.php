@@ -14,6 +14,67 @@
 .payment-summary .fw-bold {
     color: #333;
 }
+
+
+/* selector metode pengiriman */
+.courier-option {
+    cursor: pointer;
+}
+
+.courier-option:hover {
+    background-color: #f8f9fa;
+    /* Light hover effect */
+}
+
+/* Hide all checkmarks initially */
+.checkmark {
+    display: none;
+}
+
+/* Show checkmark when radio button is selected */
+.courier-option input[type="radio"]:checked~.checkmark {
+    display: block;
+}
+
+/* Adjust label styling */
+label {
+    cursor: pointer;
+}
+
+
+/* payment method */
+
+.payment-option {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.payment-logo {
+    width: 48px;
+    height: auto;
+}
+
+.form-check-input {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #ccc;
+    accent-color: #28a745;
+    /* Green color when selected */
+}
+
+.btn-success {
+    background-color: #28a745;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 10px;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-success:focus {
+    box-shadow: none;
+}
 </style>
 
 
@@ -40,6 +101,7 @@
             </div>
         </a>
 
+        <!-- PRODUK -->
         <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg">
             <span class="fs-5 fw-bold text-dark">Produk 1</span>
             <!-- Item Section -->
@@ -64,15 +126,17 @@
             </a>
 
             <!-- Note to Seller Section -->
-            <div class="d-flex align-items-center">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal" class="d-flex align-items-center">
                 <i class="bi bi-pencil-square me-2 fs-4"></i>
                 <div>
                     <span class="fw-bold">Catatan Untuk Penjual</span><br />
                     <small class="text-muted">jangan salah warna mas</small>
                 </div>
                 <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
-            </div>
+            </a>
         </div>
+
+        <!-- END PRODUK -->
 
         <!-- Voucher Section -->
         <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"
@@ -90,14 +154,15 @@
         </a>
 
         <!-- Payment Method Section -->
-        <div class="d-flex align-items-center mb-4 p-3 border rounded-lg">
+        <a href="#" data-bs-toggle="modal" data-bs-target="#paymentModal"
+            class="d-flex align-items-center mb-4 p-3 border rounded-lg">
             <i class="bi bi-credit-card me-2 fs-4"></i>
             <div>
                 <span class="fw-bold">Metode Pembayaran</span><br />
                 <small class="text-muted">Transfer Bank - Bank BRI</small>
             </div>
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
-        </div>
+        </a>
 
         <!-- Payment Summary -->
         <div class="p-3 border rounded mb-4 border rounded-lg">
@@ -150,28 +215,138 @@
         </div>
     </div>
 
-    <!-- Footer Slot -->
-    <!-- <x-slot name="footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-    </x-slot> -->
 </x-user-modal-bottom>
 
 <x-user-modal-bottom title="Metode Pengiriman" id="courierModal">
     <!-- Body Content -->
-    <div class="voucher-item border rounded mb-3 p-3">
-
-        <div class="d-flex flex-column">
-            <span class="fw-bold" style="font-size: 14px;">SiCepat Gokil (<span>Rp 14.000</span>)</span>
-            <small class="text-muted">Estimasi tiba <small>12-14 Okt</small></small>
+    <form action="#" method="#">
+        @csrf
+        <!-- SiCepat Gokil -->
+        <div class="voucher-item border rounded mb-3 p-3 d-flex justify-content-between align-items-center courier-option"
+            style="cursor: pointer;">
+            <div class="d-flex flex-column">
+                <label for="courier1" class="fw-bold text-dark" style="font-size: 14px; cursor: pointer;">
+                    SiCepat Gokil (Rp 65.000)
+                </label>
+                <small class="text-muted">Estimasi tiba 12-14 Okt</small>
+            </div>
+            <!-- Hidden Radio Button -->
+            <input type="radio" id="courier1" name="courier" value="sicepat_gokil" class="courier-radio"
+                style="display: none;">
+            <!-- Checkmark (Initially hidden) -->
+            <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
         </div>
-    </div>
+
+        <!-- JNT Gokil -->
+        <div class="voucher-item border rounded mb-3 p-3 d-flex justify-content-between align-items-center courier-option"
+            style="cursor: pointer;">
+            <div class="d-flex flex-column">
+                <label for="courier2" class="fw-bold text-dark" style="font-size: 14px; cursor: pointer;">
+                    JNT Gokil (Rp 65.000)
+                </label>
+                <small class="text-muted">Estimasi tiba 12-14 Okt</small>
+            </div>
+            <!-- Hidden Radio Button -->
+            <input type="radio" id="courier2" name="courier" value="jnt_gokil" class="courier-radio"
+                style="display: none;">
+            <!-- Checkmark (Initially hidden) -->
+            <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="border-top mt-3">
+            <button type="submit" class="btn btn-primary rounded-lg w-100">Simpan</button>
+        </div>
+    </form>
 
 
-    <div class="border border-top">
-        <button type="submit" class="btn btn-primary rounded-lg w-100" data-bs-dismiss="modal">Simpan</button>
-    </div>
+</x-user-modal-bottom>
+
+<x-user-modal-bottom title="Masukan Catatan" id="paymentModal">
+    <!-- Body Content -->
+    <form action="#" method="POST">
+        @csrf
+
+        <!-- Payment Option: PayPal -->
+        <div class="payment-option d-flex align-items-center justify-content-between py-3">
+            <div class="d-flex align-items-center">
+                <input type="radio" id="paypal" name="payment_method" value="paypal" class="form-check-input me-2">
+                <img src="{{asset('affan/img/bg-img/p4.jpg')}}" alt="PayPal" class="payment-logo rounded-lg me-2"
+                    style="object-fit: cover;">
+                <div>
+                    <span class="fw-bold">PayPal</span><br>
+                    <small class="text-muted">0101010101010101</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Option: Visa -->
+        <div class="payment-option d-flex align-items-center justify-content-between py-3">
+            <div class="d-flex align-items-center">
+                <input type="radio" id="visa" name="payment_method" value="visa" class="form-check-input me-2">
+                <img src="{{asset('affan/img/bg-img/p5.jpg')}}" alt="PayPal" class="payment-logo rounded-lg me-2" />
+                <div>
+                    <span class="fw-bold">Visa</span><br>
+                    <small class="text-muted">0101010101010101</small>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Submit Button -->
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success rounded-lg w-100">Pilih</button>
+        </div>
+    </form>
+
+</x-user-modal-bottom>
+
+<x-user-modal-bottom title="Masukan Catatan" id="noteModal">
+    <!-- Body Content -->
+    <form action="#" method="POST">
+        @csrf
+
+        <!-- Textarea with placeholder -->
+        <div class="mb-3">
+            <textarea class="form-control" id="note" name="note" rows="4" maxlength="275"
+                placeholder="Pastikan tidak ada data pribadi, ya." oninput="updateCharacterCount()"></textarea>
+            <small class="text-muted" id="charCount">275 karakter tersisa</small>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary rounded-lg w-100">Simpan</button>
+        </div>
+    </form>
 </x-user-modal-bottom>
 
 
 
+
 @endsection
+
+@push('scripts')
+<script>
+document.querySelectorAll('.courier-option').forEach(item => {
+    item.addEventListener('click', function() {
+        // Find and check the radio button inside the clicked item
+        const radio = this.querySelector('.courier-radio');
+        radio.checked = true;
+
+        // Remove checkmarks from other options
+        document.querySelectorAll('.checkmark').forEach(check => check.style.display = 'none');
+
+        // Show checkmark for the selected option
+        this.querySelector('.checkmark').style.display = 'block';
+    });
+});
+
+
+function updateCharacterCount() {
+    const textarea = document.getElementById('note');
+    const charCount = document.getElementById('charCount');
+    const remaining = 275 - textarea.value.length;
+    charCount.textContent = `${remaining} karakter tersisa`;
+}
+</script>
+@endpush
