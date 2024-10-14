@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\User\AccountController;
 use App\Http\Controllers\User\PaymentController as UserPaymentController;
 use App\Http\Controllers\User\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
@@ -15,8 +16,10 @@ use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
 use App\Http\Controllers\User\AddressController as UserAddressController;
+use App\Http\Controllers\User\ContentController;
 use App\Http\Controllers\User\PromoController;
 use App\Http\Controllers\User\ReviewController;
+use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -93,4 +96,10 @@ Route::prefix('user')->group(function () {
 
     Route::get('/payment/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payment.waiting');
     Route::get('/payment/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payment.procedures');
+
+
+
+    Route::get('/contents', [ContentController::class, 'index'])->name('user.contents');
+    Route::get('/transactions', [TransactionController::class, 'index'])->name('user.transactions');
+    Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');
 });
