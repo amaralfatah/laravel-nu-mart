@@ -1,5 +1,5 @@
 @extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
-<link rel="stylesheet" href="{{ asset('affan/css/custom.css') }}" />
+<style></style>
 @endpush @push('head-scripts') @endpush @section('content')
 
 <div class="header-area container">
@@ -29,116 +29,81 @@
 </div>
 
 <div class="page-content-wrapper">
-    <div class="container bg-white pt-3 pb-5 mb-5">
+    <div class="container bg-white p-3 mb-5 rounded-lg shadow-sm">
+        <!-- Category Section -->
         <div class="d-flex flex-column">
-            <h4 class="fs-6">Koleksi</h4>
-            <div class="overflow-auto mt-3" style="white-space: nowrap; overflow-x: auto">
+            <h4 class="fs-6 fw-bold">Koleksi</h4>
+            <div class="overflow-auto mt-3"
+                style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;">
                 <div class="d-inline-flex pb-3">
                     <!-- Item 1 - Fashion -->
-                    <a href="{{ route('user.collections') }}"
-                        class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-bag text-primary" style="font-size: 24px"></i>
+                    <a href="{{ route('user.collections') }}" class="mx-2 text-center">
+                        <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            style="width: 55px; height: 55px;">
+                            <i class="bi bi-bag text-primary" style="font-size: 24px;"></i>
                         </div>
-                        <span class="mt-1 text-muted">Fashion</span>
+                        <span class="mt-1 text-muted" style="font-size: 12px;">Fashion</span>
                     </a>
                     <!-- Item 2 - Fitness -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-heart text-primary" style="font-size: 24px"></i>
+                    <a href="{{ route('user.collections') }}" class="mx-2 text-center">
+                        <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            style="width: 55px; height: 55px;">
+                            <i class="bi bi-heart text-primary" style="font-size: 24px;"></i>
                         </div>
-                        <span class="mt-1 text-muted">Fitness</span>
-                    </div>
+                        <span class="mt-1 text-muted" style="font-size: 12px;">Fitness</span>
+                    </a>
                     <!-- Item 3 - Living -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-house text-primary" style="font-size: 24px"></i>
+                    <a href="{{ route('user.collections') }}" class="mx-2 text-center">
+                        <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            style="width: 55px; height: 55px;">
+                            <i class="bi bi-house text-primary" style="font-size: 24px;"></i>
                         </div>
-                        <span class="mt-1 text-muted">Living</span>
-                    </div>
+                        <span class="mt-1 text-muted" style="font-size: 12px;">Living</span>
+                    </a>
                     <!-- Item 4 - Games -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-controller text-primary" style="font-size: 24px"></i>
+                    <a href="{{ route('user.collections') }}" class="mx-2 text-center">
+                        <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            style="width: 55px; height: 55px;">
+                            <i class="bi bi-controller text-primary" style="font-size: 24px;"></i>
                         </div>
-                        <span class="mt-1 text-muted">Games</span>
-                    </div>
-                    <!-- Item 5 - Stationery -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-pencil text-primary" style="font-size: 24px"></i>
+                        <span class="mt-1 text-muted" style="font-size: 12px;">Games</span>
+                    </a>
+                    <!-- Additional items -->
+                    <a href="{{ route('user.collections') }}" class="mx-2 text-center">
+                        <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            style="width: 55px; height: 55px;">
+                            <i class="bi bi-pencil text-primary" style="font-size: 24px;"></i>
                         </div>
-                        <span class="mt-1 text-muted">Stationery</span>
-                    </div>
-                    <!-- Item 6 - Beauty -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-brush text-primary" style="font-size: 24px"></i>
-                        </div>
-                        <span class="mt-1 text-muted">Beauty</span>
-                    </div>
-                    <!-- Item 7 - Electronics -->
-                    <div class="mx-2 d-flex flex-column justify-content-center align-items-center">
-                        <div class="rounded d-flex justify-content-center align-items-center" style="
-                                background-color: #e9f9f1;
-                                width: 48px;
-                                height: 48px;
-                            ">
-                            <i class="bi bi-phone text-primary" style="font-size: 24px"></i>
-                        </div>
-                        <span class="mt-1 text-muted">Electronics</span>
-                    </div>
+                        <span class="mt-1 text-muted" style="font-size: 12px;">Stationery</span>
+                    </a>
                 </div>
             </div>
         </div>
 
+        <!-- Carousel Section -->
         <div id="carouselExampleIndicators" class="carousel slide mt-3" data-ride="carousel">
             <ol class="carousel-indicators">
                 <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
                 <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
                 <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
             </ol>
-            <div class="carousel-inner">
+            <div class="carousel-inner rounded-lg shadow-sm">
                 <div class="carousel-item active">
                     <a href="{{ route('user.promos') }}">
-                        <img src="{{ asset('affan/img/bg-img/2.jpg') }}" class="d-block w-100 rounded-lg" alt="..."
-                            style="max-height: 150px; object-fit: cover" />
+                        <img src="{{ asset('affan/img/bg-img/4.jpg') }}" class="d-block w-100" alt="Promo 1"
+                            style="max-height: 150px; object-fit: cover;">
                     </a>
                 </div>
                 <div class="carousel-item">
                     <a href="{{ route('user.promos') }}">
-                        <img src="{{ asset('affan/img/bg-img/1.jpg') }}" class="d-block w-100 rounded-lg" alt="..."
-                            style="max-height: 150px; object-fit: cover" />
+                        <img src="{{ asset('affan/img/bg-img/5.jpg') }}" class="d-block w-100" alt="Promo 2"
+                            style="max-height: 150px; object-fit: cover;">
                     </a>
                 </div>
                 <div class="carousel-item">
                     <a href="{{ route('user.promos') }}">
-                        <img src="{{ asset('affan/img/bg-img/3.jpg') }}" class="d-block w-100 rounded-lg" alt="..."
-                            style="max-height: 150px; object-fit: cover" />
+                        <img src="{{ asset('affan/img/bg-img/3.jpg') }}" class="d-block w-100" alt="Promo 3"
+                            style="max-height: 150px; object-fit: cover;">
                     </a>
                 </div>
             </div>
@@ -154,24 +119,24 @@
             </button>
         </div>
 
-        <div class="d-flex flex-column mt-3">
-            <h5 class="fs-6">Rekomendasi Untukmu</h5>
-            <!-- Top Products-->
+        <!-- Recommendations Section -->
+        <div class="d-flex flex-column mt-4">
+            <h5 class="fs-6 fw-bold">Rekomendasi Untukmu</h5>
             <div class="top-products-area mt-3">
                 <div class="row g-3">
-                    <?php for ($i = 1; $i <= 10; $i++) { ?>
-                    <div class="col-6 col-sm-6 col-lg-3">
+                    @for ($i = 1; $i <= 8; $i++) <div class="col-6 col-sm-6 col-lg-3">
                         <x-user-product-card title="Nama Produk {{ $i + 1 }}" salePrice="{{ rand(5000, 15000) }}"
                             originalPrice="{{ rand(10000, 20000) }}" rating="{{ rand(45, 50) / 10 }}"
                             ratingCount="{{ rand(50, 200) }}"
-                            imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 5) . '.jpg') }}"
+                            imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
                             link="{{ route('user.products.show') }}" />
-                    </div>
-                    <?php } ?>
                 </div>
+                @endfor
             </div>
         </div>
     </div>
+</div>
+
 </div>
 
 @endsection @push('scripts')
