@@ -1,14 +1,24 @@
 :root {
-    --primary-color: #039855; /* Warna hijau */
-    --secondary-color: #ecfdf3; /* Warna abu-abu */
-    --hover-secondary-color: #d9fce8; /* Warna abu-abu */
-    --background-color: #e9f9f1; /* Warna latar hijau muda */
-    --text-color: #333333; /* Warna teks */
-    --hover-primary-color: #027a44; /* Warna hijau lebih gelap untuk hover */
-    --hover-border-primary-color: #006638; /* Warna hijau lebih gelap untuk hover */
-    --hover-background-color: #d0f5e0; /* Warna latar hover hijau muda */
-    --light-color: #e2e9fe; /* Warna latar hover hijau muda */
-    --dark-color: #323135; /* Warna latar hover hijau muda */
+    --primary-color: #039855;
+    /* Warna hijau */
+    --secondary-color: #ecfdf3;
+    /* Warna abu-abu */
+    --hover-secondary-color: #d9fce8;
+    /* Warna abu-abu */
+    --background-color: #e9f9f1;
+    /* Warna latar hijau muda */
+    --text-color: #333333;
+    /* Warna teks */
+    --hover-primary-color: #027a44;
+    /* Warna hijau lebih gelap untuk hover */
+    --hover-border-primary-color: #006638;
+    /* Warna hijau lebih gelap untuk hover */
+    --hover-background-color: #d0f5e0;
+    /* Warna latar hover hijau muda */
+    --light-color: #e2e9fe;
+    /* Warna latar hover hijau muda */
+    --dark-color: #323135;
+    /* Warna latar hover hijau muda */
 }
 
 body {
@@ -34,8 +44,10 @@ body {
 
 .dashed-line {
     border: none;
-    border-top: 1px dashed #ccc; /* Warna garis dapat disesuaikan */
-    width: 100%; /* Memenuhi lebar 100% */
+    border-top: 1px dashed #ccc;
+    /* Warna garis dapat disesuaikan */
+    width: 100%;
+    /* Memenuhi lebar 100% */
     margin: 0;
 }
 
@@ -49,7 +61,8 @@ body {
 }
 
 .modal-content {
-    border-radius: 1rem 1rem 0 0; /* Rounded only at the top */
+    border-radius: 1rem 1rem 0 0;
+    /* Rounded only at the top */
 }
 
 .modal-header {
@@ -78,6 +91,7 @@ span {
         opacity: 0;
         transform: translateY(100%);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -85,7 +99,8 @@ span {
 }
 
 .modal.fade-up .modal-dialog {
-    transition: none; /* Nonaktifkan transisi bawaan */
+    transition: none;
+    /* Nonaktifkan transisi bawaan */
     position: fixed;
     bottom: 0;
     left: 0;
@@ -95,11 +110,13 @@ span {
 }
 
 .modal.fade-up.show .modal-dialog {
-    animation: fadeInUp 0.3s ease-out; /* Durasi dan timing animasi */
+    animation: fadeInUp 0.3s ease-out;
+    /* Durasi dan timing animasi */
 }
 
 .modal-content {
-    border-radius: 1rem 1rem 0 0; /* Hanya rounded di bagian atas */
+    border-radius: 1rem 1rem 0 0;
+    /* Hanya rounded di bagian atas */
 }
 
 .modal-body span.badge {
@@ -113,7 +130,8 @@ span {
 }
 
 .modal-footer button {
-    border-radius: 1.5rem; /* Rounded untuk tombol */
+    border-radius: 1.5rem;
+    /* Rounded untuk tombol */
 }
 
 .single-product-card {
@@ -179,4 +197,55 @@ span {
     padding-top: 16px;
     margin-top: 48px;
     background-color: #fff;
+}
+
+
+/*  Modal */
+
+.modal-bottom {
+    position: fixed;
+    bottom: 0;
+    margin: 0;
+    width: 100%;
+    max-height: 70vh;
+    transition: transform 0.3s ease-out;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.modal-bottom .modal-content {
+    border-radius: 15px 15px 0 0;
+    border: none;
+    width: 100%;
+    /* Ensures it takes up the full width */
+}
+
+.modal-body {
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.modal.fade-up .modal-dialog {
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+}
+
+.modal.fade-up.show .modal-dialog {
+    transform: translateY(0);
+}
+
+/* Fix the modal staying at the bottom with minimal content */
+.modal-dialog {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 0;
+    /* No margin so it starts directly at the bottom */
+    width: 100%;
+    /* Ensures it stays full width */
+}
+
+.modal-body {
+    flex-grow: 1;
 }

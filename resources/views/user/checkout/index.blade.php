@@ -1,42 +1,32 @@
 @extends('user.layouts.sub-app') @section('title', 'Dashboard') @push('styles')
 <style>
-    .product-img {
-        width: 60px;
-        height: 60px;
-        object-fit: cover;
-        border-radius: 5px;
-    }
+.product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
 
-    .payment-summary h5 {
-        font-size: 1.1rem;
-    }
+.payment-summary h5 {
+    font-size: 1.1rem;
+}
 
-    .payment-summary .fw-bold {
-        color: #333;
-    }
+.payment-summary .fw-bold {
+    color: #333;
+}
 </style>
 
-<!-- modal -->
-<style>
-    .modal-dialog-centered {
-        max-width: 400px;
-    }
-</style>
+
 @endpush @section('content')
 
 <!-- Header Area-->
-<x-user-header-back-title
-    backUrl="{{ route('user.carts') }}"
-    title="Pemesanan"
-/>
+<x-user-header-back-title backUrl="{{ route('user.carts') }}" title="Pemesanan" />
 
 <div class="mt-5 custom-mobile-container">
     <div class="container bg-white p-4 rounded shadow-sm">
         <!-- Address Section -->
-        <a
-            href="{{ route('user.addresses') }}"
-            class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg"
-        >
+        <a href="{{ route('user.addresses') }}"
+            class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg">
             <i class="bi bi-geo-alt-fill text-primary me-2 fs-4"></i>
             <div>
                 <span class="badge bg-primary text-white me-2">Rumah</span>
@@ -54,12 +44,8 @@
             <span class="fs-5 fw-bold text-dark">Produk 1</span>
             <!-- Item Section -->
             <div class="d-flex align-items-center rounded">
-                <img
-                    src="{{ asset('affan/img/bg-img/p2.jpg') }}"
-                    alt="Product Image"
-                    class="product-img me-3 rounded"
-                    style="width: 80px; height: 80px; object-fit: cover"
-                />
+                <img src="{{ asset('affan/img/bg-img/p2.jpg') }}" alt="Product Image" class="product-img me-3 rounded"
+                    style="width: 80px; height: 80px; object-fit: cover" />
                 <div>
                     <span class="fw-bold">Bluetooth Headphone</span><br />
                     <small class="text-muted">Size: XL</small><br />
@@ -74,9 +60,7 @@
                     <span class="fw-bold">JNT Express (Rp 0)</span><br />
                     <small class="text-muted">Estimasi tiba 6-9 Okt</small>
                 </div>
-                <span class="ms-auto"
-                    ><i class="bi bi-chevron-right text-muted fs-5"></i
-                ></span>
+                <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
             </div>
 
             <!-- Note to Seller Section -->
@@ -86,32 +70,23 @@
                     <span class="fw-bold">Catatan Untuk Penjual</span><br />
                     <small class="text-muted">jangan salah warna mas</small>
                 </div>
-                <span class="ms-auto"
-                    ><i class="bi bi-chevron-right text-muted fs-5"></i
-                ></span>
+                <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
             </div>
         </div>
 
         <!-- Voucher Section -->
-        <a
-            href="#"
-            data-bs-toggle="modal"
-            data-bs-target="#voucherModal"
-            class="d-flex align-items-center mb-4 p-3 border bg-soft-green rounded-lg"
-        >
+        <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"
+            class="d-flex align-items-center mb-4 p-3 border bg-soft-green rounded-lg">
             <!-- jika kupon belum dipakai -->
             <i class="bi bi-percent text-primary me-2 fs-4"></i>
             <!-- jika kupon sudah dipakai -->
             <!-- <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i> -->
 
             <div>
-                <span class="fw-bold text-dark">Tersedia 1 kupon/voucher</span
-                ><br />
+                <span class="fw-bold text-dark">Tersedia 1 kupon/voucher</span><br />
                 <small class="text-muted">Bisa hemat hingga Rp 36.000</small>
             </div>
-            <span class="ms-auto"
-                ><i class="bi bi-chevron-right text-muted fs-5"></i
-            ></span>
+            <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
 
         <!-- Payment Method Section -->
@@ -121,9 +96,7 @@
                 <span class="fw-bold">Metode Pembayaran</span><br />
                 <small class="text-muted">Transfer Bank - Bank BRI</small>
             </div>
-            <span class="ms-auto"
-                ><i class="bi bi-chevron-right text-muted fs-5"></i
-            ></span>
+            <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </div>
 
         <!-- Payment Summary -->
@@ -156,81 +129,33 @@
     </div>
 </div>
 
-<!-- Modal -->
-<div
-    class="modal fade-up"
-    id="voucherModal"
-    tabindex="-1"
-    aria-labelledby="voucherModalLabel"
-    aria-hidden="true"
->
-    <div class="modal-dialog modal-dialog-bottom">
-        <div class="modal-content rounded-top-lg">
-            <!-- Header Modal -->
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold" id="voucherModalLabel">
-                    Pilih Voucher
-                </h5>
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                ></button>
+<x-user-modal-bottom title="Pilih Voucher" :hasFooter="false" id="voucherModal">
+    <!-- Body Content -->
+    <div class="voucher-item border rounded mb-3 p-3">
+        <div class="d-flex justify-content-between w-100">
+            <h6 class="fw-bold text-primary mb-0">Diskon</h6>
+            <span class="badge rounded-pill bg-pink text-danger d-block">
+                <i class="bi bi-clock-fill"></i> 1:11:59:59
+            </span>
+        </div>
+
+        <div class="d-flex justify-content-between w-100">
+            <div>
+                <div class="fw-bold text-dark">Rp 11.500</div>
+                <small class="text-dark">Khusus Reguler</small>
             </div>
-
-            <!-- Body Modal -->
-            <div class="modal-body">
-                <hr />
-                <!-- Voucher Item 1 -->
-                <div class="border rounded mb-3 p-3">
-                    <div class="d-flex justify-content-between w-100">
-                        <h6 class="fw-bold text-primary mb-0">Diskon</h6>
-                        <span
-                            class="badge rounded-pill bg-pink text-danger d-block"
-                        >
-                            <i class="bi bi-clock-fill"></i> 1:11:59:59
-                        </span>
-                    </div>
-
-                    <div class="d-flex justify-content-between w-100">
-                        <div class="">
-                            <div class="fw-bold text-dark">Rp 11.500</div>
-                            <small class="text-dark">Khusus Reguler</small>
-                        </div>
-                        <div class="d-flex align-items-end justify-content-end">
-                            <button class="btn btn-sm btn-primary mt-2">
-                                Gunakan
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Voucher Item 2 -->
-                <div class="border rounded mb-3 p-3">
-                    <div class="d-flex justify-content-between w-100">
-                        <h6 class="fw-bold text-primary mb-0">Voucher</h6>
-                        <span
-                            class="badge rounded-pill bg-pink text-danger d-block"
-                        >
-                            <i class="bi bi-clock-fill"></i> 1:11:59:59
-                        </span>
-                    </div>
-
-                    <div class="d-flex justify-content-between w-100">
-                        <div class="">
-                            <div class="fw-bold text-dark">Rp 11.500</div>
-                            <small class="text-dark">Khusus Reguler</small>
-                        </div>
-                        <div class="d-flex align-items-end justify-content-end">
-                            <button class="btn btn-sm btn-primary mt-2">
-                                Gunakan
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="d-flex align-items-end justify-content-end">
+                <button class="btn btn-sm btn-primary mt-2">Gunakan</button>
             </div>
         </div>
     </div>
-</div>
+
+    <!-- Footer Slot -->
+    <!-- <x-slot name="footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </x-slot> -->
+</x-user-modal-bottom>
+
+
 
 @endsection
