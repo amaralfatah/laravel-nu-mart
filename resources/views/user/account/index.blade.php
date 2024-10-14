@@ -1,37 +1,105 @@
 @extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
-<style></style>
+<style>
+.hover-effect:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease-in-out;
+}
+
+a:hover {
+    text-decoration: none;
+}
+</style>
 @endpush @push('head-scripts') @endpush @section('content')
 
 <div class="header-area container">
     <div class="container">
-        <!-- Header Content -->
         <div
             class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
-            <!-- Search Input -->
-            <div class="input-group flex-grow-1">
-                <span class="input-group-text border-end-0 bg-white">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" class="form-control border-start-0" placeholder="Cari" aria-label="Cari" />
-            </div>
+            <!-- Back Button -->
+            <i class="bi bi-chevron-left" style="font-size: 1.5rem;"></i>
 
-            <!-- Icon Group -->
-            <div class="d-flex align-items-center ms-3">
-                <i class="bi bi-bell text-dark"></i>
-                <i class="bi bi-heart text-dark ms-3"></i>
-                <a href="{{ route('user.carts') }}">
-                    <i class="bi bi-cart text-dark ms-3"></i>
-                </a>
-            </div>
+            <!-- Title -->
+            <h5 class="mb-0 text-center" style="flex-grow: 1; font-weight: bold;">Akun</h5>
+
+            <!-- Notification Icon -->
+            <i class="bi bi-bell" style="font-size: 1.5rem;"></i>
         </div>
-        <!-- # Header End-->
     </div>
 </div>
 
-<div class="page-content-wrapper">
-    <div class="container bg-white p-3 mb-5 rounded-lg shadow-sm">
-        <h1>Account Page</h1>
+
+
+<div class="page-content-wrapper bg-white" style="min-height: 90vh;">
+    <div class="container bg-white p-0 rounded-lg ">
+        <ul class="list-group list-group-flush">
+            <!-- Profil Saya -->
+            <a href="#" class="text-decoration-none text-dark">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-person me-3 text-dark" style="font-size: 1.5rem;"></i>
+                        <span>Profil Saya</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-dark"></i>
+                </li>
+            </a>
+
+            <!-- Transaksi -->
+            <a href="#" class="text-decoration-none text-dark">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-receipt me-3 text-dark" style="font-size: 1.5rem;"></i>
+                        <span>Transaksi</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-dark"></i>
+                </li>
+            </a>
+
+            <!-- Keranjang -->
+            <a href="#" class="text-decoration-none text-dark">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-cart me-3 text-dark" style="font-size: 1.5rem;"></i>
+                        <span>Keranjang</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-dark"></i>
+                </li>
+            </a>
+
+            <!-- Favorit -->
+            <a href="#" class="text-decoration-none text-dark">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-heart me-3 text-dark" style="font-size: 1.5rem;"></i>
+                        <span>Favorit</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-dark"></i>
+                </li>
+            </a>
+
+            <!-- Pengaturan Akun -->
+            <a href="#" class="text-decoration-none text-dark">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-gear me-3 text-dark" style="font-size: 1.5rem;"></i>
+                        <span>Pengaturan Akun</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-dark"></i>
+                </li>
+            </a>
+
+            <!-- Keluar -->
+            <a href="#" class="text-decoration-none">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 hover-effect">
+                    <div class="d-flex align-items-center text-danger">
+                        <i class="bi bi-power me-3" style="font-size: 1.5rem;"></i>
+                        <span>Keluar</span>
+                    </div>
+                </li>
+            </a>
+        </ul>
     </div>
+
+
 </div>
 
 </div>
