@@ -187,7 +187,7 @@ label {
 
         <!-- Pay Button -->
         <div class="text-center">
-            <a href="{{ route('user.payment.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg">
+            <a href="{{ route('user.payments.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg">
                 Bayar Sekarang
             </a>
         </div>

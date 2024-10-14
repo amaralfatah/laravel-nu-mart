@@ -94,8 +94,8 @@ Route::prefix('user')->group(function () {
     Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 
 
-    Route::get('/payment/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payment.waiting');
-    Route::get('/payment/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payment.procedures');
+    Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+    Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
 
 
 

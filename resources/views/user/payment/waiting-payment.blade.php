@@ -112,7 +112,7 @@
                     </span>
                     <span class="fw-bold text-dark fs-6">Rp&nbsp;144.490</span>
                 </div>
-                <a href="{{ route('user.payment.procedures') }}" class="btn btn-outline-primary btn-sm">Lihat Cara
+                <a href="{{ route('user.payments.procedures') }}" class="btn btn-outline-primary btn-sm">Lihat Cara
                     Bayar</a>
             </div>
         </div>
