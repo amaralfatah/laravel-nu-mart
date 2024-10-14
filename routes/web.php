@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\User\PaymentController as UserPaymentController;
 use App\Http\Controllers\User\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
@@ -88,4 +89,8 @@ Route::prefix('user')->group(function () {
     Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
     Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
     Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+
+
+    Route::get('/payment/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payment.waiting');
+    Route::get('/payment/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payment.procedures');
 });
