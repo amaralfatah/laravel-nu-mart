@@ -1,5 +1,18 @@
 @extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
-<style></style>
+<style>
+.nav-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.nav-tabs::-webkit-scrollbar {
+    display: none;
+    /* Safari dan Chrome */
+}
+</style>
 @endpush @push('head-scripts') @endpush @section('content')
 
 <div class="header-area container">
@@ -29,13 +42,13 @@
 </div>
 
 <div class="page-content-wrapper">
-    <div class="container bg-white p-3 mb-5 rounded-lg shadow-sm">
+    <div class="container bg-white p-3 mb-5">
         <!-- Category Section -->
         <div class="d-flex flex-column">
             <h4 class="fs-6 fw-bold">Koleksi</h4>
             <div class="overflow-auto mt-3"
-                style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;">
-                <div class="d-inline-flex pb-3">
+                style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
+                <div class="d-inline-flex ">
                     <!-- Item 1 - Fashion -->
                     <a href="{{ route('user.collections') }}" class="mx-2 text-center">
                         <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"

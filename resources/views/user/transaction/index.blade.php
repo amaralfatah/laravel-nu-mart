@@ -10,6 +10,19 @@
 .tab-content.active {
     display: block;
 }
+
+.nav-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.nav-tabs::-webkit-scrollbar {
+    display: none;
+    /* Safari dan Chrome */
+}
 </style>
 @endpush
 
@@ -43,7 +56,7 @@
 <div class="page-content-wrapper">
     <div class="container bg-white p-3 mb-5" style="min-height: 90vh;">
         <!-- Tabs Navigation -->
-        <ul class="nav nav-tabs mb-4">
+        <ul class="nav nav-tabs mb-4 d-flex flex-nowrap overflow-auto">
             <li class="nav-item">
                 <a class="nav-link active" href="#tab-belum-bayar" data-toggle="tab">Belum Bayar</a>
             </li>
@@ -55,6 +68,12 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="#tab-selesai" data-toggle="tab">Selesai</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#tab-pengembalian" data-toggle="tab">Pengembalian</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#tab-dibatalkan" data-toggle="tab">Dibatalkan</a>
             </li>
         </ul>
 
@@ -83,7 +102,18 @@
                     date="08 Okt 2024, 10:35 WIB" badgeClass="text-primary" total="14000" route="#"
                     name="Premium Quality" variant="XL" price="70550" />
             </div>
+            <div id="tab-pengembalian" class="tab-content active border-0">
+                <x-user-card-payment image="{{asset('affan/img/bg-img/p3.jpg')}}" status="Pengembalian"
+                    date="08 Okt 2024, 10:35 WIB" badgeClass="text-danger" total="144490" route="#"
+                    name="Premium Quality" variant="XL" price="70550" />
+            </div>
+            <div id="tab-dibatalkan" class="tab-content active border-0">
+                <x-user-card-payment image="{{asset('affan/img/bg-img/p6.jpg')}}" status="Dibatalkan"
+                    date="08 Okt 2024, 10:35 WIB" badgeClass="text-danger" total="144490" route="#"
+                    name="Premium Quality" variant="XL" price="70550" />
+            </div>
         </div>
+
     </div>
 </div>
 @endsection
