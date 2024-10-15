@@ -105,7 +105,8 @@ Route::prefix('user')->group(function () {
 
     // TRANSACTION
     Route::get('/transactions', [TransactionController::class, 'index'])->name('user.transactions');
-    Route::get('/transactions/track-order', [TransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+    Route::get('/transactions/track-orders', [TransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+    Route::get('/transactions/return-orders', [TransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
     // END TRANSACTION
 
     Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');

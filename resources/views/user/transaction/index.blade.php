@@ -16,12 +16,26 @@
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    /* border: 0 !important; */
     /* Firefox */
 }
 
 .nav-tabs::-webkit-scrollbar {
     display: none;
     /* Safari dan Chrome */
+}
+
+.nav-link {
+    color: #333;
+}
+
+.nav-link:hover {
+    color: #039855;
+}
+
+.nav-link.active {
+    color: #039855 !important;
+    /* border: black !important; */
 }
 </style>
 @endpush
@@ -64,10 +78,10 @@
                 <a class="nav-link " href="#tab-dikemas" data-toggle="tab">Dikemas</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link active" href="#tab-dikirim" data-toggle="tab">Dikirim</a>
+                <a class="nav-link " href="#tab-dikirim" data-toggle="tab">Dikirim</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#tab-selesai" data-toggle="tab">Selesai</a>
+                <a class="nav-link active" href="#tab-selesai" data-toggle="tab">Selesai</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="#tab-pengembalian" data-toggle="tab">Pengembalian</a>
@@ -113,7 +127,7 @@
                     <div class="p-3">
                         <!-- Product Info Card -->
                         <div class="d-flex align-items-center product-info">
-                            <img src="{{asset('affan/img/bg-img/p3.jpg')}}" alt="Product Image" class="img-fluid"
+                            <img src="{{asset('affan/img/bg-img/p1.jpg')}}" alt="Product Image" class="img-fluid"
                                 style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
                             <div class="ms-3 flex-grow-1 product-details">
                                 <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">Premium
@@ -166,7 +180,7 @@
                     <div class="p-3">
                         <!-- Product Info Card -->
                         <div class="d-flex align-items-center product-info">
-                            <img src="{{asset('affan/img/bg-img/p3.jpg')}}" alt="Product Image" class="img-fluid"
+                            <img src="{{asset('affan/img/bg-img/p2.jpg')}}" alt="Product Image" class="img-fluid"
                                 style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
                             <div class="ms-3 flex-grow-1 product-details">
                                 <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">Premium
@@ -191,7 +205,7 @@
                 </div>
                 <!-- # card item -->
             </div>
-            <div id="tab-dikirim" class="tab-content border-0 active">
+            <div id="tab-dikirim" class="tab-content border-0 ">
                 <!-- card item -->
                 <div class="card-product-status rounded-lg border mb-3">
                     <!-- Payment Information -->
@@ -249,10 +263,64 @@
                 </div>
                 <!-- # card item -->
             </div>
-            <div id="tab-selesai" class="tab-content border-0">
-                <x-user-card-payment image="{{asset('affan/img/bg-img/p6.jpg')}}" status="Selesai"
-                    date="08 Okt 2024, 10:35 WIB" badgeClass="text-primary" total="14000" route="#"
-                    name="Premium Quality" variant="XL" price="70550" />
+            <div id="tab-selesai" class="tab-content border-0 active">
+                <!-- card item -->
+                <div class="card-product-status rounded-lg border mb-3">
+                    <!-- Payment Information -->
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-lg"
+                        style="background-color: #f9f9f9;">
+                        <div class="d-flex align-items-center">
+
+                            <div class="ms-2">
+                                <span class="fw-bold fs-14px">Pesanan telah diterima</span>
+                                <p class="mb-0 text-muted fs-14px">08 Okt 2024, 10:35 WIB</p>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-row">
+                            <span class="badge text-primary fs-14px">Selesai</span>
+
+                        </div>
+                    </div>
+
+
+                    <div class="p-3">
+                        <!-- Product Info Card -->
+                        <div class="d-flex align-items-center product-info">
+                            <img src="{{asset('affan/img/bg-img/p4.jpg')}}" alt="Product Image" class="img-fluid"
+                                style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                            <div class="ms-3 flex-grow-1 product-details">
+                                <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">Premium
+                                    Quality</h6>
+                                <p class="mb-1 text-muted" style="font-size: 0.9rem;">Variant: XL</p>
+                                <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
+                                        style="color: #333;">Rp
+                                        {{ number_format(70550, 0, ',', '.') }}</span></p>
+                            </div>
+                        </div>
+
+
+                        <!-- Payment Total  -->
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="d-flex flex-column">
+                                <p class="mb-1 text-muted" style="font-size: 12px;">Total Pembayaran</p>
+                                <h5 class="mb-0 fw-bold" style="color: #333; font-size: 16px;">Rp
+                                    {{ number_format(20000, 0, ',', '.') }}
+                                </h5>
+                            </div>
+                            <div></div>
+                        </div>
+
+                        <!--  Button -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 gap-1">
+                            <a href="{{route('user.transactions.return-order')}}" class="btn btn-outline-primary">Ajukan
+                                Pengembalian</a>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#rateModal"
+                                class="btn btn-primary flex-grow-1">Beri
+                                Penilaian</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- # card item -->
             </div>
             <div id="tab-pengembalian" class="tab-content border-0">
                 <x-user-card-payment image="{{asset('affan/img/bg-img/p3.jpg')}}" status="Pengembalian"
@@ -279,6 +347,65 @@
         <button type="button" class="btn btn-danger">Ya, Batalkan</button>
     </div>
 </x-user-modal-bottom>
+
+<x-user-modal-bottom id="rateModal" title="Beri Penilaian">
+    <div class="text-center p-3">
+        <h5>Bagaimana pesanan Anda?</h5>
+        <p class="text-muted">Mohon berikan penilaian Anda terhadap pesanan ini</p>
+
+        <!-- Bintang Penilaian -->
+        <div class="d-flex justify-content-center gap-2 mb-3" id="ratingStars">
+            <span class="star" onclick="setRating(1)">&#9733;</span>
+            <span class="star" onclick="setRating(2)">&#9733;</span>
+            <span class="star" onclick="setRating(3)">&#9733;</span>
+            <span class="star" onclick="setRating(4)">&#9733;</span>
+            <span class="star" onclick="setRating(5)">&#9733;</span>
+        </div>
+
+        <!-- Textarea Penilaian -->
+        <textarea class="form-control mb-3" placeholder="Tuliskan penilaian Anda" rows="3"
+            style="border-radius: 10px; border-color: #e0e0e0;"></textarea>
+
+        <!-- Tambah Foto dan Video -->
+        <div class="mb-3">
+            <button class="btn btn-outline-primary w-100 mb-2 d-flex align-items-center justify-content-center">
+                <i class="bi bi-camera-video-fill me-2" style="color: #32CD32;"></i> Tambah Video
+            </button>
+            <button class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center">
+                <i class="bi bi-image-fill me-2" style="color: #32CD32;"></i> Tambah Foto
+            </button>
+        </div>
+
+        <!-- Tombol Kirim -->
+        <button class="btn btn-primary w-100">Kirim</button>
+    </div>
+
+    <!-- Script untuk mengatur bintang -->
+    <script>
+    function setRating(rating) {
+        const stars = document.querySelectorAll('#ratingStars .star');
+        stars.forEach((star, index) => {
+            star.style.color = index < rating ? '#FFA500' : '#ccc';
+        });
+    }
+    </script>
+
+    <!-- CSS Inline untuk mengatur gaya -->
+    <style>
+    .star {
+        font-size: 2rem;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .star:hover {
+        color: #FFA500;
+    }
+    </style>
+</x-user-modal-bottom>
+
+
 
 @endsection
 

@@ -68,4 +68,9 @@ class TransactionController extends Controller
     {
         return view('user.transaction.track-order');
     }
+
+    public function returnOrder()
+    {
+        return view('user.transaction.return-order');
+    }
 }
