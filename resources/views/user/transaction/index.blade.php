@@ -71,7 +71,7 @@
             <!-- Tabs Navigation -->
             <ul class="nav nav-tabs mb-4 d-flex flex-nowrap overflow-auto">
                 <li class="nav-item">
-                    <a class="nav-link " href="#tab-belum-bayar" data-toggle="tab">Belum Bayar</a>
+                    <a class="nav-link active" href="#tab-belum-bayar" data-toggle="tab">Belum Bayar</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link " href="#tab-dikemas" data-toggle="tab">Dikemas</a>
@@ -83,16 +83,16 @@
                     <a class="nav-link " href="#tab-selesai" data-toggle="tab">Selesai</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link active" href="#tab-pengembalian" data-toggle="tab">Pengembalian</a>
+                    <a class="nav-link " href="#tab-pengembalian" data-toggle="tab">Pengembalian</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#tab-dibatalkan" data-toggle="tab">Dibatalkan</a>
+                    <a class="nav-link " href="#tab-dibatalkan" data-toggle="tab">Dibatalkan</a>
                 </li>
             </ul>
 
             <!-- Tab Content -->
             <div class="tab-content-wrapper border-0">
-                <div id="tab-belum-bayar" class="tab-content border-0 ">
+                <div id="tab-belum-bayar" class="tab-content border-0 active">
 
                     <!-- card item -->
                     <div class="card-product-status rounded-lg border mb-3">
@@ -125,7 +125,8 @@
 
                         <div class="p-3">
                             <!-- Product Info Card -->
-                            <div class="d-flex align-items-center product-info">
+                            <a href="{{ route('user.transactions.order-detail') }}"
+                                class="d-flex align-items-center product-info">
                                 <img src="{{ asset('affan/img/bg-img/p1.jpg') }}" alt="Product Image" class="img-fluid"
                                     style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
                                 <div class="ms-3 flex-grow-1 product-details">
@@ -136,7 +137,7 @@
                                             style="color: #333;">Rp
                                             {{ number_format(70550, 0, ',', '.') }}</span></p>
                                 </div>
-                            </div>
+                            </a>
 
                             <!-- Payment Total and Button -->
                             <div class="d-flex justify-content-between align-items-center mt-3">
@@ -322,7 +323,7 @@
                     </div>
                     <!-- # card item -->
                 </div>
-                <div id="tab-pengembalian" class="tab-content border-0 active">
+                <div id="tab-pengembalian" class="tab-content border-0 ">
                     <!-- card item -->
                     <div class="card-product-status rounded-lg border mb-3">
                         <!-- Payment Information -->
@@ -330,25 +331,25 @@
                             style="background-color: #f9f9f9;">
                             <div class="d-flex align-items-center">
                                 <!-- <i class="bi bi-clock text-success" style="font-size: 1.5rem;"></i>
-                                    <div class="ms-2">
-                                        <span class="fw-bold" style="font-size: 1rem; color: #333;">Bayar sebelum</span>
-                                        <p class="mb-0 text-muted" style="font-size: 0.9rem;">08 Okt 2024, 10:35 WIB</p>
-                                    </div> -->
+                                                            <div class="ms-2">
+                                                                <span class="fw-bold" style="font-size: 1rem; color: #333;">Bayar sebelum</span>
+                                                                <p class="mb-0 text-muted" style="font-size: 0.9rem;">08 Okt 2024, 10:35 WIB</p>
+                                                            </div> -->
                             </div>
                             <div class="d-flex flex-row">
                                 <span class="badge text-danger"
                                     style="font-size: 0.85rem; border-radius: 12px; padding: 5px 10px;">Menunggu
                                     Pengembalian Barang</span>
                                 <!-- <div class="dropdown">
-                                        <i class="bi bi-three-dots-vertical more-options" id="moreOptionsDropdown"
-                                            data-bs-toggle="dropdown"></i>
-                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="moreOptionsDropdown">
-                                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
-                                                    data-bs-target="#cancelModal">
-                                                    <i class="bi bi-trash-fill me-2"></i>Batalkan Transaksi</a>
-                                            </li>
-                                        </ul>
-                                    </div> -->
+                                                                <i class="bi bi-three-dots-vertical more-options" id="moreOptionsDropdown"
+                                                                    data-bs-toggle="dropdown"></i>
+                                                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="moreOptionsDropdown">
+                                                                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                                            data-bs-target="#cancelModal">
+                                                                            <i class="bi bi-trash-fill me-2"></i>Batalkan Transaksi</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div> -->
                             </div>
                         </div>
 
@@ -385,10 +386,66 @@
                     </div>
                     <!-- # card item -->
                 </div>
-                <div id="tab-dibatalkan" class="tab-content border-0">
-                    <x-user-card-payment image="{{ asset('affan/img/bg-img/p6.jpg') }}" status="Dibatalkan"
-                        date="08 Okt 2024, 10:35 WIB" badgeClass="text-danger" total="144490" route="#"
-                        name="Premium Quality" variant="XL" price="70550" />
+                <div id="tab-dibatalkan" class="tab-content border-0 ">
+                    <!-- card item -->
+                    <div class="card-product-status rounded-lg border mb-3">
+                        <!-- Payment Information -->
+                        <div class="d-flex justify-content-between align-items-center p-3 rounded-lg"
+                            style="background-color: #f9f9f9;">
+                            <div class="d-flex align-items-center">
+                                <!-- <i class="bi bi-clock text-success" style="font-size: 1.5rem;"></i>
+                                                            <div class="ms-2">
+                                                                <span class="fw-bold" style="font-size: 1rem; color: #333;">Bayar sebelum</span>
+                                                                <p class="mb-0 text-muted" style="font-size: 0.9rem;">08 Okt 2024, 10:35 WIB</p>
+                                                            </div> -->
+                            </div>
+                            <div class="d-flex flex-row">
+                                <span class="badge text-danger"
+                                    style="font-size: 0.85rem; border-radius: 12px; padding: 5px 10px;">Dibatalkan</span>
+                                <!-- <div class="dropdown">
+                                                                <i class="bi bi-three-dots-vertical more-options" id="moreOptionsDropdown"
+                                                                    data-bs-toggle="dropdown"></i>
+                                                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="moreOptionsDropdown">
+                                                                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                                            data-bs-target="#cancelModal">
+                                                                            <i class="bi bi-trash-fill me-2"></i>Batalkan Transaksi</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div> -->
+                            </div>
+                        </div>
+
+
+                        <div class="p-3">
+                            <!-- Product Info Card -->
+                            <div class="d-flex align-items-center product-info">
+                                <img src="{{ asset('affan/img/bg-img/p1.jpg') }}" alt="Product Image" class="img-fluid"
+                                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                <div class="ms-3 flex-grow-1 product-details">
+                                    <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">Premium
+                                        Quality</h6>
+                                    <p class="mb-1 text-muted" style="font-size: 0.9rem;">Variant: XL</p>
+                                    <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
+                                            style="color: #333;">Rp
+                                            {{ number_format(70550, 0, ',', '.') }}</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Payment Total and Button -->
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <p class="mb-1 text-muted" style="font-size: 12px;">Total Pembayaran</p>
+                                    <h5 class="mb-0 fw-bold" style="color: #333; font-size: 16px;">Rp
+                                        {{ number_format(20000, 0, ',', '.') }}
+                                    </h5>
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!-- # card item -->
                 </div>
             </div>
 

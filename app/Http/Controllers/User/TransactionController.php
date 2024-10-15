@@ -78,4 +78,9 @@ class TransactionController extends Controller
     {
         return view('user.transaction.return-order-detail');
     }
+
+    public function orderDetail()
+    {
+        return view('user.transaction.order-detail');
+    }
 }
