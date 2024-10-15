@@ -253,4 +253,15 @@ span {
 
 
 
-/* card product payment */
+/* utils */
+.fs-14px {
+    font-size: 14px;
+}
+
+.fs-12px {
+    font-size: 12px;
+}
+
+.fs-10px {
+    font-size: 10px;
+}

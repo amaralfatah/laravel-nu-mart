@@ -80,6 +80,8 @@ Route::get('/profile', [UserController::class, 'profile'])->name('profile.edit')
 // user - mobile
 // create prefix for route user
 Route::prefix('user')->group(function () {
+
+    // DASHBOARD
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
     Route::get('/promos', [PromoController::class, 'index'])->name('user.promos');
@@ -88,18 +90,23 @@ Route::prefix('user')->group(function () {
     Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
     Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
 
-    //addresses
+    // addresses
     Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
     Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
     Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 
-
+    // payment
     Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
     Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
 
-
+    // END DASHBOARD
 
     Route::get('/contents', [ContentController::class, 'index'])->name('user.contents');
+
+    // TRANSACTION
     Route::get('/transactions', [TransactionController::class, 'index'])->name('user.transactions');
+    Route::get('/transactions/track-order', [TransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+    // END TRANSACTION
+
     Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');
 });
