@@ -43,6 +43,18 @@
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
         $(document).ready(function() {
+            // Ketika dropdown pemasok berubah
+            $('#supplierSelect').change(function() {
+                var selectedSupplier = $(this).val(); // Ambil nilai pemasok yang dipilih
+
+                // Jika pemasok dipilih, tampilkan form produk pemasok
+                if (selectedSupplier) {
+                    $('#productForm').removeClass('d-none'); // Tampilkan form produk pemasok
+                } else {
+                    $('#productForm').addClass('d-none'); // Sembunyikan form produk pemasok
+                }
+            });
+
             //repeater
             $('.form-repeater').repeater({
 

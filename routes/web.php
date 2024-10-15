@@ -81,6 +81,7 @@ Route::prefix('admin')->group(function () {
 
     //buyying supplies atau membeli persediaan
     Route::resource('buying-supplies', BuyingSuppliesController::class);
+    Route::get('/buying-supplies/{id}/invoice', [BuyingSuppliesController::class, 'invoice'])->name('buying-supplies.invoice');
 
     // stock report
     Route::resource('stock-report', StockReportController::class)->except(['edit', 'create']);

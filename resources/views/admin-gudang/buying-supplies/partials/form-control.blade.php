@@ -1,8 +1,8 @@
 <!-- / pilih supplier -->
 <div class="row mb-3">
-    <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
+    <label class="col-sm-2 fw-semibold text-black" for="supplierSelect">Pemasok</label>
     <div class="col-sm-10 col-md-8">
-        <select class="form-select js-example-templating" name="supplier">
+        <select class="form-select js-example-templating" name="supplier" id="supplierSelect">
             <option disabled selected> Pilih Pemasok</option>
             <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Upin</option>
             <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Ipin</option>
@@ -42,7 +42,7 @@
 <hr class="my-4">
 
 <!-- / select product supplier -->
-<div class="row mb-5">
+<div class="row mb-5 d-none" id="productForm">
     <div class="col-sm-12 col-md-12">
         <!-- Form produk supplier -->
         <div class="col-12">
@@ -162,6 +162,6 @@
     <div class="col-sm-12 col-md-12 d-flex justify-content-end">
         <a href="{{ route('buying-supplies.index') }}" type="button"
             class="btn btn-outline-secondary me-2">Batal</a>
-        <button type="button" class="btn btn-primary">Simpan</button>
+        <button type="button" class="btn btn-primary-custom">Simpan</button>
     </div>
 </div>
