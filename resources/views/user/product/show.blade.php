@@ -235,7 +235,7 @@
         </button>
     </x-user-modal-bottom>
 
-    <x-user-modal-bottom title="Nama Produk" id="variantModal">
+    <x-user-modal-bottom title="Variasi Produk" id="variantModal">
         <div class="d-flex align-items-center mb-3">
             <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
             <span class="text-muted ms-auto">Rp 125.000</span>
@@ -265,9 +265,9 @@
 
     </x-user-modal-bottom>
 
-    <x-user-modal-bottom title="Nama Produk" id="shippingCostModal">
+    <x-user-modal-bottom title="Informasi Ongkir" id="shippingCostModal">
         <div class="d-flex flex-column gap-3">
-            <span class="fs-6 fw-bold border-bottom p-3">Kota Bandung - Rumah Amar</span>
+            <span class="fs-6 fw-bold border-bottom p-3">Kota Bandung - Rumah Ahmad</span>
 
             <div class="d-flex justify-content-between">
                 <span>Anda belum mengatur alamat</span>
