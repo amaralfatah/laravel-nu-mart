@@ -31,7 +31,7 @@
         <div class="tab-content border-0">
             <div id="semua" class="tab-pane fade  show active">
                 <div class="my-3">
-                    <span class="fw-bold my-3">Hari Ini</span>
+                    <span class="fw-bold mb-3">Hari Ini</span>
                     <!-- card item -->
                     <div class="border-bottom d-flex justify-content-between p-3">
                         <div class="d-flex flex-row gap-3">
@@ -65,7 +65,7 @@
 
             <div id="transaksi" class="tab-pane fade">
                 <div class="my-3">
-                    <span class="fw-bold my-3">Hari Ini</span>
+                    <span class="fw-bold mb-3">Hari Ini</span>
                     <!-- card item -->
                     <div class="border-bottom d-flex justify-content-between p-3">
                         <div class="d-flex flex-row gap-3">
@@ -83,7 +83,7 @@
 
             <div id="info" class="tab-pane fade">
                 <div class="my-3">
-                    <span class="fw-bold my-3">Hari Ini</span>
+                    <span class="fw-bold mb-3">Hari Ini</span>
                     <!-- card item -->
                     <div class="border-bottom d-flex justify-content-between p-3">
                         <div class="d-flex flex-row gap-3">
@@ -101,7 +101,7 @@
 
             <div id="promo" class="tab-pane fade">
                 <div class="my-3">
-                    <span class="fw-bold my-3">Hari Ini</span>
+                    <span class="fw-bold mb-3">Hari Ini</span>
                     <!-- card item -->
                     <div class="border-bottom d-flex justify-content-between p-3">
                         <div class="d-flex flex-row gap-3">
