@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Services\CountryService;
 
 class AccountController extends Controller
 {
@@ -42,10 +43,20 @@ class AccountController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit()
     {
-        //
+        // Mendapatkan daftar negara dari service
+        $countries = CountryService::getCountries();
+
+        // Mengurutkan daftar negara berdasarkan nama
+        usort($countries, function ($a, $b) {
+            return strcmp($a['name']['common'], $b['name']['common']);
+        });
+
+        // Mengirim data ke view
+        return view('user.account.edit', compact('countries'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -62,4 +73,10 @@ class AccountController extends Controller
     {
         //
     }
+
+    // public function showProfileForm()
+    // {
+    //     $countries = CountryService::getCountries();
+    //     return view('user.profile', compact('countries'));
+    // }
 }

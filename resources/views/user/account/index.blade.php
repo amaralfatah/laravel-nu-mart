@@ -1,28 +1,29 @@
 @extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
 <style>
-.hover-effect:hover {
-    background-color: #f8f9fa;
-    transition: background-color 0.2s ease-in-out;
-}
+    .hover-effect:hover {
+        background-color: #f8f9fa;
+        transition: background-color 0.2s ease-in-out;
+    }
 
-a:hover {
-    text-decoration: none;
-}
+    a:hover {
+        text-decoration: none;
+    }
 </style>
-@endpush @push('head-scripts') @endpush @section('content')
+@endpush @push('head-scripts')
+@endpush @section('content')
 
 <div class="header-area container">
     <div class="container">
-        <div
-            class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
+        <div class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
             <!-- Back Button -->
-            <i class="bi bi-chevron-left" style="font-size: 1.5rem;"></i>
+            {{-- <i class="bi bi-chevron-left" style="font-size: 1.5rem;"></i> --}}
+            <div></div>
 
             <!-- Title -->
             <h5 class="mb-0 text-center" style="flex-grow: 1;">Akun</h5>
 
             <!-- Notification Icon -->
-            <i class="bi bi-bell" style="font-size: 1.5rem;"></i>
+            <a href="{{ route('user.notifications') }}"><i class="bi bi-bell" style="font-size: 1.5rem;"></i></a>
         </div>
     </div>
 </div>
@@ -33,7 +34,7 @@ a:hover {
     <div class="container bg-white p-0  px-3" style="min-height: 90vh;">
         <div class="d-flex flex-column">
             <!-- Profil Saya -->
-            <a href="#" class="text-decoration-none text-dark border-bottom">
+            <a href="{{ route('user.accounts.edit') }}" class="text-decoration-none text-dark border-bottom">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person me-3 text-dark" style="font-size: 1.5rem;"></i>
@@ -44,7 +45,7 @@ a:hover {
             </a>
 
             <!-- Transaksi -->
-            <a href="#" class="text-decoration-none text-dark border-bottom">
+            <a href="{{ route('user.transactions') }}" class="text-decoration-none text-dark border-bottom">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-receipt me-3 text-dark" style="font-size: 1.5rem;"></i>
@@ -55,7 +56,7 @@ a:hover {
             </a>
 
             <!-- Keranjang -->
-            <a href="#" class="text-decoration-none text-dark border-bottom">
+            <a href="{{ route('user.carts') }}" class="text-decoration-none text-dark border-bottom">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-cart me-3 text-dark" style="font-size: 1.5rem;"></i>
@@ -66,7 +67,7 @@ a:hover {
             </a>
 
             <!-- Favorit -->
-            <a href="#" class="text-decoration-none text-dark border-bottom">
+            <a href="{{ route('user.favorites') }}" class="text-decoration-none text-dark border-bottom">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-heart me-3 text-dark" style="font-size: 1.5rem;"></i>

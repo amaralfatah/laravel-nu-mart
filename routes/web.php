@@ -120,4 +120,5 @@ Route::prefix('user')->group(function () {
     // END TRANSACTION
 
     Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');
+    Route::get('/accounts/edit', [AccountController::class, 'edit'])->name('user.accounts.edit');
 });
