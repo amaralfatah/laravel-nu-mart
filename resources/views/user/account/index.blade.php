@@ -1,4 +1,4 @@
-@extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
+@extends('user.layouts.app') @section('title', 'Akun') @push('styles')
 <style>
     .hover-effect:hover {
         background-color: #f8f9fa;
@@ -78,7 +78,7 @@
             </a>
 
             <!-- Pengaturan Akun -->
-            <a href="#" class="text-decoration-none text-dark border-bottom">
+            <a href="{{ route('user.accounts.settings') }}" class="text-decoration-none text-dark border-bottom">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-gear me-3 text-dark" style="font-size: 1.5rem;"></i>

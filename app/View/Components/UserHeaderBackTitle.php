@@ -18,6 +18,8 @@ class UserHeaderBackTitle extends Component
     {
         $this->backUrl = $backUrl;
         $this->title = $title;
+
+
     }
 
     /**
@@ -30,3 +32,5 @@ class UserHeaderBackTitle extends Component
         return view('components.user-header-back-title');
     }
 }
+
+// pindah ke halman sebelumnya :backUrl="url()->previous()"

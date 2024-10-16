@@ -1,83 +1,81 @@
 @extends('user.layouts.sub-app') @section('title', 'Dashboard') @push('styles')
 <style>
-.product-img {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 5px;
-}
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 5px;
+    }
 
-.payment-summary h5 {
-    font-size: 1.1rem;
-}
+    .payment-summary h5 {
+        font-size: 1.1rem;
+    }
 
-.payment-summary .fw-bold {
-    color: #333;
-}
-
-
-/* selector metode pengiriman */
-.courier-option {
-    cursor: pointer;
-}
-
-.courier-option:hover {
-    background-color: #f8f9fa;
-    /* Light hover effect */
-}
-
-/* Hide all checkmarks initially */
-.checkmark {
-    display: none;
-}
-
-/* Show checkmark when radio button is selected */
-.courier-option input[type="radio"]:checked~.checkmark {
-    display: block;
-}
-
-/* Adjust label styling */
-label {
-    cursor: pointer;
-}
+    .payment-summary .fw-bold {
+        color: #333;
+    }
 
 
-/* payment method */
+    /* selector metode pengiriman */
+    .courier-option {
+        cursor: pointer;
+    }
 
-.payment-option {
-    border-bottom: 1px solid #e5e5e5;
-}
+    .courier-option:hover {
+        background-color: #f8f9fa;
+        /* Light hover effect */
+    }
 
-.payment-logo {
-    width: 48px;
-    height: auto;
-}
+    /* Hide all checkmarks initially */
+    .checkmark {
+        display: none;
+    }
 
-.form-check-input {
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px solid #ccc;
-    accent-color: #28a745;
-    /* Green color when selected */
-}
+    /* Show checkmark when radio button is selected */
+    .courier-option input[type="radio"]:checked~.checkmark {
+        display: block;
+    }
 
-.btn-success {
-    background-color: #28a745;
-    font-weight: bold;
-    font-size: 16px;
-    padding: 10px;
-}
+    /* Adjust label styling */
+    label {
+        cursor: pointer;
+    }
 
-.btn-success:hover {
-    background-color: #218838;
-}
 
-.btn-success:focus {
-    box-shadow: none;
-}
+    /* payment method */
+
+    .payment-option {
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .payment-logo {
+        width: 48px;
+        height: auto;
+    }
+
+    .form-check-input {
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 2px solid #ccc;
+        accent-color: #28a745;
+        /* Green color when selected */
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        font-weight: bold;
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .btn-success:focus {
+        box-shadow: none;
+    }
 </style>
-
-
 @endpush @section('content')
 
 <!-- Header Area-->
@@ -270,8 +268,9 @@ label {
         <!-- Payment Option: PayPal -->
         <div class="payment-option d-flex align-items-center justify-content-between py-3">
             <div class="d-flex align-items-center">
-                <input type="radio" id="paypal" name="payment_method" value="paypal" class="form-check-input me-2">
-                <img src="{{asset('affan/img/bg-img/p4.jpg')}}" alt="PayPal" class="payment-logo rounded-lg me-2"
+                <input type="radio" id="paypal" name="payment_method" value="paypal"
+                    class="form-check-input me-2">
+                <img src="{{ asset('affan/img/bg-img/p4.jpg') }}" alt="PayPal" class="payment-logo rounded-lg me-2"
                     style="object-fit: cover;">
                 <div>
                     <span class="fw-bold">PayPal</span><br>
@@ -283,8 +282,10 @@ label {
         <!-- Payment Option: Visa -->
         <div class="payment-option d-flex align-items-center justify-content-between py-3">
             <div class="d-flex align-items-center">
-                <input type="radio" id="visa" name="payment_method" value="visa" class="form-check-input me-2">
-                <img src="{{asset('affan/img/bg-img/p5.jpg')}}" alt="PayPal" class="payment-logo rounded-lg me-2" />
+                <input type="radio" id="visa" name="payment_method" value="visa"
+                    class="form-check-input me-2">
+                <img src="{{ asset('affan/img/bg-img/p5.jpg') }}" alt="PayPal"
+                    class="payment-logo rounded-lg me-2" />
                 <div>
                     <span class="fw-bold">Visa</span><br>
                     <small class="text-muted">0101010101010101</small>
@@ -327,26 +328,38 @@ label {
 
 @push('scripts')
 <script>
-document.querySelectorAll('.courier-option').forEach(item => {
-    item.addEventListener('click', function() {
-        // Find and check the radio button inside the clicked item
-        const radio = this.querySelector('.courier-radio');
-        radio.checked = true;
+    document.querySelectorAll('.courier-option').forEach(item => {
+        item.addEventListener('click', function() {
+            // Find and check the radio button inside the clicked item
+            const radio = this.querySelector('.courier-radio');
+            radio.checked = true;
 
-        // Remove checkmarks from other options
-        document.querySelectorAll('.checkmark').forEach(check => check.style.display = 'none');
+            // Remove checkmarks from other options
+            document.querySelectorAll('.checkmark').forEach(check => check.style.display = 'none');
 
-        // Show checkmark for the selected option
-        this.querySelector('.checkmark').style.display = 'block';
+            // Show checkmark for the selected option
+            this.querySelector('.checkmark').style.display = 'block';
+        });
     });
-});
 
 
-function updateCharacterCount() {
-    const textarea = document.getElementById('note');
-    const charCount = document.getElementById('charCount');
-    const remaining = 275 - textarea.value.length;
-    charCount.textContent = `${remaining} karakter tersisa`;
-}
+    function updateCharacterCount() {
+        const textarea = document.getElementById('note');
+        const charCount = document.getElementById('charCount');
+        const remaining = 275 - textarea.value.length;
+        charCount.textContent = `${remaining} karakter tersisa`;
+    }
+
+    // Kembali ke halaman sebelumnya
+    document.addEventListener('DOMContentLoaded', function() {
+        let history = JSON.parse(localStorage.getItem('navigation_history')) || [];
+        let currentUrl = window.location.href;
+
+        // Cek apakah URL saat ini sudah ada di bagian paling akhir history
+        if (!history.length || history[history.length - 1] !== currentUrl) {
+            history.push(currentUrl); // Tambahkan URL saat ini
+            localStorage.setItem('navigation_history', JSON.stringify(history));
+        }
+    });
 </script>
 @endpush

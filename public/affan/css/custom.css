@@ -194,7 +194,7 @@ span {
 
 .custom-container {
     min-height: calc(100vh - 48px);
-    padding-top: 16px;
+    padding: 16px !important;
     margin-top: 48px;
     background-color: #fff;
 }

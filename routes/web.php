@@ -121,4 +121,7 @@ Route::prefix('user')->group(function () {
 
     Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');
     Route::get('/accounts/edit', [AccountController::class, 'edit'])->name('user.accounts.edit');
+    Route::get('/accounts/settings', [AccountController::class, 'accountSetting'])->name('user.accounts.settings');
+    Route::get('/accounts/settings/edit-passwords', [AccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
+    Route::get('/accounts/settings/edit-bank-accounts', [AccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
 });

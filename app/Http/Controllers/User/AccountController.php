@@ -74,9 +74,18 @@ class AccountController extends Controller
         //
     }
 
-    // public function showProfileForm()
-    // {
-    //     $countries = CountryService::getCountries();
-    //     return view('user.profile', compact('countries'));
-    // }
+    public function accountSetting()
+    {
+        return view('user.account.account-setting');
+    }
+
+    public function editPassword()
+    {
+        return view('user.account.edit-password');
+    }
+
+    public function editBankAccount()
+    {
+        return view('user.account.edit-bank-account');
+    }
 }
