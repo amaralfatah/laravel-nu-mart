@@ -17,6 +17,7 @@ use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
 use App\Http\Controllers\User\AddressController as UserAddressController;
 use App\Http\Controllers\User\ContentController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
 use App\Http\Controllers\User\PromoController;
 use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\User\TransactionController;
@@ -98,6 +99,9 @@ Route::prefix('user')->group(function () {
     // payment
     Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
     Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+
+    // Notification
+    Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
 
     // END DASHBOARD
 

@@ -1,25 +1,25 @@
 @extends('user.layouts.app') @section('title', 'Dashboard') @push('styles')
 <style>
-.nav-tabs {
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    /* Firefox */
-}
+    .nav-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* Firefox */
+    }
 
-.nav-tabs::-webkit-scrollbar {
-    display: none;
-    /* Safari dan Chrome */
-}
+    .nav-tabs::-webkit-scrollbar {
+        display: none;
+        /* Safari dan Chrome */
+    }
 </style>
-@endpush @push('head-scripts') @endpush @section('content')
+@endpush @push('head-scripts')
+@endpush @section('content')
 
 <div class="header-area container">
     <div class="container">
         <!-- Header Content -->
-        <div
-            class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
+        <div class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
             <!-- Search Input -->
             <div class="input-group flex-grow-1">
                 <span class="input-group-text border-end-0 bg-white">
@@ -30,7 +30,7 @@
 
             <!-- Icon Group -->
             <div class="d-flex align-items-center ms-3">
-                <i class="bi bi-bell text-dark"></i>
+                <a href="{{ route('user.notifications') }}" class="bi bi-bell text-dark"></a>
                 <i class="bi bi-heart text-dark ms-3"></i>
                 <a href="{{ route('user.carts') }}">
                     <i class="bi bi-cart text-dark ms-3"></i>
@@ -137,18 +137,19 @@
             <h5 class="fs-6 fw-bold">Rekomendasi Untukmu</h5>
             <div class="top-products-area mt-3">
                 <div class="row g-3">
-                    @for ($i = 1; $i <= 8; $i++) <div class="col-6 col-sm-6 col-lg-3">
-                        <x-user-product-card title="Nama Produk {{ $i + 1 }}" salePrice="{{ rand(5000, 15000) }}"
-                            originalPrice="{{ rand(10000, 20000) }}" rating="{{ rand(45, 50) / 10 }}"
-                            ratingCount="{{ rand(50, 200) }}"
-                            imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
-                            link="{{ route('user.products.show') }}" />
+                    @for ($i = 1; $i <= 8; $i++)
+                        <div class="col-6 col-sm-6 col-lg-3">
+                            <x-user-product-card title="Nama Produk {{ $i + 1 }}"
+                                salePrice="{{ rand(5000, 15000) }}" originalPrice="{{ rand(10000, 20000) }}"
+                                rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
+                                imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
+                                link="{{ route('user.products.show') }}" />
+                        </div>
+                    @endfor
                 </div>
-                @endfor
             </div>
         </div>
     </div>
-</div>
 
 </div>
 
