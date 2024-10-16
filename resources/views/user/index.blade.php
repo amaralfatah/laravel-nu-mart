@@ -31,7 +31,7 @@
             <!-- Icon Group -->
             <div class="d-flex align-items-center ms-3">
                 <a href="{{ route('user.notifications') }}" class="bi bi-bell text-dark"></a>
-                <i class="bi bi-heart text-dark ms-3"></i>
+                <a href="{{ route('user.favorites') }}" class="bi bi-heart text-dark ms-3"></a>
                 <a href="{{ route('user.carts') }}">
                     <i class="bi bi-cart text-dark ms-3"></i>
                 </a>
@@ -139,11 +139,11 @@
                 <div class="row g-3">
                     @for ($i = 1; $i <= 8; $i++)
                         <div class="col-6 col-sm-6 col-lg-3">
-                            <x-user-product-card title="Nama Produk {{ $i + 1 }}"
+                            <x-user-product-card id="{{ 'produk' . $i }}" title="Nama Produk {{ $i + 1 }}"
                                 salePrice="{{ rand(5000, 15000) }}" originalPrice="{{ rand(10000, 20000) }}"
                                 rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
                                 imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
-                                link="{{ route('user.products.show') }}" />
+                                link="{{ route('user.products.show') }}" :isFavorite="true" />
                         </div>
                     @endfor
                 </div>
