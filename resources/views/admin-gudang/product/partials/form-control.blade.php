@@ -15,7 +15,7 @@
                                         <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
                                 <div class="fallback">
-                                    <input name="foto_produk" type="file" accept="image/*">
+                                    <input name="file" type="file" accept="image/*">
                                 </div>
                             </div>
                         </div>
@@ -159,7 +159,7 @@
                                             </div>
                                         </div>
                                         <div class="card-body inner-repeater">
-                                            <div data-repeater-list="inner-group" class="inner row d-flex">
+                                            <div data-repeater-list="inner-group" class="inner  row d-flex">
                                                 <div data-repeater-item
                                                     class="inner inner-item-repeater col-md-3 col-6 mb-2">
                                                     <div class="mb-3">

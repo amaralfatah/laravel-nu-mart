@@ -124,6 +124,7 @@
             document.getElementById('slug').value = slug;
         }
 
+
         $(document).ready(function() {
             const tambahVarianRepeater = document.getElementById('tambah_varian_repeater');
             const tableVarianFromRepeater = document.getElementById('table_varian_from_repeater');
