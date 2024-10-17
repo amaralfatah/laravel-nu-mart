@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\DashboardController;
+use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -19,7 +21,17 @@ Route::middleware('sesiFalse')->group(function () {
     });
 });
 
-Route::middleware('role:superadmin')->group(function () {
+Route::middleware('role:admingudang')->group(function () {
+    Route::prefix('admingudang')->group(function () {
+        Route::get('dashboard', [DashboardController::class, 'index'])->name('admingudang.dashboard');
+        Route::prefix('produk')->group(function () {
+            Route::get('/', [ProductController::class, 'index'])->name('admingudang.produk');
+            Route::prefix('tambah')->group(function () {
+                Route::get('/', [ProductController::class, 'create'])->name('admingudang.produk.tambah');
+                Route::post('/', [ProductController::class, 'post'])->name('admingudang.produk.post');
+            });
+        });
+    });
 });
 
 Route::middleware('role:admin')->group(function () {

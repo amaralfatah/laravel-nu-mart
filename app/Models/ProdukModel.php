@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ProdukModel extends Model
+{
+    use HasFactory, HasUuids;
+    protected $guarded = [];
+
+    public function variasi() {
+        return $this->hasMany(VariasiModel::class, 'produk_id');
+    }
+
+    public function koleksi() {
+        return $this->belongsTo(KoleksiModel::class);
+    }
+
+    public function fotoProduk() {
+        return $this->hasMany(FotoProdukModel::class, 'produk_id');
+    }
+
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+    public static function showData() {
+        return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->latest()->get();
+    }
+}

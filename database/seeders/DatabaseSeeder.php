@@ -19,18 +19,18 @@ class DatabaseSeeder extends Seeder
         $faker = Factory::create();
         User::create([
             'name'      => $faker->name,
-            'username'  => 'superadmin',
-            'email'     => $faker->unique()->safeEmail(),
+            'username'  => 'admingudang',
+            'email'     => "admingudang@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
-            'role'      => 'superadmin'
+            'role'      => 'admingudang'
         ]);
 
         User::create([
             'name'      => $faker->name,
             'username'  => 'manager',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "manager@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
@@ -39,18 +39,8 @@ class DatabaseSeeder extends Seeder
 
         User::create([
             'name'      => $faker->name,
-            'username'  => 'admin',
-            'email'     => $faker->unique()->safeEmail(),
-            'password'  => bcrypt('numart2024'),
-            'phone'     => $faker->phoneNumber,
-            'address'   => $faker->address,
-            'role'      => 'admin'
-        ]);
-
-        User::create([
-            'name'      => $faker->name,
             'username'  => 'kasir',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "kasir@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
@@ -60,7 +50,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name'      => $faker->name,
             'username'  => 'keuangan',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "keuangan@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
@@ -70,7 +60,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name'      => $faker->name,
             'username'  => 'investor',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "investor@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
@@ -80,7 +70,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name'      => $faker->name,
             'username'  => 'supplier',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "supplier@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,
@@ -90,7 +80,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name'      => $faker->name,
             'username'  => 'user',
-            'email'     => $faker->unique()->safeEmail(),
+            'email'     => "user@bisamedia.com",
             'password'  => bcrypt('numart2024'),
             'phone'     => $faker->phoneNumber,
             'address'   => $faker->address,

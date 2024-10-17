@@ -17,7 +17,7 @@ class SesiFalse
     public function handle(Request $request, Closure $next, $guard = null): Response
     {
         if (Auth::guard($guard)->check()) {
-            return redirect(route('dashboard.'.Auth::user()->role));
+            return redirect(route(Auth::user()->role.'.dashboard'));
         }
 
         return $next($request);

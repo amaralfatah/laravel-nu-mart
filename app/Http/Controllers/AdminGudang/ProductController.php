@@ -3,110 +3,20 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProdukModel;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //data dummy
-        $products = collect([
-            [
-                'id' => 1,
-                'imgProduct' => '1.png',
-                'name' => 'Galon',
-                'collection' => 'Peralatan Rumah',
-                'slug' => 'galon',
-                'supplier' => 'Ipin',
-                'imgProfile' => '5.png',
-                'stock' => 10,
-                'price' => 230000
-            ],
 
-            [
-                'id' => 3,
-                'imgProduct' => '1.png',
-                'name' => 'Meja Gaming',
-                'collection' => 'Elektronik',
-                'slug' => 'meja-gaming',
-                'supplier' => 'Reza Arab',
-                'imgProfile' => '6.png',
-                'stock' => 20,
-                'price' => 400000
-            ],
-            [
-                'id' => 4,
-                'imgProduct' => '7.png',
-                'name' => 'Keyboard',
-                'collection' => 'Elektronik',
-                'slug' => 'keyboard',
-                'supplier' => 'Dedy Core',
-                'imgProfile' => '1.png',
-                'stock' => 15,
-                'price' => 30000
-            ],
-            [
-                'id' => 5,
-                'imgProduct' => '5.png',
-                'name' => 'Motor NMax',
-                'collection' => 'Otomotif',
-                'slug' => 'motor-nmax',
-                'supplier' => 'Reza Arab',
-                'imgProfile' => '6.png',
-                'stock' => 10,
-                'price' => 200000
-            ],
-        ])->map(fn($product) => (object) $product);
 
-        // koleksi dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-            ],
-            [
-                'id' => 2,
-                'name' => 'Peralatan Rumah'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Otomotif'
-            ]
-        ])->map(fn($collection) => (object) $collection);
-
-        // pemasok dummy
-        $suppliers = collect([
-            [
-                'id' => 1,
-                'name' => 'Ayu Tingting'
-            ],
-            [
-                'id' => 2,
-                'name' => 'Reza Arab'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Dedy Core'
-            ],
-            [
-                'id' => 4,
-                'name' => 'Rendi Pangalila'
-            ]
-        ])->map(fn($supplier) => (object) $supplier);
-
-        return view('admin-gudang.product.index', [
-            'products' => $products,
-            'collections' => $collections,
-            'suppliers' => $suppliers
+    public function index() {
+        // dd(ProdukModel::showData());
+        return view('admin-gudang.product.index',[
+            'data' => ProdukModel::showData()
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         // koleksi dummy

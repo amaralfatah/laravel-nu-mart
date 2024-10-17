@@ -1,13 +1,14 @@
 @extends('layouts.app')
 
 @section('title', 'Produk - Nu Mart')
+@section('produk-active', 'active')
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Daftar Produk</h3>
 
-            @if (Request::is('admin*'))
-                <a href="{{ route('products.create') }}"
+            @if (Auth::user()->role == 'admingudang')
+                <a href="{{ route('admingudang.produk.tambah') }}"
                     class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                     <i data-feather="plus" class="me-2"></i>
                     Tambah Produk
@@ -19,22 +20,18 @@
         <!-- / table product -->
         <div class="card mt-4">
             <div class="card-body">
-                @if (Request::is('admin*'))
-                    @component('components.alert', [
-                        'type' => 'success',
-                        'message' => 'Good Job!',
-                    ])
-                    @endcomponent
-                @endif
+                @component('components.alert', [
+                    'type' => 'success',
+                    'message' => 'Good Job!',
+                ])
+                @endcomponent
                 <!-- filter -->
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
                         <div class="col-md-4">
                             <select id="collection-filter" class="form-select js-example-templating">
-                                <option selected value="">Semua Koleksi</option>
-                                @foreach ($collections as $collection)
-                                    <option value="{{ $collection->name }}">{{ $collection->name }}</option>
-                                @endforeach
+                                <option selected disabled>Semua Koleksi</option>
+                                <option value="Elektronik">Elektronik</option>
                             </select>
                         </div>
                         <div class="col-md-4">
@@ -70,56 +67,56 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            @forelse ($products as $product)
+                            @php
+                                $no = 1;
+                            @endphp
+                            @foreach ($data as $dataItem)
                                 <tr>
                                     <td>
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="avatar-wrapper">
                                                 <div class="avatar avatar-sm me-3"><img
-                                                        src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProfile }}"
+                                                        src="{{ asset('sneat') }}/assets/img/avatars/5.png"
                                                         alt="product-Wooden Chair" class="rounded-2"></div>
                                             </div>
                                             <div class="d-flex flex-column">
-                                                <h6 class="text-heading mb-0">{{ $product->name }}</h6>
+                                                <h6 class="text-heading mb-0">{{ $dataItem->nama }}</h6>
                                             </div>
                                         </div>
                                     </td>
-                                    <td><span>{{ $product->collection }}</span></td>
+                                    <td><span>{{ $dataItem->koleksi->nama }}</span></td>
                                     <td>
-                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProfile }}"
-                                            alt="foto profil pemasok" class="rounded-circle" width="35px">
-                                        <span>{{ $product->supplier }}</span>
+                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->user->profile_picture }}"
+                                            alt="{{ $dataItem->user->profile_picture }}" class="rounded-circle"
+                                            width="35px">
+                                        <span>{{ $dataItem->user->name }}</span>
                                     </td>
-                                    <td><span>{{ $product->price }}</span></td>
-                                    <td><span>{{ $product->stock }}</span></td>
                                     <td>
-                                        @if (Request::is('manager*'))
-                                            <a href="{{ route('management-products.show', $product->slug) }}"
-                                                class="text-secondary me-2">
+                                        <span>Harga | Falacy</span>
+                                    </td>
+                                    <td>
+                                        <span>Stok | Falacy</span>
+                                    </td>
+                                    <td>
+                                        @if (Auth::user()->role == 'manager')
+                                            <a href="" class="text-secondary me-2">
                                                 <span><i data-feather="eye"></i></span></a>
                                         @endif
-                                        @if (Request::is('admin*'))
-                                            <a href="{{ route('products.show', $product->slug) }}"
-                                                class="text-secondary me-2">
+                                        @if (Auth::user()->role == 'admingudang')
+                                            <a href="" class="text-secondary me-2">
                                                 <span><i data-feather="eye"></i></span></a>
 
-                                            <a href="{{ route('products.edit', $product->slug) }}"
-                                                class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
+                                            <a href="" class="text-secondary me-2">
+                                                <span><i data-feather="edit-2"></i></span>
+                                            </a>
                                             <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
-                                                class="text-secondary"><i data-feather="trash-2"></i></a>
+                                                class="text-secondary">
+                                                <i data-feather="trash-2"></i>
+                                            </a>
                                         @endif
-
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4">
-                                        <p class="text-center">Tidak ada data</p>
-                                    </td>
-                                </tr>
-                            @endforelse
-
-
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

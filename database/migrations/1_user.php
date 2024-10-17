@@ -21,8 +21,7 @@ return new class extends Migration
             $table->text('address');
             $table->enum('role', [
                 'manager',
-                'admin',
-                'superadmin',
+                'admingudang',
                 'kasir',
                 'keuangan',
                 'investor',

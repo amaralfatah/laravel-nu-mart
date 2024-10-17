@@ -30,6 +30,6 @@ class SesiTrue
             }
         }
         Alert::error('Gagal', 'Anda tidak dapat akses halaman ini');
-        return redirect(route('dashboard.'.Auth::user()->role));
+        return redirect(route(Auth::user()->role).'.dashboard');
     }
 }

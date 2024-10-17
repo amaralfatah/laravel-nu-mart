@@ -14,7 +14,7 @@
             'type' => 'danger',
             'message' => 'Waduhhh isi semua bro!',
         ])
-        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" id="multi-step-form">
+        <form action="{" method="POST" enctype="multipart/form-data" id="multi-step-form">
             @csrf
             @include('admin-gudang.product.partials.form-control')
         </form>

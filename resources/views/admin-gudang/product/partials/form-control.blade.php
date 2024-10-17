@@ -318,7 +318,7 @@
             <!-- / button submit dan cancel -->
             <div class="row mb-3">
                 <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
-                    <a href="{{ route('products.index') }}" type="button"
+                    <a href="{{ route('admingudang.produk') }}" type="button"
                         class="btn btn-outline-secondary">Batal</a>
                     <button type="submit" class="btn btn-primary-custom ms-2">Simpan</button>
                 </div>
