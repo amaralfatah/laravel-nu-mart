@@ -12,7 +12,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary" id="{{ $modalId }}ConfirmButton">Konfirmasi</button>
+                <button type="button" class="btn btn-primary-custom"
+                    id="{{ $modalId }}ConfirmButton">Konfirmasi</button>
             </div>
         </div>
     </div>

@@ -10,7 +10,11 @@
         </div>
         <hr>
 
-        <form action="{{ route('products.store') }}" id="formDropzone" method="POST" enctype="multipart/form-data">
+        @include('components.alert', [
+            'type' => 'danger',
+            'message' => 'Waduhhh isi semua bro!',
+        ])
+        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" id="multi-step-form">
             @csrf
             @include('admin-gudang.product.partials.form-control')
         </form>
@@ -18,251 +22,310 @@
 @endsection
 
 @push('styles')
-    <!-- / ckEditor -->
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.1.1/ckeditor5.css" />
+    <!-- / quill -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/typography.css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/editor.css" />
 
-    <!-- / select2js -->
-    {{-- <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.css" /> --}}
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/bootstrap-select/bootstrap-select.css" />
+    <!-- / select2 -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
 
     {{-- / Dropzone --}}
-    <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/dropzone/dropzone.css" />
 @endpush
 
 @push('scripts')
     <!-- Vendors JS -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.js"></script>
 
-    <!-- / ckEditor -->
-    <script src="https://cdn.ckeditor.com/ckeditor5/43.1.1/ckeditor5.umd.js"></script>
+    <!-- / quill -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/quill/quill.js"></script>
     <script>
-        const {
-            ClassicEditor,
-            Essentials,
-            Bold,
-            Italic,
-            Font,
-            Paragraph
-        } = CKEDITOR;
-
-        ClassicEditor
-            .create(document.querySelector('#description'), {
-                plugins: [Essentials, Bold, Italic, Font, Paragraph],
-                toolbar: [
-                    'undo', 'redo', '|', 'bold', 'italic', '|',
-                    'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
-                ],
-
-            })
-            .then( /* ... */ )
-            .catch( /* ... */ );
+        const quill = new Quill('#description', {
+            theme: 'snow'
+        });
     </script>
 
-
-    <!-- / https://medium.com/@eriktailor/laravel-10-dropzone-image-upload-with-other-form-fields-and-validation-3727ca08e746 -->
     <!-- / dropzone -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.7.2/min/dropzone.min.js"></script>
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/dropzone/dropzone.js"></script>
 
-    <!-- / img produk -->
+    <!-- Page JS -->
+    <script src="{{ asset('sneat') }}/assets/js/forms-file-upload.js"></script>
 
+    <!-- / select2 -->
     <script>
-        Dropzone.autoDiscover = false;
-
-        /**
-         * Setup dropzone
-         */
-        $('#formDropzone').dropzone({
-            previewTemplate: $('#dzPreviewContainer').html(),
-            url: '/form-submit',
-            addRemoveLinks: true,
-            autoProcessQueue: false,
-            uploadMultiple: true,
-            parallelUploads: 1,
-            maxFiles: 9,
-            acceptedFiles: '.jpeg, .jpg, .png, .gif',
-            thumbnailWidth: 900,
-            thumbnailHeight: 600,
-            previewsContainer: "#previews",
-            timeout: 0,
-            init: function() {
-                myDropzone = this;
-
-                // when file is dragged in
-                this.on('addedfile', function(file) {
-                    updateFileCounter();
-                    if (myDropzone.files.length > 9) {
-                        myDropzone.removeFile(file); // Menghapus file jika lebih dari 9
-                        alert('You can only upload a maximum of 9 files.');
-                    }
-                    $('.dropzone-drag-area').removeClass('is-invalid').next('.invalid-feedback').hide();
-                });
-
-                // Memperbarui counter ketika file dihapus
-                this.on('removedfile', function(file) {
-                    updateFileCounter(); // Update jumlah file
-                });
-            },
-            success: function(file, response) {
-                // hide form and show success message
-                $('#formDropzone').fadeOut(600);
-                setTimeout(function() {
-                    $('#successMessage').removeClass('d-none');
-                }, 600);
-            }
-        });
-
-        // Fungsi untuk memperbarui counter file
-        function updateFileCounter() {
-            var count = myDropzone.files.length; // Jumlah file saat ini
-            $('#fileCounter').text('Image ' + count + '/9'); // Update teks label
-        }
-
-        /**
-         * Form on submit
-         */
-        $('#formSubmit').on('click', function(event) {
-            event.preventDefault();
-            var $this = $(this);
-
-            // show submit button spinner
-            $this.children('.spinner-border').removeClass('d-none');
-
-            // validate form & submit if valid
-            if ($('#formDropzone')[0].checkValidity() === false) {
-                event.stopPropagation();
-
-                // show error messages & hide button spinner    
-                $('#formDropzone').addClass('was-validated');
-                $this.children('.spinner-border').addClass('d-none');
-
-                // if dropzone is empty show error message
-                if (!myDropzone.getQueuedFiles().length > 0) {
-                    $('.dropzone-drag-area').addClass('is-invalid').next('.invalid-feedback').show();
-                }
-            } else {
-
-                // if everything is ok, submit the form
-                myDropzone.processQueue();
-            }
-        });
-    </script>
-
-    <!-- / vidio produk -->
-    <script>
-        Dropzone.autoDiscover = false;
-
-        var myVideoDropzone = new Dropzone('#videoPreviews', {
-            previewTemplate: $('#dzVideoPreviewContainer').html(),
-            url: '/video-submit', // Ganti dengan route yang sesuai
-            addRemoveLinks: true,
-            autoProcessQueue: false,
-            maxFiles: 1,
-            acceptedFiles: 'video/*',
-            timeout: 0,
-            init: function() {
-                var dz = this;
-
-                // Memperbarui counter ketika file ditambahkan
-                this.on('addedfile', function(file) {
-                    $('#videoCounter').text('Video 1/1'); // Mengupdate counter
-
-                    // Menghapus file jika sudah ada 1 file
-                    if (dz.files.length > 1) {
-                        dz.removeFile(file); // Menghapus file yang baru ditambahkan
-                        alert('You can only upload one video.');
-                    }
-                });
-
-                // Memperbarui counter ketika file dihapus
-                this.on('removedfile', function(file) {
-                    $('#videoCounter').text('Video 0/1'); // Mengupdate counter
-                });
-
-                // Memproses queue saat submit
-                $('#formSubmit').on('click', function(event) {
-                    event.preventDefault();
-                    if (dz.files.length === 0) {
-                        alert('Please upload a video.');
-                        return;
-                    }
-                    dz.processQueue();
-                });
-            },
-        });
-    </script>
-
-
-    <!-- / select2js -->
-    <script type="text/javascript">
-        // Inisialisasi Select2
         $(document).ready(function() {
-            $(".select2").select2({
-                tags: true
+
+            $(".js-example-templating").select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                theme: 'bootstrap-5'
             });
+
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID, kembalikan teks saja
+                }
+
+                // Cek apakah ada atribut data-image
+                var imageUrl = $(state.element).data('image');
+
+                if (imageUrl) {
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
+            // Fungsi untuk menampilkan gambar di opsi yang dipilih
+            function formatSelection(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
+                }
+
+                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
+                if (imageUrl) {
+                    var $state = $(
+                        '<span><img src="' + imageUrl +
+                        '" class="rounded-circle me-2" width="30px" />' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
         });
     </script>
 
     <!-- / dynamic input variant -->
-    <script type="text/javascript">
-        const tidakAktif = document.getElementById('tidakAktif');
-        const aktif = document.getElementById('aktif');
-        const variantTableContainer = document.getElementById('variantTableContainer');
-        const priceInputContainer = document.getElementById('priceInputContainer');
-        const closeVariantButton = document.getElementById('closeVariantButton')
+    <!-- vendor -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
+    <script>
+        $(document).ready(function() {
+            const tambahVarianRepeater = document.getElementById('tambah_varian_repeater');
+            const tableVarianFromRepeater = document.getElementById('table_varian_from_repeater');
 
-        // Event listener untuk radio button
-        document.querySelectorAll('input[name="variant"]').forEach((radio) => {
-            radio.addEventListener('change', function() {
-                if (this.value === 'on') {
-                    variantTableContainer.style.display = 'block';
-                    priceInputContainer.style.display = 'none';
+            // Event listener ketika tombol tambah sub-varian ditekan
+            $('#tambahSubVarianButton').on('click', function() {
+                setTimeout(function() {
+                    // Fokus otomatis ke input "sub_varian" setelah tombol ditekan
+                    $('#tambahSubVarianButton').closest('.inner-repeater').find(
+                        'input[name="nama_sub_varian"]').last().focus();
+                }, 100);
+            });
+
+            // Event listener ketika tombol tambah varian ditekan
+            $('#tambahVarianButton').on('click', function() {
+                setTimeout(function() {
+                    // Fokus otomatis ke input "nama_varian" setelah varian ditambahkan
+                    $('input[name="nama_varian"]').last().focus();
+                }, 100);
+            });
+            let variantCount = 0;
+
+            $('.outer-repeater').repeater({
+                initEmpty: true,
+                defaultValues: {
+                    'text-input': ''
+                },
+                repeaters: [{
+                    selector: '.inner-repeater',
+                    isFirstItemUndeletable: true,
+                    show: function() {
+                        $(this).slideDown();
+                        updateVariantTable(); // Perbarui tabel saat sub-varian ditambahkan
+                    },
+                    hide: function(deleteElement) {
+                        $(this).slideUp(deleteElement, function() {
+                            $(this).remove(); // Hapus elemen dari DOM
+                            updateVariantTable
+                                (); // Perbarui tabel setelah sub-varian dihapus
+                        });
+                    }
+                }],
+
+                show: function() {
+                    $(this).slideDown();
+                    checkVariant();
+                    updateVariantTable();
+                },
+                hide: function(deleteElement) {
+                    $(this).slideUp(deleteElement, function() {
+                        $(this).remove(); // Hapus elemen dari DOM
+                        setTimeout(function() {
+                            checkVariant();
+                            updateVariantTable();
+                        }, 100); // Beri sedikit jeda untuk memastikan DOM terupdate
+                    });
+                    checkVariant();
+                },
+                ready: function(setIndexes) {
+
+                    // Atur variabel variantCount
+                    variantCount++;
+                },
+            });
+
+            // Fungsi untuk cek apakah variasi ada atau tidak
+            function checkVariant() {
+                var variantCount = $('[data-repeater-item]').length;
+                var outerItemRepeater = $('.outer-item-repeater').length;
+                if (outerItemRepeater >= 2) {
+                    $('.outer[data-repeater-create]').hide(); // Sembunyikan tombol tambah varian jika sudah 2
                 } else {
-                    variantTableContainer.style.display = 'none';
-                    priceInputContainer.style.display = 'flex';
+                    $('.outer[data-repeater-create]').show(); // Tampilkan tombol tambah varian jika kurang dari 2
                 }
+
+                //cek jika varian ada tampilkan jika tidak hide
+                if (variantCount > 0) {
+                    $('#priceInputContainer').hide();
+                    tambahVarianRepeater.classList.remove('d-none');
+                    tableVarianFromRepeater.classList.remove('d-none');
+                    $('#priceInputContainer input').val('');
+                } else {
+                    $('#priceInputContainer').show();
+                    tambahVarianRepeater.classList.add('d-none');
+                    tableVarianFromRepeater.classList.add('d-none');
+
+                }
+            }
+
+            // Panggil checkVariant saat halaman dimuat
+            checkVariant();
+
+            function updateVariantTable() {
+                const tableBody = $('#variantTable tbody');
+                const tableHead = $('#variantTable thead');
+                tableBody.empty();
+                tableHead.empty();
+
+                const outerVariants = $('.outer-item-repeater');
+                const hasMultipleVariants = outerVariants.length > 1;
+
+                // Get variant names from input
+                const variant1Name = $('[name="outer-group[0][nama_varian]"]').val() || 'Varian 1';
+                const variant2Name = hasMultipleVariants ? ($('[name="outer-group[1][nama_varian]"]').val() ||
+                    'Varian 2') : '';
+
+                // Create table header
+                let headerRow = `<tr><th>${variant1Name}</th>`;
+                if (hasMultipleVariants) {
+                    headerRow += `<th>${variant2Name}</th>`;
+                }
+                headerRow += '<th>Harga Jual</th><th>Harga Beli</th><th>Stok</th></tr>';
+                tableHead.append(headerRow);
+
+                if (hasMultipleVariants) {
+                    // If there are two variants
+                    const variant1SubVariants = outerVariants.eq(0).find('.inner-item-repeater');
+                    const variant2SubVariants = outerVariants.eq(1).find('.inner-item-repeater');
+                    const rowspan = variant2SubVariants.length;
+
+                    variant1SubVariants.each(function(index1) {
+                        const subVariantName1 = $(this).find('[name$="[nama_sub_varian]"]').val() ||
+                            `Sub Varian 1-${index1 + 1}`;
+                        variant2SubVariants.each(function(index2) {
+                            let row = '<tr>';
+                            if (index2 === 0) {
+                                // Only add variant 1 cell on the first row of each sub-variant 1
+                                row += `<td rowspan="${rowspan}">${subVariantName1}</td>`;
+                            }
+                            const subVariantName2 = $(this).find('[name$="[nama_sub_varian]"]')
+                                .val() || `Sub Varian 2-${index2 + 1}`;
+                            const uniqueId = `variant_${index1}_${index2}`;
+                            row += `
+                    <td>${subVariantName2}</td>
+                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                </tr>`;
+                            tableBody.append(row);
+                        });
+                    });
+                } else {
+                    // If there's only one variant
+                    const subVariants = outerVariants.eq(0).find('.inner-item-repeater');
+                    subVariants.each(function(index) {
+                        const subVariantName = $(this).find('[name$="[nama_sub_varian]"]').val() ||
+                            `Sub Varian ${index + 1}`;
+                        const uniqueId = `variant_${index}`;
+                        const row = `
+                <tr>
+                    <td>${subVariantName}</td>
+                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                </tr>`;
+                        tableBody.append(row);
+                    });
+                }
+
+                // Terapkan fungsi format Rupiah ke input setelah tabel diperbarui
+                formatRupiahInputs();
+
+                // Event listener untuk tombol "Terapkan"
+                $('.btn-apply-all').off('click').on('click', function() {
+                    const sellingPrice = $('input[placeholder="Harga Jual"]').val();
+                    const purchasePrice = $('input[placeholder="Harga Beli"]').val();
+                    const stock = $('input[placeholder="Stok"]').val();
+
+                    // Update semua field di tabel
+                    $('.selling-price').val(sellingPrice);
+                    $('.purchase-price').val(purchasePrice);
+                    $('.stock').val(stock);
+                });
+            }
+
+            function formatRupiahInputs() {
+                $('.rupiah-input').off('keyup').on('keyup', function(e) {
+                    let value = this.value.replace(/[^,\d]/g, ''); // Hapus karakter selain angka dan koma
+                    let splitValue = value.split(',');
+                    let sisa = splitValue[0].length % 3;
+                    let rupiah = splitValue[0].substr(0, sisa);
+                    let ribuan = splitValue[0].substr(sisa).match(/\d{3}/gi);
+
+                    // Jika ada ribuan, tambahkan pemisah titik
+                    if (ribuan) {
+                        let separator = sisa ? '.' : '';
+                        rupiah += separator + ribuan.join('.');
+                    }
+
+                    // Gabungkan kembali dengan nilai desimal jika ada
+                    this.value = splitValue[1] !== undefined ? rupiah + ',' + splitValue[1] : rupiah;
+                });
+            }
+
+
+
+
+            // Event untuk memperbarui tabel ketika input berubah
+            $(document).on('blur', '[name^="outer-group"]', function() {
+                updateVariantTable();
             });
-        });
 
-        // Event listener untuk tombol close (X)
-        closeVariantButton.addEventListener('click', function() {
-            // Kosongkan semua input di dalam tabel varian
-            const variantInputs = document.querySelectorAll('#dynamicTable input');
-            variantInputs.forEach(input => {
-                input.value = '';
+            //cek form
+            $('#multi-step-form').on('submit', function(event) {
+                event.preventDefault(); // Mencegah form dikirim langsung
+
+                // Ambil data form yang sudah diserialisasi
+                var oFormData = $(this).serializeArray();
+
+                // Looping untuk menampilkan data di konsol
+                oFormData.forEach(function(field, index) {
+                    console.log(`Field name: ${field.name}, Field value: ${field.value}`);
+                });
             });
-
-            // Set radio button ke "Tidak Aktif"
-            tidakAktif.checked = true;
-
-            // Sembunyikan tabel varian dan tampilkan input harga
-            variantTableContainer.style.display = 'none';
-            priceInputContainer.style.display = 'flex';
-        });
-
-
-        // dinamis input
-
-        var i = 0;
-        $("#add").click(function() {
-            ++i;
-
-            $("#dynamicTable").append('<tr><td><input type="text" name="varian[' + i +
-                '][nama]" placeholder="Nama varian" class="form-control" /></td><td><input type="text" name="varian[' +
-                i +
-                '][harga_beli]" placeholder="Harga beli" class="form-control" /></td><td><input type="text" name="varian[' +
-                i +
-                '][harga_jual]" placeholder="Harga jual" class="form-control" /></td><td><input type="number" name="varian[' +
-                i +
-                '][stok]" placeholder="Stok" class="form-control" /></td><td><input type="text" name="varian[' +
-                i +
-                '][kode_varian]" placeholder="Kode varian" class="form-control" /></td><td><button type="button" class="btn btn-danger remove-tr">Remove</button></td></tr>'
-            );
-
-        });
-
-        $(document).on('click', '.remove-tr', function() {
-            $(this).parents('tr').remove();
         });
     </script>
 @endpush

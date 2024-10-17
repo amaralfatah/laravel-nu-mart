@@ -62,4 +62,9 @@ class BuyingSuppliesController extends Controller
     {
         //
     }
+
+    public function invoice(string $id)
+    {
+        return view('admin-gudang.buying-supplies.invoice');
+    }
 }

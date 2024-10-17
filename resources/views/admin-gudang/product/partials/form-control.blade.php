@@ -5,99 +5,46 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="imgProduk">Foto Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <div class="form-group mb-4">
-                        <label class="form-label text-muted opacity-75 fw-medium" for="formImage" id="fileCounter">Image
-                            0/9</label>
-                        <!-- Menambahkan gambar yang sudah ada -->
-                        @if (isset($product->images) && count($product->images) > 0)
-                            @foreach ($product->images as $image)
-                                <div class="dz-preview dz-file-preview photo">
-                                    <div class="dz-photo">
-                                        <img class="dz-thumbnail photo" data-dz-thumbnail
-                                            src="{{ asset($image->path) }}">
-                                    </div>
-                                    <button class="dz-delete border-0 p-0" type="button" data-dz-remove>
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
-                                            <path fill="#FFFFFF"
-                                                d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z">
-                                            </path>
-                                        </svg>
-                                    </button>
+                    <div class="card">
+                        <h5 class="card-header" id="file-count">0/9</h5>
+                        <div class="card-body">
+                            <div action="/upload" class="dropzone needsclick" id="dropzone-multi">
+                                <div class="dz-message needsclick">
+                                    Drop files here or click to upload
+                                    <span class="note needsclick">(This is just a demo dropzone. Selected files are
+                                        <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
-                            @endforeach
-                        @else
-                            <div class="dropzone overflow-visible p-0 dropzone-drag-area form-control photo"
-                                id="previews">
-                                <div class="dz-default dz-message text-muted opacity-50" data-dz-message>
-                                    <span>Drag file here to upload</span>
-                                </div>
-                                <div class="d-none" id="dzPreviewContainer">
-                                    <div class="dz-preview dz-file-preview photo">
-                                        <div class="dz-photo">
-                                            <img class="dz-thumbnail photo" data-dz-thumbnail>
-                                        </div>
-                                        <button class="dz-delete border-0 p-0" type="button" data-dz-remove>
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
-                                                <path fill="#FFFFFF"
-                                                    d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z">
-                                                </path>
-                                            </svg>
-                                        </button>
-                                    </div>
+                                <div class="fallback">
+                                    <input name="file" type="file" />
                                 </div>
                             </div>
-                            <div class="invalid-feedback fw-bold">Please upload an image.</div>
-                        @endif
+                        </div>
                     </div>
                 </div>
+
             </div>
 
             <!-- / video produk -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="videoProduk">Video Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <div class="form-group mb-4">
-                        <label class="form-label text-muted opacity-75 fw-medium" for="formVideo"
-                            id="videoCounter">Video 0/1</label>
-                        <!-- Menambahkan video yang sudah ada -->
-                        <div class="dropzone overflow-visible p-0 dropzone-drag-area form-control video"
-                            id="videoPreviews">
-                            <div class="dz-default dz-message text-muted opacity-50" data-dz-message>
-                                <span>Drag video here to upload</span>
-                            </div>
-                            <div class="d-none" id="dzVideoPreviewContainer">
-                                <div class="dz-preview dz-file-preview video">
-                                    <video class="dz-thumbnail video" data-dz-thumbnail controls>
-                                        <source data-dz-source>
-                                        Your browser does not support the video tag.
-                                    </video>
-
+                    <div class="card">
+                        <h5 class="card-header" id="file-count-video">0/1</h5>
+                        <div class="card-body">
+                            <div action="/upload" class="dropzone needsclick" id="dropzone-basic-video">
+                                <div class="dz-message needsclick">
+                                    Drop files here or click to upload
+                                    <span class="note needsclick">(This is just a demo dropzone. Selected files are
+                                        <span class="fw-medium">not</span> actually uploaded.)</span>
+                                </div>
+                                <div class="fallback">
+                                    <input name="file" type="file" />
                                 </div>
                             </div>
                         </div>
-                        <div class="invalid-feedback fw-bold">Please upload a video.</div>
                     </div>
-
-                    <!-- Menampilkan video yang sudah ada -->
-                    @if (isset($product->video) && $product->video)
-                        <div class="dz-preview dz-file-preview video">
-                            <video class="dz-thumbnail video" controls style="width: 100%; height: auto;">
-                                <source src="{{ asset($product->video->path) }}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                            <button class="dz-delete border-0 p-0" type="button" data-dz-remove>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
-                                    <path fill="#FFFFFF"
-                                        d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z">
-                                    </path>
-                                </svg>
-                            </button>
-                        </div>
-                    @endif
                 </div>
             </div>
-
-
 
             <!-- / nama produk -->
             <div class="row mb-3">
@@ -121,7 +68,7 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select" name="collection">
+                    <select class="form-select js-example-templating" name="collection">
                         <option disabled {{ old('collection') ? '' : 'selected' }}>
                             {{ old('collection') ? $product->collection : 'Pilih Koleksi' }}</option>
                         @foreach ($collections as $collection)
@@ -157,16 +104,18 @@
                 </div>
             </div>
 
-            <!-- / pemasok -->
+            <!-- / pilih supplier -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select" name="supplier">
-                        <option disabled {{ old('supplier') ? '' : 'selected' }}>
-                            {{ old('collection') ? $product->supplier : 'Pilih Pemasok' }}</option>
-                        @foreach ($suppliers as $supplier)
-                            <option value="{{ $supplier->name }}">{{ $supplier->name }}</option>
-                        @endforeach
+                    <select class="form-select js-example-templating" name="supplier">
+                        <option disabled selected> cari...</option>
+                        <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/2.jpg">
+                            Reza Arab</option>
+                        <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/elements/3.jpg"> Upin
+                        </option>
+                        <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/elements/4.jpg"> Ipin
+                        </option>
                     </select>
                 </div>
             </div>
@@ -175,112 +124,127 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <textarea id="description" class="form-control" rows="5">{{ old('description') ? $product->description : '' }}</textarea>
+                    <div id="description">
+                        <p>Hai</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Variasi Produk -->
+            <!-- / variasi produk new -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="variant">Variasi</label>
                 <div class="col-sm-10 col-md-8">
-                    <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                        <input type="radio" class="btn-check" name="variant" id="tidakAktif" value="off"
-                            {{ old('variant', 'off') == 'off' ? 'checked' : '' }}>
-                        <label class="btn btn-outline-primary" for="tidakAktif">Tidak Aktif</label>
-
-                        <input type="radio" class="btn-check" name="variant" id="aktif" value="on"
-                            {{ old('variant') == 'on' ? 'checked' : '' }}>
-                        <label class="btn btn-outline-primary" for="aktif">Aktif</label>
+                    <div class="outer-repeater">
+                        <div data-repeater-list="outer-group" class="outer d-none" id="tambah_varian_repeater">
+                            <div data-repeater-item class="outer outer-item-repeater">
+                                <div class="row mb-3">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <!-- nama varian -->
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <label for="nama_varian">Varian</label>
+                                                    <input type="text" id="nama_varian" class="form-control "
+                                                        placeholder="Warna" name="nama_varian" />
+                                                </div>
+                                                <span data-repeater-delete type="button" value="Delete"
+                                                    class="outer cursor-pointer"><i data-feather="x"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="card-body inner-repeater">
+                                            <div data-repeater-list="inner-group" class="inner  row d-flex">
+                                                <div data-repeater-item
+                                                    class="inner inner-item-repeater col-md-3 col-6 mb-2">
+                                                    <div class="mb-3">
+                                                        <!-- nama varian -->
+                                                        <div class="col mb-2">
+                                                            <label class="form-label" for="nama_sub_varian">
+                                                                Sub-varian</label>
+                                                            <span class="position-relative">
+                                                                <input type="text" id="nama_sub_varian"
+                                                                    class="form-control inner me-2" placeholder="Biru"
+                                                                    name="nama_sub_varian" />
+                                                                <span
+                                                                    class="align-middle position-absolute top-50 start-100 translate-middle badge border border-light rounded-circle bg-danger p-2 cursor-pointer"
+                                                                    data-repeater-delete
+                                                                    id="btnDeleteSubVarian">X</span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn btn-primary-custom inner"
+                                                data-repeater-create id="tambahSubVarianButton">
+                                                <i data-feather="plus" class="me-2"></i>
+                                                <span class="align-middle">Tambah</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="mt-0">
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <button type="button" class="btn btn-primary-custom outer" data-repeater-create
+                                id="tambahVarianButton">
+                                <i data-feather="plus" class="me-2"></i>
+                                <span class="align-middle">Tambah Varian</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- tabel variasi produk -->
+            <div class="row mb-3 d-none" id="table_varian_from_repeater">
+                <label class="col-sm-2 fw-semibold text-black" for="variant">Tabel Varian</label>
+                <div class="col-sm-10 col-md-8">
+                    <div class="row">
+                        <div class="mb-3 d-flex justify-content-start p-0">
+                            <div class="input-group input-group-sm me-2">
+                                <span class="input-group-text" id="basic-addon11">Rp</span>
+                                <input type="text" class="form-control form-control-sm rupiah-input"
+                                    placeholder="Harga Jual" aria-label="Harga Jual"
+                                    aria-describedby="basic-addon11">
 
-            <!-- Jika variasi produk ada (Tabel Varian) -->
-            <div class="row mb-3" id="variantTableContainer" style="display: none;">
-                <div class="col-sm-10 col-md-10">
-                    <div class="card">
-                        <div class="card-header d-flex justify-content-between items-center">
-                            <h5>Varian</h5>
-                            <p id="closeVariantButton"><a href="#!"><span
-                                        class="badge bg-label-danger">X</span></a></p>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive text-nowrap">
-                                <table class="table table-striped" id="dynamicTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Varian</th>
-                                            <th>Harga Beli</th>
-                                            <th>Harga Jual</th>
-                                            <th>Stok</th>
-                                            <th>Kode Variasi</th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if (isset($product) && $product->variants->isNotEmpty())
-                                            @foreach ($variants as $index => $variant)
-                                                <tr>
-                                                    <td>
-                                                        <input type="text"
-                                                            name="varian[{{ $index }}][nama]"
-                                                            placeholder="Nama Varian" class="form-control"
-                                                            value="{{ old('varian.' . $index . '.nama', $variant->nama) }}">
-                                                    </td>
-                                                    <td>
-                                                        <input type="text"
-                                                            name="varian[{{ $index }}][purchase_price]"
-                                                            placeholder="Harga Beli" class="form-control"
-                                                            value="{{ old('varian.' . $index . '.purchase_price', $variant->purchase_price) }}">
-                                                    </td>
-                                                    <td>
-                                                        <input type="text"
-                                                            name="varian[{{ $index }}][selling_price]"
-                                                            placeholder="Harga Jual" class="form-control"
-                                                            value="{{ old('varian.' . $index . '.selling_price', $variant->selling_price) }}">
-                                                    </td>
-                                                    <td>
-                                                        <input type="number"
-                                                            name="varian[{{ $index }}][stok]"
-                                                            placeholder="Stok" class="form-control"
-                                                            value="{{ old('varian.' . $index . '.stok', $variant->stok) }}">
-                                                    </td>
-                                                    <td>
-                                                        <input type="text"
-                                                            name="varian[{{ $index }}][kode_varian]"
-                                                            placeholder="Kode Variasi" class="form-control"
-                                                            value="{{ old('varian.' . $index . '.kode_varian', $variant->kode_varian) }}">
-                                                    </td>
-                                                    <td>
-                                                        <button type="button" id="add"
-                                                            class="btn btn-success">Add</button>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        @else
-                                            <tr>
-                                                <td><input type="text" name="varian[0][nama]"
-                                                        placeholder="Nama Varian" class="form-control"></td>
-                                                <td><input type="text" name="varian[0][purchase_price]"
-                                                        placeholder="Harga Beli" class="form-control"></td>
-                                                <td><input type="text" name="varian[0][selling_price]"
-                                                        placeholder="Harga Jual" class="form-control"></td>
-                                                <td><input type="number" name="varian[0][stok]" placeholder="Stok"
-                                                        class="form-control"></td>
-                                                <td><input type="text" name="varian[0][kode_varian]"
-                                                        placeholder="Kode Variasi" class="form-control"></td>
-                                                <td><button type="button" id="add"
-                                                        class="btn btn-success">Add</button></td>
-                                            </tr>
-                                        @endif
-                                    </tbody>
-                                </table>
+                            </div>
+                            <div class="input-group input-group-sm me-2">
+                                <span class="input-group-text" id="basic-addon12">Rp</span>
+                                <input type="text" class="form-control form-control-sm rupiah-input"
+                                    placeholder="Harga Beli" aria-label="Harga Beli"
+                                    aria-describedby="basic-addon12">
+
+                            </div>
+                            <div class="input-group input-group-sm">
+                                <input type="number" placeholder="Stok" class="form-control form-control-sm ">
+                            </div>
+                            <div>
+                                <button type="button"
+                                    class="btn btn-primary-custom ms-2 btn-apply-all">Terapkan</button>
                             </div>
                         </div>
                     </div>
+
+                    <div class="row">
+                        <table class="table table-bordered table-striped" id="variantTable">
+                            <thead>
+                                <tr>
+                                    <th>Varian 1</th>
+                                    <th class="d-none">Varian 2</th>
+                                    <!-- Menambahkan class untuk header sub-varian -->
+                                    <th>Harga Jual</th>
+                                    <th>Harga Beli</th>
+                                    <th>Stok</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data varian akan ditambahkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
+
 
             <!-- Harga jika varian tidak ada -->
             <div id="priceInputContainer">
@@ -288,12 +252,12 @@
                     <label class="col-sm-2 fw-semibold text-black" for="variant">Stok</label>
                     <div class="col-sm-10 col-md-8 d-flex gap-2">
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control" name="stock_minimum"
+                            <input type="number" class="form-control" name="stock_minimum"
                                 placeholder="Stock Minimum"
                                 value="{{ old('stock_minimum') ? $product->stock_minimum : '' }}">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control" name="stok" placeholder="Stok"
+                            <input type="number" class="form-control" name="stok" placeholder="Stok"
                                 value="{{ old('stok') ? $product->stok : '' }}">
                         </div>
                     </div>
@@ -302,11 +266,12 @@
                     <label class="col-sm-2 fw-semibold text-black" for="variant">Harga</label>
                     <div class="col-sm-10 col-md-8 d-flex gap-2">
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control" name="selling_price" placeholder="Harga Jual"
+                            <input type="text" class="form-control rupiah-input" name="selling_price"
+                                placeholder="Harga Jual" id="rupiah"
                                 value="{{ old('selling_price') ? $product->selling_price : '' }}">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control" name="purchase_price"
+                            <input type="text" class="form-control rupiah-input" name="purchase_price"
                                 placeholder="Harga Beli"
                                 value="{{ old('purchase_price') ? $product->purchase_price : '' }}">
                         </div>
@@ -315,14 +280,14 @@
             </div>
 
             <!-- / ukuran produk -->
-            <div class="row mb-3">
+            <div class="row my-3">
                 <label class="col-sm-2 fw-semibold text-black" for="variant">Ukuran Produk</label>
                 <div class="col-sm-10 col-md-8 d-flex gap-1">
                     <div class="col-sm-6 col-md-3">
                         <div class="input-group">
                             <input type="number" class="form-control" placeholder="Berat" aria-describedby="berat"
                                 value="{{ old('berat') ? $product->berat : '' }}">
-                            <span id="berat" class="input-group-text cursor-pointer">kg</span>
+                            <span id="berat" class="input-group-text cursor-pointer">gr</span>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3">
@@ -352,8 +317,9 @@
             <hr>
             <!-- / button submit dan cancel -->
             <div class="row mb-3">
-                <div class="col-sm-12 col-md-10 d-flex  justify-content-end">
-                    <a href="{{ route('products.index') }}" type="button" class="btn btn-outline-dark">Batal</a>
+                <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
+                    <a href="{{ route('products.index') }}" type="button"
+                        class="btn btn-outline-secondary">Batal</a>
                     <button type="submit" class="btn btn-primary-custom ms-2">Simpan</button>
                 </div>
             </div>

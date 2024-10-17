@@ -4,42 +4,59 @@
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
-            <h3 class="fw-bold fs-1 text-black">Produk</h3>
+            <h3 class="fw-bold fs-1 text-black">Daftar Produk</h3>
 
-            <a href="{{ route('products.create') }}"
-                class="btn btn-primary-custom d-flex justify-content-center align-items-center fw-bold">
-                <i data-feather="plus" class="me-2"></i>
-                Tambah Produk
-            </a>
+            @if (Request::is('admin*'))
+                <a href="{{ route('products.create') }}"
+                    class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
+                    <i data-feather="plus" class="me-2"></i>
+                    Tambah Produk
+                </a>
+            @endif
 
         </div>
 
         <!-- / table product -->
         <div class="card mt-4">
             <div class="card-body">
+                @if (Request::is('admin*'))
+                    @component('components.alert', [
+                        'type' => 'success',
+                        'message' => 'Good Job!',
+                    ])
+                    @endcomponent
+                @endif
                 <!-- filter -->
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
                         <div class="col-md-4">
-                            <select id="collection-filter" class="form-select">
-                                <option value="">Semua Koleksi</option>
+                            <select id="collection-filter" class="form-select js-example-templating">
+                                <option selected value="">Semua Koleksi</option>
                                 @foreach ($collections as $collection)
                                     <option value="{{ $collection->name }}">{{ $collection->name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <select id="supplier-filter" class="form-select">
-                                <option value="">Semua Pemasok</option>
-                                @foreach ($suppliers as $supplier)
-                                    <option value="{{ $supplier->name }}">{{ $supplier->name }}</option>
-                                @endforeach
+                            <select id="supplier-filter" class="form-select js-example-templating" name="supplier">
+                                <option selected value=""> Semua Pemasok</option>
+                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/avatars/6.png">
+                                    Reza Arab</option>
+                                <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Dedy
+                                    Core
+                                </option>
+                                <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/avatars/7.png"> Ipin
+                                </option>
                             </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" id="reset-filters" class="btn btn-primary-custom">Reset Filter</button>
                         </div>
                     </div>
                 </form>
                 <!-- filter -->
 
+                <!-- table product -->
                 <div class="table-responsive text-nowrap">
                     <table class="table-striped table" id="myTable">
                         <thead>
@@ -53,13 +70,19 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-
                             @forelse ($products as $product)
                                 <tr>
                                     <td>
-                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProduct }}"
-                                            alt="gambar produk" class="rounded-circle" width="35px">
-                                        <span>{{ $product->name }}</span>
+                                        <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                            <div class="avatar-wrapper">
+                                                <div class="avatar avatar-sm me-3"><img
+                                                        src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProfile }}"
+                                                        alt="product-Wooden Chair" class="rounded-2"></div>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <h6 class="text-heading mb-0">{{ $product->name }}</h6>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td><span>{{ $product->collection }}</span></td>
                                     <td>
@@ -70,18 +93,23 @@
                                     <td><span>{{ $product->price }}</span></td>
                                     <td><span>{{ $product->stock }}</span></td>
                                     <td>
-                                        <a href="{{ route('products.show', $product->slug) }}" class="text-secondary">
-                                            <span><i data-feather="eye"></i></span></a>
-                                        <a href="{{ route('products.edit', $product->slug) }}"
-                                            class="text-secondary"><span><i data-feather="edit-2"></i></span></a>
-                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                                data-feather="trash-2"></i></span>
+                                        @if (Request::is('manager*'))
+                                            <a href="{{ route('management-products.show', $product->slug) }}"
+                                                class="text-secondary me-2">
+                                                <span><i data-feather="eye"></i></span></a>
+                                        @endif
+                                        @if (Request::is('admin*'))
+                                            <a href="{{ route('products.show', $product->slug) }}"
+                                                class="text-secondary me-2">
+                                                <span><i data-feather="eye"></i></span></a>
+
+                                            <a href="{{ route('products.edit', $product->slug) }}"
+                                                class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
+                                            <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
+                                                class="text-secondary"><i data-feather="trash-2"></i></a>
+                                        @endif
 
                                     </td>
-                                    {{-- modal --}}
-                                    @include('admin-gudang.product.partials.modal-confirmation')
-
-
                                 </tr>
                             @empty
                                 <tr>
@@ -101,17 +129,34 @@
         <!-- / table product -->
 
     </div>
+
+    <!-- Modal -->
+    @component('components.confirmation-modal', [
+        'modalId' => 'modalDelete',
+        'title' => 'Konfirmasi Hapus Produk',
+        'message' => 'Apakah anda yakin ingin menghapus produk ini?',
+    ])
+    @endcomponent
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.css" />
+    <!-- data table -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css">
+
+    <!-- / select2 -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
 @endpush
 
 @push('scripts')
-    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.js"></script>
-
+    <!-- Script DataTable dan Filter -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
     <script>
-        let table = new DataTable('#myTable');
+        // Inisialisasi DataTable
+        var table = $('#myTable').DataTable({
+            theme: 'bootstrap-5',
+        });
 
         // Event listener untuk filter berdasarkan koleksi
         $('#collection-filter').on('change', function() {
@@ -135,6 +180,78 @@
             } else {
                 table.column(2).search('').draw(); // Tampilkan semua jika tidak ada pilihan
             }
+        });
+
+        // Event listener untuk reset filter
+        $('#reset-filters').on('click', function() {
+            // Reset dropdown ke nilai default
+            $('#collection-filter').val('');
+            $('#supplier-filter').val('');
+
+            // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
+            $('#collection-filter').trigger('change');
+            $('#supplier-filter').trigger('change');
+
+            // Hapus semua filter dan tampilkan semua data
+            table.search('').columns().search('').draw();
+        });
+    </script>
+
+    <!-- Select2 -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.js"></script>
+    <!-- / select2 -->
+    <script>
+        $(document).ready(function() {
+
+            $(".js-example-templating").select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
+                theme: 'bootstrap-5'
+            });
+
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID, kembalikan teks saja
+                }
+
+                // Cek apakah ada atribut data-image
+                var imageUrl = $(state.element).data('image');
+
+                if (imageUrl) {
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
+            // Fungsi untuk menampilkan gambar di opsi yang dipilih
+            function formatSelection(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
+                }
+
+                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
+                if (imageUrl) {
+                    var $state = $(
+                        '<span><img src="' + imageUrl +
+                        '" class="rounded-circle me-2" width="30px" />' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
         });
     </script>
 @endpush

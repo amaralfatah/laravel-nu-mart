@@ -62,6 +62,9 @@
                     <div class="mb-3">
                         <button class="btn btn-primary-custom d-grid w-100" type="submit">Masuk</button>
                     </div>
+                    <p class="text-center fw-light ">Belum mempunyai akun? <a href="{{ route('register.index') }}"
+                            class="fw-bold text-primary-custom">Daftar</a>
+                    </p>
                 </form>
             </div>
         </div>

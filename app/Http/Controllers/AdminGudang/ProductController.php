@@ -20,22 +20,12 @@ class ProductController extends Controller
                 'name' => 'Galon',
                 'collection' => 'Peralatan Rumah',
                 'slug' => 'galon',
-                'supplier' => 'Rendi Pangalila',
+                'supplier' => 'Ipin',
                 'imgProfile' => '5.png',
                 'stock' => 10,
                 'price' => 230000
             ],
-            [
-                'id' => 2,
-                'imgProduct' => '6.png',
-                'name' => 'Mouse',
-                'collection' => 'Elektronik',
-                'slug' => 'mouse',
-                'supplier' => 'Ayu tingting',
-                'imgProfile' => '1.png',
-                'stock' => 5,
-                'price' => 12000
-            ],
+
             [
                 'id' => 3,
                 'imgProduct' => '1.png',
@@ -151,7 +141,7 @@ class ProductController extends Controller
             ],
             [
                 'id' => 4,
-                'name' => 'Rendi Pangalila'
+                'name' => 'Ipin'
             ]
         ])->map(fn($supplier) => (object) $supplier);
 
@@ -212,7 +202,7 @@ class ProductController extends Controller
             'name' => 'Galon',
             'collection' => 'Peralatan Rumah',
             'slug' => 'galon',
-            'supplier' => 'Rendi Pangalila',
+            'supplier' => 'Ipin',
             'stock_minimum' => null,
             'stock' => null,
             'selling_price' => null,
