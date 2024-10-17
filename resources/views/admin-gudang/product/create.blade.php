@@ -14,7 +14,7 @@
             'type' => 'danger',
             'message' => 'Waduhhh isi semua bro!',
         ])
-        <form action="{" method="POST" enctype="multipart/form-data" id="multi-step-form">
+        <form action="{{ route('admingudang.produk.post') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @include('admin-gudang.product.partials.form-control')
         </form>
@@ -112,6 +112,18 @@
     <!-- vendor -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
+        function generateSlug() {
+            const input = document.getElementById('nama_produk').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug').value = slug;
+        }
+
         $(document).ready(function() {
             const tambahVarianRepeater = document.getElementById('tambah_varian_repeater');
             const tableVarianFromRepeater = document.getElementById('table_varian_from_repeater');
@@ -305,9 +317,6 @@
                     this.value = splitValue[1] !== undefined ? rupiah + ',' + splitValue[1] : rupiah;
                 });
             }
-
-
-
 
             // Event untuk memperbarui tabel ketika input berubah
             $(document).on('blur', '[name^="outer-group"]', function() {

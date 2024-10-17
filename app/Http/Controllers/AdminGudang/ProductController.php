@@ -17,48 +17,13 @@ class ProductController extends Controller
         ]);
     }
 
+    public function post(Request $request) {
+        dd($request->all());
+    }
     public function create()
     {
-        // koleksi dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-            ],
-            [
-                'id' => 2,
-                'name' => 'Peralatan Rumah'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Otomotif'
-            ]
-        ])->map(fn($collection) => (object) $collection);
 
-        // pemasok dummy
-        $suppliers = collect([
-            [
-                'id' => 1,
-                'name' => 'Ayu Tingting'
-            ],
-            [
-                'id' => 2,
-                'name' => 'Reza Arab'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Dedy Core'
-            ],
-            [
-                'id' => 4,
-                'name' => 'Ipin'
-            ]
-        ])->map(fn($supplier) => (object) $supplier);
-
-        return view('admin-gudang.product.create', [
-            'collections' => $collections,
-            'suppliers' => $suppliers
-        ]);
+        return view('admin-gudang.product.create');
     }
 
     /**

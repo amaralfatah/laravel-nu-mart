@@ -15,7 +15,7 @@
                                         <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
                                 <div class="fallback">
-                                    <input name="file" type="file" />
+                                    <input name="foto_produk" type="file" accept="image/*">
                                 </div>
                             </div>
                         </div>
@@ -50,8 +50,9 @@
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="name">Nama Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <input type="text" class="form-control" id="name" name="name"
-                        placeholder="Masukan nama produk" value="{{ old('name', $product->name ?? '') }}">
+                    <input type="text" class="form-control" id="nama_produk" name="name"
+                        placeholder="Masukan nama produk" value="{{ old('name', $product->name ?? '') }}"
+                        oninput="generateSlug()">
                 </div>
             </div>
 
@@ -60,7 +61,7 @@
                 <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="slug" name="slug"
-                        placeholder="slug generate otomatis" disabled value="{{ old('slug', $product->slug ?? '') }}">
+                        placeholder="Slug generate otomatis" readonly>
                 </div>
             </div>
 
@@ -71,10 +72,13 @@
                     <select class="form-select js-example-templating" name="collection">
                         <option disabled {{ old('collection') ? '' : 'selected' }}>
                             {{ old('collection') ? $product->collection : 'Pilih Koleksi' }}</option>
-                        @foreach ($collections as $collection)
-                            <option value="{{ $collection->name }}"
-                                {{ old('collection') == $collection->name ? 'selected' : '' }}>
-                                {{ $collection->name }}
+                        @php
+                            $koleksi = \App\Models\KoleksiModel::all();
+                        @endphp
+                        @foreach ($koleksi as $koleksiItem)
+                            <option value="{{ $koleksiItem->nama }}"
+                                {{ old('collection') == $koleksiItem->nama ? 'selected' : '' }}>
+                                {{ $koleksiItem->nama }}
                             </option>
                         @endforeach
                     </select>
@@ -110,12 +114,15 @@
                 <div class="col-sm-10 col-md-8">
                     <select class="form-select js-example-templating" name="supplier">
                         <option disabled selected> cari...</option>
-                        <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/2.jpg">
-                            Reza Arab</option>
-                        <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/elements/3.jpg"> Upin
-                        </option>
-                        <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/elements/4.jpg"> Ipin
-                        </option>
+                        @php
+                            $supplier = \App\Models\User::where('role', 'supplier')->get();
+                        @endphp
+                        @foreach ($supplier as $supplierItem)
+                            <option value="{{ $supplierItem->id }}"
+                                data-image="{{ asset('sneat') }}/assets/img/elements/{{ $supplierItem->profile_picture }}">
+                                {{ $supplierItem->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
             </div>
@@ -152,7 +159,7 @@
                                             </div>
                                         </div>
                                         <div class="card-body inner-repeater">
-                                            <div data-repeater-list="inner-group" class="inner  row d-flex">
+                                            <div data-repeater-list="inner-group" class="inner row d-flex">
                                                 <div data-repeater-item
                                                     class="inner inner-item-repeater col-md-3 col-6 mb-2">
                                                     <div class="mb-3">
