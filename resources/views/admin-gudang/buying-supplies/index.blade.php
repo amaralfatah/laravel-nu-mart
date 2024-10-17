@@ -86,10 +86,14 @@
                                 <td>03-10-2024</td>
                                 <td><span class="badge bg-label-order-process-custom">Proses</span></td>
                                 <td>
-                                    <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
                                     @if (Request::is('admin*'))
-                                        <a href="{{ route('buying-supplies.edit', 1) }}" class="text-secondary"><span><i
+                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
+                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
                                                 data-feather="trash-2"></i></span>
@@ -107,9 +111,13 @@
                                 <td>28-09-2024</td>
                                 <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
-                                    <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
                                     @if (Request::is('admin*'))
+                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
                                         <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
@@ -128,9 +136,14 @@
                                 <td>30-09-2024</td>
                                 <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
-                                    <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
+
                                     @if (Request::is('admin*'))
+                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
                                         <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i

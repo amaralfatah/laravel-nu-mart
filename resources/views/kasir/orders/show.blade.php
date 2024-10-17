@@ -251,64 +251,6 @@
 @endsection
 
 @push('styles')
-    <style>
-        .container {
-            border: 1px dashed #000;
-            padding: 20px;
-            max-width: 600px;
-            margin: 20px auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header img {
-            height: 30px;
-        }
-
-        .barcode {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .barcode img {
-            width: 100%;
-            max-width: 300px;
-        }
-
-        .info {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .info div {
-            width: 48%;
-        }
-
-        .product-info {
-            border-top: 1px dashed #000;
-            padding-top: 10px;
-            margin-top: 10px;
-        }
-
-        .product-info table {
-            width: 100%;
-        }
-
-        .product-info table th,
-        .product-info table td {
-            text-align: left;
-            padding: 5px 0;
-        }
-
-        .note {
-            border: 1px solid #000;
-            padding: 10px;
-            margin: 10px 0;
-            font-size: 14px;
-        }
-    </style>
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/css/pages/page-resi.css" />
 @endpush

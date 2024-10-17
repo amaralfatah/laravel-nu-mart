@@ -103,8 +103,14 @@
                                 <td>Rp. 1.000.000</td>
                                 <td>Rp. 1500.000</td>
                                 <td>
-                                    <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-stock-report.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
+                                    @if (Request::is('admin*'))
+                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
+                                    @endif
                                 </td>
                             </tr>
 
@@ -133,8 +139,14 @@
                                 <td>Rp. 1.000.000</td>
                                 <td>Rp. 1500.000</td>
                                 <td>
-                                    <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-stock-report.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
+                                    @if (Request::is('admin*'))
+                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
+                                    @endif
                                 </td>
                             </tr>
                             <!-- product -->
@@ -162,8 +174,14 @@
                                 <td>Rp. 1.000.000</td>
                                 <td>Rp. 1500.000</td>
                                 <td>
-                                    <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                data-feather="eye"></i></span></a>
+                                    @if (Request::is('manager*'))
+                                        <a href="{{ route('management-stock-report.show', 2) }}"
+                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                    @endif
+                                    @if (Request::is('admin*'))
+                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
+                                                    data-feather="eye"></i></span></a>
+                                    @endif
                                 </td>
                             </tr>
 

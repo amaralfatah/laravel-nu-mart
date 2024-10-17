@@ -145,7 +145,7 @@
                     </li>
                     <li class="menu-item {{ Request::is('cashier/cashier*') ? 'active' : '' }}">
                         <a href="{{ route('cashier.index') }}" class="menu-link">
-                            <div data-i18n="Kasir">Kasir</div>
+                            <div data-i18n="POS">POS</div>
                         </a>
                     </li>
                 </ul>

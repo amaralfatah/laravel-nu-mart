@@ -93,10 +93,16 @@
                                     <td><span>{{ $product->price }}</span></td>
                                     <td><span>{{ $product->stock }}</span></td>
                                     <td>
-                                        <a href="{{ route('products.show', $product->slug) }}" class="text-secondary me-2">
-                                            <span><i data-feather="eye"></i></span></a>
-
+                                        @if (Request::is('manager*'))
+                                            <a href="{{ route('management-products.show', $product->slug) }}"
+                                                class="text-secondary me-2">
+                                                <span><i data-feather="eye"></i></span></a>
+                                        @endif
                                         @if (Request::is('admin*'))
+                                            <a href="{{ route('products.show', $product->slug) }}"
+                                                class="text-secondary me-2">
+                                                <span><i data-feather="eye"></i></span></a>
+
                                             <a href="{{ route('products.edit', $product->slug) }}"
                                                 class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
                                             <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"

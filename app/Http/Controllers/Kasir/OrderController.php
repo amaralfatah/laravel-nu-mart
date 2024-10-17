@@ -62,4 +62,9 @@ class OrderController extends Controller
     {
         //
     }
+
+    public function resi(string $id)
+    {
+        return view('kasir.orders.print-resi');
+    }
 }

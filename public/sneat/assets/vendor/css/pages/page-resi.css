@@ -1,0 +1,139 @@
+.container {
+    border: 1px dashed #000;
+    padding: 20px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header img {
+    width: 60px;
+}
+
+.barcode {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.barcode img {
+    width: 100%;
+    max-width: 300px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+}
+
+.info div {
+    width: 48%;
+}
+
+.product-info {
+    border-top: 1px dashed #000;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.product-info table {
+    width: 100%;
+}
+
+.product-info table th,
+.product-info table td {
+    text-align: left;
+    padding: 5px 0;
+}
+
+.note {
+    border: 1px solid #000;
+    padding: 10px;
+    margin: 6px 0px;
+    font-size: 14px;
+}
+
+@media print {
+    /* Atur ukuran halaman untuk kertas A6 (10cm x 15cm) */
+    @page {
+        size: 10cm 15cm; /* Ukuran A6 */
+        margin: 0; /* Hilangkan margin */
+    }
+
+    /* Hilangkan margin dan padding dari body */
+    body {
+        margin: 0;
+        padding: 5mm;
+        font-size: 8px; /* Perkecil ukuran font secara keseluruhan */
+    }
+
+    /* Container utama */
+    .container {
+        width: 100%;
+        padding: 0;
+    }
+
+    /* Header */
+    .header {
+        text-align: center;
+        font-size: 9px; /* Perkecil lebih lanjut font header */
+        margin-bottom: 5px;
+    }
+
+    /* Perkecil gambar logo */
+    .header img {
+        width: 50px; /* Ukuran logo lebih kecil */
+        height: auto;
+    }
+
+    /* Perkecil gambar barcode */
+    .barcode img {
+        width: 100px; /* Ukuran barcode lebih kecil */
+        height: auto;
+        /* display: block; */
+        margin: 0 auto;
+    }
+
+    /* Styling tabel produk */
+    .product-info table {
+        width: 90%;
+        border-collapse: collapse;
+        margin: 12px;
+        font-size: 8px; /* Ukuran font di tabel lebih kecil */
+    }
+
+    /* Tabel produk dan varian */
+    .product-info th, .product-info td {
+        padding: 10px; /* Kurangi padding untuk kompak */
+        text-align: left;
+    }
+
+    /* Garis pemisah (hr) */
+    hr {
+        border-top: 1px solid #000;
+        margin: 5px 0; /* Kurangi margin untuk hemat ruang */
+    }
+
+    /* Info alamat dan detail lainnya */
+    .note, .col-6 {
+        font-size: 8px; /* Ukuran teks lebih kecil di bagian alamat dan lainnya */
+    }
+
+    /* Hapus margin dan padding yang tidak diperlukan */
+    .row {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Hilangkan elemen yang tidak diperlukan untuk cetak */
+    .no-print {
+        display: none;
+    }
+}
+
+
+

@@ -59,9 +59,53 @@
                      </div>
                  </div>
              </div>
+
+
+
+
          </div>
      </div>
  </div>
+
+ <div class="row mb-3 d-none" id="bagi_hasil">
+     <label class="col-sm-2 fw-semibold text-black" for="bagi_hasil">Bagi Hasil</label>
+     <div class="col-sm-10 col-md-8">
+         <div class="d-flex ">
+             <!-- Radio button untuk Semua Produk -->
+             <div class="form-check flex-fill me-3">
+                 <input name="bagi_hasil" class="form-check-input" type="radio" id="radio_rupiah_bagi_hasil" checked>
+                 <label class="form-check-label" for="radio_rupiah_bagi_hasil">
+                     Rupiah (Rp)
+                 </label>
+                 <div class="input-group" id="input_rupiah_bagi_hasil">
+                     <span class="input-group-text">Rp</span>
+                     <input type="text" class="form-control rupiah-input" placeholder="Maksimal Potongan"
+                         aria-label="rupiah" aria-describedby="basic-addon11" name="rupiah_diskon"
+                         id="field_rupiah_bagi_hasil">
+                 </div>
+             </div>
+             <!-- Radio button untuk Produk Tertentu, trigger modal -->
+             <div class="form-check flex-fill">
+                 <input name="bagi_hasil" class="form-check-input" type="radio" id="radio_persen_bagi_hasil">
+                 <label class="form-check-label" for="radio_persen_bagi_hasil">
+                     Persen (%)
+                 </label>
+                 <div class="d-flex d-none" id="input_persen_bagi_hasil">
+                     <div class="input-group input-group-merge speech-to-text me-2">
+                         <input type="number" class="form-control" placeholder="30"
+                             aria-describedby="text-to-speech-addon" id="field_persen_bagi_hasil" name="persen_diskon">
+                         <span class="input-group-text" id="text-to-speech-addon">
+                             %
+                         </span>
+                     </div>
+
+                 </div>
+             </div>
+         </div>
+     </div>
+ </div>
+
+
 
  <!-- / email pengguna -->
  <div class="row mb-3">

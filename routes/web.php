@@ -120,6 +120,7 @@ Route::prefix('cashier')->group(function () {
 
     // orderan masuk
     Route::resource('orders', OrderController::class);
+    Route::get('/orders/{id}/resi', [OrderController::class, 'resi'])->name('orders.resi');
 
     // kasir pos
     Route::get('/cashier', [CashierController::class, 'index'])->name('cashier.index');

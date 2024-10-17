@@ -140,14 +140,110 @@
 
         </div>
 
+        <h5>Saldo Pemasok</h5>
+        <hr>
+        <!-- statistik Pemasok -->
+        <div class="row g-6 mb-5">
+            <!-- total pemasok -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Asep Suherman</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Layla</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Aldous</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Alucard</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Angga</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Opick</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Sendy</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+            <!-- total investor -->
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">Xaviera</h6>
+                        <h2 class=" fs-2 fw-bold text-black">Rp 5000.000</h2>
+                        <p>bulan ini</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
         <!-- / table dompet investor -->
         <div class="card mt-5">
-            <h5 class="card-header">List Dompet Investor</h5>
+            <h5 class="card-header">List Dompet</h5>
             <div class="card-body">
                 <div class="table-responsive text-nowrap">
                     <!-- filter -->
                     <form class="dt_adv_search">
                         <div class="d-flex gap-2">
+                            <div class="col-md-4">
+                                <select id="role-filter" class="form-select js-example-templating" name="supplier">
+                                    <option selected value=""> Investor dan Pemasok</option>
+                                    <option value="Investor">Investor</option>
+                                    <option value="Pemasok">Pemasok</option>
+                                    </option>
+
+                                </select>
+                            </div>
                             <div class="col-md-4">
                                 <select id="status-filter" class="form-select js-example-templating" name="supplier">
                                     <option selected value=""> Semua Status</option>
@@ -155,16 +251,21 @@
                                     <option value="Pending">Pending</option>
                                     <option value="Selesai"> Selesai
                                     </option>
-
                                 </select>
                             </div>
+                            <div class="col-md-3">
+                                <button type="button" id="reset-filters" class="btn btn-primary-custom">Reset
+                                    Filter</button>
+                            </div>
+
                         </div>
                     </form>
                     <table class="table-striped table" id="dompet_investor">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>
-                                <th>Investor</th>
+                                <th>Pengguna</th>
+                                <th>Role</th>
                                 <th>E-Wallet/Bank</th>
                                 <th>Nilai</th>
                                 <th>Catatan</th>
@@ -181,7 +282,8 @@
                                         class="rounded-circle" width="35px">
                                     <span>Miya</span>
                                 </td>
-                                <td>BNI</td>
+                                <td>Investor</td>
+                                <td>BNI - 2932323 a/n Miya K</td>
                                 <td>Rp 5000.000</td>
                                 <td>Cepat Kirim Uang.</td>
                                 <td>
@@ -204,7 +306,8 @@
                                         class="rounded-circle" width="35px">
                                     <span>Layla</span>
                                 </td>
-                                <td>Dana</td>
+                                <td>Pemasok</td>
+                                <td>Dana - 082118418130 a/n Layla Nur</td>
                                 <td>Rp 5000.000</td>
                                 <td>Cepat Kirim Uang.</td>
                                 <td>
@@ -224,7 +327,8 @@
                                         class="rounded-circle" width="35px">
                                     <span>Xaviera</span>
                                 </td>
-                                <td>Gopay</td>
+                                <td>Investor</td>
+                                <td>Gopay - 0823223232 a/n Xaviera</td>
                                 <td>Rp 5000.000</td>
                                 <td>Cepat Kirim Uang.</td>
                                 <td>
@@ -295,10 +399,33 @@
                 var status = $(this).val();
 
                 if (status) {
-                    table.column(5).search(status).draw();
+                    table.column(6).search(status).draw();
                 } else {
-                    table.column(5).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                    table.column(6).search('').draw(); // Tampilkan semua jika tidak ada pilihan
                 }
+            });
+            // Event listener untuk filter berdasarkan supplier
+            $('#role-filter').on('change', function() {
+                var status = $(this).val();
+
+                if (status) {
+                    table.column(2).search(status).draw();
+                } else {
+                    table.column(2).search('').draw(); // Tampilkan semua jika tidak ada pilihan
+                }
+            });
+            // Event listener untuk reset filter
+            $('#reset-filters').on('click', function() {
+                // Reset dropdown ke nilai default
+                $('#status-filter').val('');
+                $('#role-filter').val('');
+
+                // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
+                $('#status-filter').trigger('change');
+                $('#role-filter').trigger('change');
+
+                // Hapus semua filter dan tampilkan semua data
+                table.search('').columns().search('').draw();
             });
 
             function formatState(state) {

@@ -136,6 +136,76 @@
         </div>
         <!-- / table produk terlaris -->
 
+        <!-- / table histori pemasok -->
+        <div class="card mt-5">
+            <h5 class="card-header">Histori Penarikan</h5>
+            <div class="card-body">
+                <div class="table-responsive text-nowrap">
+                    <!-- filter -->
+                    <form class="dt_adv_search">
+                        <div class="d-flex gap-2">
+                            <div class="col-md-4">
+                                <select id="status-filter" class="form-select js-example-templating" name="supplier">
+                                    <option selected value=""> Semua Status</option>
+                                    <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Selesai"> Selesai
+                                    </option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                    <table class="table-striped table" id="histori_penarikan">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>E-Wallet/Bank</th>
+                                <th>Nilai</th>
+                                <th>Catatan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0">
+                            <!-- data histori penarikan  -->
+                            <tr>
+                                <td>10-10-2024</td>
+                                <td>BNI - 2932323 a/n Miya K</td>
+                                <td>Rp 5000.000</td>
+                                <td>Cepat Kirim Uang.</td>
+                                <td>
+                                    <span class="badge rounded-pill bg-label-dark">Menunggu
+                                        Konfirmasi</span>
+                                </td>
+                            </tr>
+                            <!-- data histori penarikan  -->
+                            <tr>
+                                <td>10-10-2024</td>
+                                <td>Dana - 082118418130 a/n Layla Nur</td>
+                                <td>Rp 5000.000</td>
+                                <td>Cepat Kirim Uang.</td>
+                                <td>
+                                    <span class="badge rounded-pill bg-label-order-waiting-custom">Pending</span>
+                                </td>
+                            </tr>
+                            <!-- data histori penarikan  -->
+                            <tr>
+                                <td>10-10-2024</td>
+                                <td>Gopay - 0823223232 a/n Xaviera</td>
+                                <td>Rp 5000.000</td>
+                                <td>Cepat Kirim Uang.</td>
+                                <td>
+                                    <span class="badge rounded-pill bg-label-order-finish-custom">Selesai</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <!-- / table histori pemasok -->
     </div>
     <!-- / Content -->
 @endsection
@@ -193,6 +263,20 @@
         $(document).ready(function() {
             // Inisialisasi DataTable
             var table = $('#produkTerlaris').DataTable();
+            var tableHistoriPenarikan = $('#histori_penarikan').DataTable();
+
+            // Event listener untuk filter berdasarkan supplier
+            $('#status-filter').on('change', function() {
+                var status = $(this).val();
+
+                if (status) {
+                    tableHistoriPenarikan.column(4).search(status).draw();
+                } else {
+                    tableHistoriPenarikan.column(4).search('')
+                        .draw(); // Tampilkan semua jika tidak ada pilihan
+                }
+            });
+
             // select2
             $(".js-example-templating").select2({
                 templateResult: formatState, // Format dropdown

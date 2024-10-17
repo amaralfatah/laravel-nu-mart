@@ -37,9 +37,40 @@
     <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/css/pages/page-auth.css" />
 @endpush
 
+
 @push('scripts')
     <!-- / select2 -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.js"></script>
+
+    <script>
+        // Fungsi untuk menampilkan atau menyembunyikan input kode voucher
+        document.addEventListener('DOMContentLoaded', function() {
+            const radioRupiahBagiHasil = document.getElementById('radio_rupiah_bagi_hasil');
+            const radioPersenBagiHasil = document.getElementById('radio_persen_bagi_hasil');
+            const inputRupiahBagiHasil = document.getElementById('input_rupiah_bagi_hasil');
+            const inputPersenBagiHasil = document.getElementById('input_persen_bagi_hasil');
+            const fieldRupiahBagiHasil = document.getElementById('field_rupiah_bagi_hasil');
+            const fieldPersenBagiHasil = document.getElementById('field_persen_bagi_hasil');
+
+
+            // Event listener ketika radio button berubah
+            radioRupiahBagiHasil.addEventListener('change', function() {
+                if (this.checked) {
+                    inputRupiahBagiHasil.classList.remove('d-none'); // hapuskan d-none untuk menampilkan
+                    inputPersenBagiHasil.classList.add('d-none'); // Tambahkan d-none untuk sembunyikan
+                    fieldPersenBagiHasil.value = ''; // Reset (kosongkan) input persen diskon
+                }
+            });
+
+            radioPersenBagiHasil.addEventListener('change', function() {
+                if (this.checked) {
+                    inputRupiahBagiHasil.classList.add('d-none'); // Tambahkan d-none untuk menampilkan
+                    inputPersenBagiHasil.classList.remove('d-none'); // Tambahkan d-none untuk sembunyikan
+                    fieldRupiahBagiHasil.value = ''; // Reset (kosongkan) input rupiah disko
+                }
+            });
+        });
+    </script>
 
     <!-- / datepicker -->
     <script>
@@ -79,7 +110,7 @@
     <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/fixedColumns.js"></script>
     <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.select.js"></script>
     <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/select.datatables.js"></script>
-    <script></script>
+
     <script>
         $(document).ready(function() {
             // Fungsi untuk mengosongkan tabel dan menyembunyikannya
@@ -100,8 +131,10 @@
 
                 if (selectedRole === 'Investor') {
                     $('#radioOption').removeClass('d-none');
+                    $('#bagi_hasil').removeClass('d-none')
                 } else {
                     $('#radioOption').addClass('d-none');
+                    $('#bagi_hasil').addClass('d-none')
                     clearAndHideTable()
                     // Centang "Semua Produk" tanpa memicu event
                     $('#semua_produk').prop('checked', true).trigger('change', [true]);
@@ -232,6 +265,16 @@
                 }
             }
 
+        });
+    </script>
+
+    <script>
+        // Batasi input persentase
+        document.getElementById('field_persen_bagi_hasil').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, ''); // Menghapus karakter non-digit
+            if (this.value > 99) {
+                this.value = 99; // Maksimal 2 digit
+            }
         });
     </script>
 @endpush
