@@ -8,18 +8,22 @@ class UserHeaderBackTitle extends Component
 {
     public $backUrl;
     public $title;
+    public $onClick;
 
     /**
      * Create a new component instance.
      *
-     * @return void
+     * @param string $backUrl
+     * @param string $title
+     * @param string|null $onClick
      */
-    public function __construct($backUrl, $title)
+    public function __construct($backUrl = '#', $title = 'Dashboard', $onClick = null)
     {
-        $this->backUrl = $backUrl;
         $this->title = $title;
+        $this->onClick = $onClick;
 
-
+        // Prioritaskan onClick, jika ada maka backUrl akan diabaikan
+        $this->backUrl = $onClick ? null : $backUrl;
     }
 
     /**
@@ -32,5 +36,3 @@ class UserHeaderBackTitle extends Component
         return view('components.user-header-back-title');
     }
 }
-
-// pindah ke halman sebelumnya :backUrl="url()->previous()"

@@ -6,7 +6,7 @@
 
 @section('content')
 
-    <x-user-header-main-with-back action="#" backRoute="user.dashboard" />
+    <x-user-header-main-with-back action="#" onClick="goBack()" />
 
     <div class="page-content-wrapper">
         <div class="container bg-white py-1 pb-5">

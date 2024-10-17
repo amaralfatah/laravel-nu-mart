@@ -2,19 +2,21 @@
 
 namespace App\View\Components;
 
-use Closure;
-use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class UserHeaderMainWithBack extends Component
 {
     public $action;
     public $backRoute;
+    public $onClick;
 
-    public function __construct($action = '#', $backRoute = 'user.dashboard')
+    public function __construct($action = '#', $backRoute = '#', $onClick = null)
     {
         $this->action = $action;
-        $this->backRoute = $backRoute;
+        $this->onClick = $onClick;
+
+        // Jika onClick tersedia, abaikan backRoute
+        $this->backRoute = $onClick ? null : $backRoute;
     }
 
     public function render()

@@ -79,7 +79,7 @@
 @endpush @section('content')
 
 <!-- Header Area-->
-<x-user-header-back-title backUrl="{{ route('user.carts') }}" title="Pemesanan" />
+<x-user-header-back-title title="Pemesanan" onClick="goBack()" />
 
 <div class="mt-5 custom-mobile-container">
     <div class="container bg-white p-4 rounded shadow-sm">
@@ -349,17 +349,5 @@
         const remaining = 275 - textarea.value.length;
         charCount.textContent = `${remaining} karakter tersisa`;
     }
-
-    // Kembali ke halaman sebelumnya
-    document.addEventListener('DOMContentLoaded', function() {
-        let history = JSON.parse(localStorage.getItem('navigation_history')) || [];
-        let currentUrl = window.location.href;
-
-        // Cek apakah URL saat ini sudah ada di bagian paling akhir history
-        if (!history.length || history[history.length - 1] !== currentUrl) {
-            history.push(currentUrl); // Tambahkan URL saat ini
-            localStorage.setItem('navigation_history', JSON.stringify(history));
-        }
-    });
 </script>
 @endpush

@@ -2,7 +2,7 @@
 @endpush @push('head-scripts')
 @endpush @section('content')
 
-<x-user-header-main-with-back action="#" backRoute="user.dashboard" />
+<x-user-header-main-with-back action="#" backRoute="{{ route('user.dashboard') }}" />
 
 <div class="mt-5">
     <div class="container bg-white py-1 pb-5">

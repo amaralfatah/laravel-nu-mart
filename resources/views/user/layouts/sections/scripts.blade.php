@@ -17,3 +17,4 @@
 <script src="{{ asset('affan') }}/js/default/clipboard.js"></script>
 <!-- PWA-->
 <script src="{{ asset('affan') }}/js/pwa.js"></script>
+<script src="{{ asset('affan/js/custom.js') }}"></script>

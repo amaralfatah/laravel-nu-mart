@@ -31,7 +31,7 @@
 @endpush @section('content')
 
 <!-- component user header main with back -->
-<x-user-header-main-with-back action="#" backRoute="user.dashboard" />
+<x-user-header-main-with-back onClick="goBack()" />
 
 <div class="page-content-wrapper">
     <div class="container custom-mobile-container bg-white pt-3 pb-5 mb-5">
@@ -43,71 +43,40 @@
         <!-- Pilih Semua -->
         <div class="d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
-                <input
-                    type="checkbox"
-                    class="form-check-input"
-                    style="transform: scale(1.2)"
-                />
-                <span
-                    class="text-primary fw-bold ms-3"
-                    style="font-size: 14px; cursor: pointer"
-                    >Pilih semua</span
-                >
+                <input type="checkbox" class="form-check-input" style="transform: scale(1.2)" />
+                <span class="text-primary fw-bold ms-3" style="font-size: 14px; cursor: pointer">Pilih semua</span>
             </div>
-            <i
-                class="bi bi-trash text-dark"
-                style="font-size: 1.2rem; cursor: pointer"
-            ></i>
+            <i class="bi bi-trash text-dark" style="font-size: 1.2rem; cursor: pointer"></i>
         </div>
 
         <div class="col" style="margin-top: 32px">
             <!-- Item Produk -->
-            <div
-                class="d-flex align-items-center justify-content-start pb-2 mb-3 border-bottom"
-            >
+            <div class="d-flex align-items-center justify-content-start pb-2 mb-3 border-bottom">
                 <!-- Checkbox -->
-                <input
-                    type="checkbox"
-                    class="form-check-input mt-1 product-checkbox"
-                    style="transform: scale(1.3)"
-                    onchange="updateTotal()"
-                />
+                <input type="checkbox" class="form-check-input mt-1 product-checkbox" style="transform: scale(1.3)"
+                    onchange="updateTotal()" />
 
                 <!-- Gambar Produk -->
-                <img
-                    src="{{ asset('affan/img/bg-img/p5.jpg') }}"
-                    alt="Product Image"
-                    class="rounded ms-3"
-                    style="object-fit: cover; max-width: 80px; max-height: 80px"
-                />
+                <img src="{{ asset('affan/img/bg-img/p5.jpg') }}" alt="Product Image" class="rounded ms-3"
+                    style="object-fit: cover; max-width: 80px; max-height: 80px" />
 
                 <!-- Detail Produk -->
                 <div class="flex-grow-1 ms-3">
                     <p class="mb-0 fs-6 text-dark">Bluetooth Headphone</p>
-                    <span class="text-muted" style="font-size: 14px"
-                        >Size: XL</span
-                    >
-                    <div
-                        class="d-flex justify-content-between align-items-center"
-                    >
+                    <span class="text-muted" style="font-size: 14px">Size: XL</span>
+                    <div class="d-flex justify-content-between align-items-center">
                         <p class="fw-bold text-dark mb-1 fs-6">Rp10.000</p>
                         <!-- Tombol Kuantitas -->
                         <div class="d-flex align-items-center gap-2">
                             <button
                                 class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                                style="width: 30px; height: 30px"
-                                onclick="decrement(this)"
-                            >
+                                style="width: 30px; height: 30px" onclick="decrement(this)">
                                 -
                             </button>
-                            <span class="fw-bold quantity" data-price="10000"
-                                >1</span
-                            >
+                            <span class="fw-bold quantity" data-price="10000">1</span>
                             <button
                                 class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                                style="width: 30px; height: 30px"
-                                onclick="increment(this)"
-                            >
+                                style="width: 30px; height: 30px" onclick="increment(this)">
                                 +
                             </button>
                         </div>
@@ -120,19 +89,12 @@
 
 <div class="container footer-nav-area" id="footerNav" style="height: 64px">
     <div class="container">
-        <div
-            class="footer-nav position-relative d-flex justify-content-center align-items-center"
-        >
-            <div
-                class="container d-flex justify-content-between align-items-center"
-            >
+        <div class="footer-nav position-relative d-flex justify-content-center align-items-center">
+            <div class="container d-flex justify-content-between align-items-center">
                 <div class="d-flex flex-column">
-                    <span class="text-muted" style="font-size: 14px"
-                        >Total
+                    <span class="text-muted" style="font-size: 14px">Total
                     </span>
-                    <span class="fw-bold text-dark fs-6"
-                        >Rp&nbsp;<span id="totalPrice">10.000</span></span
-                    >
+                    <span class="fw-bold text-dark fs-6">Rp&nbsp;<span id="totalPrice">10.000</span></span>
                 </div>
                 <a href="{{ route('user.checkouts') }}" class="btn btn-primary">
                     Beli (<span id="buyButton" class="text-white">0</span>)
@@ -162,7 +124,8 @@
                     productContainer.querySelector(".quantity");
 
                 if (quantityElement) {
-                    const price = parseInt(quantityElement.dataset.price || 0); // gunakan 0 jika data-price tidak ditemukan
+                    const price = parseInt(quantityElement.dataset.price ||
+                        0); // gunakan 0 jika data-price tidak ditemukan
                     const quantity = parseInt(quantityElement.textContent || 0);
 
                     // Tambahkan harga berdasarkan kuantitas
@@ -198,7 +161,7 @@
     // Event Listener untuk checkbox "Pilih Semua"
     document
         .querySelector(".form-check-input")
-        .addEventListener("change", function () {
+        .addEventListener("change", function() {
             const isChecked = this.checked;
             document
                 .querySelectorAll(".product-checkbox")
