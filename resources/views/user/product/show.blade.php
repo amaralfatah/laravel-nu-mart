@@ -1,5 +1,12 @@
 @extends('user.layouts.sub-app') @section('title', 'Detail Produk')
 @push('styles')
+    <style>
+        .selected {
+            color: white !important;
+            background-color: var(--primary-color) !important;
+            /* Ganti dengan gaya pilihan yang Anda inginkan */
+        }
+    </style>
 @endpush
 @push('head-scripts')
 @endpush
@@ -198,7 +205,7 @@
                         </a>
                         <!-- Tombol Beli Langsung -->
                         <a href="#" data-bs-toggle="modal" data-bs-target="#checkoutModal"
-                            class="btn btn-primary flex-grow-1" style="height: 40px">
+                            class="btn btn-primary flex-grow-1 h-100">
                             Beli Sekarang
                         </a>
                     </div>
@@ -209,142 +216,133 @@
 
     <!-- Modal -->
 
+    <!-- Modal Checkout -->
     <x-user-modal-bottom title="Nama Produk" id="checkoutModal">
-        <div class="d-flex align-items-center mb-3">
-            <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
-            <span class="text-muted ms-auto">Rp 125.000</span>
-        </div>
-
-        <hr />
-
-        <!-- Pilihan Warna -->
-        <span class="fw-bold" style="font-size: 14px">Warna</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Merah</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Biru</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Kayas</span>
-        </div>
-
-        <hr />
-
-        <!-- Pilihan Ukuran -->
-        <span class="fw-bold" style="font-size: 14px">Ukuran</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">S</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">M</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">L</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XL</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XXL</span>
-        </div>
-
-        <hr />
-
-        <!-- Jumlah Produk -->
-        <div class="d-flex justify-content-between align-items-center">
-            <span class="fw-bold" style="font-size: 14px">Jumlah</span>
-            <div class="d-flex align-items-center">
-                <button
-                    class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                    onclick="decrement()" style="width: 32px; height: 32px">
-                    -
-                </button>
-                <span class="mx-3" id="productQuantity">1</span>
-                <button class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                    onclick="increment()" style="width: 32px; height: 32px">
-                    +
-                </button>
+        <form action="{{ route('user.checkouts') }}">
+            <div class="d-flex align-items-center mb-3">
+                <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
+                <span class="text-muted ms-auto">Rp 125.000</span>
             </div>
-        </div>
 
-        <hr />
+            <hr />
 
-        <button class="btn btn-primary rounded-lg w-100 py-2 mt-3">
-            Beli Sekarang
-        </button>
+            <!-- Pilihan Warna -->
+            @for ($i = 0; $i <= 1; $i++)
+                <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
+                <div class="d-flex gap-2 mt-3 flex-wrap">
+                    @for ($y = 0; $y <= 2; $y++)
+                        <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                            data-value="subVariantCheckout{{ $y }}">subV-{{ $y }}</span>
+                    @endfor
+                </div>
+                <input type="hidden" name="selectedVariantCheckout{{ $i }}"
+                    id="selectedVariantCheckout{{ $i }}">
+
+                <hr />
+            @endfor
+
+            <!-- Jumlah Produk -->
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+                <div class="d-flex align-items-center">
+                    <a href="#"
+                        class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                        onclick="decrement(event, 'checkout')" style="width: 32px; height: 32px">
+                        -
+                    </a>
+                    <span class="mx-3" id="productQuantityCheckout">1</span>
+                    <a href="#"
+                        class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                        onclick="increment(event, 'checkout')" style="width: 32px; height: 32px">
+                        +
+                    </a>
+                </div>
+                <input type="hidden" name="quantity" id="quantityInputCheckout" value="1">
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-primary rounded-lg w-100 py-2 mt-3" onclick="submitForm('checkout')">
+                Beli Sekarang
+            </button>
+
+        </form>
     </x-user-modal-bottom>
 
-    <x-user-modal-bottom title="Nama Produk" id="cartModal">
-        <div class="d-flex align-items-center mb-3">
-            <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
-            <span class="text-muted ms-auto">Rp 125.000</span>
-        </div>
-
-        <hr />
-
-        <!-- Pilihan Warna -->
-        <span class="fw-bold" style="font-size: 14px">Warna</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Merah</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Biru</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Kayas</span>
-        </div>
-
-        <hr />
-
-        <!-- Pilihan Ukuran -->
-        <span class="fw-bold" style="font-size: 14px">Ukuran</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">S</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">M</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">L</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XL</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XXL</span>
-        </div>
-
-        <hr />
-
-        <!-- Jumlah Produk -->
-        <div class="d-flex justify-content-between align-items-center">
-            <span class="fw-bold" style="font-size: 14px">Jumlah</span>
-            <div class="d-flex align-items-center">
-                <button
-                    class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                    onclick="decrement()" style="width: 32px; height: 32px">
-                    -
-                </button>
-                <span class="mx-3" id="productQuantity">1</span>
-                <button class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                    onclick="increment()" style="width: 32px; height: 32px">
-                    +
-                </button>
+    <!-- Modal Cart -->
+    <x-user-modal-bottom title="Keranjang" id="cartModal">
+        <form action="#">
+            <div class="d-flex align-items-center mb-3">
+                <strong class="text-dark" style="font-size: 16px">Keranjang Anda</strong>
+                <span class="text-muted ms-auto">Total: Rp 250.000</span>
             </div>
-        </div>
 
-        <hr />
+            <hr />
 
-        <button class="btn btn-primary rounded-lg w-100 py-2 mt-3">
-            Masukan Keranjang
-        </button>
+            <!-- Pilihan Warna -->
+            @for ($i = 0; $i <= 1; $i++)
+                <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
+                <div class="d-flex gap-2 mt-3 flex-wrap">
+                    @for ($y = 0; $y <= 2; $y++)
+                        <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                            data-value="subVariantCart{{ $y }}">subV-{{ $y }}</span>
+                    @endfor
+                </div>
+                <input type="hidden" name="selectedVariantCart{{ $i }}"
+                    id="selectedVariantCart{{ $i }}">
+
+                <hr />
+            @endfor
+
+            <!-- Jumlah Produk -->
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+                <div class="d-flex align-items-center">
+                    <a href="#"
+                        class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                        onclick="decrement(event, 'cart')" style="width: 32px; height: 32px">
+                        -
+                    </a>
+                    <span class="mx-3" id="productQuantityCart">1</span>
+                    <a href="#"
+                        class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                        onclick="increment(event, 'cart')" style="width: 32px; height: 32px">
+                        +
+                    </a>
+                </div>
+                <input type="hidden" name="quantity" id="quantityInputCart" value="1">
+            </div>
+
+            <hr />
+
+            <button type="button" class="btn btn-primary rounded-lg w-100 py-2 mt-3" onclick="submitForm('cart')">
+                Tambah ke Keranjang
+            </button>
+
+        </form>
     </x-user-modal-bottom>
 
-    <x-user-modal-bottom title="Variasi Produk" id="variantModal">
+    <!-- Modal Variant -->
+    <x-user-modal-bottom title="Pilih Variants" id="variantModal">
         <div class="d-flex align-items-center mb-3">
-            <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
-            <span class="text-muted ms-auto">Rp 125.000</span>
+            <strong class="text-dark" style="font-size: 16px">Pilih Variants</strong>
         </div>
 
         <hr />
 
         <!-- Pilihan Warna -->
-        <span class="fw-bold" style="font-size: 14px">Warna</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Merah</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Biru</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Kayas</span>
-        </div>
+        @for ($i = 0; $i <= 1; $i++)
+            <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+                @for ($y = 0; $y <= 2; $y++)
+                    <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                        data-value="subVariant{{ $y }}">subV-{{ $y }}</span>
+                @endfor
+            </div>
+            <input type="hidden" name="selectedVariant{{ $i }}" id="selectedVariant{{ $i }}">
 
-        <hr />
-
-        <!-- Pilihan Ukuran -->
-        <span class="fw-bold" style="font-size: 14px">Ukuran</span>
-        <div class="d-flex gap-2 mt-3">
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">S</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">M</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">L</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XL</span>
-            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XXL</span>
-        </div>
-
+            <hr />
+        @endfor
     </x-user-modal-bottom>
 
     <x-user-modal-bottom title="Informasi Ongkir" id="shippingCostModal">
@@ -381,21 +379,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous">
     </script>
+    {{-- descripton --}}
     <script>
-        let quantity = 1;
-
-        function increment() {
-            quantity++;
-            document.getElementById("productQuantity").textContent = quantity;
-        }
-
-        function decrement() {
-            if (quantity > 1) {
-                quantity--;
-                document.getElementById("productQuantity").textContent = quantity;
-            }
-        }
-
         function toggleDescription(event) {
             event.preventDefault(); // Mencegah reload halaman
 
@@ -415,6 +400,76 @@
                 description.innerHTML =
                     `${shortText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Baca Selengkapnya</a>`;
             }
+        }
+    </script>
+
+    <script>
+        // Fungsi umum untuk menangani badge
+        function setupBadgeSelection(modalId) {
+            const badges = document.querySelectorAll(`#${modalId} .badge`);
+
+            badges.forEach(badge => {
+                badge.addEventListener('click', function() {
+                    const variantIndex = [...badge.parentNode.children].indexOf(badge);
+                    const selectedVariantInput = document.getElementById(
+                        `selectedVariant${modalId === 'checkoutModal' ? 'Checkout' : modalId === 'cartModal' ? 'Cart' : ''}${Math.floor(variantIndex / 3)}`
+                    );
+                    const value = this.getAttribute('data-value');
+                    selectedVariantInput.value = value;
+
+                    const badgesInGroup = badge.parentNode.children;
+                    for (let b of badgesInGroup) {
+                        b.classList.remove('selected');
+                    }
+                    this.classList.add('selected'); // Menambahkan tanda ke badge yang dipilih
+                });
+            });
+        }
+
+        // Setup badge selection untuk semua modal
+        setupBadgeSelection('checkoutModal');
+        setupBadgeSelection('cartModal');
+        setupBadgeSelection('variantModal');
+
+        let quantityCheckout = 1;
+        let quantityCart = 1;
+
+        function increment(event, modal) {
+            event.preventDefault();
+            if (modal === 'checkout') {
+                quantityCheckout++;
+                updateDisplay('checkout');
+            } else if (modal === 'cart') {
+                quantityCart++;
+                updateDisplay('cart');
+            }
+        }
+
+        function decrement(event, modal) {
+            event.preventDefault();
+            if (modal === 'checkout' && quantityCheckout > 1) {
+                quantityCheckout--;
+                updateDisplay('checkout');
+            } else if (modal === 'cart' && quantityCart > 1) {
+                quantityCart--;
+                updateDisplay('cart');
+            }
+        }
+
+        function updateDisplay(modal) {
+            if (modal === 'checkout') {
+                document.getElementById("productQuantityCheckout").textContent = quantityCheckout;
+                document.getElementById("quantityInputCheckout").value = quantityCheckout;
+            } else if (modal === 'cart') {
+                document.getElementById("productQuantityCart").textContent = quantityCart;
+                document.getElementById("quantityInputCart").value = quantityCart;
+            }
+        }
+
+        function submitForm(modal) {
+            console.log(`Mengirimkan quantity untuk ${modal}: ` + (modal === 'checkout' ? quantityCheckout : quantityCart));
+            // Untuk submit form jika menggunakan form action:
+            document.querySelector(`#${modal} form`).submit(); // Mengirimkan formulir yang sesuai
         }
     </script>
 @endpush
