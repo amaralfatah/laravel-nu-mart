@@ -148,7 +148,8 @@
             </div>
 
             <!-- Shipping Info -->
-            <div class="d-flex justify-content-between align-items-center mt-3 p-2 bg-light rounded">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#shippingCostModal"
+                class="d-flex justify-content-between align-items-center mt-3 p-2 bg-light rounded">
                 <div class="d-flex align-items-center gap-2">
                     <img src="{{ asset('affan/icons/car_cargo.svg') }}" alt="car cargo" style="width: 24px" />
                     <div>
@@ -156,9 +157,8 @@
                         <span class="text-muted small">Estimasi tiba 6-9 Okt</span>
                     </div>
                 </div>
-                <a href="#" data-bs-toggle="modal" data-bs-target="#shippingCostModal"><i
-                        class="bi bi-chevron-right text-dark"></i></a>
-            </div>
+                <i class="bi bi-chevron-right text-dark"></i>
+            </a>
 
             <hr class="my-4" />
 
@@ -352,8 +352,8 @@
             <span class="fs-6 fw-bold border-bottom p-3">Kota Bandung - Rumah Ahmad</span>
 
             <div class="d-flex justify-content-between">
-                <span>Anda belum mengatur alamat</span>
-                <a href="#">Atur Sekarang</a>
+                <span class="fs-14px">Anda belum mengatur alamat</span>
+                <a href="#" class="fs-14px">Atur Sekarang</a>
             </div>
 
             <div class="d-flex flex-column border-bottom p-3">
