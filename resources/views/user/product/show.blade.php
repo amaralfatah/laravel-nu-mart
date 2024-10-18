@@ -35,13 +35,14 @@
             </div>
 
             <!-- Product Variants -->
-            <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#variantModal"
+                class="d-flex justify-content-between align-items-center mt-3">
                 <div class="d-flex align-items-center gap-1 small text-muted">
                     <span>3 warna</span><span>,</span><span>2 ukuran</span>
                 </div>
-                <a href="#" data-bs-toggle="modal" data-bs-target="#variantModal"><i
-                        class="bi bi-chevron-right text-dark"></i></a>
-            </div>
+                <i class="bi bi-chevron-right text-dark"></i>
+            </a>
+
             <div class="d-flex align-items-center gap-1 mt-2">
                 <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
                     <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
@@ -57,6 +58,33 @@
                     <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
                         alt="" />
                     Hijau
+                </span>
+            </div>
+            <div class="d-flex align-items-center gap-1 mt-2">
+                <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
+                    <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="" />
+                    XS
+                </span>
+                <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
+                    <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="" />
+                    S
+                </span>
+                <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
+                    <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="" />
+                    M
+                </span>
+                <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
+                    <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="" />
+                    L
+                </span>
+                <span class="badge rounded-pill bg-light text-primary d-flex align-items-center gap-2 p-2">
+                    <img class="rounded-circle" style="max-width: 16px" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                        alt="" />
+                    XL
                 </span>
             </div>
 
@@ -169,8 +197,8 @@
                             <img src="{{ asset('affan/icons/shopping-cart.svg') }}" alt="Cart Icon" />
                         </a>
                         <!-- Tombol Beli Langsung -->
-                        <a href="{{ route('user.checkouts') }}" class="btn btn-primary flex-grow-1"
-                            style="height: 40px">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#checkoutModal"
+                            class="btn btn-primary flex-grow-1" style="height: 40px">
                             Beli Sekarang
                         </a>
                     </div>
@@ -180,6 +208,60 @@
     </div>
 
     <!-- Modal -->
+
+    <x-user-modal-bottom title="Nama Produk" id="checkoutModal">
+        <div class="d-flex align-items-center mb-3">
+            <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
+            <span class="text-muted ms-auto">Rp 125.000</span>
+        </div>
+
+        <hr />
+
+        <!-- Pilihan Warna -->
+        <span class="fw-bold" style="font-size: 14px">Warna</span>
+        <div class="d-flex gap-2 mt-3">
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Merah</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Biru</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">Kayas</span>
+        </div>
+
+        <hr />
+
+        <!-- Pilihan Ukuran -->
+        <span class="fw-bold" style="font-size: 14px">Ukuran</span>
+        <div class="d-flex gap-2 mt-3">
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">S</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">M</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">L</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XL</span>
+            <span class="badge rounded-pill bg-light text-dark py-2 px-3">XXL</span>
+        </div>
+
+        <hr />
+
+        <!-- Jumlah Produk -->
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+            <div class="d-flex align-items-center">
+                <button
+                    class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                    onclick="decrement()" style="width: 32px; height: 32px">
+                    -
+                </button>
+                <span class="mx-3" id="productQuantity">1</span>
+                <button class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                    onclick="increment()" style="width: 32px; height: 32px">
+                    +
+                </button>
+            </div>
+        </div>
+
+        <hr />
+
+        <button class="btn btn-primary rounded-lg w-100 py-2 mt-3">
+            Beli Sekarang
+        </button>
+    </x-user-modal-bottom>
 
     <x-user-modal-bottom title="Nama Produk" id="cartModal">
         <div class="d-flex align-items-center mb-3">
