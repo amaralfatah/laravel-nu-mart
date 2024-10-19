@@ -4,7 +4,7 @@
 @endpush @push('head-scripts')
 @endpush @section('content')
 
-<x-user-header-back-title title="Ganti Kata Sandi" backUrl="{{ route('user.accounts.settings') }}" />
+<x-user-header-back-title title="Ganti Kata Sandi" href="{{ route('user.accounts.settings') }}" />
 
 <form action="#" class="container custom-container d-flex flex-column gap-3 pb-3">
 

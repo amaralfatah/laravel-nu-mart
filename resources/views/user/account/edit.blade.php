@@ -45,7 +45,7 @@
 
 @section('content')
 
-    <x-user-header-back-title title="Profil Saya" backUrl="{{ route('user.accounts') }}" />
+    <x-user-header-back-title title="Profil Saya" href="{{ route('user.accounts') }}" />
 
     <div class="container custom-container p-3">
         <!-- Profile Picture -->
