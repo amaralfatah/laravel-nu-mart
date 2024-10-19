@@ -29,4 +29,8 @@ class ProdukModel extends Model
     public static function showData() {
         return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->latest()->get();
     }
+
+    public static function tambahData($data) {
+        return ProdukModel::create($data);
+    }
 }

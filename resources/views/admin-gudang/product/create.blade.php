@@ -44,6 +44,12 @@
         const quill = new Quill('#description', {
             theme: 'snow'
         });
+
+        // Update the hidden input field when the content changes
+        quill.on('text-change', function() {
+            const html = quill.root.innerHTML;
+            document.getElementById('quill_html').value = html;
+        });
     </script>
 
     <!-- / dropzone -->

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreignUuid('koleksi_id')->references('id')->on('koleksi_models')->onDelete('cascade');
-            $table->string('video_produk');
+            $table->string('video_produk')->nullable();
             $table->string('nama');
             $table->string('slug');
             $table->string('barcode');

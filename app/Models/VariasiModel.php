@@ -10,4 +10,8 @@ class VariasiModel extends Model
 {
     use HasFactory, HasUuids;
     protected $guarded = [];
+
+    public static function tambahData($data) {
+        return VariasiModel::create($data);
+    }
 }

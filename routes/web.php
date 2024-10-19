@@ -8,8 +8,6 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use Illuminate\Support\Facades\Route;
 
 
-
-
 Route::middleware('sesiFalse')->group(function () {
     Route::get('/', [LoginController::class, 'index'])->name('login.index');
     Route::post('/', [LoginController::class, 'handleLogin'])->name('login.process');
@@ -58,3 +56,48 @@ Route::middleware('role:user')->group(function () {
 });
 
 Route::get('logout', [LoginController::class, 'handleLogout']);
+
+
+Route::get('/tes', function () {
+    $data = [
+        "outer-group" => [
+            [
+                "nama_varian" => "biru",
+                "inner-group" => [
+                    ["nama_sub_varian" => "XL"],
+                    ["nama_sub_varian" => "L"],
+                    ["nama_sub_varian" => "M"],
+                    ["nama_sub_varian" => "S"],
+                ],
+            ],
+        ],
+        "selling_price_variant_0" => "5.000",
+        "purchase_price_variant_0" => "10.000",
+        "stock_variant_0" => "100",
+    ];
+
+    $result = [];
+
+    // Menghitung jumlah varian yang ada
+    $variantCount = count($data["outer-group"]);
+    $priceIndex = 0;
+
+    foreach ($data["outer-group"] as $index => $variant) {
+        $varianName = $variant["nama_varian"];
+        $innerGroup = $variant["inner-group"];
+
+        foreach ($innerGroup as $subIndex => $subVariant) {
+            $result[] = [
+                'nama_varian' => $varianName,
+                'nama_sub_varian' => $subVariant["nama_sub_varian"],
+                'selling_price' => $data["selling_price_variant_$priceIndex"],
+                'purchase_price' => $data["purchase_price_variant_$priceIndex"],
+                'stock' => $data["stock_variant_$priceIndex"],
+            ];
+        }
+
+        $priceIndex++; // Increment index untuk varian selanjutnya
+    }
+
+    dd($result);
+});

@@ -10,4 +10,8 @@ class FotoProdukModel extends Model
 {
     use HasFactory, HasUuids;
     protected $guarded = [];
+
+    public static function tambahData($data) {
+        return FotoProdukModel::create($data);
+    }
 }

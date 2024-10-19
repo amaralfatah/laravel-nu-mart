@@ -4,26 +4,61 @@ namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProdukModel;
+use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-
-
+    protected $adminGudang;
+    public function __construct(AdminGudangServices $adminGudang) {
+        $this->adminGudang = $adminGudang;
+    }
     public function index() {
         // dd(ProdukModel::showData());
         return view('admin-gudang.product.index',[
             'data' => ProdukModel::showData()
         ]);
     }
+    public function create() {
+        return view('admin-gudang.product.create');
+    }
 
     public function post(Request $request) {
-        dd($request->all());
-    }
-    public function create()
-    {
+        $request->validate([
+            'foto_produk'   => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'nama'          => 'required',
+            'slug'          => 'required',
+            'deskripsi'     => 'required',
+            'berat'         => 'required',
+            'panjang'       => 'required',
+            'lebar'         => 'required',
+            'tinggi'        => 'required'
+        ]);
 
-        return view('admin-gudang.product.create');
+        $hasName                = $request->file('foto_produk')->hashName();
+        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
+        $foto_produk['nama']    = $hasName;
+
+        if ($request->filled('harga_jual','harga_beli','stok')) {
+            $variasi            = [
+                'varian'        => $request->nama,
+                'stok'          => $request->stok,
+                'harga_jual'    => $request->harga_jual,
+                'harga_beli'    => $request->harga_beli
+            ];
+        } else {
+            $variasi = $this->adminGudang->processVariants($request);
+        }
+
+        dd($variasi, $request->all());
+
+        $produk                 = $request->only([
+            'user_id','koleksi_id','video_produk','nama','slug','barcode',
+            'tgl_kadaluarsa','deskripsi','berat','panjang','lebar','tinggi'
+        ]);
+
+
+
     }
 
     /**

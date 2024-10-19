@@ -38,7 +38,7 @@ class LoginController extends Controller
 
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
             Alert::success('Behasil!', 'Login Berhasil!');
-            return redirect(route('dashboard.'.Auth::user()->role));
+            return redirect(route(Auth::user()->role.'.dashboard'));
         } else {
             Alert::error('Gagal!', 'Username atau password salah!');
             return redirect()->back();
