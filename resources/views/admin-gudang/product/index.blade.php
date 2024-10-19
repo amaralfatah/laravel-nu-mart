@@ -78,7 +78,7 @@
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="avatar-wrapper">
                                                 <div class="avatar avatar-sm me-3">
-                                                    <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->fotoProduk->value('nama') }}"
+                                                    <img src="{{ asset('fotoproduk') }}/{{ $dataItem->fotoProduk->value('nama') }}"
                                                         alt="product-Wooden Chair" class="rounded-2">
                                                 </div>
                                             </div>

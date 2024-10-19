@@ -26,8 +26,12 @@ class ProdukModel extends Model
     public function user() {
         return $this->belongsTo(User::class);
     }
-    public static function showData() {
+    public static function showData($id = null) {
+        if ($id) {
+            return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->find($id);
+        }
         return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->latest()->get();
+
     }
 
     public static function tambahData($data) {

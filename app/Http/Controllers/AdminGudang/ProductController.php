@@ -81,7 +81,9 @@ class ProductController extends Controller
     }
 
     public function show($id) {
-        return view('admin-gudang.product.show');
+        return view('admin-gudang.product.show', [
+            'data'  => ProdukModel::showData($id)
+        ]);
     }
 
     public function edit() {
