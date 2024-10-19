@@ -6,9 +6,8 @@ use Illuminate\View\Component;
 
 class UserHeaderBackTitle extends Component
 {
-    public $backUrl;
+    public $href;
     public $title;
-    public $onClick;
 
     /**
      * Create a new component instance.
@@ -17,13 +16,10 @@ class UserHeaderBackTitle extends Component
      * @param string $title
      * @param string|null $onClick
      */
-    public function __construct($backUrl = '#', $title = 'Dashboard', $onClick = null)
+    public function __construct($href = '#', $title = 'Dashboard')
     {
+        $this->href = $href;
         $this->title = $title;
-        $this->onClick = $onClick;
-
-        // Prioritaskan onClick, jika ada maka backUrl akan diabaikan
-        $this->backUrl = $onClick ? null : $backUrl;
     }
 
     /**

@@ -7,16 +7,12 @@ use Illuminate\View\Component;
 class UserHeaderMainWithBack extends Component
 {
     public $action;
-    public $backRoute;
-    public $onClick;
+    public $href;
 
-    public function __construct($action = '#', $backRoute = '#', $onClick = null)
+    public function __construct($action = '#', $href = null)
     {
         $this->action = $action;
-        $this->onClick = $onClick;
-
-        // Jika onClick tersedia, abaikan backRoute
-        $this->backRoute = $onClick ? null : $backRoute;
+        $this->href = $href;
     }
 
     public function render()

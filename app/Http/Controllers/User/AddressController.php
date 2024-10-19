@@ -4,6 +4,8 @@ namespace App\Http\Controllers\user;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 class AddressController extends Controller
 {
@@ -12,7 +14,9 @@ class AddressController extends Controller
      */
     public function index()
     {
-        return view('user.address.index');
+        $lastRoute = Session::get('last_route_address', 'user.dashboard');
+
+        return view('user.address.index', compact('lastRoute'));
     }
 
     /**
@@ -66,5 +70,14 @@ class AddressController extends Controller
     public function editMap()
     {
         return view('user.address.edit-map');
+    }
+
+    public function storeLastRoute()
+    {
+        // Simpan nama route saat ini ke dalam session jika sesuai
+        $currentRouteName = Route::currentRouteName();
+        if (in_array($currentRouteName, ['user.accounts.settings', 'user.checkouts'])) {
+            Session::put('last_route_address', $currentRouteName);
+        }
     }
 }

@@ -30,8 +30,13 @@
 </style>
 @endpush @section('content')
 
-<!-- component user header main with back -->
-<x-user-header-main-with-back onClick="goBack()" />
+<x-user-header-main-with-back href="{{ route($lastRoute) }}" />
+
+
+
+
+
+
 
 <div class="page-content-wrapper">
     <div class="container custom-mobile-container bg-white pt-3 pb-5 mb-5">

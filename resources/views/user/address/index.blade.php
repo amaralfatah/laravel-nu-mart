@@ -73,7 +73,7 @@
         <div class="header-content position-relative d-flex align-items-center justify-content-between">
             <!-- Back Button-->
             <div class="back-button p-2">
-                <a onclick="goBack()" href="#" class="text-dark fw-bold">
+                <a href="{{ route($lastRoute) }}" class="text-dark fw-bold">
                     <i class="bi bi-chevron-left"></i>
                 </a>
             </div>

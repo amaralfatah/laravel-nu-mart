@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\user\AddressController;
 use App\Services\CountryService;
 
 class AccountController extends Controller
@@ -13,6 +14,9 @@ class AccountController extends Controller
      */
     public function index()
     {
+        $this->storeLastRouteCart();
+
+
         return view('user.account.index');
     }
 
@@ -45,15 +49,14 @@ class AccountController extends Controller
      */
     public function edit()
     {
-        // Mendapatkan daftar negara dari service
-        $countries = CountryService::getCountries();
 
-        // Mengurutkan daftar negara berdasarkan nama
+        $countries = CountryService::getCountries();
         usort($countries, function ($a, $b) {
             return strcmp($a['name']['common'], $b['name']['common']);
         });
 
-        // Mengirim data ke view
+
+
         return view('user.account.edit', compact('countries'));
     }
 
@@ -76,6 +79,8 @@ class AccountController extends Controller
 
     public function accountSetting()
     {
+        $this->storeLastRouteAddress();
+
         return view('user.account.account-setting');
     }
 
@@ -87,5 +92,17 @@ class AccountController extends Controller
     public function editBankAccount()
     {
         return view('user.account.edit-bank-account');
+    }
+
+    public function storeLastRouteCart()
+    {
+        // Simpan route terakhir
+        app(CartController::class)->storeLastRoute();
+    }
+
+    public function storeLastRouteAddress()
+    {
+        // Simpan route terakhir
+        app(AddressController::class)->storeLastRoute();
     }
 }

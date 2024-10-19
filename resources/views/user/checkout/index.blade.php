@@ -78,8 +78,7 @@
 </style>
 @endpush @section('content')
 
-<!-- Header Area-->
-<x-user-header-back-title title="Pemesanan" onClick="goBack()" />
+<x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" />
 
 <div class="mt-5 custom-mobile-container">
     <div class="container bg-white p-4 rounded shadow-sm">

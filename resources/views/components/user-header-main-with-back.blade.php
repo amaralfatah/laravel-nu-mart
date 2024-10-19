@@ -3,8 +3,7 @@
         <div class="header-content position-relative d-flex align-items-center justify-content-between">
             <!-- Back Button -->
             <div class="back-button">
-                <a href="{{ $backRoute ?? '#' }}" @if ($onClick) onclick="{{ $onClick }}" @endif
-                    class="text-dark">
+                <a href="{{ $href }}" class="text-dark">
                     <i class="bi bi-chevron-left"></i>
                 </a>
             </div>
