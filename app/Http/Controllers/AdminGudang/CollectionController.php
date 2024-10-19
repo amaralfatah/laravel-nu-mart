@@ -27,7 +27,7 @@ class CollectionController extends Controller
         ]);
 
         $data = $request->except(['_token', 'icon', 'old_icon']);
-        if ($request->has('icon')) {
+        if ($request->hasFile('icon')) {
             if ($request->has('old_icon') && $request->old_icon !== 'default.jpg') {
                 @unlink(public_path('sneat/assets/img/avatars/' . $request->old_icon));
             }
@@ -41,43 +41,28 @@ class CollectionController extends Controller
         }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+    public function post(Request $request) {
+        $request->validate([
+            'nama'  => 'required|min:3|max:100',
+            'slug'  => 'required|min:3|max:100',
+            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $data = $request->except(['_token', 'icon']);
+        if ($request->hasFile('icon')) {
+            $filename = $request->file('icon')->hashName();
+            $request->file('icon')->move(public_path('sneat/assets/img/avatars'), $filename);
+            $data['icon'] = $filename;
+        }
+
+        if (KoleksiModel::tambahData($data)) {
+            return redirect()->back()->with('success', 'Data Berhasil Ditambahkan!');
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+    public function delete($id) {
+        if (KoleksiModel::hapusData($id)) {
+            return redirect()->back()->with('success', 'Data Berhasil Dihapus');
+        }
     }
 }

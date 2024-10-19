@@ -63,7 +63,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $data->koleksi->nama }}</p>
+                            <p>{{ isset($data->koleksi) ? $data->koleksi->name : '-' }}</p>
                         </div>
                     </div>
 

@@ -94,7 +94,9 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td><span>{{ $dataItem->koleksi->nama }}</span></td>
+                                    <td>
+                                        <span>{{ isset($dataItem->koleksi->nama) ? $dataItem->koleksi->nama : 'Tidak Ada Koleksi' }}</span>
+                                    </td>
                                     <td>
                                         <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->user->profile_picture }}"
                                             alt="{{ $dataItem->user->profile_picture }}" class="rounded-circle"

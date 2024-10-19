@@ -35,14 +35,18 @@ Route::middleware('role:admingudang')->group(function () {
             });
             Route::prefix('edit')->group(function () {
                 Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
-                // bug
                 Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
-                // bug
+                Route::prefix('varian-json')->group(function () {
+                    Route::put('{id}', [ProductController::class, 'varianJsonPut'])->name('admingudang.produk.varian-json.put');
+                    Route::delete('{id}', [ProductController::class, 'varianJsonDelete'])->name('admingudang.produk.varian-json.delete');
+                });
             });
         });
         Route::prefix('koleksi')->group(function () {
             Route::get('/', [CollectionController::class, 'index'])->name('admingudang.koleksi');
+            Route::post('/', [CollectionController::class, 'post'])->name('admingudang.koleksi.post');
             Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
+            Route::delete('{id}', [CollectionController::class, 'delete'])->name('admingudang.koleksi.delete');
         });
     });
 });

@@ -47,4 +47,8 @@ class ProdukModel extends Model
         }
         return $produk->delete();
     }
+
+    public static function editData($data, $id) {
+        return ProdukModel::find($id)->update($data);
+    }
 }

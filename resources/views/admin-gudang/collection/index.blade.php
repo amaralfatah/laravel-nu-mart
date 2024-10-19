@@ -8,11 +8,11 @@
             <h3 class="fw-bold fs-1 text-black">Koleksi</h3>
 
             @if (Request::is('admin*'))
-                <span class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
-                    data-bs-toggle="modal" data-bs-target="#modalEdit">
+                <button class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
+                    data-bs-toggle="modal" data-bs-target="#addModal">
                     <i data-feather="plus" class="me-2"></i>
                     Tambah Koleksi
-                </span>
+                </button>
             @endif
         </div>
 
@@ -72,9 +72,15 @@
                                             </a>
                                         </td>
                                     @endif
-                                    {{-- modal --}}
+                                    {{-- modal edit --}}
                                     @include('admin-gudang.collection.partials.modal-edit-form-control')
-                                    @include('admin-gudang.collection.partials.modal-add-form-control')
+                                    @component('components.confirmation-modal', [
+                                        'modalId' => 'basicModal',
+                                        'title' => 'Konfirmasi Hapus Koleksi',
+                                        'message' => 'Apakah anda yakin ingin menghapus koleksi ini?',
+                                        'url' => route('admingudang.koleksi.delete', ['id' => $dataItem->id]),
+                                    ])
+                                    @endcomponent
                                 </tr>
                             @endforeach
                         </tbody>
@@ -86,13 +92,9 @@
         <!-- / table product -->
 
     </div>
-    <!-- modal -->
-    {{-- @component('components.confirmation-modal', [
-    'modalId' => 'basicModal',
-    'title' => 'Konfirmasi Hapus Koleksi',
-    'message' => 'Apakah anda yakin ingin menghapus koleksi ini?',
-])
-    @endcomponent --}}
+    <!-- modal tambah -->
+    @include('admin-gudang.collection.partials.modal-add-form-control')
+
 @endsection
 
 @push('styles')
@@ -120,6 +122,19 @@
                 .replace(/-+/g, '-')
                 .substring(0, 20);
             document.getElementById('slug').value = slug;
+
+        }
+
+        function generateSlugTambah() {
+            const input = document.getElementById('nama_').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug_').value = slug;
         }
     </script>
 @endpush

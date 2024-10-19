@@ -1,10 +1,10 @@
 <div class="modal fade" id="modalEdit{{ $dataItem->id }}" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <form action="{{ route('admingudang.koleksi.update', ['id' => $dataItem->id]) }}" method="POST"
-                enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <form action="{{ route('admingudang.koleksi.update', ['id' => $dataItem->id]) }}" method="POST"
+            enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalCenterTitle">Edit Koleksi</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -45,7 +45,7 @@
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary-custom">Simpan</button>
                 </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
 </div>

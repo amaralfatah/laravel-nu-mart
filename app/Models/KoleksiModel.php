@@ -22,7 +22,15 @@ class KoleksiModel extends Model
         return KoleksiModel::with('product')->latest()->get();
     }
 
+    public static function tambahData($data) {
+        return KoleksiModel::create($data);
+    }
+
     public static function editData($data, $id) {
         return KoleksiModel::find($id)->update($data);
+    }
+
+    public static function hapusData($id) {
+        return KoleksiModel::find($id)->delete();
     }
 }
