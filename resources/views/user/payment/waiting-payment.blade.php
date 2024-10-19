@@ -86,12 +86,18 @@
             </div>
 
             <!-- Selected Payment Method -->
-            <div class="payment-method d-flex align-items-center mb-4 p-3 border rounded-lg">
-                <img src="{{ asset('affan/img/bg-img/p5.jpg') }}" alt="PayPal" class="rounded-lg"
-                    style="width: 46px; height:auto; object-fit:cover;">
-                <div>
-                    <span class="fw-bold">PayPal</span><br />
-                    <small class="text-muted">0101010101010101</small>
+            <div class="payment-method d-flex justify-content-between mb-4 p-3 border rounded-lg">
+                <div class="d-flex align-items-center">
+                    <img src="{{ asset('affan/img/bg-img/p5.jpg') }}" alt="PayPal" class="rounded-lg"
+                        style="width: 46px; height:auto; object-fit:cover;">
+                    <div><span class="fw-bold">PayPal</span><br />
+                        <small class="text-muted">0101010101010101</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0101010101010101')">
+                        Salin
+                    </button>
                 </div>
             </div>
 
@@ -135,6 +141,9 @@
 
 @push('scripts')
     <script>
-        // Add any JavaScript for countdown timer functionality if needed
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert('Copied to clipboard: ' + text);
+        }
     </script>
 @endpush
