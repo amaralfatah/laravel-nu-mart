@@ -8,7 +8,7 @@ use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\User\AccountController;
+use App\Http\Controllers\User\AccountController as UserAccountController;
 use App\Http\Controllers\User\PaymentController as UserPaymentController;
 use App\Http\Controllers\User\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
@@ -16,12 +16,12 @@ use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
 use App\Http\Controllers\User\AddressController as UserAddressController;
-use App\Http\Controllers\User\ContentController;
+use App\Http\Controllers\User\ContentController as UserContentController;
 use App\Http\Controllers\User\NotificationController as UserNotificationController;
 use App\Http\Controllers\User\FavoriteController as UserFavoriteController;
-use App\Http\Controllers\User\PromoController;
-use App\Http\Controllers\User\ReviewController;
-use App\Http\Controllers\User\TransactionController;
+use App\Http\Controllers\User\PromoController as UserPromoController;
+use App\Http\Controllers\User\ReviewController as UserReviewController;
+use App\Http\Controllers\User\TransactionController as UserTransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -86,9 +86,9 @@ Route::prefix('user')->group(function () {
     // DASHBOARD
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
-    Route::get('/promos', [PromoController::class, 'index'])->name('user.promos');
+    Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
     Route::get('/products/show', [UserProductController::class, 'show'])->name('user.products.show');
-    Route::get('/buyer-reviews', [ReviewController::class, 'index'])->name('user.buyer-reviews');
+    Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
     Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
     Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
 
@@ -109,19 +109,19 @@ Route::prefix('user')->group(function () {
 
     // END DASHBOARD
 
-    Route::get('/contents', [ContentController::class, 'index'])->name('user.contents');
+    Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
 
     // TRANSACTION
-    Route::get('/transactions', [TransactionController::class, 'index'])->name('user.transactions');
-    Route::get('/transactions/track-orders', [TransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
-    Route::get('/transactions/return-orders', [TransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
-    Route::get('/transactions/return-order-details', [TransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
-    Route::get('/transactions/order-details', [TransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
+    Route::get('/transactions', [UserTransactionController::class, 'index'])->name('user.transactions');
+    Route::get('/transactions/track-orders', [UserTransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+    Route::get('/transactions/return-orders', [UserTransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
+    Route::get('/transactions/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
+    Route::get('/transactions/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
     // END TRANSACTION
 
-    Route::get('/accounts', [AccountController::class, 'index'])->name('user.accounts');
-    Route::get('/accounts/edit', [AccountController::class, 'edit'])->name('user.accounts.edit');
-    Route::get('/accounts/settings', [AccountController::class, 'accountSetting'])->name('user.accounts.settings');
-    Route::get('/accounts/settings/edit-passwords', [AccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
-    Route::get('/accounts/settings/edit-bank-accounts', [AccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
+    Route::get('/accounts', [UserAccountController::class, 'index'])->name('user.accounts');
+    Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+    Route::get('/accounts/settings', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
+    Route::get('/accounts/settings/edit-passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
+    Route::get('/accounts/settings/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
 });
