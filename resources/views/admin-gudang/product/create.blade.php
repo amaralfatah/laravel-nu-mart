@@ -9,11 +9,6 @@
             <p class="mb-0">Masukan detail informasi produk</p>
         </div>
         <hr>
-
-        @include('components.alert', [
-            'type' => 'danger',
-            'message' => 'Waduhhh isi semua bro!',
-        ])
         @if ($errors->any())
             @foreach ($errors->all() as $error)
                 @include('components.alert', [

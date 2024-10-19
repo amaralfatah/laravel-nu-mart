@@ -77,9 +77,10 @@
                                     <td>
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="avatar-wrapper">
-                                                <div class="avatar avatar-sm me-3"><img
-                                                        src="{{ asset('sneat') }}/assets/img/avatars/5.png"
-                                                        alt="product-Wooden Chair" class="rounded-2"></div>
+                                                <div class="avatar avatar-sm me-3">
+                                                    <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->fotoProduk->value('nama') }}"
+                                                        alt="product-Wooden Chair" class="rounded-2">
+                                                </div>
                                             </div>
                                             <div class="d-flex flex-column">
                                                 <h6 class="text-heading mb-0">{{ $dataItem->nama }}</h6>
@@ -105,7 +106,8 @@
                                                 <span><i data-feather="eye"></i></span></a>
                                         @endif
                                         @if (Auth::user()->role == 'admingudang')
-                                            <a href="" class="text-secondary me-2">
+                                            <a href="{{ route('admingudang.produk.show', ['id' => $dataItem->id]) }}"
+                                                class="text-secondary me-2">
                                                 <span><i data-feather="eye"></i></span></a>
 
                                             <a href="" class="text-secondary me-2">

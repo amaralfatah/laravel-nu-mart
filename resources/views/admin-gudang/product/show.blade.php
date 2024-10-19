@@ -17,12 +17,10 @@
                         <label class="col-sm-2 fw-semibold text-black" for="imgProduk">Foto Produk</label>
                         <div class="col-sm-10 col-md-8">
                             <div class="row">
-                                @foreach ($product->images as $image)
-                                    <div class="col-6 col-md-3 mb-3">
-                                        <img src="{{ asset('sneat/assets/img/' . $image['path']) }}" class="img-thumbnail"
-                                            style="width: 100%; max-width: 200px; height: auto;">
-                                    </div>
-                                @endforeach
+                                <div class="col-6 col-md-3 mb-3">
+                                    <img src="{{ asset('sneat/assets/img/') }}" class="img-thumbnail"
+                                        style="width: 100%; max-width: 200px; height: auto;">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -31,8 +29,8 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="videoProduk">Vidio Produk</label>
                         <div class="col-sm-10 col-md-8">
-                            <iframe src="{{ asset('sneat') }}/assets/{{ $product->video }}" width="100%" height="315"
-                                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                            <iframe src="{{ asset('sneat') }}/assets/" width="100%" height="315" frameborder="0"
+                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
                         </div>
                     </div>
@@ -41,7 +39,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="name">Nama Produk</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->name }}</p>
+                            <p>Nama</p>
                         </div>
                     </div>
 
@@ -50,8 +48,7 @@
                         <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                         <div class="col-sm-10 col-md-8">
                             <input type="text" class="form-control" id="slug" name="slug"
-                                placeholder="slug generate otomatis" disabled
-                                value="{{ old('slug', $product->slug ?? '') }}">
+                                placeholder="slug generate otomatis" disabled value="{{ old('slug') }}">
                         </div>
                     </div>
 
@@ -59,7 +56,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->collection }}</p>
+                            <p>Koleksi</p>
                         </div>
                     </div>
 
@@ -68,7 +65,7 @@
                         <label class="col-sm-2 fw-semibold text-black" for="barcode">Barcode</label>
                         <div class="col-sm-10 col-md-8">
                             <div class="input-group">
-                                <p>{{ $product->barcode }}</p>
+                                <p>Barcode</p>
                             </div>
                         </div>
                     </div>
@@ -85,7 +82,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->supplier }}</p>
+                            <p>Suplier</p>
                         </div>
                     </div>
 
@@ -94,7 +91,7 @@
                         <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
                         <div class="col-sm-10 col-md-8">
 
-                            {!! $product->description !!}
+                            deskripsi
 
                         </div>
                     </div>
@@ -174,10 +171,10 @@
                             <label class="col-sm-2 fw-semibold text-black" for="variant">Stok</label>
                             <div class="col-sm-10 col-md-8 d-flex gap-2">
                                 <div class="col-sm-6 col-md-6">
-                                    <p>{{ $product->stock_minimum }}</p>
+                                    <p>stok minimun</p>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
-                                    <p>{{ $product->stock }}</p>
+                                    <p>stok</p>
                                 </div>
                             </div>
                         </div>
@@ -187,12 +184,11 @@
                             <div class="col-sm-10 col-md-8 d-flex gap-2">
                                 <div class="col-sm-6 col-md-6">
                                     <input type="text" class="form-control" name="selling_price" placeholder="Harga Jual"
-                                        value="{{ old('selling_price') ? $product->selling_price : '' }}">
+                                        value="{{ old('selling_price') }}">
                                 </div>
                                 <div class="col-sm-6 col-md-6">
                                     <input type="text" class="form-control" name="purchase_price"
-                                        placeholder="Harga Beli"
-                                        value="{{ old('purchase_price') ? $product->purchase_price : '' }}">
+                                        placeholder="Harga Beli" value="{{ old('purchase_price') }}">
                                 </div>
                             </div>
                         </div>
@@ -205,28 +201,28 @@
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="number" class="form-control" placeholder="weight"
-                                        aria-describedby="weight" value="{{ $product->weight }}" disabled>
+                                        aria-describedby="weight" value="tinggi" disabled>
                                     <span id="weight" class="input-group-text cursor-pointer">kg</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="number" class="form-control" placeholder="length"
-                                        aria-describedby="length" value="{{ $product->length }}" disabled>
+                                        aria-describedby="length" value="panjang" disabled>
                                     <span id="length" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="text" class="form-control" placeholder="width"
-                                        aria-describedby="width" value="{{ $product->width }}" disabled>
+                                        aria-describedby="width" value="lebar" disabled>
                                     <span id="width" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="text" class="form-control" placeholder="height"
-                                        aria-describedby="height" value="{{ $product->weight }}" disabled>
+                                        aria-describedby="height" value="tinggi" disabled>
                                     <span id="height" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
@@ -237,8 +233,7 @@
                     <!-- / button submit dan cancel -->
                     <div class="row mb-3">
                         <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
-                            <a href="{{ route('products.index') }}" type="button"
-                                class="btn btn-outline-dark">kembali</a>
+                            <a href="" type="button" class="btn btn-outline-dark">kembali</a>
                         </div>
                     </div>
 

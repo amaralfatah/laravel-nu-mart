@@ -35,14 +35,25 @@ class ProductController extends Controller
             'tinggi'        => 'required'
         ]);
 
-        $hasName                = $request->file('foto_produk')->hashName();
-        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
-        $foto_produk['nama']    = $hasName;
-
         $produk                 = $request->only([
             'user_id','koleksi_id','video_produk','nama','slug','barcode',
             'tgl_kadaluarsa','deskripsi','berat','panjang','lebar','tinggi'
         ]);
+
+        $hasName                = $request->file('foto_produk')->hashName();
+        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
+        $foto_produk['nama']    = $hasName;
+
+
+        if ($request->has('video_produk')) {
+            $request->validate([
+                'video_produk' => 'mimetypes:video/mp4,video/x-m4v,video/*|max:1000000'
+            ]);
+            $hasVideo                = $request->file('video_produk')->hashName();
+            $request->file('video_produk')->move(public_path('videoproduk'), $hasVideo);
+            $produk['video_produk']    = $hasVideo;
+        }
+
         $produkID   = ProdukModel::tambahData($produk);
 
         if ($request->filled('harga_jual','harga_beli','stok')) {
@@ -69,10 +80,8 @@ class ProductController extends Controller
 
     }
 
-    public function detail($id) {
-        return view('admin-gudang.product.detail',[
-            'data' => ProdukModel::with('variasi', 'koleksi', 'fotosProduk', 'user')->find($id)
-        ]);
+    public function show($id) {
+        return view('admin-gudang.product.show');
     }
 
     public function edit() {
