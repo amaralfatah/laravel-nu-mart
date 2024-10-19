@@ -13,7 +13,7 @@
 
 @section('content')
 
-    <x-user-header-main-with-back action="#" backRoute="{{ route('user.dashboard') }}" />
+    <x-user-header-main-with-back action="#" href="{{ route('user.dashboard') }}" />
 
     <div class="page-content-wrapper">
         <div class="container bg-white py-1 pb-5">

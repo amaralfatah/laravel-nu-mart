@@ -1,18 +1,18 @@
-<div class="card single-product-card shadow-sm rounded position-relative" id="product-{{ $id }}"
-    style="margin: 4px">
+<div class="card shadow-sm rounded position-relative" id="product-{{ $id }}" style="margin: 2px">
     <div class="product-thumbnail d-block position-relative">
-        <img class="bg-cover rounded-top" src="{{ $imageUrl }}" alt="Foto Produk"
-            style="height: 180px; object-fit: cover; width: 100%;" />
-        <!-- Icon Love di Atas Gambar -->
+        <a href="{{ $link }}">
+            <img class="bg-cover rounded-top" src="{{ $imageUrl }}" alt="Foto Produk"
+                style="height: 180px; object-fit: cover; width: 100%;" />
+        </a>
         <button class="btn p-0 border-0 position-absolute top-0 end-0 m-2" style="z-index: 10;"
             onclick="toggleFavorite(this)">
             <i class="bi {{ $isFavorite ? 'bi-heart-fill' : 'bi-heart' }} fs-3 text-danger"></i>
         </button>
     </div>
     <div class="p-3">
-        <a class="product-title d-block text-truncate fs-6 text-dark fw-bold" href="{{ $link }}">
+        <span class="product-title d-block text-truncate fs-6 text-dark fw-bold">
             {{ $title }}
-        </a>
+        </span>
         <p class="sale-price text-danger fw-bold fs-6 my-1">
             Rp{{ number_format($salePrice, 2, ',', '.') }}
             <span class="text-muted text-decoration-line-through fs-6">
@@ -33,10 +33,8 @@
 <script>
     function toggleFavorite(button) {
         const icon = button.querySelector('i');
-        // Check if the heart is currently filled or not
         const isFavorite = icon.classList.contains('bi-heart-fill');
 
-        // Toggle between 'bi-heart' and 'bi-heart-fill'
         if (isFavorite) {
             icon.classList.remove('bi-heart-fill');
             icon.classList.add('bi-heart');

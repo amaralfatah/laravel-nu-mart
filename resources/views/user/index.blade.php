@@ -42,9 +42,9 @@
 </div>
 
 <div class="page-content-wrapper">
-    <div class="container bg-white p-3 mb-5">
+    <div class="container bg-white">
         <!-- Category Section -->
-        <div class="d-flex flex-column">
+        <div class="d-flex flex-column pt-4">
             <h4 class="fs-6 fw-bold">Koleksi</h4>
             <div class="overflow-auto mt-3"
                 style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
@@ -147,6 +147,104 @@
                         </div>
                     @endfor
                 </div>
+            </div>
+        </div>
+
+        {{-- content --}}
+        <div class="row mb-4 mt-4">
+            <h5 class="fs-6 fw-bold">Info Terbaru</h5>
+            <div class="col-12 mt-3">
+                @for ($i = 0; $i < 1; $i++)
+                    <div class="card mb-3">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="{{ asset('affan/img/bg-img/' . rand(1, 28) . '.jpg') }}"
+                                    class="img-fluid rounded-start w-100" alt="Content Image"
+                                    style="height: 180px; object-fit:cover;">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <!-- Author and Date -->
+                                    <p class="card-text text-muted">
+                                        <small class="text-muted">Olivia Rhye • 20 Jan 2024</small>
+                                    </p>
+                                    <!-- Title -->
+                                    <h5 class="card-title">UX review presentations</h5>
+                                    <!-- Description -->
+                                    <p class="card-text">
+                                        How do you create compelling presentations that wow your colleagues?
+                                        <span class="read-more-content">
+                                            In this article, we will explore some tips and tricks to make your
+                                            presentations
+                                            more impactful...
+                                        </span>
+                                        <span class="read-more-btn">Baca selengkapnya</span>
+                                    </p>
+                                    <!-- Interaction Buttons -->
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge bg-light-purple px-2"
+                                            style="border-radius: 20px; background-color: #f7f3ff; color:#6941C6;">
+                                            110 Suka
+                                        </span>
+                                        <span class="badge bg-light-blue px-2"
+                                            style="border-radius: 20px; background-color: #edf2ff; color:#3538CD;">
+                                            89 Komentar
+                                        </span>
+                                        <span class="badge bg-light-red px-2"
+                                            style="border-radius: 20px; background-color: #fef3f2; color:#C11574;">
+                                            12 Dibagikan
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mt-3 mb-3">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <iframe width="100%" height="185"
+                                    src="https://www.youtube.com/embed/ly36kn0ug4k?si=tBpjqhAOXUxLsZVs"
+                                    title="YouTube video player" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <!-- Author and Date -->
+                                    <p class="card-text text-muted">
+                                        <small class="text-muted">Olivia Rhye • 20 Jan 2024</small>
+                                    </p>
+                                    <!-- Title -->
+                                    <h5 class="card-title">UX review presentations</h5>
+                                    <!-- Description -->
+                                    <p class="card-text">
+                                        How do you create compelling presentations that wow your colleagues?
+                                        <span class="read-more-content">
+                                            In this article, we will explore some tips and tricks to make your
+                                            presentations more impactful...
+                                        </span>
+                                        <span class="read-more-btn">Baca selengkapnya</span>
+                                    </p>
+                                    <!-- Interaction Buttons -->
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge bg-light-purple px-2"
+                                            style="border-radius: 20px; background-color: #f7f3ff; color:#6941C6;">
+                                            110 Suka
+                                        </span>
+                                        <span class="badge bg-light-blue px-2"
+                                            style="border-radius: 20px; background-color: #edf2ff; color:#3538CD;">
+                                            89 Komentar
+                                        </span>
+                                        <span class="badge bg-light-red px-2"
+                                            style="border-radius: 20px; background-color: #fef3f2; color:#C11574;">
+                                            12 Dibagikan
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endfor
             </div>
         </div>
     </div>
