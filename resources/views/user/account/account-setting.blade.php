@@ -4,7 +4,7 @@
 @endpush @push('head-scripts')
 @endpush @section('content')
 
-<x-user-header-back-title title="Pengaturan Akun" backUrl="{{ route('user.accounts') }}" />
+<x-user-header-back-title title="Pengaturan Akun" href="{{ route('user.accounts') }}" />
 
 <div class="container custom-container">
     <div class="d-flex flex-column">
