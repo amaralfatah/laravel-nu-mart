@@ -28,27 +28,26 @@
             <!-- Dashboard -->
 
             <!-- Manajemen Produk -->
-            <li class="menu-item {{ Request::is('admingudang/produk*') ? 'active open' : '' }}">
+            <li
+                class="menu-item {{ Request::is('admingudang/produk*') || Request::is('admingudang/koleksi*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="layers" class="menu-icon"></i>
                     <div data-i18n="Manajemen Produk">Manajemen Produk</div>
                 </a>
                 <!-- Tambahkan kelas 'open' ke <ul> ketika route aktif -->
-                <ul
-                    class="menu-sub {{ Request::is('admin/products*') || Request::is('admin/collections*') ? 'open' : '' }}">
-
+                <ul class="menu-sub">
                     <li class="menu-item @yield('produk-active')">
                         <a href="{{ route('admingudang.produk') }}" class="menu-link">
                             <div data-i18n="Produk">Produk</div>
                         </a>
                     </li>
-                    <li class="menu-item  {{ Request::is('admin/products/create') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/produk/tambah') ? 'active' : '' }}">
+                        <a href="{{ route('admingudang.produk.tambah') }}" class="menu-link">
                             <div data-i18n="Tambah Produk">Tambah Produk</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admin/collections') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/koleksi') ? 'active' : '' }}">
+                        <a href="{{ route('admingudang.koleksi') }}" class="menu-link">
                             <div data-i18n="Koleksi">Koleksi</div>
                         </a>
                     </li>

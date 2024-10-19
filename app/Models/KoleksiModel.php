@@ -10,4 +10,19 @@ class KoleksiModel extends Model
 {
     use HasFactory, HasUuids;
     protected $guarded = [];
+
+    public function product() {
+        return $this->hasMany(ProdukModel::class, 'koleksi_id');
+    }
+
+    public static function showData($id = null) {
+        if ($id) {
+            return KoleksiModel::with('product')->find($id);
+        }
+        return KoleksiModel::with('product')->latest()->get();
+    }
+
+    public static function editData($data, $id) {
+        return KoleksiModel::find($id)->update($data);
+    }
 }

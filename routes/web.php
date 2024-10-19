@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\Auth\LoginController;
@@ -26,12 +27,22 @@ Route::middleware('role:admingudang')->group(function () {
         Route::get('dashboard', [DashboardController::class, 'index'])->name('admingudang.dashboard');
         Route::prefix('produk')->group(function () {
             Route::get('/', [ProductController::class, 'index'])->name('admingudang.produk');
+            Route::get('view/{id}', [ProductController::class, 'show'])->name('admingudang.produk.show');
             Route::prefix('tambah')->group(function () {
                 Route::get('/', [ProductController::class, 'create'])->name('admingudang.produk.tambah');
                 Route::post('/', [ProductController::class, 'post'])->name('admingudang.produk.post');
                 Route::delete('{id}', [ProductController::class, 'delete'])->name('admingudang.produk.delete');
             });
-            Route::get('{id}', [ProductController::class, 'show'])->name('admingudang.produk.show');
+            Route::prefix('edit')->group(function () {
+                Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
+                // bug
+                Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
+                // bug
+            });
+        });
+        Route::prefix('koleksi')->group(function () {
+            Route::get('/', [CollectionController::class, 'index'])->name('admingudang.koleksi');
+            Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
         });
     });
 });

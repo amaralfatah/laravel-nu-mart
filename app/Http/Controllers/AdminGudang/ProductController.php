@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\ProdukModel;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
-use RealRashid\SweetAlert\Facades\Alert;
 
 class ProductController extends Controller
 {
@@ -80,15 +79,19 @@ class ProductController extends Controller
 
     }
 
+    public function edit($id) {
+        return view('admin-gudang.product.edit', [
+            'data'  => ProdukModel::showData($id)
+        ]);
+
+    }
+
     public function show($id) {
         return view('admin-gudang.product.show', [
             'data'  => ProdukModel::showData($id)
         ]);
     }
 
-    public function edit() {
-        //
-    }
 
     public function delete($id) {
         if (ProdukModel::hapusData($id)) {

@@ -32,20 +32,27 @@
                     <div class="d-flex gap-2">
                         <div class="col-md-4">
                             <select id="collection-filter" class="form-select js-example-templating">
-                                <option selected disabled>Semua Koleksi</option>
-                                <option value="Elektronik">Elektronik</option>
+                                <option value="" selected>Semua Koleksi</option>
+                                @php
+                                    $koleksi = \App\Models\KoleksiModel::all();
+                                @endphp
+                                @foreach ($koleksi as $koleksiItem)
+                                    <option value="{{ $koleksiItem->nama }}">{{ $koleksiItem->nama }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-md-4">
                             <select id="supplier-filter" class="form-select js-example-templating" name="supplier">
                                 <option selected value=""> Semua Pemasok</option>
-                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/avatars/6.png">
-                                    Reza Arab</option>
-                                <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Dedy
-                                    Core
-                                </option>
-                                <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/avatars/7.png"> Ipin
-                                </option>
+                                @php
+                                    $supplier = \App\Models\User::where('role', 'supplier')->get();
+                                @endphp
+                                @foreach ($supplier as $supplierItem)
+                                    <option value="{{ $supplierItem->name }}"
+                                        data-image="{{ asset('sneat') }}/assets/img/avatars/{{ $supplierItem->profile_picture }}">
+                                        {{ $supplierItem->name }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-md-3">
@@ -95,10 +102,14 @@
                                         <span>{{ $dataItem->user->name }}</span>
                                     </td>
                                     <td>
-                                        <span>Harga | Falacy</span>
+                                        <span>Rp {{ $dataItem->variasi->min('harga_jual') }} - Rp
+                                            {{ $dataItem->variasi->max('harga_jual') }}</span>
                                     </td>
                                     <td>
-                                        <span>Stok | Falacy</span>
+                                        <span>
+                                            {{ $dataItem->variasi->min('stok') }} -
+                                            {{ $dataItem->variasi->max('stok') }} Unit
+                                        </span>
                                     </td>
                                     <td>
                                         @if (Auth::user()->role == 'manager')
@@ -110,7 +121,8 @@
                                                 class="text-secondary me-2">
                                                 <span><i data-feather="eye"></i></span></a>
 
-                                            <a href="" class="text-secondary me-2">
+                                            <a href="{{ route('admingudang.produk.edit', ['id' => $dataItem->id]) }}"
+                                                class="text-secondary me-2">
                                                 <span><i data-feather="edit-2"></i></span>
                                             </a>
                                             <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"

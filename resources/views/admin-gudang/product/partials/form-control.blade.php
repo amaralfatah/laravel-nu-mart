@@ -55,8 +55,7 @@
                 </label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="nama_produk" name="nama"
-                        placeholder="Masukan nama produk" value="{{ old('name', $product->name ?? '') }}"
-                        oninput="generateSlug()" required>
+                        placeholder="Masukan nama produk" value="{{ old('nama') }}" oninput="generateSlug()" required>
                 </div>
             </div>
 
@@ -77,15 +76,13 @@
                 </label>
                 <div class="col-sm-10 col-md-8">
                     <select class="form-select js-example-templating" name="koleksi_id" required>
-                        <option disabled {{ old('collection') ? '' : 'selected' }}>
-                            {{ old('collection') ? $product->collection : 'Pilih Koleksi' }}</option>
+                        <option selected disabled>Pilih Koleksi</option>
                         @php
                             $koleksi = \App\Models\KoleksiModel::all();
                         @endphp
                         @foreach ($koleksi as $koleksiItem)
                             <option value="{{ $koleksiItem->id }}"
-                                {{ old('collection') == $koleksiItem->nama ? 'selected' : '' }}>
-                                {{ $koleksiItem->nama }}
+                                {{ old('koleksi_id') == $koleksiItem->id ? 'selected' : '' }}>{{ $koleksiItem->nama }}
                             </option>
                         @endforeach
                     </select>
@@ -101,8 +98,7 @@
                 <div class="col-sm-10 col-md-8">
                     <div class="input-group">
                         <input type="text" class="form-control" id="barcode" name="barcode"
-                            placeholder="Masukan barcode" value="{{ old('barcode', $product->barcode ?? '') }}"
-                            required>
+                            placeholder="Masukan barcode" value="{{ old('barcode') }}" required>
                         <span class="input-group-text">
                             <img src="{{ asset('assets/images/icon-scan.svg') }}" alt="icon scan">
                         </span>
@@ -118,7 +114,7 @@
                 </label>
                 <div class="col-sm-10 col-md-8">
                     <input type="date" name="tgl_kadaluarsa" placeholder="MM/DD/YYYY" class="form-control"
-                        value="{{ old('expired', $product->expired ?? '') }}" required>
+                        value="{{ old('tgl_kadaluarsa') }}" required>
                 </div>
             </div>
 
@@ -136,7 +132,8 @@
                         <option disabled selected> cari...</option>
                         @foreach ($supplier as $supplierItem)
                             <option value="{{ $supplierItem->id }}"
-                                data-image="{{ asset('sneat') }}/assets/img/elements/{{ $supplierItem->profile_picture }}">
+                                data-image="{{ asset('sneat') }}/assets/img/elements/{{ $supplierItem->profile_picture }}"
+                                {{ old('user_id') == $supplierItem->id ? 'selected' : '' }}>
                                 {{ $supplierItem->name }}
                             </option>
                         @endforeach

@@ -17,7 +17,6 @@
                     @method('DELETE')
                     <button type="submit" class="btn btn-primary">Konfirmasi</button>
                 </form>
-
             </div>
         </div>
     </div>

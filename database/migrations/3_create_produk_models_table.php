@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('produk_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreignUuid('koleksi_id')->references('id')->on('koleksi_models')->onDelete('cascade');
+            $table->foreignUuid('koleksi_id')->nullable()->references('id')->on('koleksi_models')->nullOnDelete();
             $table->string('video_produk')->nullable();
             $table->string('nama');
             $table->string('slug');

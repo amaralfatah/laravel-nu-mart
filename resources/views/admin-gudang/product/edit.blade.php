@@ -10,9 +10,9 @@
         </div>
         <hr>
 
-        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="" method="POST" enctype="multipart/form-data">
             @csrf
-            @include('admin-gudang.product.partials.form-control')
+            @include('admin-gudang.product.partials.edit-form')
         </form>
     </div>
 @endsection
