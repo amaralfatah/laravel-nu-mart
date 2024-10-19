@@ -33,4 +33,14 @@ class ProdukModel extends Model
     public static function tambahData($data) {
         return ProdukModel::create($data);
     }
+
+    public static function hapusData($id) {
+        $produk = ProdukModel::with('fotoProduk')->find($id);
+        if ($produk->fotoProduk) {
+            foreach ($produk->fotoProduk as $fotoProduk) {
+                unlink(public_path('fotoproduk') . '/' . $fotoProduk->nama);
+            }
+        }
+        return $produk->delete();
+    }
 }

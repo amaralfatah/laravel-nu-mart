@@ -16,9 +16,9 @@ return new class extends Migration
             $table->foreignUuid('produk_id')->references('id')->on('produk_models')->onDelete('cascade');
             $table->string('varian')->default('single-variant');
             $table->string('sub_varian')->nullable();
-            $table->string('stok');
-            $table->string('harga_jual');
-            $table->string('harga_beli');
+            $table->string('stok')->default('0')->nullable();
+            $table->string('harga_jual')->default('0')->nullable();
+            $table->string('harga_beli')->default('0')->nullable();
             $table->timestamps();
         });
     }

@@ -14,6 +14,14 @@
             'type' => 'danger',
             'message' => 'Waduhhh isi semua bro!',
         ])
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                @include('components.alert', [
+                    'type' => 'danger',
+                    'message' => $error,
+                ])
+            @endforeach
+        @endif
         <form action="{{ route('admingudang.produk.post') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @include('admin-gudang.product.partials.form-control')

@@ -20,11 +20,13 @@
         <!-- / table product -->
         <div class="card mt-4">
             <div class="card-body">
-                @component('components.alert', [
-                    'type' => 'success',
-                    'message' => 'Good Job!',
-                ])
-                @endcomponent
+                @if (session('success'))
+                    @component('components.alert', [
+                        'type' => 'success',
+                        'message' => session('success'),
+                    ])
+                    @endcomponent
+                @endif
                 <!-- filter -->
                 <form class="dt_adv_search">
                     <div class="d-flex gap-2">
@@ -116,6 +118,14 @@
                                         @endif
                                     </td>
                                 </tr>
+                                <!-- Modal -->
+                                @component('components.confirmation-modal', [
+                                    'modalId' => 'modalDelete',
+                                    'title' => 'Konfirmasi Hapus Produk',
+                                    'message' => 'Apakah anda yakin ingin menghapus produk ini?',
+                                    'url' => route('admingudang.produk.delete', ['id' => $dataItem->id]),
+                                ])
+                                @endcomponent
                             @endforeach
                         </tbody>
                     </table>
@@ -126,14 +136,6 @@
         <!-- / table product -->
 
     </div>
-
-    <!-- Modal -->
-    @component('components.confirmation-modal', [
-        'modalId' => 'modalDelete',
-        'title' => 'Konfirmasi Hapus Produk',
-        'message' => 'Apakah anda yakin ingin menghapus produk ini?',
-    ])
-    @endcomponent
 @endsection
 
 @push('styles')

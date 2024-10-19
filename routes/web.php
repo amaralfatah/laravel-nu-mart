@@ -29,6 +29,7 @@ Route::middleware('role:admingudang')->group(function () {
             Route::prefix('tambah')->group(function () {
                 Route::get('/', [ProductController::class, 'create'])->name('admingudang.produk.tambah');
                 Route::post('/', [ProductController::class, 'post'])->name('admingudang.produk.post');
+                Route::delete('{id}', [ProductController::class, 'delete'])->name('admingudang.produk.delete');
             });
         });
     });
