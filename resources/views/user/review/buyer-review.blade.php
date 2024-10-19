@@ -1,7 +1,7 @@
 @extends('user.layouts.sub-app') @section('title', 'Dashboard')
 @section('content')
     <!-- Header Area-->
-    <x-user-header-back-title backUrl="{{ route('user.products.show') }}" title="Ulasan Pembeli" />
+    <x-user-header-back-title href="{{ route('user.products.show') }}" title="Ulasan Pembeli" />
 
     <div class="mt-5">
         <div class="container bg-white pt-3 pb-5">
