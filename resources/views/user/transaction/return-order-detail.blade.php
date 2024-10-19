@@ -112,16 +112,12 @@
         <div class="container bg-white p-3 mb-5" style="min-height: 90vh;">
             <div class="d-flex justify-content-between align-items-center p-3 rounded-lg" style="background-color: #f9f9f9;">
                 <div class="d-flex align-items-center">
-
-                    {{-- <div class="ms-2">
-                        <span class="fw-bold fs-14px">Pesanan telah diterima</span>
-                        <p class="mb-0 text-muted fs-14px">08 Okt 2024, 10:35 WIB</p>
-                    </div> --}}
                 </div>
                 <div class="d-flex flex-row">
                     <span class="badge text-danger fs-14px">Menunggu Pengembalian Barang</span>
-                    {{-- <span class="badge text-dark fs-14px">Menunggu Validasi Barang</span>
-                    <span class="badge text-info fs-14px">Menunggu Pencairan Dana</span> --}}
+                    {{-- <span class="badge text-dark fs-14px">Menunggu Validasi Barang</span> --}}
+                    {{-- <span class="badge text-info fs-14px">Menunggu Pencairan Dana</span> --}}
+                    {{-- <span class="badge text-secondary fs-14px">Pengembalian Ditolak</span> --}}
 
                 </div>
             </div>
