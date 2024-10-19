@@ -69,6 +69,12 @@ class ProductController extends Controller
 
     }
 
+    public function detail($id) {
+        return view('admin-gudang.product.detail',[
+            'data' => ProdukModel::with('variasi', 'koleksi', 'fotosProduk', 'user')->find($id)
+        ]);
+    }
+
     public function edit() {
         //
     }
