@@ -3,11 +3,9 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
-use App\Models\ProdukModel;
-use App\Models\VariasiModel;
+use App\Models\Admingudang\ProdukModel;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
-use RealRashid\SweetAlert\Facades\Alert;
 
 class ProductController extends Controller
 {

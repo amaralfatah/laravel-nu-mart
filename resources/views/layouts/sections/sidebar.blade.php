@@ -29,7 +29,7 @@
 
             <!-- Manajemen Produk -->
             <li
-                class="menu-item {{ Request::is('admingudang/produk*') || Request::is('admingudang/koleksi*') ? 'active open' : '' }}">
+                class="menu-item {{ Request::is('admingudang/management-produk/*') || Request::is('admingudang/koleksi*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="layers" class="menu-icon"></i>
                     <div data-i18n="Manajemen Produk">Manajemen Produk</div>
@@ -41,12 +41,13 @@
                             <div data-i18n="Produk">Produk</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admingudang/produk/tambah') ? 'active' : '' }}">
+                    <li
+                        class="menu-item {{ Request::is('admingudang/management-produk/produk/tambah') ? 'active' : '' }}">
                         <a href="{{ route('admingudang.produk.tambah') }}" class="menu-link">
                             <div data-i18n="Tambah Produk">Tambah Produk</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admingudang/koleksi') ? 'active' : '' }}">
+                    <li class="menu-item {{ Request::is('admingudang/management-produk/koleksi') ? 'active' : '' }}">
                         <a href="{{ route('admingudang.koleksi') }}" class="menu-link">
                             <div data-i18n="Koleksi">Koleksi</div>
                         </a>
@@ -84,8 +85,7 @@
             <!-- Manajemen Inventori -->
 
             <!--  Pengaturan -->
-            <li
-                class="menu-item {{ Request::is('admin/discounts*') || Request::is('admin/articles*') || Request::is('admin/banners*') || Request::is('admin/setting-store*') ? 'active open' : '' }} ">
+            <li class="menu-item {{ Request::is('admingudang/pengaturan*') ? 'active open' : '' }} ">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="settings" class="menu-icon"></i>
                     <div data-i18n="Pengaturan">Pengaturan</div>
@@ -106,8 +106,8 @@
                             <div data-i18n="Banner Promosi">Banner Promosi</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admin/setting-store*') ? 'active' : '' }}">
-                        <a href=") }}" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/pengaturan/toko*') ? 'active' : '' }}">
+                        <a href="{{ route('admingudang.pengaturan.toko') }}" class="menu-link">
                             <div data-i18n="Toko">Toko</div>
                         </a>
                     </li>

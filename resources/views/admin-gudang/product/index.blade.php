@@ -34,7 +34,7 @@
                             <select id="collection-filter" class="form-select js-example-templating">
                                 <option value="" selected>Semua Koleksi</option>
                                 @php
-                                    $koleksi = \App\Models\KoleksiModel::all();
+                                    $koleksi = \App\Models\Admingudang\KoleksiModel::all();
                                 @endphp
                                 @foreach ($koleksi as $koleksiItem)
                                     <option value="{{ $koleksiItem->nama }}">{{ $koleksiItem->nama }}</option>

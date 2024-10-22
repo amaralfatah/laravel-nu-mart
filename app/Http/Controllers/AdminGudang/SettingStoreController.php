@@ -7,13 +7,15 @@ use Illuminate\Http\Request;
 
 class SettingStoreController extends Controller
 {
-    public function edit(Request $request)
-    {
+    public function get() {
         return view('admin-gudang.store.edit');
     }
 
-    public function update(Request $request)
-    {
-        // return redirect('/admin-gudang/dashboard');
+    public function post(Request $request) {
+        //
+    }
+
+    public function put(Request $request) {
+        //
     }
 }
