@@ -4,8 +4,9 @@ namespace App\Services;
 
 use App\Models\FotoProdukModel;
 use App\Models\ProdukModel;
+use App\Models\SubVariasiModel;
 use App\Models\VariasiModel;
-use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminGudangServices
 {
@@ -46,10 +47,27 @@ class AdminGudangServices
         return $data;
     }
 
-    public function storeProduk($foto_produk, $variasi, $produkID) {
-        $foto_produk['produk_id'] = $produkID->id;
+    public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
+        $produk                     = ProdukModel::tambahData($produk);
+        $foto_produk['produk_id']   = $produk->id;
+
+        $variasi['produk_id']       = $produk->id;
+        $variasi = VariasiModel::tambahData($variasi);
+
+        $subVariasiData = [];
+        foreach ($subVariasi as $data) {
+            $subVariasiData[] = [
+                'variasi_id' => $variasi->id,
+                'harga_beli' => $data['harga_beli'],
+                'harga_jual' => $data['harga_jual'],
+                'stok'       => $data['stok']
+            ];
+        }
+
+        SubVariasiModel::TambahDataArray($subVariasiData);
         FotoProdukModel::tambahData($foto_produk);
-        VariasiModel::TambahDataArray($variasi);
+
         return true;
     }
+
 }

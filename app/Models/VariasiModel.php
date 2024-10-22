@@ -15,12 +15,12 @@ class VariasiModel extends Model
     {
         foreach ($variasi as $item) {
             self::create([
-                'harga_jual' => $item['harga_jual'],
-                'harga_beli' => $item['harga_beli'],
-                'stok' => $item['stok'],
-                'varian' => $item['varian'],
-                'sub_varian' => $item['sub_varian'],
-                'produk_id' => $item['produk_id'],
+                'harga_jual'    => $item['harga_jual'],
+                'harga_beli'    => $item['harga_beli'],
+                'stok'          => $item['stok'],
+                'varian'        => $item['varian'],
+                'sub_varian'    => $item['sub_varian'],
+                'produk_id'     => $item['produk_id'],
             ]);
         }
     }

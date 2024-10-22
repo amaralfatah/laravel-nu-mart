@@ -7,6 +7,7 @@ use App\Models\ProdukModel;
 use App\Models\VariasiModel;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class ProductController extends Controller
 {
@@ -35,15 +36,11 @@ class ProductController extends Controller
             'tinggi'        => 'required'
         ]);
 
+        // Produk
         $produk                 = $request->only([
             'user_id','koleksi_id','video_produk','nama','slug','barcode',
             'tgl_kadaluarsa','deskripsi','berat','panjang','lebar','tinggi'
         ]);
-
-        $hasName                = $request->file('foto_produk')->hashName();
-        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
-        $foto_produk['nama']    = $hasName;
-
 
         if ($request->has('video_produk')) {
             $request->validate([
@@ -54,28 +51,34 @@ class ProductController extends Controller
             $produk['video_produk']    = $hasVideo;
         }
 
-        $produkID   = ProdukModel::tambahData($produk);
+        // foto produk
+        $hasName                = $request->file('foto_produk')->hashName();
+        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
+        $foto_produk['nama']    = $hasName;
 
+        // Variasi dan Sub variasi
         if ($request->filled('harga_jual','harga_beli','stok')) {
-            $variasi            = [
+            $variasi    = ['nama' => $request->nama];
+            $subVariasi =
                 [
-                    'varian'        => $request->nama,
-                    'stok'          => $request->stok,
-                    'harga_jual'    => $request->harga_jual,
-                    'harga_beli'    => $request->harga_beli,
-                    'produk_id'     => $produkID->id,
-                    'sub_varian'    => $request->sub_varian
-                ]
-            ];
+                    [
+                        'stok'  => $request->stok,
+                        'harga_beli'  => $request->harga_beli,
+                        'harga_jual'  => $request->harga_jual
+                    ]
+                ];
         } else {
-            $variasi = $this->adminGudang->processVariants($request, $produkID);
+            // $variasi = $this->adminGudang->processVariants($request, $produkID);
         }
 
+        // Querry
         try {
-            $this->adminGudang->storeProduk($foto_produk, $variasi, $produkID);
+            $this->adminGudang->storeProduk($produk, $foto_produk, $variasi, $subVariasi);
             return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
         } catch (\Throwable $th) {
-            return redirect()->route('admingudang.produk')->with('error', $th->getMessage());
+            dd($th);
+            // Alert::error('Error', $th->getMessage());
+            // return redirect()->back();
         }
 
     }
