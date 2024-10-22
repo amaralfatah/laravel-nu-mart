@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
-use App\Models\KoleksiModel;
+use App\Models\Admingudang\KoleksiModel;
 use Illuminate\Http\Request;
 
 class CollectionController extends Controller

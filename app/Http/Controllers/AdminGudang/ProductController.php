@@ -4,6 +4,7 @@ namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admingudang\ProdukModel;
+use App\Models\Admingudang\VariasiModel;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
 
