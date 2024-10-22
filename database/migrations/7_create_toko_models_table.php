@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('toko_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('rekening_id')->references('id')->on('rekening_models')->onDelete('cascade');
             $table->string('nama');
-            $table->string('email');
-            $table->string('hp');
+            $table->string('email')->unique();
+            $table->string('hp')->nullable();
             $table->string('provinsi');
             $table->string('kabupaten');
             $table->string('kecamatan');
             $table->string('kelurahan');
-            $table->string('kode_pos');
+            $table->string('kode_pos')->nullable();
             $table->text('alamat');
+            $table->string('avatar')->nullable();
             $table->boolean('toko_libur')->default(false);
             $table->timestamps();
         });

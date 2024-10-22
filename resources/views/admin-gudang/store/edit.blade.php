@@ -9,8 +9,23 @@
         </div>
 
         <!-- / alert -->
-        @component('components.alert', ['type' => 'danger', 'message' => 'Semua form harus diisi!'])
-        @endcomponent
+        @if (session('success'))
+            @component('components.alert', ['type' => 'success', 'message' => session('success')])
+            @endcomponent
+        @elseif(session('error'))
+            @component('components.alert', ['type' => 'danger', 'message' => session('error')])
+            @endcomponent
+        @elseif($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+
 
         <!-- / form pembelian -->
         <div class="card mt-4">
@@ -73,10 +88,14 @@
         });
     </script>
 
+    {{-- wilayah --}}
     <script>
         // Mengambil data kabupaten berdasarkan provinsi yang dipilih
         document.getElementById('province').addEventListener('change', function() {
             const provinceId = this.value;
+            const provinceName = this.options[this.selectedIndex].text; // Ambil nama provinsi yang dipilih
+            document.getElementById('selected_province').value = provinceName;
+
             fetch(`/admingudang/pengaturan/toko/wilayah?type=regencies&id=${provinceId}`)
                 .then(response => response.json())
                 .then(data => {
@@ -99,6 +118,9 @@
         // Mengambil data kecamatan berdasarkan kabupaten yang dipilih
         document.getElementById('regency').addEventListener('change', function() {
             const regencyId = this.value;
+            const regencyName = this.options[this.selectedIndex].text; // Ambil nama kabupaten yang dipilih
+            document.getElementById('selected_regency').value = regencyName;
+
             fetch(`/admingudang/pengaturan/toko/wilayah?type=districts&id=${regencyId}`)
                 .then(response => response.json())
                 .then(data => {
@@ -121,6 +143,9 @@
         // Mengambil data kelurahan berdasarkan kecamatan yang dipilih
         document.getElementById('district').addEventListener('change', function() {
             const districtId = this.value;
+            const districtName = this.options[this.selectedIndex].text; // Ambil nama kecamatan yang dipilih
+            document.getElementById('selected_district').value = districtName;
+
             fetch(`/admingudang/pengaturan/toko/wilayah?type=villages&id=${districtId}`)
                 .then(response => response.json())
                 .then(data => {
@@ -152,7 +177,9 @@
 
         // Mengambil kode pos berdasarkan kelurahan yang dipilih
         document.getElementById('village').addEventListener('change', function() {
-            const villageName = this.options[this.selectedIndex].text;
+            const villageName = this.options[this.selectedIndex].text; // Ambil nama kelurahan yang dipilih
+            document.getElementById('selected_village').value = villageName;
+
             const selectedProvince = toTitleCase(document.getElementById('province').options[document
                 .getElementById('province').selectedIndex].text.trim());
             let selectedRegency = toTitleCase(document.getElementById('regency').options[document.getElementById(
@@ -172,7 +199,7 @@
                     if (data.statusCode === 200 && data.data.length > 0) {
                         const matchedData = data.data.find(item => {
                             return item.province.trim().toLowerCase() === selectedProvince
-                            .toLowerCase() &&
+                                .toLowerCase() &&
                                 removeKabupatenKota(item.regency.trim().toLowerCase()) ===
                                 selectedRegency.toLowerCase() &&
                                 item.district.trim().toLowerCase() === selectedDistrict.toLowerCase();

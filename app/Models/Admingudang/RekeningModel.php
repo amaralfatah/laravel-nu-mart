@@ -18,6 +18,7 @@ class RekeningModel extends Model
 
     protected $fillable = [
         'id',
+        'toko_id', // Tambahkan toko_id ke dalam fillable
         'bank',
         'nomor_rekening',
         'atas_nama',
@@ -25,8 +26,9 @@ class RekeningModel extends Model
         'updated_at',
     ];
 
+    // Definisikan relasi ke toko
     public function toko()
     {
-        return $this->hasOne(TokoModel::class, 'rekening_id', 'id');
+        return $this->belongsTo(TokoModel::class, 'toko_id', 'id'); // Menggunakan belongsTo karena rekening mengacu pada satu toko
     }
 }

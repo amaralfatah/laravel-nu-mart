@@ -4,6 +4,7 @@ namespace App\Models\Admingudang;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class TokoModel extends Model
 {
@@ -18,7 +19,6 @@ class TokoModel extends Model
 
     protected $fillable = [
         'id',
-        'rekening_id',
         'nama',
         'email',
         'hp',
@@ -28,13 +28,21 @@ class TokoModel extends Model
         'kelurahan',
         'kode_pos',
         'alamat',
+        'avatar',  // Tambahkan avatar ke dalam fillable
         'toko_libur',
         'created_at',
         'updated_at',
     ];
 
+    // Definisikan relasi ke rekening
     public function rekening()
     {
-        return $this->belongsTo(RekeningModel::class, 'rekening_id', 'id');
+        return $this->hasMany(RekeningModel::class, 'toko_id', 'id'); // Menggunakan hasMany karena satu toko bisa memiliki banyak rekening
+    }
+
+    // Accessor untuk mendapatkan URL avatar
+    public function getAvatarUrlAttribute()
+    {
+        return $this->avatar ? Storage::url($this->avatar) : asset('default-avatar.png');
     }
 }

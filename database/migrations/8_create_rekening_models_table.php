@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('rekening_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            $table->foreignUuid('toko_id')->nullable()
+                  ->constrained('toko_models')
+                  ->onDelete('cascade');
             $table->string('bank');
             $table->string('nomor_rekening');
             $table->string('atas_nama');
