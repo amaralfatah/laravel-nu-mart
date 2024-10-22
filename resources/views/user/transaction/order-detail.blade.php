@@ -8,7 +8,7 @@
 
 @section('content')
 
-    <x-user-header-back-title title="Detail Pesanan" backUrl="{{ route('user.transactions') }}" />
+    <x-user-header-back-title title="Detail Pesanan" href="{{ route('user.transactions') }}" />
     <div class="page-content-wrapper">
         <div class="container bg-white p-3 mb-5 d-flex flex-column gap-3" style="min-height: 90vh;">
 
