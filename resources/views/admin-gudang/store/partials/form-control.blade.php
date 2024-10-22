@@ -27,10 +27,10 @@
                     <input type="file" id="upload" class="account-file-input" hidden
                         accept="image/png, image/jpeg" name="avatar" />
                 </label>
-                <button type="button" class="btn btn-outline-secondary account-image-reset mb-4" id="reset-avatar">
+                {{-- <button type="button" class="btn btn-outline-secondary account-image-reset mb-4" id="reset-avatar">
                     <i class="bx bx-reset d-block d-sm-none"></i>
                     <span class="d-none d-sm-block">Reset</span>
-                </button>
+                </button> --}}
                 <div>Allowed JPG, GIF or PNG. Max size of 800K</div>
             </div>
         </div>
@@ -136,7 +136,7 @@
             <!-- / kode pos -->
             <div class="col mb-3">
                 <label class="form-label" for="postal_code">Kode Pos</label>
-                <input type="text" class="form-control" id="postal_code" name="kode_pos" readonly
+                <input type="text" class="form-control" id="postal_code" name="kode_pos"
                     value="{{ $toko ? $toko->kode_pos : old('kode_pos') }}">
             </div>
         </div>
@@ -149,19 +149,15 @@
 
 
 <!-- Form Repeater Bank -->
-<!-- Form Repeater Bank -->
 <div class="row mb-3">
-    <label class="col-sm-12 col-md-2 fw-semibold text-black" for="name">Rekening Bank</label>
+    <label class="col-sm-12 col-md-2 fw-semibold text-black" for="rekening">Rekening Bank</label>
     <div class="col-sm-12 col-md-10">
         <div class="form-repeater">
             <div data-repeater-list="rekening">
-                <!-- Periksa apakah ada data rekening -->
                 @if ($toko && $toko->rekening)
-                    <!-- Jika ada data rekening, tampilkan data -->
                     @foreach ($toko->rekening as $rekening)
                         <div data-repeater-item>
                             <div class="row mb-3">
-                                <!-- Nama Bank -->
                                 <div class="col-12 col-sm-6 col-md-3 mb-2">
                                     <label class="form-label" for="nama_bank">Nama Bank</label>
                                     <select id="nama_bank" class="form-select"
@@ -178,9 +174,10 @@
                                         <option value="Ovo" {{ $rekening->bank == 'Ovo' ? 'selected' : '' }}>Ovo
                                         </option>
                                     </select>
+                                    <input type="hidden" name="rekening[{{ $loop->index }}][id]"
+                                        value="{{ $rekening->id }}">
                                 </div>
 
-                                <!-- Nomor Rekening -->
                                 <div class="col-12 col-sm-6 col-md-3 mb-2">
                                     <label class="form-label" for="nomor_rekening">Nomor Rekening</label>
                                     <input type="text" id="nomor_rekening" class="form-control"
@@ -188,7 +185,6 @@
                                         value="{{ $rekening->nomor_rekening }}" placeholder="12321232323" />
                                 </div>
 
-                                <!-- Nama Pemilik -->
                                 <div class="col-12 col-sm-6 col-md-3 mb-2">
                                     <label class="form-label" for="nama_pemilik">Nama Pemilik</label>
                                     <input type="text" id="nama_pemilik" class="form-control"
@@ -196,9 +192,8 @@
                                         value="{{ $rekening->atas_nama }}" placeholder="Nama Pemilik" />
                                 </div>
 
-                                <!-- Tombol Delete -->
                                 <div class="col-12 col-sm-6 col-md-2 d-flex align-items-end mb-2">
-                                    <button class="btn btn-danger" data-repeater-delete>
+                                    <button class="btn btn-danger delete-rekening" data-id="{{ $rekening->id }}">
                                         <span class="align-middle">X</span>
                                     </button>
                                 </div>
@@ -207,10 +202,8 @@
                         </div>
                     @endforeach
                 @else
-                    <!-- Jika tidak ada data rekening, tampilkan form kosong -->
                     <div data-repeater-item>
                         <div class="row mb-3">
-                            <!-- Nama Bank -->
                             <div class="col-12 col-sm-6 col-md-3 mb-2">
                                 <label class="form-label" for="nama_bank">Nama Bank</label>
                                 <select id="nama_bank" class="form-select" name="rekening[0][nama_bank]">
@@ -223,21 +216,18 @@
                                 </select>
                             </div>
 
-                            <!-- Nomor Rekening -->
                             <div class="col-12 col-sm-6 col-md-3 mb-2">
                                 <label class="form-label" for="nomor_rekening">Nomor Rekening</label>
                                 <input type="text" id="nomor_rekening" class="form-control"
                                     name="rekening[0][nomor_rekening]" placeholder="12321232323" />
                             </div>
 
-                            <!-- Nama Pemilik -->
                             <div class="col-12 col-sm-6 col-md-3 mb-2">
                                 <label class="form-label" for="nama_pemilik">Nama Pemilik</label>
                                 <input type="text" id="nama_pemilik" class="form-control"
                                     name="rekening[0][nama_pemilik]" placeholder="Nama Pemilik" />
                             </div>
 
-                            <!-- Tombol Delete -->
                             <div class="col-12 col-sm-6 col-md-2 d-flex align-items-end mb-2">
                                 <button class="btn btn-danger" data-repeater-delete>
                                     <span class="align-middle">X</span>
@@ -248,7 +238,6 @@
                     </div>
                 @endif
             </div>
-            <!-- Tombol Add -->
             <div class="mb-0">
                 <a href="#" class="btn btn-primary-custom" data-repeater-create>
                     <i data-feather="plus" class="me-2"></i>
@@ -261,6 +250,8 @@
 
 
 
+
+
 <hr class="my-4">
 
 <div class="row mb-3">
@@ -269,8 +260,6 @@
         <div class="form-check form-switch">
             <input class="form-check-input check" type="checkbox" role="switch" id="flexSwitchCheckDefault"
                 name="toko_libur" {{ $toko && $toko->toko_libur ? 'checked' : '' }}>
-
-
         </div>
         <p>Aktifkan Fitur Toko Libur agar Pembeli tidak dapat membuat pesanan. Pesanan yang ada tetap harus
             diselesaikan. Kamu akan tetap menerima permintaan pengembalian/pembatalan, mohon tetap membalas permintaan

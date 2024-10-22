@@ -219,4 +219,54 @@
                 });
         });
     </script>
+
+    {{-- hapus rekeming --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('.delete-rekening');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const rekeningId = this.getAttribute('data-id');
+                    console.log(`Tombol hapus diklik untuk rekening ID: ${rekeningId}`);
+
+                    const confirmation = confirm("Apakah Anda yakin ingin menghapus rekening ini?");
+                    console.log(`Konfirmasi hapus: ${confirmation}`);
+
+                    if (confirmation) {
+                        console.log(`Mengirim permintaan DELETE untuk rekening ID: ${rekeningId}`);
+                        fetch(`/admingudang/pengaturan/toko/rekening/${rekeningId}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                            .then(response => {
+                                console.log('Respons dari server diterima:', response);
+                                return response.json();
+                            })
+                            .then(data => {
+                                console.log('Data yang diterima setelah penghapusan:', data);
+                                if (data.success) {
+                                    this.closest('[data-repeater-item]').remove();
+                                    alert(data.success);
+                                    console.log(`Rekening ID: ${rekeningId} berhasil dihapus.`);
+                                } else {
+                                    alert(data.error);
+                                    console.log(`Gagal menghapus rekening: ${data.error}`);
+                                }
+                            })
+                            .catch(error => {
+                                alert('Terjadi kesalahan saat menghapus rekening.');
+                                console.error('Kesalahan:', error);
+                            });
+                    } else {
+                        console.log('Penghapusan dibatalkan oleh pengguna.');
+                    }
+                });
+            });
+        });
+    </script>
 @endpush

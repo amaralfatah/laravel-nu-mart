@@ -14,29 +14,24 @@ use Illuminate\Support\Str;
 
 class SettingStoreController extends Controller
 {
-    // Method untuk menampilkan halaman pengaturan toko
     public function get(Request $request)
     {
         try {
-            // Mengambil data provinsi dari API eksternal
             $provinces = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')->json();
         } catch (\Exception $e) {
             return response()->json(['error' => 'Gagal mengambil data provinsi'], 500);
         }
 
-        // Mengambil data toko pertama dari tabel tanpa filter user_id
         $toko = TokoModel::first();
 
-        // Mengembalikan view dengan data provinsi dan toko
         return view('admin-gudang.store.edit', compact('provinces', 'toko'));
     }
 
     public function post(Request $request)
     {
-        // Validasi data input
         $validator = Validator::make($request->all(), [
             'nama' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:toko_models,email', // Pastikan email unik
+            'email' => 'required|email|max:255|unique:toko_models,email',
             'hp' => 'required|string|max:20',
             'provinsi' => 'required|string',
             'kabupaten' => 'required|string',
@@ -45,7 +40,7 @@ class SettingStoreController extends Controller
             'kode_pos' => 'required|string|max:10',
             'alamat' => 'required|string',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'rekening' => 'required|array', // Pastikan rekening adalah array
+            'rekening' => 'required|array',
             'rekening.*.nama_bank' => 'required|string',
             'rekening.*.nomor_rekening' => 'required|string',
             'rekening.*.nama_pemilik' => 'required|string',
@@ -57,13 +52,11 @@ class SettingStoreController extends Controller
 
         DB::beginTransaction();
         try {
-            // Upload avatar jika ada
             $avatarPath = null;
             if ($request->hasFile('avatar')) {
                 $avatarPath = $this->uploadAvatar($request->file('avatar'));
             }
 
-            // Buat toko
             $toko = TokoModel::create([
                 'id' => Str::uuid(),
                 'nama' => $request->nama,
@@ -79,11 +72,10 @@ class SettingStoreController extends Controller
                 'toko_libur' => $request->has('toko_libur') ? true : false,
             ]);
 
-            // Proses setiap rekening yang diinput
             foreach ($request->rekening as $rekeningData) {
                 $rekening = RekeningModel::create([
                     'id' => Str::uuid(),
-                    'toko_id' => $toko->id, // Mengaitkan rekening dengan toko
+                    'toko_id' => $toko->id,
                     'bank' => $rekeningData['nama_bank'],
                     'nomor_rekening' => $rekeningData['nomor_rekening'],
                     'atas_nama' => $rekeningData['nama_pemilik'],
@@ -98,17 +90,11 @@ class SettingStoreController extends Controller
         }
     }
 
-
-
-
-
-
     public function put(Request $request, $id)
     {
-        // Validasi data input
         $validator = Validator::make($request->all(), [
             'nama' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:toko_models,email,' . $id, // Pastikan email unik kecuali untuk ID ini
+            'email' => 'required|email|max:255|unique:toko_models,email,' . $id,
             'hp' => 'required|string|max:20',
             'provinsi' => 'required|string',
             'kabupaten' => 'required|string',
@@ -117,25 +103,22 @@ class SettingStoreController extends Controller
             'kode_pos' => 'required|string|max:10',
             'alamat' => 'required|string',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'rekening' => 'array', // Pastikan rekening adalah array
+            'rekening' => 'array',
+            'rekening.*.id' => 'nullable|uuid', // Tambahkan validasi untuk ID rekening
             'rekening.*.nama_bank' => 'nullable|string',
             'rekening.*.nomor_rekening' => 'nullable|string',
             'rekening.*.nama_pemilik' => 'nullable|string',
         ]);
 
-        // Jika validasi gagal
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
         DB::beginTransaction();
         try {
-            // Temukan toko berdasarkan ID
             $toko = TokoModel::findOrFail($id);
 
-            // Upload avatar jika ada
             if ($request->hasFile('avatar')) {
-                // Hapus avatar lama jika ada
                 if ($toko->avatar) {
                     $this->deleteAvatar($toko->avatar);
                 }
@@ -144,7 +127,6 @@ class SettingStoreController extends Controller
                 $toko->avatar = $avatarPath;
             }
 
-            // Update data toko
             $toko->update([
                 'nama' => $request->nama,
                 'email' => $request->email,
@@ -158,17 +140,26 @@ class SettingStoreController extends Controller
                 'toko_libur' => $request->has('toko_libur') ? true : false,
             ]);
 
-            // Proses rekening yang diinput
             if ($request->has('rekening')) {
                 foreach ($request->rekening as $rekeningData) {
-                    // Jika rekening data baru, buat baru
-                    $rekening = RekeningModel::create([
-                        'id' => Str::uuid(),
-                        'toko_id' => $toko->id, // Mengaitkan rekening dengan toko
-                        'bank' => $rekeningData['nama_bank'],
-                        'nomor_rekening' => $rekeningData['nomor_rekening'],
-                        'atas_nama' => $rekeningData['nama_pemilik'],
-                    ]);
+                    if (!empty($rekeningData['id'])) {
+                        // Update rekening yang sudah ada
+                        $rekening = RekeningModel::findOrFail($rekeningData['id']);
+                        $rekening->update([
+                            'bank' => $rekeningData['nama_bank'],
+                            'nomor_rekening' => $rekeningData['nomor_rekening'],
+                            'atas_nama' => $rekeningData['nama_pemilik'],
+                        ]);
+                    } else {
+                        // Buat rekening baru jika ID tidak ada
+                        RekeningModel::create([
+                            'id' => Str::uuid(),
+                            'toko_id' => $toko->id,
+                            'bank' => $rekeningData['nama_bank'],
+                            'nomor_rekening' => $rekeningData['nomor_rekening'],
+                            'atas_nama' => $rekeningData['nama_pemilik'],
+                        ]);
+                    }
                 }
             }
 
@@ -180,7 +171,21 @@ class SettingStoreController extends Controller
         }
     }
 
-    // Fungsi untuk mengupload avatar ke folder public/assets/images/avatars/
+    public function deleteRekening($id)
+    {
+        DB::beginTransaction();
+        try {
+            $rekening = RekeningModel::findOrFail($id);
+            $rekening->delete(); // Menghapus rekening
+            DB::commit();
+            return response()->json(['success' => 'Rekening berhasil dihapus.']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['error' => 'Gagal menghapus rekening: ' . $e->getMessage()], 500);
+        }
+    }
+
+
     private function uploadAvatar($file)
     {
         $avatarName = time() . '-' . Str::random(10) . '.' . $file->getClientOriginalExtension();
@@ -189,7 +194,6 @@ class SettingStoreController extends Controller
         return 'assets/images/avatars/' . $avatarName;
     }
 
-    // Fungsi untuk menghapus avatar lama
     private function deleteAvatar($avatarPath)
     {
         $fullPath = public_path($avatarPath);
@@ -200,12 +204,10 @@ class SettingStoreController extends Controller
 
     public function getWilayah(Request $request)
     {
-        // Cek apakah ada query 'type' dan 'id'
         if ($request->has('type')) {
             $type = $request->query('type');
-            $id = $request->query('id'); // ID provinsi, kabupaten, atau kecamatan
+            $id = $request->query('id');
 
-            // Memilih URL berdasarkan jenis wilayah yang diminta
             switch ($type) {
                 case 'provinces':
                     $url = "https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json";
@@ -220,12 +222,10 @@ class SettingStoreController extends Controller
                     $url = "https://www.emsifa.com/api-wilayah-indonesia/api/villages/{$id}.json";
                     break;
                 default:
-                    // Mengembalikan error jika 'type' tidak valid
                     return response()->json(['error' => 'Invalid request type'], 400);
             }
 
             try {
-                // Mengambil data dari API dan mengembalikannya sebagai JSON
                 $response = Http::get($url);
                 if ($response->successful()) {
                     return response()->json($response->json());
@@ -237,7 +237,6 @@ class SettingStoreController extends Controller
             }
         }
 
-        // Mengembalikan error jika parameter 'type' atau 'id' tidak ditemukan
         return response()->json(['error' => 'Request parameter missing'], 400);
     }
 }
