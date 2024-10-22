@@ -11,6 +11,10 @@ class VariasiModel extends Model
     use HasFactory, HasUuids;
     protected $guarded = [];
 
+    public function subVariasi() {
+        return $this->hasMany(SubVariasiModel::class, 'variasi_id');
+    }
+
     public static function TambahDataArray(array $variasi)
     {
         foreach ($variasi as $item) {

@@ -104,70 +104,48 @@
                         </div>
                     </div>
                     <!-- Variasi Produk -->
-                    @if ($data->variasi->count() > 1)
-                        <!-- Jika variasi produk ada (Tabel Varian) -->
-                        <div class="row mb-3" id="variantTableContainer">
-                            <div class="col-sm-10 col-md-10">
-                                <div class="card">
-                                    <div class="card-header d-flex justify-content-between items-center">
-                                        <h5>Varian</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="table-responsive text-nowrap">
-                                            <table class="table table-striped" id="dynamicTable">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Warna</th>
-                                                        <th>Ukuran</th>
-                                                        <th>Harga Beli</th>
-                                                        <th>Harga Jual</th>
-                                                        <th>Stok</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <!-- varian -->
-                                                    @foreach ($data->variasi as $variasiItem)
+                    <!-- Jika variasi produk ada (Tabel Varian) -->
+                    <div class="row mb-3" id="variantTableContainer">
+                        <div class="col-sm-10 col-md-10">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between items-center">
+                                    <h5>Varian</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-striped" id="dynamicTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Warna</th>
+                                                    <th>Ukuran</th>
+                                                    <th>Harga Beli</th>
+                                                    <th>Harga Jual</th>
+                                                    <th>Stok</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- varian -->
+                                                @foreach ($data->variasi as $dataItem)
+                                                    @foreach ($dataItem->subVariasi as $subVariasi)
                                                         <tr>
-                                                            <td>{{ $variasiItem->varian }}</td>
-                                                            <td>{{ $variasiItem->sub_varian }}</td>
-                                                            <td>{{ $variasiItem->harga_beli }}</td>
-                                                            <td>{{ $variasiItem->harga_jual }}</td>
-                                                            <td>{{ $variasiItem->stok }}</td>
+                                                            @if ($loop->first)
+                                                                <td rowspan="{{ $dataItem->subVariasi->count() }}">
+                                                                    {{ $dataItem->nama }}</td>
+                                                            @endif
+                                                            <td>{{ $subVariasi->nama }}</td>
+                                                            <td>{{ $subVariasi->harga_beli }}</td>
+                                                            <td>{{ $subVariasi->harga_jual }}</td>
+                                                            <td>{{ $subVariasi->stok }}</td>
                                                         </tr>
                                                     @endforeach
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    @else
-                        <!-- Stok jika varian tidak ada -->
-                        <div class="row mb-3" id="priceInputContainer">
-                            <label class="col-sm-2 fw-semibold text-black" for="variant">Stok</label>
-                            <div class="col-sm-10 col-md-8 d-flex gap-2">
-                                <div class="col-sm-12 col-md-12">
-                                    <p>{{ $data->variasi->value('stok') }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Harga jika varian tidak ada -->
-                        <div class="row mb-3" id="priceInputContainer">
-                            <label class="col-sm-2 fw-semibold text-black" for="variant">Harga jual | beli</label>
-                            <div class="col-sm-10 col-md-8 d-flex gap-2">
-                                <div class="col-sm-6 col-md-6">
-                                    <input type="text" class="form-control" name="selling_price" placeholder="Harga Jual"
-                                        value="{{ $data->variasi->value('harga_jual') }}" readonly>
-                                </div>
-                                <div class="col-sm-6 col-md-6">
-                                    <input type="text" class="form-control" name="purchase_price"
-                                        placeholder="Harga Beli" value="{{ $data->variasi->value('harga_beli') }}"
-                                        readonly>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+                    </div>
 
                     <!-- / ukuran produk -->
                     <div class="row mb-5">
