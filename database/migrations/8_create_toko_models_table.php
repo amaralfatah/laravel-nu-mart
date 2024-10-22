@@ -11,13 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengaturan_models', function (Blueprint $table) {
+        Schema::create('toko_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('rekening_id')->references('id')->on('rekening_models')->onDelete('cascade');
             $table->string('nama');
             $table->string('email');
             $table->string('hp');
-            // DAN LAIN LAIN
+            $table->string('provinsi');
+            $table->string('kabupaten');
+            $table->string('kecamatan');
+            $table->string('kelurahan');
+            $table->string('kode_pos');
+            $table->text('alamat');
+            $table->boolean('toko_libur')->default(false);
             $table->timestamps();
         });
     }
@@ -27,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pengaturan_models');
+        Schema::dropIfExists('toko_models');
     }
 };

@@ -1,3 +1,5 @@
+{{-- admin-gudang/store/edit/partials/form-control --}}
+
 <!-- / foto profile -->
 <div class="row mb-4">
     <label class="col-sm-2 fw-semibold text-black" for="name">Foto Profil Toko</label>
@@ -64,64 +66,51 @@
             <!-- / provinsi -->
             <div class="col-md-6 mb-3">
                 <label class="form-label" for="province">Provinsi</label>
-                <select class="form-select js-example-templating" name="province">
+                <select class="form-select js-example-templating" id="province" name="province">
                     <option selected disabled>Pilih Provinsi</option>
-                    <option value="Jawa Barat">Jawa Barat</option>
-                    <option value="Jawa Timur">Jawa Timur</option>
-                    <option value="Jawa Tengah">Jawa Tengah</option>
+                    @foreach ($provinces as $province)
+                        <option value="{{ $province['id'] }}">{{ $province['name'] }}</option>
+                    @endforeach
                 </select>
-
             </div>
 
             <!-- / kabupaten -->
             <div class="col-md-6 mb-3">
                 <label class="form-label" for="regency">Kabupaten</label>
-                <select class="form-select js-example-templating" name="regency">
+                <select class="form-select js-example-templating" id="regency" name="regency" disabled>
                     <option selected disabled>Pilih Kabupaten</option>
-                    <option value="Kab. Ciamis">Kab. Ciamis</option>
-                    <option value="Kota Tasikmalaya">Kota Tasikmalaya</option>
-                    <option value="Purwakarta">Purwakarta</option>
                 </select>
             </div>
 
             <!-- / kecamatan -->
             <div class="col-md-6 mb-3">
                 <label class="form-label" for="district">Kecamatan</label>
-                <select class="form-select js-example-templating" name="district">
-                    <option selected disabled>Pilih Kabupaten</option>
-                    <option value="Kab. Ciamis">Kab. Ciamis</option>
-                    <option value="Kota Tasikmalaya">Kota Tasikmalaya</option>
-                    <option value="Purwakarta">Purwakarta</option>
+                <select class="form-select js-example-templating" id="district" name="district" disabled>
+                    <option selected disabled>Pilih Kecamatan</option>
                 </select>
             </div>
 
             <!-- / kelurahan -->
             <div class="col-md-6 mb-3">
                 <label class="form-label" for="village">Kelurahan</label>
-                <select class="form-select js-example-templating" name="village">
-                    <option selected disabled>Pilih Kabupaten</option>
-                    <option value="Pesawahan">Pesawahan</option>
-                    <option value="Cineam">Cineam</option>
-                    <option value="Cibereum">Cibereum</option>
+                <select class="form-select js-example-templating" id="village" name="village" disabled>
+                    <option selected disabled>Pilih Kelurahan</option>
                 </select>
             </div>
 
             <!-- / kode pos -->
             <div class="col mb-3">
                 <label class="form-label" for="postal_code">Kode Pos</label>
-                <select class="form-select js-example-templating" name="village">
-                    <option selected disabled>Pilih Kode Pos</option>
-                    <option value="123456">123456</option>
-                    <option value="456781">456781</option>
-                    <option value="432563">432563</option>
-                </select>
+                <input type="text" class="form-control" id="postal_code" name="postal_code" readonly>
             </div>
         </div>
-        <label class="form-label" for="regency">Alamat Detail</label>
-        <textarea name="alamat_detail" rows="4" class="form-control">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Molestias, quia!</textarea>
 
+        <!-- / alamat detail -->
+        <label class="form-label" for="alamat_detail">Alamat Detail</label>
+        <textarea name="alamat_detail" id="alamat_detail" rows="4" class="form-control">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Molestias, quia!</textarea>
     </div>
 </div>
+
 
 <hr class="my-4">
 

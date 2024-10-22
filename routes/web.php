@@ -66,6 +66,7 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::get('/', [SettingStoreController::class, 'get'])->name('admingudang.pengaturan.toko');
                 Route::post('/', [SettingStoreController::class, 'post'])->name('admingudang.pengaturan.toko.post');
                 Route::put('{id}', [SettingStoreController::class, 'put'])->name('admingudang.pengaturan.toko.put');
+                Route::get('/wilayah', [SettingStoreController::class, 'getWilayah'])->name('admingudang.pengaturan.toko.wilayah');
             });
         });
     });
