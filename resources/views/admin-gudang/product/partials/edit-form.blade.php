@@ -182,33 +182,33 @@
                                                 <tr>
                                                     @if ($loop->first)
                                                         <td rowspan="{{ $dataItem->subVariasi->count() }}">
-                                                            <input type="text" id="variasi_id"
+                                                            <input type="hidden" id="variasi_id"
                                                                 value="{{ $dataItem->id }}">
                                                             <input type="text" id="variasi_nama"
                                                                 value="{{ $dataItem->nama }}">
                                                         </td>
                                                     @endif
                                                     <td>
-                                                        <input type="text" id="subVariasi_id"
+                                                        <input type="hidden" id="subVariasi_id"
                                                             value="{{ $subVariasi->id }}">
                                                         <input type="text" id="subVariasi_nama"
                                                             value="{{ $subVariasi->nama }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_harga_beli"
-                                                            value="{{ $subVariasi->harga_beli }}">
+                                                            value="{{ $subVariasi->harga_beli ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_harga_jual"
-                                                            value="{{ $subVariasi->harga_jual }}">
+                                                            value="{{ $subVariasi->harga_jual ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_stok"
-                                                            value="{{ $subVariasi->stok }}">
+                                                            value="{{ $subVariasi->stok ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <button type="button"
-                                                            class="btn btn-sm btn-primary btn-sm rounded">
+                                                            class="btn btn-sm btn-primary btn-edit rounded">
                                                             <i class='bx bx-edit-alt'></i>
                                                         </button>
                                                     </td>
