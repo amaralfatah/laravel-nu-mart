@@ -2,26 +2,26 @@
 <div class="col-xxl">
     <div class="card mb-6">
         <div class="card-body">
-            <!-- Judul Artikel -->
+            <!-- / nama produk -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="title">Judul Artikel</label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="title" name="judul_artikel"
-                        placeholder="Masukan judul artikel" value="{{ old('judul_artikel') }}" required
-                        oninput="generateSlug()">
+                        placeholder="Masukan nama produk" value="{{ old('title') }}" oninput="generateSlug()">
                 </div>
             </div>
 
-            <!-- Slug -->
+            <!-- / generate slug -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                 <div class="col-sm-10 col-md-8">
-                    <input type="text" class="form-control" id="slug" name="slug" placeholder="Slug otomatis"
-                        readonly value="{{ old('slug') }}">
+                    <input type="text" class="form-control" id="slug" name="slug"
+                        placeholder="slug generate otomatis" readonly value="{{ old('slug') }}">
                 </div>
             </div>
 
-            <!-- Thumbnail -->
+
+            <!-- / foto produk -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="thumbnail">Thumbnail</label>
                 <div class="col-sm-10 col-md-8">
@@ -29,20 +29,21 @@
                 </div>
             </div>
 
-            <!-- Video URL -->
+
+            <!-- / url video youtube -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="url_youtube">Video Artikel</label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="url_youtube" name="video_artikel"
-                        placeholder="Masukkan URL video YouTube" value="{{ old('video_artikel') }}">
+                        placeholder="Masukan url vidio youtube " value="{{ old('url_youtube') }}">
                 </div>
             </div>
 
-            <!-- Kategori -->
+            <!-- / pilih kategori -->
             <div class="row mb-3">
                 <label class="col-sm-2 fw-semibold text-black" for="category">Kategori</label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select" id="category" name="kategori" required>
+                    <select class="form-select js-example-basic-single" id="category" name="kategori">
                         <option disabled selected value="">Pilih Kategori</option>
                         <option value="tech">Teknologi</option>
                         <option value="business">Bisnis</option>
@@ -54,19 +55,24 @@
                         <option value="sports">Olahraga</option>
                         <option value="other">Lainnya</option>
                     </select>
+
                 </div>
             </div>
 
-            <!-- Deskripsi -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi</label>
+                <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
                 <div class="col-sm-10 col-md-8">
-                    <textarea class="form-control" id="description" name="deskripsi" placeholder="Isi deskripsi konten">{{ old('deskripsi') }}</textarea>
+                    <div id="description">
+                    </div>
+                    <input type="hidden" id="quill_html" name="deskripsi" value="{{ old('deskripsi') }}" required>
                 </div>
             </div>
 
+            <hr>
+
+            <!-- / button submit dan cancel -->
             <div class="row mb-3">
-                <div class="col-sm-12 col-md-12 d-flex justify-content-end">
+                <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
                     <a href="{{ route('admingudang.pengaturan.konten') }}" type="button"
                         class="btn btn-outline-dark">Batal</a>
                     <button type="submit" class="btn btn-primary-custom ms-2">Simpan</button>

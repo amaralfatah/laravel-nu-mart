@@ -55,6 +55,12 @@
         const quill = new Quill('#description', {
             theme: 'snow'
         });
+
+        // Update the hidden input field when the content changes
+        quill.on('text-change', function() {
+            const html = quill.root.innerHTML;
+            document.getElementById('quill_html').value = html;
+        });
     </script>
 
     <!-- / dropzone -->
@@ -87,27 +93,5 @@
 
             document.getElementById('slug').value = slug;
         }
-    </script>
-
-    <script>
-        // Fungsi untuk mengambil konten hanya dari elemen <p>
-        function syncDescription() {
-            const paragraphs = document.querySelectorAll('.ql-editor p'); // Ambil semua elemen <p> di editor
-            let content = Array.from(paragraphs) // Ubah NodeList menjadi array
-                .map(paragraph => paragraph.innerText) // Ambil teks dalam setiap <p>
-                .join('\n'); // Gabungkan teks dari setiap <p> dengan pemisah baris
-
-            document.getElementById('descriptionInput').value = content.trim(); // Simpan ke input hidden
-        }
-
-        // Event listener untuk perubahan teks di editor Quill
-        quill.on('text-change', function() {
-            syncDescription(); // Sinkronisasi setiap kali ada perubahan
-        });
-
-        // Validasi form saat submit untuk memastikan deskripsi sudah tersinkron
-        document.querySelector('form').addEventListener('submit', function(e) {
-            syncDescription(); // Pastikan deskripsi diperbarui sebelum submit
-        });
-    </script>
+    </script>]
 @endpush
