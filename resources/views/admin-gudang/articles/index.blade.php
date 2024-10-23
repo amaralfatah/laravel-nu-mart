@@ -16,10 +16,7 @@
             <div class="card-body">
                 <div>
                     @if (session('success'))
-                        @component('components.alert', [
-                            'type' => 'success',
-                            'message' => session('success'),
-                        ])
+                        @component('components.alert', ['type' => 'success', 'message' => session('success')])
                         @endcomponent
                     @endif
 
@@ -27,10 +24,9 @@
                         'message' => 'Apakah yakin menghapus artikel ini?',
                         'modalId' => 'confirmationModal',
                         'title' => 'Konfirmasi Hapus Artikel',
-                        'url' => route('admingudang.pengaturan.konten.delete', ['id' => 'ini data id']),
+                        'url' => '', // Akan diatur oleh JavaScript
                     ])
                     @endcomponent
-
                 </div>
 
                 <div class="table-responsive">
@@ -55,8 +51,7 @@
                                                 </div>
                                             </div>
                                             <div class="d-flex flex-column">
-                                                <h6 class="text-heading mb-0">
-                                                    {{ Str::limit($item->judul_artikel, 50) }}
+                                                <h6 class="text-heading mb-0">{{ Str::limit($item->judul_artikel, 50) }}
                                                 </h6>
                                             </div>
                                         </div>
@@ -72,7 +67,7 @@
                                             class="text-secondary fw-bold me-3">
                                             <i data-feather="edit-2" class="me-2"></i>
                                         </a>
-                                        <a href="" class="text-secondary fw-bold" data-bs-toggle="modal"
+                                        <a href="#" class="text-secondary fw-bold" data-bs-toggle="modal"
                                             data-bs-target="#confirmationModal"
                                             onclick="setDeleteUrl('{{ route('admingudang.pengaturan.konten.delete', ['id' => $item->id]) }}')">
                                             <i data-feather="trash-2" class="me-2"></i>

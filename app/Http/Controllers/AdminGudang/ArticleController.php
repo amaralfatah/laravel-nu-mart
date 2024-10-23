@@ -86,12 +86,18 @@ class ArticleController extends Controller
     }
 
 
-    // HAPUS DATA
     public function delete($id)
     {
-        KontenModel::findOrFail($id)->delete();
-        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil dihapus!');
+        $konten = KontenModel::find($id);
+
+        if ($konten) {
+            $konten->delete();
+            return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil dihapus!');
+        } else {
+            return redirect()->route('admingudang.pengaturan.konten')->with('error', 'Konten tidak ditemukan!');
+        }
     }
+
 
     // TAMPILKAN DETAIL
     public function show($id)
