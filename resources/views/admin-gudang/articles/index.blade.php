@@ -62,7 +62,7 @@
                                         </div>
                                     </td>
                                     <td>{{ $item->kategori }}</td>
-                                    <td>{{ Str::limit($item->deskripsi, 30) }}</td>
+                                    <td>{!! Str::limit($item->deskripsi, 30) !!}</td>
                                     <td>
                                         <a href="{{ route('admingudang.pengaturan.konten.show', ['id' => $item->id]) }}"
                                             class="text-secondary fw-bold me-3">

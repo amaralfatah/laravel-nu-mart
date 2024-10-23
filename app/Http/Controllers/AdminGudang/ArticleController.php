@@ -23,6 +23,7 @@ class ArticleController extends Controller
 
     public function post(Request $request)
     {
+        // dd($request->all());
         Log::info('Request received.', ['request' => $request->all()]);
 
         $data = $request->validate([
@@ -57,23 +58,33 @@ class ArticleController extends Controller
     public function edit($id)
     {
         $konten = KontenModel::findOrFail($id);
+
         return view('admin-gudang.articles.edit', compact('konten'));
     }
 
     public function update(Request $request, $id)
     {
+
+
         $data = $request->validate([
             'kategori' => 'required|string|max:255',
             'judul_artikel' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:konten,slug,' . $id,
-            'thumbnail' => 'nullable|string|max:255',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'video_artikel' => 'nullable|string|max:255',
             'deskripsi' => 'nullable',
         ]);
 
+        if ($request->hasFile('thumbnail')) {
+            $thumbnailPath = $request->file('thumbnail')->store('thumbnail', 'public');
+            $data['thumbnail'] = $thumbnailPath;
+        }
+
         KontenModel::where('id', $id)->update($data);
+
         return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil diupdate!');
     }
+
 
     // HAPUS DATA
     public function delete($id)
