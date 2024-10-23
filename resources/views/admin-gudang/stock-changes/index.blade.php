@@ -5,7 +5,7 @@
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Histori Perubahaan Stok</h3>
-            @if (Request::is('admin*'))
+            @if (Request::is('admingudang*'))
                 <button type="button"
                     class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
                     data-bs-toggle="modal" data-bs-target="#modalFormLaporanStokMultiple">
@@ -20,11 +20,26 @@
 
             <div class="card-body">
 
-                @if (Request::is('admin*'))
+                @if (Request::is('admingudang*'))
                     <div>
                         <!-- alert -->
-                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                        @endcomponent
+
+                        @if ($errors->any())
+                            @foreach ($errors->all() as $error)
+                                @include('components.alert', [
+                                    'type' => 'danger',
+                                    'message' => $error,
+                                ])
+                            @endforeach
+                        @endif
+
+                        @if (session('success'))
+                            @component('components.alert', [
+                                'type' => 'success',
+                                'message' => session('success'),
+                            ])
+                            @endcomponent
+                        @endif
 
                         <!-- modal -->
                         @component('components.confirmation-modal', [
@@ -43,7 +58,7 @@
                     <form class="dt_adv_search">
                         <div class="d-flex gap-2">
                             <div class="col-md-4">
-                                <select id="alasan-filter" class="form-select js-example-templating">
+                                <select id="alasan-filter" class="form-select js-example-templating2">
                                     <option selected value="">Semua Alasan</option>
                                     <option value="Kadaluarsa">
                                         Kadaluarsa</option>
@@ -52,7 +67,7 @@
                                 </select>
                             </div>
                             <div class="col-md-4">
-                                <select id="status-filter" class="form-select js-example-templating" name="supplier">
+                                <select id="status-filter" class="form-select js-example-templating2" name="supplier">
                                     <option selected value=""> Semua Status</option>
                                     <option value="Dikembalikan">
                                         Dikembalikan</option>
@@ -74,68 +89,35 @@
                                 <th>Produk</th>
                                 <th>Alasan</th>
                                 <th>Status</th>
+                                <th>Kuantitas</th>
                                 <th>Tanggal</th>
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/3.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
+                            @foreach ($penyesuaianStok as $item)
+                                <!-- product -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                            <div class="avatar-wrapper">
+                                                <div class="avatar avatar-sm me-3"><img
+                                                        src="{{ asset('sneat') }}/assets/img/elements/3.jpg"
+                                                        alt="product-Wooden Chair" class="rounded-2"></div>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <h6 class="text-heading mb-0">{{ $item->produk->nama }} 4</h6>
+                                            </div>
                                         </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Playstation 4</h6>
-                                        </div>
-                                    </div>
 
-                                </td>
-                                <td>Kadaluarsa</td>
-                                <td><span class="badge bg-label-order-sent-custom">Digudang</span></td>
-                                <td>10 Oktober 2024</td>
-                            </tr>
-
-                            <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Macbook Pro M1</h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Rusak</td>
-                                <td><span class="badge bg-label-order-finish-custom">Dikembalikan</span></td>
-                                <td>12 Oktober 2024</td>
-
-                            </tr>
-
-                            <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/2.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Iphone 14 Pro Max</h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Expired</td>
-                                <td><span class="badge bg-label-order-sent-custom">Digudang</span></td>
-                                <td>9 September 2024</td>
-                            </tr>
+                                    </td>
+                                    <td>{{ $item->alasan }}</td>
+                                    <td><span
+                                            class="badge {{ $item->status === 'Dikembalikan' ? ' bg-label-order-finish-custom' : ' bg-label-order-sent-custom' }}">{{ $item->status }}</span>
+                                    </td>
+                                    <td>{{ $item->kuantitas }}</td>
+                                    <td>{{ $item->created_at }}</td>
+                                </tr>
+                            @endforeach
 
                         </tbody>
                     </table>
@@ -165,9 +147,120 @@
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
         $(document).ready(function() {
-            //repeater
-            $('.form-repeater').repeater({
+            // Fungsi untuk memuat produk berdasarkan supplier
+            function loadSupplierProducts(supplierId, $productSelect) {
+                var url = '{{ route('get-products-by-supplier', ':supplierId') }}';
+                url = url.replace(':supplierId', supplierId);
 
+                // Reset dan disable product select sementara loading
+                $productSelect.prop('disabled', true);
+
+                // AJAX request untuk mendapatkan produk dari supplier
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        // Kosongkan dropdown produk
+                        $productSelect.empty();
+                        $productSelect.append(
+                            '<option value="" disabled selected>Pilih Produk</option>');
+
+                        // Tambahkan opsi produk baru
+                        if (response && response.length > 0) {
+                            $.each(response, function(index, product) {
+                                $productSelect.append($('<option>', {
+                                    value: product.id,
+                                    text: product.nama,
+                                    'data-image': product.image_url,
+                                    'data-type': 'product'
+                                }));
+                            });
+                        } else {
+                            $productSelect.append(
+                                '<option value="" disabled>Tidak ada produk tersedia</option>');
+                        }
+
+                        // Enable kembali product select
+                        $productSelect.prop('disabled', false);
+
+                        // Re-inisialisasi select2
+                        initializeSelect2($productSelect);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error loading supplier products:", error);
+                        $productSelect.empty()
+                            .append(
+                                '<option value="" disabled selected>Error loading products</option>');
+                        $productSelect.prop('disabled', false);
+                    }
+                });
+            }
+
+            // Fungsi untuk inisialisasi Select2
+            function initializeSelect2($element) {
+                $element.select2({
+                    dropdownParent: $('#modalFormLaporanStokMultiple'),
+                    templateResult: formatState,
+                    templateSelection: formatSelection,
+                    theme: 'bootstrap-5',
+                    width: '100%', // Memastikan lebar konsisten
+                    placeholder: 'Pilih option',
+                    allowClear: true
+                });
+            }
+
+            // Fungsi untuk menangani perubahan supplier dan memuat produk
+            function handleSupplierChange() {
+                $(document).on('change', '[name*="[user_id]"]', function() {
+                    var $supplierSelect = $(this);
+                    var $productSelect = $supplierSelect.closest('[data-repeater-item]').find(
+                        '[name*="[produk_id]"]');
+                    var selectedSupplier = $supplierSelect.val();
+
+                    if (selectedSupplier) {
+                        loadSupplierProducts(selectedSupplier, $productSelect);
+                    } else {
+                        $productSelect.empty()
+                            .append(
+                                '<option value="" disabled selected>Pilih supplier terlebih dahulu</option>'
+                            )
+                            .trigger('change');
+                    }
+                });
+            }
+
+            // Helper functions untuk format select2 dengan gambar
+            function formatState(state) {
+                if (!state.id) {
+                    return state.text;
+                }
+
+                var $state = $('<span></span>');
+                var imageUrl = $(state.element).data('image');
+                var isProduct = $(state.element).data('type') === 'product';
+
+                if (imageUrl) {
+                    var imgClass = isProduct ? 'rounded' : 'rounded-circle';
+                    $state.append(
+                        $('<img>', {
+                            src: imageUrl,
+                            class: imgClass + ' me-2',
+                            width: '30px'
+                        })
+                    );
+                }
+
+                $state.append(state.text);
+                return $state;
+            }
+
+            function formatSelection(state) {
+                return formatState(state); // Menggunakan fungsi yang sama untuk konsistensi
+            }
+
+            // Repeater setup
+            $('.form-repeater').repeater({
                 defaultValues: {
                     'text-input': ''
                 },
@@ -175,36 +268,41 @@
                     selector: '.inner-repeater',
                     isFirstItemUndeletable: true,
                 }],
-
                 show: function() {
-                    $(this).slideDown();
-                    $(this).find('.js-example-templating').select2({
-                        templateResult: formatState, // Format dropdown
-                        templateSelection: formatSelection, // Format opsi yang terpilih
-                        theme: 'bootstrap-5' // Menggunakan tema Bootstrap 5
+                    var $newItem = $(this);
+                    $newItem.slideDown();
+
+                    // Inisialisasi semua select2 dalam item baru
+                    $newItem.find('.js-example-templating').each(function() {
+                        initializeSelect2($(this));
                     });
                 },
                 hide: function(deleteElement) {
-                    $(this).slideUp(deleteElement, function() {
-                        $(this).remove(); // Hapus elemen dari DOM
-                        setTimeout(function() {
-
-                        }, 100); // Beri sedikit jeda untuk memastikan DOM terupdate
-                    });
-
+                    $(this).slideUp(deleteElement);
                 },
-                ready: function(setIndexes) {},
-
-
             });
 
-            // select2
-            $(".js-example-templating").select2({
-                templateResult: formatState, // Format dropdown
-                templateSelection: formatSelection, // Format opsi yang terpilih
+            // Inisialisasi awal
+            $('.js-example-templating').each(function() {
+                initializeSelect2($(this));
+            });
+
+            // Pasang event handler untuk supplier change
+            handleSupplierChange();
+        });
+    </script>
+
+    <!-- Script DataTable dan Filter -->
+    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".js-example-templating2").select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
                 theme: 'bootstrap-5'
             });
 
+            // Fungsi untuk menampilkan opsi dengan atau tanpa gambar
             function formatState(state) {
                 if (!state.id) {
                     return state.text; // Jika tidak ada ID, kembalikan teks saja
@@ -213,22 +311,33 @@
                 // Cek apakah ada atribut data-image
                 var imageUrl = $(state.element).data('image');
 
-                // Cek apakah opsi adalah produk atau user (misalnya berdasarkan nilai ID atau value)
-                var isProduct = $(state.element).data('type') ===
-                    'product'; // Atur berdasarkan tipe (produk atau user)
-
                 if (imageUrl) {
-                    var $state;
-                    if (isProduct) {
-                        // Jika produk, gunakan gambar kotak
-                        $state = $('<span><img src="' + imageUrl +
-                            '" class="rounded product-image me-2" width="30px" /> ' +
-                            state.text + '</span>');
-                    } else {
-                        // Jika user, gunakan gambar bulat
-                        $state = $('<span><img src="' + imageUrl +
-                            '" class="rounded-circle me-2" width="30px" /> ' + state.text + '</span>');
-                    }
+                    // Jika ada gambar, tampilkan gambar dan teks
+                    var $state = $(
+                        '<span><img src="' + imageUrl + '" class="rounded-circle" width="30px" /> ' +
+                        state.text + '</span>'
+                    );
+                } else {
+                    // Jika tidak ada gambar, tampilkan teks saja
+                    var $state = $('<span>' + state.text + '</span>');
+                }
+
+                return $state;
+            }
+
+            // Fungsi untuk menampilkan gambar di opsi yang dipilih
+            function formatSelection(state) {
+                if (!state.id) {
+                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
+                }
+
+                var imageUrl = $(state.element).data('image'); // Ambil URL gambar dari data-image
+                if (imageUrl) {
+                    var $state = $(
+                        '<span><img src="' + imageUrl +
+                        '" class="rounded-circle me-2" width="30px" />' +
+                        state.text + '</span>'
+                    );
                 } else {
                     var $state = $('<span>' + state.text + '</span>');
                 }
@@ -236,38 +345,6 @@
                 return $state;
             }
 
-            function formatSelection(state) {
-                if (!state.id) {
-                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
-                }
-
-                var imageUrl = $(state.element).data('image');
-                var isProduct = $(state.element).data('type') ===
-                    'product'; // Atur berdasarkan tipe (produk atau user)
-
-                var $state;
-                if (imageUrl) {
-                    if (isProduct) {
-                        $state = $('<span><img src="' + imageUrl + '" class="rounded me-2" width="30px" />' +
-                            state.text + '</span>');
-                    } else {
-                        $state = $('<span><img src="' + imageUrl + '" class="rounded-circle me-2" width="30px" />' +
-                            state.text + '</span>');
-                    }
-                } else {
-                    $state = $('<span>' + state.text + '</span>');
-                }
-
-                return $state;
-            }
-
-        });
-    </script>
-
-    <!-- Script DataTable dan Filter -->
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
-    <script>
-        $(document).ready(function() {
             // Inisialisasi DataTable
             var table = $('#myTable').DataTable();
             // Event listener untuk filter berdasarkan koleksi
@@ -297,16 +374,23 @@
             // Event listener untuk reset filter
             $('#reset-filters').on('click', function() {
                 // Reset dropdown ke nilai default
-                $('#collection-filter').val('');
-                $('#supplier-filter').val('');
+                $('#alasan-filter').val('');
+                $('#status-filter').val('');
 
                 // Trigger perubahan tampilan select agar dropdown menampilkan 'Semua Status' dan 'Semua Pemasok'
-                $('#collection-filter').trigger('change');
-                $('#supplier-filter').trigger('change');
+                $('#alasan-filter').trigger('change');
+                $('#status-filter').trigger('change');
 
                 // Hapus semua filter dan tampilkan semua data
                 table.search('').columns().search('').draw();
             });
+        });
+    </script>
+
+    <script>
+        document.getElementById('btn_save_multiple').addEventListener('click', function() {
+            // Submit form secara manual
+            document.querySelector('#modalFormLaporanStokMultiple form').submit();
         });
     </script>
 @endpush

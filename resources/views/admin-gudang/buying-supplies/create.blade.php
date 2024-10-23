@@ -7,13 +7,20 @@
         </div>
 
         <!-- / alert -->
-        @component('components.alert', ['type' => 'danger', 'message' => 'Semua form harus diisi!'])
-        @endcomponent
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                @component('components.alert', ['type' => 'danger', 'message' => $error])
+                @endcomponent
+            @endforeach
+        @endif
 
         <!-- / form pembelian -->
         <div class="card mt-4">
             <div class="card-body">
-                @include('admin-gudang.buying-supplies.partials.form-control')
+                <form action="{{ route('pembelian-pemasok.store') }}" method="POST">
+                    @csrf
+                    @include('admin-gudang.buying-supplies.partials.form-control')
+                </form>
             </div>
         </div>
     </div>
@@ -50,10 +57,53 @@
                 // Jika pemasok dipilih, tampilkan form produk pemasok
                 if (selectedSupplier) {
                     $('#productForm').removeClass('d-none'); // Tampilkan form produk pemasok
+                    loadSupplierProducts(selectedSupplier); // Muat produk pemasok
+
                 } else {
                     $('#productForm').addClass('d-none'); // Sembunyikan form produk pemasok
                 }
             });
+            // Fungsi untuk memuat produk pemasok
+            function loadSupplierProducts(supplierId) {
+                var url = '{{ route('get-products-by-supplier', ':supplierId') }}';
+                url = url.replace(':supplierId', supplierId);
+
+                // Lakukan AJAX request untuk mendapatkan produk dari pemasok
+                $.ajax({
+                    url: url, // Ganti dengan URL yang sesuai
+                    method: 'GET',
+                    success: function(response) {
+                        // Kosongkan dan isi ulang dropdown produk
+                        var $productSelect = $('.productSelect');
+                        var $kuantitasInput = $('.kuantitasInput');
+                        var $hargaInput = $('.hargaInput');
+                        var $totalHargaInput = $('.totalHargaInput');
+
+                        $productSelect.empty();
+                        $productSelect.append('<option disabled selected>Pilih Produk</option>');
+                        // Tambahkan opsi produk baru
+                        $.each(response, function(index, product) {
+                            $productSelect.append($('<option>', {
+                                value: product.id,
+                                text: product.nama,
+                                'data-image': product.image_url,
+                                'data-type': 'product'
+                            }));
+
+                        });
+
+                        // Reinisialisasi Select2 untuk dropdown produk
+                        $productSelect.select2({
+                            templateResult: formatState,
+                            templateSelection: formatSelection,
+                            theme: 'bootstrap-5'
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error loading supplier products:", error);
+                    }
+                });
+            }
 
             //repeater
             $('.form-repeater').repeater({
@@ -68,6 +118,11 @@
 
                 show: function() {
                     $(this).slideDown();
+                    // Jika ada pemasok yang sudah dipilih, muat produknya
+                    var selectedSupplier = $('#supplierSelect').val();
+                    if (selectedSupplier) {
+                        loadSupplierProducts(selectedSupplier);
+                    }
                     $(this).find('.js-example-templating').select2({
                         templateResult: formatState, // Format dropdown
                         templateSelection: formatSelection, // Format opsi yang terpilih

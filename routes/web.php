@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
+use App\Http\Controllers\AdminGudang\StockChangeController;
+use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -48,28 +51,31 @@ Route::middleware('role:admingudang')->group(function () {
             Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
             Route::delete('{id}', [CollectionController::class, 'delete'])->name('admingudang.koleksi.delete');
         });
+
+        // inventori pembelian ke pemasok
+        Route::resource('pembelian-pemasok', BuyingSuppliesController::class);
+        Route::get('/get-products-by-supplier/{id}', [BuyingSuppliesController::class, 'getProductBySupplier'])->name('get-products-by-supplier');
+
+        // laporan stok
+        Route::resource('laporan-stok', StockReportController::class)->except(['edit', 'create']);
+
+        // histori perubahan stok
+        Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store']);
     });
 });
 
-Route::middleware('role:admin')->group(function () {
-});
+Route::middleware('role:admin')->group(function () {});
 
-Route::middleware('role:manager')->group(function () {
-});
+Route::middleware('role:manager')->group(function () {});
 
-Route::middleware('role:kasir')->group(function () {
-});
+Route::middleware('role:kasir')->group(function () {});
 
-Route::middleware('role:keuangan')->group(function () {
-});
+Route::middleware('role:keuangan')->group(function () {});
 
-Route::middleware('role:investor')->group(function () {
-});
+Route::middleware('role:investor')->group(function () {});
 
-Route::middleware('role:supplier')->group(function () {
-});
+Route::middleware('role:supplier')->group(function () {});
 
-Route::middleware('role:user')->group(function () {
-});
+Route::middleware('role:user')->group(function () {});
 
 Route::get('logout', [LoginController::class, 'handleLogout']);

@@ -11,34 +11,40 @@ class ProdukModel extends Model
     use HasFactory, HasUuids;
     protected $guarded = [];
 
-    public function variasi() {
+    public function variasi()
+    {
         return $this->hasMany(VariasiModel::class, 'produk_id');
     }
 
-    public function koleksi() {
+    public function koleksi()
+    {
         return $this->belongsTo(KoleksiModel::class);
     }
 
-    public function fotoProduk() {
+    public function fotoProduk()
+    {
         return $this->hasMany(FotoProdukModel::class, 'produk_id');
     }
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
-    public static function showData($id = null) {
+    public static function showData($id = null)
+    {
         if ($id) {
             return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->find($id);
         }
         return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->latest()->get();
-
     }
 
-    public static function tambahData($data) {
+    public static function tambahData($data)
+    {
         return ProdukModel::create($data);
     }
 
-    public static function hapusData($id) {
+    public static function hapusData($id)
+    {
         $produk = ProdukModel::with('fotoProduk')->find($id);
         if ($produk->fotoProduk) {
             foreach ($produk->fotoProduk as $fotoProduk) {
@@ -48,7 +54,13 @@ class ProdukModel extends Model
         return $produk->delete();
     }
 
-    public static function editData($data, $id) {
+    public static function editData($data, $id)
+    {
         return ProdukModel::find($id)->update($data);
+    }
+
+    public function penyesuaianStok()
+    {
+        return $this->hasMany(PenyesuaianStokModel::class, 'produk_id');
     }
 }

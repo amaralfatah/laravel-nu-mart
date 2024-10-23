@@ -9,7 +9,8 @@ use Illuminate\Http\Request;
 
 class AdminGudangServices
 {
-    function getPriceAndStockData($request, $outerIndex, $innerIndex = null) {
+    function getPriceAndStockData($request, $outerIndex, $innerIndex = null)
+    {
         // Handle fetching price, purchase price, and stock dynamically
         return [
             'harga_jual'    => $request->input("selling_price_variant_{$outerIndex}_{$innerIndex}"),
@@ -18,7 +19,8 @@ class AdminGudangServices
         ];
     }
 
-    function processVariants($request, $produkID) {
+    function processVariants($request, $produkID)
+    {
         $data = [];
         $outerGroup = $request->input('outer-group');
 
@@ -46,10 +48,17 @@ class AdminGudangServices
         return $data;
     }
 
-    public function storeProduk($foto_produk, $variasi, $produkID) {
+    public function storeProduk($foto_produk, $variasi, $produkID)
+    {
         $foto_produk['produk_id'] = $produkID->id;
         FotoProdukModel::tambahData($foto_produk);
         VariasiModel::TambahDataArray($variasi);
         return true;
+    }
+
+    public function getProductsBySupplier($userId)
+    {
+        $products = ProdukModel::where('user_id', $userId)->get();
+        return $products;
     }
 }
