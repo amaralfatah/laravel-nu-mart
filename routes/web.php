@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\SettingStoreController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -39,10 +40,7 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::prefix('edit')->group(function () {
                     Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
                     Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
-                    Route::prefix('varian-json')->group(function () {
-                        Route::put('{id}', [ProductController::class, 'varianJsonPut'])->name('admingudang.produk.varian-json.put');
-                        Route::delete('{id}', [ProductController::class, 'varianJsonDelete'])->name('admingudang.produk.varian-json.delete');
-                    });
+                    Route::put('json/{varian_id}/{subVarian_id}', [ProductController::class, 'varianJsonPut']);
                 });
             });
             Route::prefix('koleksi')->group(function () {
@@ -91,6 +89,9 @@ Route::middleware('role:manager')->group(function () {
 });
 
 Route::middleware('role:kasir')->group(function () {
+    Route::prefix('kasir')->group(function () {
+        Route::get('dashboard', [KasirDashboardController::class, '__invoke'])->name('kasir.dashboard');
+    });
 });
 
 Route::middleware('role:keuangan')->group(function () {

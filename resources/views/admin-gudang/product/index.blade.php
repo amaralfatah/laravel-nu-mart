@@ -80,6 +80,15 @@
                                 $no = 1;
                             @endphp
                             @foreach ($data as $dataItem)
+                                @php
+                                    $subVariasi = $dataItem->variasi->flatMap(function ($variasi) {
+                                        return $variasi->subVariasi;
+                                    });
+                                    $minStok = $subVariasi->min('stok');
+                                    $maxStok = $subVariasi->max('stok');
+                                    $harga_jual = $subVariasi->min('harga_jual');
+                                    $harga_beli = $subVariasi->min('harga_beli');
+                                @endphp
                                 <tr>
                                     <td>
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
@@ -104,20 +113,18 @@
                                         <span>{{ $dataItem->user->name }}</span>
                                     </td>
                                     <td>
-                                        <span>Rp {{ $dataItem->variasi->min('harga_jual') }} - Rp
-                                            {{ $dataItem->variasi->max('harga_jual') }}</span>
-                                    </td>
-                                    <td>
                                         <span>
-                                            {{ $dataItem->variasi->min('stok') }} -
-                                            {{ $dataItem->variasi->max('stok') }} Unit
+                                            {{ \Illuminate\Support\Number::currency($harga_jual, 'IDR', 'id') }}
+                                            -
+                                            {{ \Illuminate\Support\Number::currency($harga_beli, 'IDR', 'id') }}
                                         </span>
                                     </td>
                                     <td>
-                                        @if (Auth::user()->role == 'manager')
-                                            <a href="" class="text-secondary me-2">
-                                                <span><i data-feather="eye"></i></span></a>
-                                        @endif
+                                        <span>
+                                            {{ $minStok }} - {{ $maxStok }}
+                                        </span>
+                                    </td>
+                                    <td>
                                         @if (Auth::user()->role == 'admingudang')
                                             <a href="{{ route('admingudang.produk.show', ['id' => $dataItem->id]) }}"
                                                 class="text-secondary me-2">

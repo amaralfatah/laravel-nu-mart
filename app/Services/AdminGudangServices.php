@@ -6,6 +6,7 @@ use App\Models\Admingudang\FotoProdukModel;
 use App\Models\Admingudang\ProdukModel;
 use App\Models\Admingudang\SubVariasiModel;
 use App\Models\Admingudang\VariasiModel;
+use Illuminate\Support\Facades\Request;
 
 class AdminGudangServices
 {
@@ -58,7 +59,6 @@ class AdminGudangServices
         return $result;
     }
 
-
     public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
         $produk                     = ProdukModel::tambahData($produk);
         $foto_produk['produk_id']   = $produk->id;
@@ -81,6 +81,23 @@ class AdminGudangServices
         FotoProdukModel::tambahData($foto_produk);
 
         return true;
+    }
+
+    public function JsonUpdate($varian_id, $subVarian_id, $data) {
+        try {
+            if (VariasiModel::find($varian_id)->update(['nama' => $data['nama_varian']])) {
+                SubVariasiModel::find($subVarian_id)->update([
+                    'nama'          => $data['nama_sub_varian'],
+                    'harga_jual'    => $data['harga_jual'],
+                    'harga_beli'    => $data['harga_beli'],
+                    'stok'          => $data['stok'],
+                ]);
+                return response()->json(['success' => true, 'message' => 'Data Berhasil diupdate!'], 200);
+            };
+            return response()->json(['success' => false, 'message' => 'Data gagal diupdate!'], 500);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
     }
 
 }

@@ -153,7 +153,7 @@ class ProductController extends Controller
             }
             $hasName                = $request->file('foto_produk')->hashName();
             $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
-            $data['foto_produk']    = $hasName;
+            dump(FotoProdukModel::updateData($id, ['nama' => $hasName]));
         }
 
         if ($request->hasFile('video_produk')) {
@@ -184,26 +184,14 @@ class ProductController extends Controller
 
 
     // Varian JSON
-    public function varianJsonPut($id, Request $request) {
+    public function varianJsonPut($varian_id, $subVarian_id, Request $request) {
         $request->validate([
-            'varian'        => 'required',
-            'sub_varian'    => 'required',
-            'stok'          => 'required',
+            'nama_varian'   => 'required',
+            'nama_sub_varian' => 'required',
             'harga_jual'    => 'required',
-            'harga_beli'    => 'required'
+            'harga_beli'    => 'required',
+            'stok'          => 'required',
         ]);
-
-        if (VariasiModel::find($id)->update($request->except('_token'))) {
-            return response()->json(['success' => true, 'message' => 'Variasi updated successfully']);
-        }
-        return response()->json(['success' => false, 'message' => 'Variasi not found']);
+        return $this->adminGudang->JsonUpdate($varian_id, $subVarian_id, $request->except(['_token']));
     }
-
-    public function varianJsonDelete($id) {
-        if (VariasiModel::find($id)->delete()) {
-            return response()->json(['success' => true, 'message' => 'Variasi deleted successfully']);
-        }
-        return response()->json(['success' => false, 'message' => 'Variasi not found']);
-    }
-
 }
