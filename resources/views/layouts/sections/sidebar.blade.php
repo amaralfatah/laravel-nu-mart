@@ -96,8 +96,8 @@
                             <div data-i18n="Diskon">Diskon</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admin/articles*') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/pengaturan/konten*') ? 'active' : '' }}">
+                        <a href="{{ route('admingudang.pengaturan.konten') }}" class="menu-link">
                             <div data-i18n="Konten">Konten</div>
                         </a>
                     </li>
@@ -117,7 +117,7 @@
         @endif
         <!--  Pengaturan -->
 
-        @if (Request::is('cashier*'))
+        @if (Auth::user()->role == 'kasir')
             <!-- Dashboard -->
             <li class="menu-item {{ Request::is('cashier/dashboard') ? 'active' : false }}">
                 <a href="{{ route('cashier.dashboard') }}" class="menu-link">

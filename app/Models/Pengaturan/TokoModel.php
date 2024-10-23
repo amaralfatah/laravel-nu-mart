@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Admingudang;
+namespace App\Models\Pengaturan;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

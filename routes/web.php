@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\ArticleController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
@@ -56,7 +57,17 @@ Route::middleware('role:admingudang')->group(function () {
                //
             });
             Route::prefix('konten')->group(function () {
-                //
+                Route::get('/', [ArticleController::class, 'get'])->name('admingudang.pengaturan.konten');
+                Route::prefix('tambah')->group(function () {
+                    Route::get('/', [ArticleController::class, 'create'])->name('admingudang.pengaturan.konten.tambah');
+                    Route::post('/', [ArticleController::class, 'post'])->name('admingudang.pengaturan.konten.post');
+                });
+                Route::prefix('edit')->group(function () {
+                    Route::get('{id}', [ArticleController::class, 'edit'])->name('admingudang.pengaturan.konten.edit');
+                    Route::put('{id}', [ArticleController::class, 'update'])->name('admingudang.pengaturan.konten.update');
+                });
+                Route::get('{id}', [ArticleController::class, 'show'])->name('admingudang.pengaturan.konten.show');
+                Route::delete('{id}', [ArticleController::class, 'delete'])->name('admingudang.pengaturan.konten.delete');
             });
             Route::prefix('banner-promosi')->group(function () {
                 //

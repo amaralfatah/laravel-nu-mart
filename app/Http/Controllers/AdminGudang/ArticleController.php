@@ -7,59 +7,37 @@ use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function get()
     {
         return view('admin-gudang.articles.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
+    // TAMBAH
+    public function create() {
         return view('admin-gudang.articles.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
+    public function post() {
         //
     }
+    // END TAMBAH
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        return view('admin-gudang.articles.show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
+    // EDIT
+    public function edit() {
         return view('admin-gudang.articles.edit');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
+    public function update() {
+        //
+    }
+    // END EDIT
+
+    public function show() {
+        return view('admin-gudang.articles.show');
+    }
+
+    public function delete() {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }
