@@ -15,7 +15,8 @@
                                         <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
                                 <div class="fallback">
-                                    <input name="foto_produk" type="file" accept="image/*">
+                                    <input name="foto_produk" type="file" accept="image/*"
+                                        value="{{ $data->fotoProduk->value('nama') }}">
                                 </div>
                             </div>
                         </div>
@@ -80,7 +81,7 @@
                         @endisset
                         <option selected disabled>Pilih Koleksi</option>
                         @php
-                            $koleksi = \App\Models\KoleksiModel::all();
+                            $koleksi = \App\Models\Admingudang\KoleksiModel::all();
                         @endphp
                         @foreach ($koleksi as $koleksiItem)
                             <option value="{{ $koleksiItem->id }}"
@@ -156,89 +157,64 @@
             </div>
             <!-- Jika variasi produk ada (Tabel Varian) -->
             <div class="row mb-3" id="variantTableContainer">
-                <div class="col-sm-12 col-md-12">
+                <div class="col-sm-10 col-md-10">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between items-center">
-                            <h5>Data Varian</h5>
-                        </div>
-                        <div class="col-sm-12 col-md-12">
-                            <div class="outer-repeater">
-                                <div data-repeater-list="outer-group" class="outer d-none"
-                                    id="tambah_varian_repeater">
-                                    <div data-repeater-item class="outer outer-item-repeater">
-                                        <div class="row mb-3">
-                                            <div class="card">
-                                                <div class="card-header">
-                                                    <!-- nama varian -->
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>
-                                                            <label for="nama_varian">Varian</label>
-                                                            <input type="text" id="nama_varian"
-                                                                class="form-control " placeholder="Warna"
-                                                                name="nama_varian" />
-                                                        </div>
-                                                        <span data-repeater-delete type="button" value="Delete"
-                                                            class="outer cursor-pointer"><i
-                                                                data-feather="x"></i></span>
-                                                    </div>
-                                                </div>
-                                                <div class="card-body inner-repeater">
-                                                    <div data-repeater-list="inner-group" class="inner  row d-flex">
-                                                        <div data-repeater-item
-                                                            class="inner inner-item-repeater col-md-3 col-6 mb-2">
-                                                            <div class="mb-3">
-                                                                <!-- nama varian -->
-                                                                <div class="col mb-2">
-                                                                    <label class="form-label" for="nama_sub_varian">
-                                                                        Sub-varian</label>
-                                                                    <span class="position-relative">
-                                                                        <input type="text" id="nama_sub_varian"
-                                                                            class="form-control inner me-2"
-                                                                            placeholder="Biru"
-                                                                            name="nama_sub_varian" />
-                                                                        <span
-                                                                            class="align-middle position-absolute top-50 start-100 translate-middle badge border border-light rounded-circle bg-danger p-2 cursor-pointer"
-                                                                            data-repeater-delete
-                                                                            id="btnDeleteSubVarian">X</span>
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <button type="button" class="btn btn-primary-custom inner"
-                                                        data-repeater-create id="tambahSubVarianButton">
-                                                        <i data-feather="plus" class="me-2"></i>
-                                                        <span class="align-middle">Tambah</span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <hr class="mt-0">
-                                    </div>
-                                </div>
-                                <div class="mb-0" style="margin-left: 20px">
-                                    <button type="button" class="btn btn-primary-custom outer" data-repeater-create
-                                        id="tambahVarianButton">
-                                        <i data-feather="plus" class="me-2"></i>
-                                        <span class="align-middle">Tambah Varian</span>
-                                    </button>
-                                </div>
-                            </div>
+                            <h5>Varian</h5>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive text-nowrap">
                                 <table class="table table-striped" id="dynamicTable">
                                     <thead>
                                         <tr>
-                                            <th>Varian</th>
-                                            <th>Sub Varian</th>
+                                            <th>Warna</th>
+                                            <th>Ukuran</th>
                                             <th>Harga Beli</th>
                                             <th>Harga Jual</th>
                                             <th>Stok</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="variasiTableBody">
+                                    <tbody>
+                                        <!-- varian -->
+                                        @foreach ($data->variasi as $dataItem)
+                                            @foreach ($dataItem->subVariasi as $subVariasi)
+                                                <tr>
+                                                    @if ($loop->first)
+                                                        <td rowspan="{{ $dataItem->subVariasi->count() }}">
+                                                            <input type="text" id="variasi_id"
+                                                                value="{{ $dataItem->id }}">
+                                                            <input type="text" id="variasi_nama"
+                                                                value="{{ $dataItem->nama }}">
+                                                        </td>
+                                                    @endif
+                                                    <td>
+                                                        <input type="text" id="subVariasi_id"
+                                                            value="{{ $subVariasi->id }}">
+                                                        <input type="text" id="subVariasi_nama"
+                                                            value="{{ $subVariasi->nama }}">
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" id="subVariasi_harga_beli"
+                                                            value="{{ $subVariasi->harga_beli }}">
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" id="subVariasi_harga_jual"
+                                                            value="{{ $subVariasi->harga_jual }}">
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" id="subVariasi_stok"
+                                                            value="{{ $subVariasi->stok }}">
+                                                    </td>
+                                                    <td>
+                                                        <button type="button"
+                                                            class="btn btn-sm btn-primary btn-sm rounded">
+                                                            <i class='bx bx-edit-alt'></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>

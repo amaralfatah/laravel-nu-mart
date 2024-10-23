@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\FotoProdukModel;
 use App\Models\Admingudang\ProdukModel;
+use App\Models\Admingudang\SubVariasiModel;
 use App\Models\Admingudang\VariasiModel;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class ProductController extends Controller
 {
@@ -67,7 +70,45 @@ class ProductController extends Controller
                     ]
                 ];
         } else {
-            // $variasi = $this->adminGudang->processVariants($request, $produkID);
+            if (count($request->input('outer-group')) < 2) {
+                $variasi = [];
+                foreach ($this->adminGudang->singleVariant($request->all()) as $key) {
+                    $variasi['nama']    = $key['nama'];
+                    $subVariasi         = $key['inner-group'];
+                }
+            } else {
+                $data = $this->adminGudang->multipleVariant($request->all());
+
+                $produk = ProdukModel::tambahData($produk);
+                $produkID = $produk->id;
+
+                $foto_produk['produk_id'] = $produkID;
+                FotoProdukModel::tambahData($foto_produk);
+
+                foreach ($data as $key) {
+                    $variasiData = [
+                        'produk_id' => $produkID,
+                        'nama' => $key['nama']
+                    ];
+                    $variasi = VariasiModel::create($variasiData);
+                    $variasiID = $variasi->id;
+                    // Membuat sub-variasi
+                    $subVariasiData = [];
+                    foreach ($key['inner-group'] as $subKey) {
+                        $subVariasiData[] = [
+                            'variasi_id'    => $variasiID,
+                            'nama'          => $subKey['nama'],
+                            'harga_jual'    => $subKey['harga_jual'],
+                            'harga_beli'    => $subKey['harga_beli'],
+                            'stok'          => $subKey['stok']
+                        ];
+                    }
+                    foreach ($subVariasiData as $data) {
+                        dump(SubVariasiModel::create($data));
+                    }
+                }
+                return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
+            }
         }
 
         // Querry
@@ -75,9 +116,8 @@ class ProductController extends Controller
             $this->adminGudang->storeProduk($produk, $foto_produk, $variasi, $subVariasi);
             return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
         } catch (\Throwable $th) {
-            dd($th);
-            // Alert::error('Error', $th->getMessage());
-            // return redirect()->back();
+            Alert::error('Error', $th->getMessage());
+            return redirect()->back();
         }
 
     }

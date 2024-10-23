@@ -2,50 +2,78 @@
 
 namespace App\Services;
 
-use App\Models\FotoProdukModel;
-use App\Models\ProdukModel;
-use App\Models\SubVariasiModel;
-use App\Models\VariasiModel;
-use RealRashid\SweetAlert\Facades\Alert;
+use App\Models\Admingudang\FotoProdukModel;
+use App\Models\Admingudang\ProdukModel;
+use App\Models\Admingudang\SubVariasiModel;
+use App\Models\Admingudang\VariasiModel;
 
 class AdminGudangServices
 {
-    function getPriceAndStockData($request, $outerIndex, $innerIndex = null) {
-        // Handle fetching price, purchase price, and stock dynamically
+    function singleVariant($data)
+    {
+        $outerGroup = $data['outer-group'];
+
+        foreach ($outerGroup[0]['inner-group'] as $index => $subVarian) {
+            $outerGroup[0]['inner-group'][$index] = [
+                'nama' => $subVarian['nama_sub_varian'],
+                'harga_jual' => $data["selling_price_variant_$index"],
+                'harga_beli' => $data["purchase_price_variant_$index"],
+                'stok' => $data["stock_variant_$index"],
+            ];
+        }
+
         return [
-            'harga_jual'    => $request->input("selling_price_variant_{$outerIndex}_{$innerIndex}"),
-            'harga_beli'    => $request->input("purchase_price_variant_{$outerIndex}_{$innerIndex}"),
-            'stok'          => $request->input("stock_variant_{$outerIndex}_{$innerIndex}")
+            [
+                'nama' => $outerGroup[0]['nama_varian'],
+                'inner-group' => $outerGroup[0]['inner-group'],
+            ],
         ];
     }
 
-    function processVariants($request, $produkID) {
-        $data = [];
-        $outerGroup = $request->input('outer-group');
 
-        foreach ($outerGroup as $outerIndex => $variant) {
-            $namaVarian = $variant['nama_varian'];
-            $innerGroup = $variant['inner-group'];
-            $defaultPriceAndStock = $this->getPriceAndStockData($request, 0, 0);
+    public function multipleVariant($data) {
+        // Mengambil input dari request
+        $data = $data;
 
-            foreach ($innerGroup as $innerIndex => $inner) {
-                $namaSubVarian = $inner['nama_sub_varian'];
+        // Ambil outer-group
+        $outerGroup = $data['outer-group'];
 
-                if ($outerIndex == 0 && $innerIndex == 0) {
-                    $priceAndStock = $defaultPriceAndStock;
-                } else {
-                    $priceAndStock = $this->getPriceAndStockData($request, $outerIndex, $innerIndex) ?? $defaultPriceAndStock;
-                }
+        // Hasil akhir untuk menampung varian dengan sub-varian gabungan
+        $result = [];
 
-                $data[] = array_merge($priceAndStock, [
-                    'varian'        => $namaVarian,
-                    'sub_varian'    => $namaSubVarian,
-                    'produk_id'     => $produkID->id
-                ]);
+        // Loop untuk outer-group pertama (contoh: 'Warna')
+        foreach ($outerGroup[0]['inner-group'] as $indexWarna => $subVarianWarna) {
+            // Ambil nama sub-varian warna
+            $namaSubVarianWarna = $subVarianWarna['nama_sub_varian'];
+
+            // Array untuk menampung sub-varian ukuran
+            $subVarianUkuranArray = [];
+
+            // Loop untuk outer-group kedua (contoh: 'Ukuran')
+            foreach ($outerGroup[1]['inner-group'] as $indexUkuran => $subVarianUkuran) {
+                // Ambil nama sub-varian ukuran
+                $namaSubVarianUkuran = $subVarianUkuran['nama_sub_varian'];
+
+                // Menyusun array sub-varian ukuran dengan harga dan stok
+                $subVarianUkuranArray[] = [
+                    'nama' => $namaSubVarianUkuran,
+                    'harga_jual' => $data["selling_price_variant_{$indexWarna}_{$indexUkuran}"],
+                    'harga_beli' => $data["purchase_price_variant_{$indexWarna}_{$indexUkuran}"],
+                    'stok' => $data["stock_variant_{$indexWarna}_{$indexUkuran}"]
+                ];
             }
+
+            // Menyusun array untuk sub-varian warna dengan ukuran
+            $result[] = [
+                'nama' => $namaSubVarianWarna,
+                'inner-group' => $subVarianUkuranArray
+            ];
         }
-        return $data;
+
+        // Menampilkan hasil data yang sudah dimodifikasi
+        return $result;
     }
+
 
     public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
         $produk                     = ProdukModel::tambahData($produk);
@@ -58,9 +86,10 @@ class AdminGudangServices
         foreach ($subVariasi as $data) {
             $subVariasiData[] = [
                 'variasi_id' => $variasi->id,
-                'harga_beli' => $data['harga_beli'],
-                'harga_jual' => $data['harga_jual'],
-                'stok'       => $data['stok']
+                'nama'       => $data['nama'] ?? 'single-variant',
+                'harga_beli' => $data['harga_beli'] ?? 0,
+                'harga_jual' => $data['harga_jual'] ?? 0,
+                'stok'       => $data['stok'] ?? 0
             ];
         }
 

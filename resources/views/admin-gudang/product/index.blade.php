@@ -127,7 +127,8 @@
                                                 class="text-secondary me-2">
                                                 <span><i data-feather="edit-2"></i></span>
                                             </a>
-                                            <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
+                                            <a href="#!" data-bs-toggle="modal"
+                                                data-bs-target="#konfirmasiModal{{ $dataItem->id }}"
                                                 class="text-secondary">
                                                 <i data-feather="trash-2"></i>
                                             </a>
@@ -136,7 +137,7 @@
                                 </tr>
                                 <!-- Modal -->
                                 @component('components.confirmation-modal', [
-                                    'modalId' => 'modalDelete',
+                                    'modalId' => 'konfirmasiModal' . $dataItem->id,
                                     'title' => 'Konfirmasi Hapus Produk',
                                     'message' => 'Apakah anda yakin ingin menghapus produk ini?',
                                     'url' => route('admingudang.produk.delete', ['id' => $dataItem->id]),

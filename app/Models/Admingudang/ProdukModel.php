@@ -29,7 +29,7 @@ class ProdukModel extends Model
     }
     public static function showData($id = null) {
         if ($id) {
-            return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->find($id);
+            return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->find($id);
         }
         return ProdukModel::with(['variasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
 
