@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\StockReportController;
+use App\Http\Controllers\AdminGudang\SettingStoreController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -28,28 +29,49 @@ Route::middleware('sesiFalse')->group(function () {
 Route::middleware('role:admingudang')->group(function () {
     Route::prefix('admingudang')->group(function () {
         Route::get('dashboard', [DashboardController::class, 'index'])->name('admingudang.dashboard');
-        Route::prefix('produk')->group(function () {
-            Route::get('/', [ProductController::class, 'index'])->name('admingudang.produk');
-            Route::get('view/{id}', [ProductController::class, 'show'])->name('admingudang.produk.show');
-            Route::prefix('tambah')->group(function () {
-                Route::get('/', [ProductController::class, 'create'])->name('admingudang.produk.tambah');
-                Route::post('/', [ProductController::class, 'post'])->name('admingudang.produk.post');
-                Route::delete('{id}', [ProductController::class, 'delete'])->name('admingudang.produk.delete');
-            });
-            Route::prefix('edit')->group(function () {
-                Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
-                Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
-                Route::prefix('varian-json')->group(function () {
-                    Route::put('{id}', [ProductController::class, 'varianJsonPut'])->name('admingudang.produk.varian-json.put');
-                    Route::delete('{id}', [ProductController::class, 'varianJsonDelete'])->name('admingudang.produk.varian-json.delete');
+        Route::prefix('management-produk')->group(function () {
+            Route::prefix('produk')->group(function () {
+                Route::get('/', [ProductController::class, 'index'])->name('admingudang.produk');
+                Route::get('view/{id}', [ProductController::class, 'show'])->name('admingudang.produk.show');
+                Route::prefix('tambah')->group(function () {
+                    Route::get('/', [ProductController::class, 'create'])->name('admingudang.produk.tambah');
+                    Route::post('/', [ProductController::class, 'post'])->name('admingudang.produk.post');
+                    Route::delete('{id}', [ProductController::class, 'delete'])->name('admingudang.produk.delete');
+                });
+                Route::prefix('edit')->group(function () {
+                    Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
+                    Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
+                    Route::prefix('varian-json')->group(function () {
+                        Route::put('{id}', [ProductController::class, 'varianJsonPut'])->name('admingudang.produk.varian-json.put');
+                        Route::delete('{id}', [ProductController::class, 'varianJsonDelete'])->name('admingudang.produk.varian-json.delete');
+                    });
                 });
             });
+            Route::prefix('koleksi')->group(function () {
+                Route::get('/', [CollectionController::class, 'index'])->name('admingudang.koleksi');
+                Route::post('/', [CollectionController::class, 'post'])->name('admingudang.koleksi.post');
+                Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
+                Route::delete('{id}', [CollectionController::class, 'delete'])->name('admingudang.koleksi.delete');
+            });
         });
-        Route::prefix('koleksi')->group(function () {
-            Route::get('/', [CollectionController::class, 'index'])->name('admingudang.koleksi');
-            Route::post('/', [CollectionController::class, 'post'])->name('admingudang.koleksi.post');
-            Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
-            Route::delete('{id}', [CollectionController::class, 'delete'])->name('admingudang.koleksi.delete');
+        Route::prefix('pengaturan')->group(function () {
+            Route::prefix('diskon')->group(function () {
+                //
+            });
+            Route::prefix('konten')->group(function () {
+                //
+            });
+            Route::prefix('banner-promosi')->group(function () {
+                //
+            });
+            // AMAR
+            Route::prefix('toko')->group(function () {
+                Route::get('/', [SettingStoreController::class, 'get'])->name('admingudang.pengaturan.toko');
+                Route::post('/', [SettingStoreController::class, 'post'])->name('admingudang.pengaturan.toko.post');
+                Route::put('{id}', [SettingStoreController::class, 'put'])->name('admingudang.pengaturan.toko.put');
+                Route::get('/wilayah', [SettingStoreController::class, 'getWilayah'])->name('admingudang.pengaturan.toko.wilayah');
+                route::delete('/rekening/{id}', [SettingStoreController::class, 'deleteRekening'])->name('admingudang.pengaturan.toko.rekening.delete');
+            });
         });
 
         // inventori pembelian ke pemasok

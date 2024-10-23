@@ -129,7 +129,8 @@
                 setTimeout(function() {
                     // Fokus otomatis ke input "sub_varian" setelah tombol ditekan
                     $('#tambahSubVarianButton').closest('.inner-repeater').find(
-                        'input[name="nama_sub_varian"]').last().focus();
+                        'input[name="nama_sub_varian"]
+                    ').last().focus();
                 }, 100);
             });
 
@@ -253,11 +254,11 @@
                                 .val() || `Sub Varian 2-${index2 + 1}`;
                             const uniqueId = `variant_${index1}_${index2}`;
                             row += `
-                    <td>${subVariantName2}</td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                </tr>`;
+                        <td>${subVariantName2}</td>
+                        <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                        <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                        <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                    </tr>`;
                             tableBody.append(row);
                         });
                     });
@@ -269,12 +270,12 @@
                             `Sub Varian ${index + 1}`;
                         const uniqueId = `variant_${index}`;
                         const row = `
-                <tr>
-                    <td>${subVariantName}</td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                </tr>`;
+                    <tr>
+                        <td>${subVariantName}</td>
+                        <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                        <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                        <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                    </tr>`;
                         tableBody.append(row);
                     });
                 }
@@ -334,113 +335,4 @@
         });
 
         // wahyu
-        var variasiData = {!! json_encode($data->variasi) !!};
-        renderTable();
-
-        function renderTable() {
-            let tableBody = document.querySelector('#variasiTableBody');
-            tableBody.innerHTML = ''; // Kosongkan tabel
-
-            variasiData.forEach((item, index) => {
-                let row = document.createElement('tr');
-                row.innerHTML = `
-            <td><input type="text" name="varian" value="${item.varian ?? '-'}"></td>
-            <td><input type="text" name="sub_varian" value="${item.sub_varian ?? '-'}"></td>
-            <td><input type="text" name="harga_beli" value="${item.harga_beli ?? 0}"></td>
-            <td><input type="text" name="harga_jual" value="${item.harga_jual ?? 0}"></td>
-            <td><input type="text" name="stok" value="${item.stok ?? 0}"></td>
-            <td>
-                <button type="button" class="btn btn-danger btn-sm rounded" onclick="deleteRow(${index})">Hapus</button>
-                <button type="button" class="btn btn-primary btn-sm rounded" onclick="updateRow(${index})">Ubah</button>
-            </td>
-        `;
-                tableBody.appendChild(row);
-            });
-        }
-
-        function deleteRow(index) {
-            let id = variasiData[index].id; // ID dari variasi untuk mengidentifikasi
-
-            fetch(`{{ url('/admingudang/produk/edit/varian-json/`+id+`') }}`, {
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        variasiData.splice(index, 1); // Hapus dari array variasiData
-                        renderTable();
-
-                        // Menampilkan toast
-                        Toastify({
-                            text: "Data berhasil dihapus!",
-                            duration: 3000,
-                            close: true,
-                            gravity: "top",
-                            position: 'right',
-                            backgroundColor: "linear-gradient(to right, #ff5f6d, #ffc371)",
-                        }).showToast();
-                    } else {
-                        console.error('Failed to delete data:', data);
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        }
-
-
-        // Fungsi untuk mengubah baris
-        function updateRow(index) {
-            let row = document.querySelectorAll('#variasiTableBody tr')[index];
-            let varian = row.querySelector('input[name="varian"]').value;
-            let sub_varian = row.querySelector('input[name="sub_varian"]').value;
-            let harga_beli = row.querySelector('input[name="harga_beli"]').value;
-            let harga_jual = row.querySelector('input[name="harga_jual"]').value;
-            let stok = row.querySelector('input[name="stok"]').value;
-
-            let updatedData = {
-                id: variasiData[index].id,
-                varian: varian,
-                sub_varian: sub_varian,
-                harga_beli: harga_beli,
-                harga_jual: harga_jual,
-                stok: stok
-            };
-
-            let id = variasiData[index].id; // ID dari variasi untuk mengidentifikasi
-
-            // Kirim permintaan PUT ke server
-            fetch(`{{ url('/admingudang/produk/edit/varian-json/`+id+`') }}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                    },
-                    body: JSON.stringify(updatedData)
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        variasiData[index] = updatedData;
-                        Toastify({
-                            text: "Data berhasil diperbarui!",
-                            duration: 3000,
-                            close: true,
-                            gravity: "top",
-                            position: 'right',
-                            backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)",
-                        }).showToast();
-                    } else {
-                        console.error('Failed to update data:', data);
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        }
-
-        // Panggil fungsi renderTable ketika halaman dimuat
-        window.onload = function() {
-            renderTable();
-        };
-    </script>
-@endpush
+    @endpush

@@ -78,7 +78,7 @@
                     <select class="form-select js-example-templating" name="koleksi_id" required>
                         <option selected disabled>Pilih Koleksi</option>
                         @php
-                            $koleksi = \App\Models\KoleksiModel::all();
+                            $koleksi = \App\Models\Admingudang\KoleksiModel::all();
                         @endphp
                         @foreach ($koleksi as $koleksiItem)
                             <option value="{{ $koleksiItem->id }}"

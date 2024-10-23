@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Admingudang;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,9 +34,14 @@ class ProdukModel extends Model
     public static function showData($id = null)
     {
         if ($id) {
-            return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->find($id);
+            return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->find($id);
         }
+<<<<<<< HEAD:app/Models/ProdukModel.php
         return ProdukModel::with('variasi', 'koleksi', 'fotoProduk', 'user')->latest()->get();
+=======
+        return ProdukModel::with(['variasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
+
+>>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201:app/Models/Admingudang/ProdukModel.php
     }
 
     public static function tambahData($data)
