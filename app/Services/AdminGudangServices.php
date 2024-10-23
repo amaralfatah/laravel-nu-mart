@@ -32,29 +32,15 @@ class AdminGudangServices
 
 
     public function multipleVariant($data) {
-        // Mengambil input dari request
         $data = $data;
-
-        // Ambil outer-group
         $outerGroup = $data['outer-group'];
 
-        // Hasil akhir untuk menampung varian dengan sub-varian gabungan
         $result = [];
-
-        // Loop untuk outer-group pertama (contoh: 'Warna')
         foreach ($outerGroup[0]['inner-group'] as $indexWarna => $subVarianWarna) {
-            // Ambil nama sub-varian warna
             $namaSubVarianWarna = $subVarianWarna['nama_sub_varian'];
-
-            // Array untuk menampung sub-varian ukuran
             $subVarianUkuranArray = [];
-
-            // Loop untuk outer-group kedua (contoh: 'Ukuran')
             foreach ($outerGroup[1]['inner-group'] as $indexUkuran => $subVarianUkuran) {
-                // Ambil nama sub-varian ukuran
                 $namaSubVarianUkuran = $subVarianUkuran['nama_sub_varian'];
-
-                // Menyusun array sub-varian ukuran dengan harga dan stok
                 $subVarianUkuranArray[] = [
                     'nama' => $namaSubVarianUkuran,
                     'harga_jual' => $data["selling_price_variant_{$indexWarna}_{$indexUkuran}"],
@@ -63,14 +49,12 @@ class AdminGudangServices
                 ];
             }
 
-            // Menyusun array untuk sub-varian warna dengan ukuran
             $result[] = [
                 'nama' => $namaSubVarianWarna,
                 'inner-group' => $subVarianUkuranArray
             ];
         }
 
-        // Menampilkan hasil data yang sudah dimodifikasi
         return $result;
     }
 

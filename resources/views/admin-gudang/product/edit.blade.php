@@ -191,9 +191,11 @@
                 var variantCount = $('[data-repeater-item]').length;
                 var outerItemRepeater = $('.outer-item-repeater').length;
                 if (outerItemRepeater >= 2) {
-                    $('.outer[data-repeater-create]').hide(); // Sembunyikan tombol tambah varian jika sudah 2
+                    $('.outer[data-repeater-create]')
+                        .hide(); // Sembunyikan tombol tambah varian jika sudah 2
                 } else {
-                    $('.outer[data-repeater-create]').show(); // Tampilkan tombol tambah varian jika kurang dari 2
+                    $('.outer[data-repeater-create]')
+                        .show(); // Tampilkan tombol tambah varian jika kurang dari 2
                 }
 
                 //cek jika varian ada tampilkan jika tidak hide
@@ -224,7 +226,8 @@
 
                 // Get variant names from input
                 const variant1Name = $('[name="outer-group[0][nama_varian]"]').val() || 'Varian 1';
-                const variant2Name = hasMultipleVariants ? ($('[name="outer-group[1][nama_varian]"]').val() ||
+                const variant2Name = hasMultipleVariants ? ($('[name="outer-group[1][nama_varian]"]')
+                    .val() ||
                     'Varian 2') : '';
 
                 // Create table header
@@ -250,15 +253,17 @@
                                 // Only add variant 1 cell on the first row of each sub-variant 1
                                 row += `<td rowspan="${rowspan}">${subVariantName1}</td>`;
                             }
-                            const subVariantName2 = $(this).find('[name$="[nama_sub_varian]"]')
-                                .val() || `Sub Varian 2-${index2 + 1}`;
+                            const subVariantName2 = $(this).find(
+                                '[name$="[nama_sub_varian]"]
+                            ')
+                            .val() || `Sub Varian 2-${index2 + 1}`;
                             const uniqueId = `variant_${index1}_${index2}`;
                             row += `
-                        <td>${subVariantName2}</td>
-                        <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                        <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                        <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                    </tr>`;
+                            <td>${subVariantName2}</td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                            <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                        </tr>`;
                             tableBody.append(row);
                         });
                     });
@@ -270,12 +275,12 @@
                             `Sub Varian ${index + 1}`;
                         const uniqueId = `variant_${index}`;
                         const row = `
-                    <tr>
-                        <td>${subVariantName}</td>
-                        <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                        <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                        <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                    </tr>`;
+                        <tr>
+                            <td>${subVariantName}</td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                            <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
+                        </tr>`;
                         tableBody.append(row);
                     });
                 }
@@ -298,7 +303,8 @@
 
             function formatRupiahInputs() {
                 $('.rupiah-input').off('keyup').on('keyup', function(e) {
-                    let value = this.value.replace(/[^,\d]/g, ''); // Hapus karakter selain angka dan koma
+                    let value = this.value.replace(/[^,\d]/g,
+                        ''); // Hapus karakter selain angka dan koma
                     let splitValue = value.split(',');
                     let sisa = splitValue[0].length % 3;
                     let rupiah = splitValue[0].substr(0, sisa);
@@ -311,7 +317,8 @@
                     }
 
                     // Gabungkan kembali dengan nilai desimal jika ada
-                    this.value = splitValue[1] !== undefined ? rupiah + ',' + splitValue[1] : rupiah;
+                    this.value = splitValue[1] !== undefined ? rupiah + ',' + splitValue[1] :
+                        rupiah;
                 });
             }
 
@@ -335,4 +342,52 @@
         });
 
         // wahyu
+        function updateRow(index) {
+            // Akses data item dari input di tabel
+            let row = document.querySelectorAll('#variasiTableBody tr')[index];
+            let varian = row.querySelector('input[name="varian"]').value;
+            let sub_varian = row.querySelector('input[name="sub_varian"]').value;
+            let harga_beli = row.querySelector('input[name="harga_beli"]').value;
+            let harga_jual = row.querySelector('input[name="harga_jual"]').value;
+            let stok = row.querySelector('input[name="stok"]').value;
+
+            // Update variasiData array lokal
+            variasiData[index] = {
+                varian: varian,
+                sub_varian: sub_varian,
+                harga_beli: harga_beli,
+                harga_jual: harga_jual,
+                stok: stok
+            };
+
+            // Kirim data ke server dengan metode PUT
+            fetch(`/update-variasi/${variasiData[index].id}`, { // Sesuaikan endpoint di Laravel
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify(variasiData[index])
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('Data updated successfully:', data);
+                        // Tampilkan toast
+                        Toastify({
+                            text: "Data berhasil diperbarui!",
+                            duration: 3000,
+                            close: true,
+                            gravity: "top",
+                            position: "right",
+                            backgroundColor: "#4fbe87",
+                        }).showToast();
+                    } else {
+                        console.error('Failed to update data:', data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error during update:', error);
+                });
+        }
     @endpush

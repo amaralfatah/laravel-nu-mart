@@ -104,7 +104,7 @@ class ProductController extends Controller
                         ];
                     }
                     foreach ($subVariasiData as $data) {
-                        dump(SubVariasiModel::create($data));
+                        SubVariasiModel::create($data);
                     }
                 }
                 return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
