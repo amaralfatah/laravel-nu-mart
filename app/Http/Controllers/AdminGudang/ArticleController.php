@@ -3,41 +3,89 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pengaturan\KontenModel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ArticleController extends Controller
 {
     public function get()
     {
-        return view('admin-gudang.articles.index');
+        $konten = KontenModel::all();
+        return view('admin-gudang.articles.index', compact('konten'));
     }
 
-    // TAMBAH
-    public function create() {
+    // TAMBAH DATA
+    public function create()
+    {
         return view('admin-gudang.articles.create');
     }
 
-    public function post() {
-        //
-    }
-    // END TAMBAH
+    public function post(Request $request)
+    {
+        Log::info('Request received.', ['request' => $request->all()]);
 
-    // EDIT
-    public function edit() {
-        return view('admin-gudang.articles.edit');
+        $data = $request->validate([
+            'kategori' => 'required|string|max:255',
+            'judul_artikel' => 'required|string|max:255',
+            'slug' => 'required|string|unique:konten,slug|max:255',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'video_artikel' => 'nullable|string|max:255',
+            'deskripsi' => 'nullable|string',
+        ]);
+        Log::info('Validation passed.', ['data' => $data]);
+
+        if ($request->hasFile('thumbnail')) {
+            $thumbnailPath = $request->file('thumbnail')->store('thumbnail', 'public');
+            $data['thumbnail'] = $thumbnailPath;
+            Log::info('Thumbnail uploaded.', ['path' => $thumbnailPath]);
+        } else {
+            Log::info('No thumbnail uploaded.');
+        }
+
+        KontenModel::create($data);
+        Log::info('Data saved to database.', ['data' => $data]);
+
+        Log::info('Redirecting with success message.');
+        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil ditambahkan!');
     }
 
-    public function update() {
-        //
-    }
-    // END EDIT
 
-    public function show() {
-        return view('admin-gudang.articles.show');
-    }
 
-    public function delete() {
-        //
+
+    // EDIT DATA
+    public function edit($id)
+    {
+        $konten = KontenModel::findOrFail($id);
+        return view('admin-gudang.articles.edit', compact('konten'));
     }
 
+    public function update(Request $request, $id)
+    {
+        $data = $request->validate([
+            'kategori' => 'required|string|max:255',
+            'judul_artikel' => 'required|string|max:255',
+            'slug' => 'required|string|max:255|unique:konten,slug,' . $id,
+            'thumbnail' => 'nullable|string|max:255',
+            'video_artikel' => 'nullable|string|max:255',
+            'deskripsi' => 'nullable',
+        ]);
+
+        KontenModel::where('id', $id)->update($data);
+        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil diupdate!');
+    }
+
+    // HAPUS DATA
+    public function delete($id)
+    {
+        KontenModel::findOrFail($id)->delete();
+        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil dihapus!');
+    }
+
+    // TAMPILKAN DETAIL
+    public function show($id)
+    {
+        $konten = KontenModel::findOrFail($id);
+        return view('admin-gudang.articles.show', compact('konten'));
+    }
 }

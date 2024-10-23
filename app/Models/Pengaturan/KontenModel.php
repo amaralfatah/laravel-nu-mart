@@ -9,13 +9,14 @@ use Illuminate\Database\Eloquent\Model;
 class KontenModel extends Model
 {
     use HasFactory, HasUuids;
+
+    protected $table = 'konten';
     protected $guarded = [];
 
     public function showData($id = null) {
         if ($id) {
-            return KontenModel::find($id)->latest()->get();
+            return KontenModel::where('id', $id)->first();
         }
-
         return KontenModel::latest()->get();
     }
 
@@ -24,11 +25,10 @@ class KontenModel extends Model
     }
 
     public function updateData($id, $data) {
-        return KontenModel::find($id)->update($data);
+        return KontenModel::where('id', $id)->update($data);
     }
 
     public function deleteData($id) {
-        return KontenModel::find($id)->delete();
+        return KontenModel::where('id', $id)->delete();
     }
-
 }

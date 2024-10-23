@@ -11,8 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('konten_models', function (Blueprint $table) {
-            $table->id();
+        Schema::create('konten', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->string('kategori', 255);
+            $table->string('judul_artikel', 255);
+            $table->string('slug', 255)->unique();
+            $table->string('thumbnail', 255)->nullable();
+            $table->string('video_artikel', 255)->nullable();
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }
