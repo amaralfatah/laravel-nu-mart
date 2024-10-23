@@ -46,7 +46,7 @@
                 @if ($konten->video_artikel)
                     @php
                         $videoUrl = $konten->video_artikel;
-                        $videoId = getYouTubeVideoLink('https://www.youtube.com/watch?v=zQreoFMeyCQ');
+                        $videoId = getYouTubeVideoLink($videoUrl);
                     @endphp
 
                     @if ($videoId)
