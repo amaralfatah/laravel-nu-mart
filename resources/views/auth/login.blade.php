@@ -14,7 +14,7 @@
                 <div class="app-brand justify-content-center">
                     <a href="index.html" class="app-brand-link gap-2">
                         <span class="app-brand-logo demo">
-                            <img src="{{ asset('assets/images/logo-koperasi.png') }}" width="250px"
+                            <img src="{{ asset('assets/images/logo-koperasi.png') }}" width="200px"
                                 alt="logo koperasi nahdatul ulama">
                         </span>
                     </a>
@@ -65,9 +65,19 @@
                     <div class="mb-3">
                         <button class="btn btn-primary-custom d-grid w-100" type="submit">Masuk</button>
                     </div>
-                    {{-- <p class="text-center fw-light ">Belum mempunyai akun? <a href="{{ route('register.index') }}"
-                            class="fw-bold text-primary-custom">Daftar</a>
-                    </p> --}}
+                    <div class="text-center">
+                        <div style="text-align: center; border: none; display: flex; align-items: center;" class="mb-3">
+                            <hr style="flex-grow: 1; border: 1px solid green; margin: 0 10px;">
+                            <span>Atau</span>
+                            <hr style="flex-grow: 1; border: 1px solid green; margin: 0 10px;">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <button class="btn btn-danger d-grid w-75 mx-auto" type="submit">Buat Akun</button>
+                    </div>
+                    <p class="text-center fw-light ">
+                        <a href="{{ url('/') }}" class="fw-bold text-primary-custom" style="color: grey">Lewati</a>
+                    </p>
                 </form>
             </div>
         </div>

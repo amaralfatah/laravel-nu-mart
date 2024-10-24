@@ -8,7 +8,7 @@
 @section('content')
 
     <!-- resources/views/components/user-header-back-title.blade.php -->
-    <x-user-header-back-title title="Notifikasi" onClick="goBack()" />
+    <x-user-header-back-title title="Notifikasi" href="{{ route('user.dashboard') }}" />
 
     <div class="container custom-container bg-white p-3" style="min-height: 95vh;">
         <!-- Tabs Navigation -->

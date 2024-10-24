@@ -18,7 +18,7 @@ class SesiTrue
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         if (!Auth::check()) {
-            Alert::error('Gagal', 'Anda tidak dapat akses halaman ini');
+            toast('Silahkan login untuk melanjutkan','warning');
             return redirect(route('login.index'));
         }
 
@@ -30,6 +30,6 @@ class SesiTrue
             }
         }
         Alert::error('Gagal', 'Anda tidak dapat akses halaman ini');
-        return redirect(route(Auth::user()->role).'.dashboard');
+        return redirect(route(Auth::user()->role.'.dashboard'));
     }
 }

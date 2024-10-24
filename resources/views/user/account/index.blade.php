@@ -23,7 +23,7 @@
             <h5 class="mb-0 text-center" style="flex-grow: 1;">Akun</h5>
 
             <!-- Notification Icon -->
-            <a href="{{ route('user.notifications') }}"><i class="bi bi-bell" style="font-size: 1.5rem;"></i></a>
+            {{-- <a href="{{ route('user.notifications') }}"><i class="bi bi-bell" style="font-size: 1.5rem;"></i></a> --}}
         </div>
     </div>
 </div>

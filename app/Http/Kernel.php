@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\mobileApps;
 use App\Http\Middleware\SesiFalse;
 use App\Http\Middleware\SesiTrue;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -68,5 +69,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role'  => SesiTrue::class,
         'sesiFalse' => SesiFalse::class,
+        'mobileApps' => mobileApps::class
     ];
 }

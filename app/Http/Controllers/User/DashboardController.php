@@ -15,7 +15,6 @@ class DashboardController extends Controller
 
     public function storeLastRoute()
     {
-        // Simpan route terakhir
         app(CartController::class)->storeLastRoute();
     }
 }
