@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('nama')->default('single-variant');
             $table->string('stok')->default('0')->nullable();
             $table->string('stok_minimal')->default('5')->nullable();
-            $table->decimal('harga_jual')->default('0')->nullable();
-            $table->decimal('harga_beli')->default('0')->nullable();
+            $table->string('harga_jual')->default('0')->nullable();
+            $table->string('harga_beli')->default('0')->nullable();
             $table->timestamps();
         });
     }
