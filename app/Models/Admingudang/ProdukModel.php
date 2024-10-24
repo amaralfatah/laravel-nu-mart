@@ -31,7 +31,7 @@ class ProdukModel extends Model
         if ($id) {
             return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->find($id);
         }
-        return ProdukModel::with(['variasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
+        return ProdukModel::with(['variasi.subVariasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
 
     }
 

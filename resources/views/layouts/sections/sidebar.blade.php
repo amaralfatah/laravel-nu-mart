@@ -119,8 +119,8 @@
 
         @if (Auth::user()->role == 'kasir')
             <!-- Dashboard -->
-            <li class="menu-item {{ Request::is('cashier/dashboard') ? 'active' : false }}">
-                <a href="{{ route('cashier.dashboard') }}" class="menu-link">
+            <li class="menu-item {{ Request::is('kasir/dashboard') ? 'active' : false }}">
+                <a href="{{ route('kasir.dashboard') }}" class="menu-link">
                     <i data-feather="bar-chart-2" class="menu-icon"></i>
                     <div data-i18n="Analytics">Dashboard</div>
                 </a>
@@ -136,12 +136,12 @@
                 </a>
                 <ul class="menu-sub">
                     <li class="menu-item {{ Request::is('cashier/orders*') ? 'active' : '' }}">
-                        <a href="{{ route('orders.index') }}" class="menu-link">
+                        <a href="" class="menu-link">
                             <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                         </a>
                     </li>
                     <li class="menu-item {{ Request::is('cashier/cashier*') ? 'active' : '' }}">
-                        <a href="{{ route('cashier.index') }}" class="menu-link">
+                        <a href="" class="menu-link">
                             <div data-i18n="POS">POS</div>
                         </a>
                     </li>
@@ -151,7 +151,7 @@
 
             <!-- laporan penjualan -->
             <li class="menu-item {{ Request::is('cashier/sales-report') ? 'active' : false }}">
-                <a href="{{ route('sales-report.index') }}" class="menu-link">
+                <a href="" class="menu-link">
                     <i data-feather="file-text" class="menu-icon"></i>
                     <div data-i18n="Analytics">Laporan Penjualan</div>
                 </a>
@@ -162,7 +162,7 @@
         @if (Request::is('finance*'))
             <!-- Dashboard -->
             <li class="menu-item {{ Request::is('finance/dashboard') ? 'active' : false }}">
-                <a href="{{ route('finance.dashboard') }}" class="menu-link">
+                <a href="" class="menu-link">
                     <i data-feather="bar-chart-2" class="menu-icon"></i>
                     <div data-i18n="Analytics">Dashboard</div>
                 </a>
@@ -171,7 +171,7 @@
 
             <!-- transaksi -->
             <li class="menu-item {{ Request::is('finance/transactions') ? 'active' : false }}">
-                <a href="{{ route('transactions.create') }}" class="menu-link">
+                <a href="" class="menu-link">
                     <i data-feather="shuffle" class="menu-icon"></i>
                     <div data-i18n="Analytics"></i> Transaksi</div>
                 </a>
@@ -186,12 +186,12 @@
                 </a>
                 <ul class="menu-sub">
                     <li class="menu-item {{ Request::is('finance/transactions/sales') ? 'active' : '' }}">
-                        <a href="{{ route('transactions.sales-transaction-report') }}" class="menu-link">
+                        <a href="" class="menu-link">
                             <div data-i18n="Transaksi Penjualan">Transaksi Penjualan</div>
                         </a>
                     </li>
                     <li class="menu-item {{ Request::is('finance/transactions/incomes') ? 'active' : '' }}">
-                        <a href="{{ route('transactions.income-transaction-report') }}" class="menu-link">
+                        <a href="" class="menu-link">
                             <div data-i18n="Transaksi Penjualan">Transaksi Pemasukan</div>
                         </a>
                     </li>

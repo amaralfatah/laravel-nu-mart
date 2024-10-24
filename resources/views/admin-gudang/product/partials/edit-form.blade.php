@@ -17,6 +17,8 @@
                                 <div class="fallback">
                                     <input name="foto_produk" type="file" accept="image/*"
                                         value="{{ $data->fotoProduk->value('nama') }}">
+                                    <input type="text" name="old_foto" value="{{ $data->fotoProduk->value('nama') }}"
+                                        hidden>
                                 </div>
                             </div>
                         </div>
@@ -40,6 +42,7 @@
                                 </div>
                                 <div class="fallback">
                                     <input name="video_produk" type="file" accept="video/*" max="1000000" />
+                                    <input type="text" name="old_video" value="{{ $data->video_produk }}" hidden>
                                 </div>
                             </div>
                         </div>
@@ -75,17 +78,20 @@
                     <span class="text-danger">*</span>
                 </label>
                 <div class="col-sm-10 col-md-8">
+                    {{-- @dd(isset($data->koleksi)) --}}
                     <select class="form-select js-example-templating" name="koleksi_id" required>
-                        @isset($data->koleksi)
-                            <option value="{{ $data->koleksi->id }}" selected>{{ $data->koleksi->name }}</option>
-                        @endisset
-                        <option selected disabled>Pilih Koleksi</option>
+                        @if (isset($data->koleksi))
+                            <option value="{{ $data->koleksi->id }}"
+                                data-image="{{ asset('sneat') }}/assets/img/avatars/{{ $data->koleksi->icon }}">
+                                {{ $data->koleksi->nama }}
+                            </option>
+                        @endif
                         @php
                             $koleksi = \App\Models\Admingudang\KoleksiModel::all();
                         @endphp
                         @foreach ($koleksi as $koleksiItem)
                             <option value="{{ $koleksiItem->id }}"
-                                {{ old('collection') == $koleksiItem->nama ? 'selected' : '' }}>
+                                data-image="{{ asset('sneat') }}/assets/img/avatars/{{ $koleksiItem->icon }}">
                                 {{ $koleksiItem->nama }}
                             </option>
                         @endforeach
@@ -167,8 +173,8 @@
                                 <table class="table table-striped" id="dynamicTable">
                                     <thead>
                                         <tr>
-                                            <th>Warna</th>
-                                            <th>Ukuran</th>
+                                            <th>Variasi 1</th>
+                                            <th>Variasi 2</th>
                                             <th>Harga Beli</th>
                                             <th>Harga Jual</th>
                                             <th>Stok</th>
@@ -180,35 +186,35 @@
                                         @foreach ($data->variasi as $dataItem)
                                             @foreach ($dataItem->subVariasi as $subVariasi)
                                                 <tr>
+                                                    <td>
+                                                        <input type="hidden" id="variasi_id"
+                                                            value="{{ $dataItem->id }}">
+                                                        <input type="text" id="variasi_nama"
+                                                            value="{{ $dataItem->nama }}">
+                                                    </td>
                                                     @if ($loop->first)
-                                                        <td rowspan="{{ $dataItem->subVariasi->count() }}">
-                                                            <input type="text" id="variasi_id"
-                                                                value="{{ $dataItem->id }}">
-                                                            <input type="text" id="variasi_nama"
-                                                                value="{{ $dataItem->nama }}">
-                                                        </td>
                                                     @endif
                                                     <td>
-                                                        <input type="text" id="subVariasi_id"
+                                                        <input type="hidden" id="subVariasi_id"
                                                             value="{{ $subVariasi->id }}">
                                                         <input type="text" id="subVariasi_nama"
                                                             value="{{ $subVariasi->nama }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_harga_beli"
-                                                            value="{{ $subVariasi->harga_beli }}">
+                                                            value="{{ $subVariasi->harga_beli ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_harga_jual"
-                                                            value="{{ $subVariasi->harga_jual }}">
+                                                            value="{{ $subVariasi->harga_jual ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <input type="text" id="subVariasi_stok"
-                                                            value="{{ $subVariasi->stok }}">
+                                                            value="{{ $subVariasi->stok ?? 0 }}">
                                                     </td>
                                                     <td>
                                                         <button type="button"
-                                                            class="btn btn-sm btn-primary btn-sm rounded">
+                                                            class="btn btn-sm btn-primary btn-edit rounded">
                                                             <i class='bx bx-edit-alt'></i>
                                                         </button>
                                                     </td>
