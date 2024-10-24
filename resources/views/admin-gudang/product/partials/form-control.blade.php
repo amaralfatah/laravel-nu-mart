@@ -8,14 +8,14 @@
                     <div class="card">
                         <h5 class="card-header" id="file-count">0/9</h5>
                         <div class="card-body">
-                            <div action="/upload" class="dropzone needsclick" id="dropzone-multi">
+                            <div>
                                 <div class="dz-message needsclick">
                                     Drop files here or click to upload
                                     <span class="note needsclick">(This is just a demo dropzone. Selected files are
                                         <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
                                 <div class="fallback">
-                                    <input name="file" type="file" />
+                                    <input name="foto_produk" type="file" accept="image/*" required>
                                 </div>
                             </div>
                         </div>
@@ -31,14 +31,15 @@
                     <div class="card">
                         <h5 class="card-header" id="file-count-video">0/1</h5>
                         <div class="card-body">
-                            <div action="/upload" class="dropzone needsclick" id="dropzone-basic-video">
+                            <div>
+                                {{-- <div action="/upload" class="dropzone needsclick" id="dropzone-basic-video"> --}}
                                 <div class="dz-message needsclick">
                                     Drop files here or click to upload
                                     <span class="note needsclick">(This is just a demo dropzone. Selected files are
                                         <span class="fw-medium">not</span> actually uploaded.)</span>
                                 </div>
                                 <div class="fallback">
-                                    <input name="file" type="file" />
+                                    <input name="video_produk" type="file" accept="video/*" max="1000000" />
                                 </div>
                             </div>
                         </div>
@@ -48,10 +49,13 @@
 
             <!-- / nama produk -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="name">Nama Produk</label>
+                <label class="col-sm-2 fw-semibold text-black" for="name">
+                    Nama Produk
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
-                    <input type="text" class="form-control" id="name" name="name"
-                        placeholder="Masukan nama produk" value="{{ old('name', $product->name ?? '') }}">
+                    <input type="text" class="form-control" id="nama_produk" name="nama"
+                        placeholder="Masukan nama produk" value="{{ old('nama') }}" oninput="generateSlug()" required>
                 </div>
             </div>
 
@@ -60,21 +64,25 @@
                 <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="slug" name="slug"
-                        placeholder="slug generate otomatis" disabled value="{{ old('slug', $product->slug ?? '') }}">
+                        placeholder="Slug generate otomatis" readonly required>
                 </div>
             </div>
 
             <!-- / koleksi -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
+                <label class="col-sm-2 fw-semibold text-black" for="collection">
+                    Koleksi
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select js-example-templating" name="collection">
-                        <option disabled {{ old('collection') ? '' : 'selected' }}>
-                            {{ old('collection') ? $product->collection : 'Pilih Koleksi' }}</option>
-                        @foreach ($collections as $collection)
-                            <option value="{{ $collection->name }}"
-                                {{ old('collection') == $collection->name ? 'selected' : '' }}>
-                                {{ $collection->name }}
+                    <select class="form-select js-example-templating" name="koleksi_id" required>
+                        <option selected disabled>Pilih Koleksi</option>
+                        @php
+                            $koleksi = \App\Models\Admingudang\KoleksiModel::all();
+                        @endphp
+                        @foreach ($koleksi as $koleksiItem)
+                            <option value="{{ $koleksiItem->id }}"
+                                {{ old('koleksi_id') == $koleksiItem->id ? 'selected' : '' }}>{{ $koleksiItem->nama }}
                             </option>
                         @endforeach
                     </select>
@@ -83,11 +91,14 @@
 
             <!-- / barcode -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="barcode">Barcode</label>
+                <label class="col-sm-2 fw-semibold text-black" for="barcode">
+                    Barcode
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
                     <div class="input-group">
                         <input type="text" class="form-control" id="barcode" name="barcode"
-                            placeholder="Masukan barcode" value="{{ old('barcode', $product->barcode ?? '') }}">
+                            placeholder="Masukan barcode" value="{{ old('barcode') }}" required>
                         <span class="input-group-text">
                             <img src="{{ asset('assets/images/icon-scan.svg') }}" alt="icon scan">
                         </span>
@@ -97,36 +108,48 @@
 
             <!-- / expired -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="expired">Tanggal Kadaluarsa</label>
+                <label class="col-sm-2 fw-semibold text-black" for="expired">
+                    Tanggal Kadaluarsa
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
-                    <input type="date" placeholder="MM/DD/YYYY" class="form-control"
-                        value="{{ old('expired', $product->expired ?? '') }}" />
+                    <input type="date" name="tgl_kadaluarsa" placeholder="MM/DD/YYYY" class="form-control"
+                        value="{{ old('tgl_kadaluarsa') }}" required>
                 </div>
             </div>
 
             <!-- / pilih supplier -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
+                <label class="col-sm-2 fw-semibold text-black" for="supplier">
+                    Pemasok
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
-                    <select class="form-select js-example-templating" name="supplier">
+                    <select class="form-select js-example-templating" name="user_id" required>
+                        @php
+                            $supplier = \App\Models\User::where('role', 'supplier')->get();
+                        @endphp
                         <option disabled selected> cari...</option>
-                        <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/2.jpg">
-                            Reza Arab</option>
-                        <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/elements/3.jpg"> Upin
-                        </option>
-                        <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/elements/4.jpg"> Ipin
-                        </option>
+                        @foreach ($supplier as $supplierItem)
+                            <option value="{{ $supplierItem->id }}"
+                                data-image="{{ asset('sneat') }}/assets/img/elements/{{ $supplierItem->profile_picture }}"
+                                {{ old('user_id') == $supplierItem->id ? 'selected' : '' }}>
+                                {{ $supplierItem->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
             </div>
 
             <!-- / deskripsi produk -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
+                <label class="col-sm-2 fw-semibold text-black" for="description">
+                    Deskripsi Produk
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
-                    <div id="description">
-                        <p>Hai</p>
-                    </div>
+                    <div id="description"></div>
+                    <input type="hidden" id="quill_html" name="deskripsi" value="{{ old('deskripsi') }}" required>
                 </div>
             </div>
 
@@ -197,7 +220,10 @@
 
             <!-- tabel variasi produk -->
             <div class="row mb-3 d-none" id="table_varian_from_repeater">
-                <label class="col-sm-2 fw-semibold text-black" for="variant">Tabel Varian</label>
+                <label class="col-sm-2 fw-semibold text-black" for="variant">
+                    Tabel Varian
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
                     <div class="row">
                         <div class="mb-3 d-flex justify-content-start p-0">
@@ -249,31 +275,30 @@
             <!-- Harga jika varian tidak ada -->
             <div id="priceInputContainer">
                 <div class="row mb-3">
-                    <label class="col-sm-2 fw-semibold text-black" for="variant">Stok</label>
+                    <label class="col-sm-2 fw-semibold text-black" for="variant">
+                        Stok
+                        <span class="text-danger">*</span>
+                    </label>
                     <div class="col-sm-10 col-md-8 d-flex gap-2">
-                        <div class="col-sm-6 col-md-6">
-                            <input type="number" class="form-control" name="stock_minimum"
-                                placeholder="Stock Minimum"
-                                value="{{ old('stock_minimum') ? $product->stock_minimum : '' }}">
-                        </div>
-                        <div class="col-sm-6 col-md-6">
+                        <div class="col-sm-6 col-md-12">
                             <input type="number" class="form-control" name="stok" placeholder="Stok"
-                                value="{{ old('stok') ? $product->stok : '' }}">
+                                value="{{ old('stok') }}">
                         </div>
                     </div>
                 </div>
                 <div class="row mb-3">
-                    <label class="col-sm-2 fw-semibold text-black" for="variant">Harga</label>
+                    <label class="col-sm-2 fw-semibold text-black" for="variant">
+                        Harga
+                        <span class="text-danger">*</span>
+                    </label>
                     <div class="col-sm-10 col-md-8 d-flex gap-2">
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control rupiah-input" name="selling_price"
-                                placeholder="Harga Jual" id="rupiah"
-                                value="{{ old('selling_price') ? $product->selling_price : '' }}">
+                            <input type="text" class="form-control rupiah-input" name="harga_jual"
+                                placeholder="Harga Jual" id="rupiah" value="{{ old('harga_jual') }}">
                         </div>
                         <div class="col-sm-6 col-md-6">
-                            <input type="text" class="form-control rupiah-input" name="purchase_price"
-                                placeholder="Harga Beli"
-                                value="{{ old('purchase_price') ? $product->purchase_price : '' }}">
+                            <input type="text" class="form-control rupiah-input" name="harga_beli"
+                                placeholder="Harga Beli" value="{{ old('harga_beli') }}">
                         </div>
                     </div>
                 </div>
@@ -281,33 +306,36 @@
 
             <!-- / ukuran produk -->
             <div class="row my-3">
-                <label class="col-sm-2 fw-semibold text-black" for="variant">Ukuran Produk</label>
+                <label class="col-sm-2 fw-semibold text-black" for="variant">
+                    Ukuran Produk
+                    <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8 d-flex gap-1">
                     <div class="col-sm-6 col-md-3">
                         <div class="input-group">
-                            <input type="number" class="form-control" placeholder="Berat" aria-describedby="berat"
-                                value="{{ old('berat') ? $product->berat : '' }}">
+                            <input type="number" name="berat" class="form-control" placeholder="Berat"
+                                aria-describedby="berat" value="{{ old('berat') }}" required>
                             <span id="berat" class="input-group-text cursor-pointer">gr</span>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3">
                         <div class="input-group">
-                            <input type="number" class="form-control" placeholder="Panjang"
-                                aria-describedby="panjang" value="{{ old('panjang') ? $product->panjang : '' }}">
+                            <input type="number" name="panjang" class="form-control" placeholder="Panjang"
+                                aria-describedby="panjang" value="{{ old('panjang') }}" required>
                             <span id="panjang" class="input-group-text cursor-pointer">cm</span>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Lebar" aria-describedby="lebar"
-                                value="{{ old('lebar') ? $product->lebar : '' }}">
+                            <input type="number" name="lebar" class="form-control" placeholder="Lebar"
+                                aria-describedby="lebar" value="{{ old('lebar') }}" required>
                             <span id="lebar" class="input-group-text cursor-pointer">cm</span>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Tinggi"
-                                aria-describedby="tinggi" value="{{ old('tinggi') ? $product->tinggi : '' }}">
+                            <input type="number" name="tinggi" class="form-control" placeholder="Tinggi"
+                                aria-describedby="tinggi" value="{{ old('tinggi') }}" required>
                             <span id="tinggi" class="input-group-text cursor-pointer">cm</span>
                         </div>
                     </div>
@@ -318,7 +346,7 @@
             <!-- / button submit dan cancel -->
             <div class="row mb-3">
                 <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
-                    <a href="{{ route('products.index') }}" type="button"
+                    <a href="{{ route('admingudang.produk') }}" type="button"
                         class="btn btn-outline-secondary">Batal</a>
                     <button type="submit" class="btn btn-primary-custom ms-2">Simpan</button>
                 </div>

@@ -6,13 +6,24 @@
         <h3 class="fw-bold fs-1 mb-3 text-black">Tambah Artikel</h3>
         <hr>
 
-        @component('components.alert', [
-            'type' => 'danger',
-            'message' => 'Waduhhh isi semua bro!',
-        ])
-        @endcomponent
-        {{-- <form action="{{ route('articles.store') }}" id="formDropzone" method="POST" enctype="multipart/form-data"> --}}
-        <form action="#!" enctype="multipart/form-data" method="POST">
+        {{-- @component('components.alert', [
+    'type' => 'danger',
+    'message' => 'Waduhhh isi semua bro!',
+])
+        @endcomponent --}}
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('admingudang.pengaturan.konten.post') }}" id="formDropzone" enctype="multipart/form-data"
+            method="POST">
             @csrf
             @include('admin-gudang.articles.partials.form-control')
         </form>
@@ -38,9 +49,17 @@
 
     <!-- / quill -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/quill/quill.js"></script>
+
     <script>
+        // Inisialisasi Quill editor
         const quill = new Quill('#description', {
             theme: 'snow'
+        });
+
+        // Update the hidden input field when the content changes
+        quill.on('text-change', function() {
+            const html = quill.root.innerHTML;
+            document.getElementById('quill_html').value = html;
         });
     </script>
 
@@ -60,4 +79,19 @@
             });
         });
     </script>
+
+    <script>
+        // Fungsi untuk menghasilkan slug secara otomatis
+        function generateSlug() {
+            const title = document.getElementById('title').value;
+            const slug = title
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '') // Menghapus karakter yang tidak diperlukan
+                .replace(/\s+/g, '-') // Mengubah spasi menjadi tanda "-"
+                .replace(/-+/g, '-'); // Menghindari "-" berulang
+
+            document.getElementById('slug').value = slug;
+        }
+    </script>]
 @endpush

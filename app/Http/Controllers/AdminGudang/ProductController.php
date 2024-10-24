@@ -3,307 +3,223 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\FotoProdukModel;
+use App\Models\Admingudang\ProdukModel;
+use App\Models\Admingudang\SubVariasiModel;
+use App\Models\Admingudang\VariasiModel;
+use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    protected $adminGudang;
+    public function __construct(AdminGudangServices $adminGudang)
+    {
+        $this->adminGudang = $adminGudang;
+    }
     public function index()
     {
-        //data dummy
-        $products = collect([
-            [
-                'id' => 1,
-                'imgProduct' => '1.png',
-                'name' => 'Galon',
-                'collection' => 'Peralatan Rumah',
-                'slug' => 'galon',
-                'supplier' => 'Ipin',
-                'imgProfile' => '5.png',
-                'stock' => 10,
-                'price' => 230000
-            ],
-
-            [
-                'id' => 3,
-                'imgProduct' => '1.png',
-                'name' => 'Meja Gaming',
-                'collection' => 'Elektronik',
-                'slug' => 'meja-gaming',
-                'supplier' => 'Reza Arab',
-                'imgProfile' => '6.png',
-                'stock' => 20,
-                'price' => 400000
-            ],
-            [
-                'id' => 4,
-                'imgProduct' => '7.png',
-                'name' => 'Keyboard',
-                'collection' => 'Elektronik',
-                'slug' => 'keyboard',
-                'supplier' => 'Dedy Core',
-                'imgProfile' => '1.png',
-                'stock' => 15,
-                'price' => 30000
-            ],
-            [
-                'id' => 5,
-                'imgProduct' => '5.png',
-                'name' => 'Motor NMax',
-                'collection' => 'Otomotif',
-                'slug' => 'motor-nmax',
-                'supplier' => 'Reza Arab',
-                'imgProfile' => '6.png',
-                'stock' => 10,
-                'price' => 200000
-            ],
-        ])->map(fn($product) => (object) $product);
-
-        // koleksi dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-            ],
-            [
-                'id' => 2,
-                'name' => 'Peralatan Rumah'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Otomotif'
-            ]
-        ])->map(fn($collection) => (object) $collection);
-
-        // pemasok dummy
-        $suppliers = collect([
-            [
-                'id' => 1,
-                'name' => 'Ayu Tingting'
-            ],
-            [
-                'id' => 2,
-                'name' => 'Reza Arab'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Dedy Core'
-            ],
-            [
-                'id' => 4,
-                'name' => 'Rendi Pangalila'
-            ]
-        ])->map(fn($supplier) => (object) $supplier);
-
         return view('admin-gudang.product.index', [
-            'products' => $products,
-            'collections' => $collections,
-            'suppliers' => $suppliers
+            'data' => ProdukModel::showData()
         ]);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        // koleksi dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-            ],
-            [
-                'id' => 2,
-                'name' => 'Peralatan Rumah'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Otomotif'
-            ]
-        ])->map(fn($collection) => (object) $collection);
+        return view('admin-gudang.product.create');
+    }
 
-        // pemasok dummy
-        $suppliers = collect([
-            [
-                'id' => 1,
-                'name' => 'Ayu Tingting'
-            ],
-            [
-                'id' => 2,
-                'name' => 'Reza Arab'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Dedy Core'
-            ],
-            [
-                'id' => 4,
-                'name' => 'Ipin'
-            ]
-        ])->map(fn($supplier) => (object) $supplier);
+    public function post(Request $request)
+    {
 
-        return view('admin-gudang.product.create', [
-            'collections' => $collections,
-            'suppliers' => $suppliers
+        // dd($request->all());
+        $request->validate([
+            'foto_produk'   => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'nama'          => 'required',
+            'slug'          => 'required',
+            'deskripsi'     => 'required',
+            'berat'         => 'required',
+            'panjang'       => 'required',
+            'lebar'         => 'required',
+            'tinggi'        => 'required'
         ]);
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        // return redirect()->route('product.index');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        $product = $product = [
-            'id' => 1,
-            'images' => [
-                [
-                    'id' => 1,
-                    'path' => 'avatars/1.png'
-                ],
-
-                [
-                    'id' => 2,
-                    'path' => 'avatars/5.png'
-                ],
-                [
-                    'id' => 3,
-                    'path' => 'avatars/6.png'
-                ],
-                [
-                    'id' => 4,
-                    'path' => 'avatars/7.png'
-                ],
-                [
-                    'id' => 5,
-                    'path' => 'elements/1.jpg'
-                ],
-                [
-                    'id' => 6,
-                    'path' => 'elements/2.jpg'
-                ],
-                [
-                    'id' => 7,
-                    'path' => 'elements/3.jpg'
-                ]
-
-            ],
-            'video' => 'videos/example.mp4',
-            'name' => 'Galon',
-            'collection' => 'Peralatan Rumah',
-            'slug' => 'galon',
-            'supplier' => 'Ipin',
-            'stock_minimum' => null,
-            'stock' => null,
-            'selling_price' => null,
-            'purchase_price' => null,
-            'barcode' => 'BMC12324',
-            'description' => '<p><strong>ini title</strong></p><p><em>testing saja</em></p><p>abcdefghijklmnopqrstuvwxyz</p>',
-            'isVariant' => true,
-            'variants' => [
-                [
-                    'id' => 1,
-                    'name' => 'S',
-                    'selling_price' => 20000,
-                    'purchase_price' => 10000,
-                    'stock' => 10,
-                    'code_product' => 'BMC42498'
-                ],
-                [
-                    'id' => 2,
-                    'name' => 'M',
-                    'selling_price' => 20000,
-                    'purchase_price' => 10000,
-                    'stock' => 10,
-                    'code_product' => 'BMC434345'
-                ],
-                [
-                    'id' => 3,
-                    'name' => 'L',
-                    'selling_price' => 20000,
-                    'purchase_price' => 10000,
-                    'stock' => 10,
-                    'code_product' => 'BMC12324'
-                ],
-            ],
-            'width' => 15,
-            'height' => 12,
-            'weight' => 10,
-            'length' => 10
-        ];
-        return view('admin-gudang.product.show', [
-            'product' => (object) $product // Mengonversi array menjadi objek
+        // Produk
+        $produk                 = $request->only([
+            'user_id',
+            'koleksi_id',
+            'video_produk',
+            'nama',
+            'slug',
+            'barcode',
+            'tgl_kadaluarsa',
+            'deskripsi',
+            'berat',
+            'panjang',
+            'lebar',
+            'tinggi'
         ]);
+
+        if ($request->has('video_produk')) {
+            $request->validate([
+                'video_produk' => 'mimetypes:video/mp4,video/x-m4v,video/*|max:1000000'
+            ]);
+            $hasVideo                = $request->file('video_produk')->hashName();
+            $request->file('video_produk')->move(public_path('videoproduk'), $hasVideo);
+            $produk['video_produk']    = $hasVideo;
+        }
+
+        // foto produk
+        $hasName                = $request->file('foto_produk')->hashName();
+        $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
+        $foto_produk['nama']    = $hasName;
+
+        // Variasi dan Sub variasi
+        if ($request->filled('harga_jual', 'harga_beli', 'stok')) {
+            $variasi    = ['nama' => $request->nama];
+            $subVariasi =
+                [
+                    [
+                        'stok'  => $request->stok,
+                        'harga_beli'  => $request->harga_beli,
+                        'harga_jual'  => $request->harga_jual
+                    ]
+                ];
+        } else {
+            if (count($request->input('outer-group')) < 2) {
+                $variasi = [];
+                foreach ($this->adminGudang->singleVariant($request->all()) as $key) {
+                    $variasi['nama']    = $key['nama'];
+                    $subVariasi         = $key['inner-group'];
+                }
+            } else {
+                $data = $this->adminGudang->multipleVariant($request->all());
+
+                $produk = ProdukModel::tambahData($produk);
+                $produkID = $produk->id;
+
+                $foto_produk['produk_id'] = $produkID;
+                FotoProdukModel::tambahData($foto_produk);
+
+                foreach ($data as $key) {
+                    $variasiData = [
+                        'produk_id' => $produkID,
+                        'nama' => $key['nama']
+                    ];
+                    $variasi = VariasiModel::create($variasiData);
+                    $variasiID = $variasi->id;
+                    // Membuat sub-variasi
+                    $subVariasiData = [];
+                    foreach ($key['inner-group'] as $subKey) {
+                        $subVariasiData[] = [
+                            'variasi_id'    => $variasiID,
+                            'nama'          => $subKey['nama'],
+                            'harga_jual'    => $subKey['harga_jual'],
+                            'harga_beli'    => $subKey['harga_beli'],
+                            'stok'          => $subKey['stok']
+                        ];
+                    }
+                    foreach ($subVariasiData as $data) {
+                        SubVariasiModel::create($data);
+                    }
+                }
+                return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
+            }
+        }
+
+        // Querry
+        try {
+            $this->adminGudang->storeProduk($produk, $foto_produk, $variasi, $subVariasi);
+            return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Ditambahkan');
+        } catch (\Throwable $th) {
+            Alert::error('Error', $th->getMessage());
+            return redirect()->back();
+        }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $slug)
+    public function edit($id)
     {
-        // koleksi dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-            ],
-            [
-                'id' => 2,
-                'name' => 'Peralatan Rumah'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Otomotif'
-            ]
-        ])->map(fn($collection) => (object) $collection);
-
-        // pemasok dummy
-        $suppliers = collect([
-            [
-                'id' => 1,
-                'name' => 'Ayu Tingting'
-            ],
-            [
-                'id' => 2,
-                'name' => 'Reza Arab'
-            ],
-            [
-                'id' => 3,
-                'name' => 'Dedy Core'
-            ],
-            [
-                'id' => 4,
-                'name' => 'Rendi Pangalila'
-            ]
-        ])->map(fn($supplier) => (object) $supplier);
-
         return view('admin-gudang.product.edit', [
-
-            'suppliers' => $suppliers,
-            'collections' => $collections
+            'data'      => ProdukModel::showData($id)
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $slug)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'foto_produk'   => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'video_produk'   => 'nullable|mimetypes:video/mp4,video/x-m4v,video/*|max:1000000',
+            'nama'          => 'required',
+            'slug'          => 'required',
+            'deskripsi'     => 'required',
+            'berat'         => 'required',
+            'panjang'       => 'required',
+            'lebar'         => 'required',
+            'tinggi'        => 'required'
+        ]);
+
+        $data = $request->only([
+            'user_id',
+            'koleksi_id',
+            'video_produk',
+            'nama',
+            'slug',
+            'barcode',
+            'tgl_kadaluarsa',
+            'deskripsi',
+            'berat',
+            'panjang',
+            'lebar',
+            'tinggi'
+        ]);
+
+        if ($request->hasFile('foto_produk')) {
+            if ($request->has('old_foto') && $request->old_foto !== 'default.jpg') {
+                @unlink(public_path('fotoproduk/' . $request->old_foto));
+            }
+            $hasName                = $request->file('foto_produk')->hashName();
+            $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
+            dump(FotoProdukModel::updateData($id, ['nama' => $hasName]));
+        }
+
+        if ($request->hasFile('video_produk')) {
+            @unlink(public_path('videoproduk/' . $request->old_video));
+            $hasVideo                = $request->file('video_produk')->hashName();
+            $request->file('video_produk')->move(public_path('videoproduk'), $hasVideo);
+            $data['video_produk']    = $hasVideo;
+        }
+
+        if (ProdukModel::editData($data, $id)) {
+            return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Dirubah!');
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $slug) {}
+    public function show($id)
+    {
+        return view('admin-gudang.product.show', [
+            'data'  => ProdukModel::showData($id)
+        ]);
+    }
+
+
+    public function delete($id)
+    {
+        if (ProdukModel::hapusData($id)) {
+            return redirect()->route('admingudang.produk')->with('success', 'Produk Berhasil Dihapus');
+        }
+    }
+
+
+    // Varian JSON
+    public function varianJsonPut($varian_id, $subVarian_id, Request $request)
+    {
+        $request->validate([
+            'nama_varian'   => 'required',
+            'nama_sub_varian' => 'required',
+            'harga_jual'    => 'required',
+            'harga_beli'    => 'required',
+            'stok'          => 'required',
+        ]);
+        return $this->adminGudang->JsonUpdate($varian_id, $subVarian_id, $request->except(['_token']));
+    }
 }

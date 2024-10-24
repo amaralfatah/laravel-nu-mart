@@ -1,13 +1,14 @@
 @extends('layouts.app')
 
 @section('title', 'Produk - Nu Mart')
+@section('produk-active', 'active')
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Daftar Produk</h3>
 
-            @if (Request::is('admin*'))
-                <a href="{{ route('products.create') }}"
+            @if (Auth::user()->role == 'admingudang')
+                <a href="{{ route('admingudang.produk.tambah') }}"
                     class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                     <i data-feather="plus" class="me-2"></i>
                     Tambah Produk
@@ -19,10 +20,10 @@
         <!-- / table product -->
         <div class="card mt-4">
             <div class="card-body">
-                @if (Request::is('admin*'))
+                @if (session('success'))
                     @component('components.alert', [
                         'type' => 'success',
-                        'message' => 'Good Job!',
+                        'message' => session('success'),
                     ])
                     @endcomponent
                 @endif
@@ -31,22 +32,27 @@
                     <div class="d-flex gap-2">
                         <div class="col-md-4">
                             <select id="collection-filter" class="form-select js-example-templating">
-                                <option selected value="">Semua Koleksi</option>
-                                @foreach ($collections as $collection)
-                                    <option value="{{ $collection->name }}">{{ $collection->name }}</option>
+                                <option value="" selected>Semua Koleksi</option>
+                                @php
+                                    $koleksi = \App\Models\Admingudang\KoleksiModel::all();
+                                @endphp
+                                @foreach ($koleksi as $koleksiItem)
+                                    <option value="{{ $koleksiItem->nama }}">{{ $koleksiItem->nama }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-4">
                             <select id="supplier-filter" class="form-select js-example-templating" name="supplier">
                                 <option selected value=""> Semua Pemasok</option>
-                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/avatars/6.png">
-                                    Reza Arab</option>
-                                <option value="Upin" data-image="{{ asset('sneat') }}/assets/img/avatars/1.png"> Dedy
-                                    Core
-                                </option>
-                                <option value="Ipin" data-image="{{ asset('sneat') }}/assets/img/avatars/7.png"> Ipin
-                                </option>
+                                @php
+                                    $supplier = \App\Models\User::where('role', 'supplier')->get();
+                                @endphp
+                                @foreach ($supplier as $supplierItem)
+                                    <option value="{{ $supplierItem->name }}"
+                                        data-image="{{ asset('sneat') }}/assets/img/avatars/{{ $supplierItem->profile_picture }}">
+                                        {{ $supplierItem->name }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-md-3">
@@ -70,56 +76,81 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            @forelse ($products as $product)
+                            @php
+                                $no = 1;
+                            @endphp
+                            @foreach ($data as $dataItem)
+                                @php
+                                    $subVariasi = $dataItem->variasi->flatMap(function ($variasi) {
+                                        return $variasi->subVariasi;
+                                    });
+                                    $minStok = $subVariasi->min('stok');
+                                    $maxStok = $subVariasi->max('stok');
+                                    $minHarga = $subVariasi->min('harga_beli');
+                                    $maxHarga = $subVariasi->max('harga_beli');
+                                @endphp
                                 <tr>
                                     <td>
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="avatar-wrapper">
-                                                <div class="avatar avatar-sm me-3"><img
-                                                        src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProfile }}"
-                                                        alt="product-Wooden Chair" class="rounded-2"></div>
+                                                <div class="avatar avatar-sm me-3">
+                                                    <img src="{{ asset('fotoproduk') }}/{{ $dataItem->fotoProduk->value('nama') }}"
+                                                        alt="product-Wooden Chair" class="rounded-2">
+                                                </div>
                                             </div>
                                             <div class="d-flex flex-column">
-                                                <h6 class="text-heading mb-0">{{ $product->name }}</h6>
+                                                <h6 class="text-heading mb-0">{{ $dataItem->nama }}</h6>
                                             </div>
                                         </div>
                                     </td>
-                                    <td><span>{{ $product->collection }}</span></td>
                                     <td>
-                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $product->imgProfile }}"
-                                            alt="foto profil pemasok" class="rounded-circle" width="35px">
-                                        <span>{{ $product->supplier }}</span>
+                                        <span>{{ isset($dataItem->koleksi->nama) ? $dataItem->koleksi->nama : 'Tidak Ada Koleksi' }}</span>
                                     </td>
-                                    <td><span>{{ $product->price }}</span></td>
-                                    <td><span>{{ $product->stock }}</span></td>
                                     <td>
-                                        @if (Request::is('manager*'))
-                                            <a href="{{ route('management-products.show', $product->slug) }}"
+                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->user->profile_picture }}"
+                                            alt="{{ $dataItem->user->profile_picture }}" class="rounded-circle"
+                                            width="35px">
+                                        <span>{{ $dataItem->user->name }}</span>
+                                    </td>
+                                    <td>
+                                        <span>
+                                            {{ 'Rp. ' . $minHarga }}
+                                            -
+                                            {{ 'Rp. ' . $maxHarga }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span>
+                                            {{ $minStok }} - {{ $maxStok }} Unit
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (Auth::user()->role == 'admingudang')
+                                            <a href="{{ route('admingudang.produk.show', ['id' => $dataItem->id]) }}"
                                                 class="text-secondary me-2">
                                                 <span><i data-feather="eye"></i></span></a>
-                                        @endif
-                                        @if (Request::is('admin*'))
-                                            <a href="{{ route('products.show', $product->slug) }}"
+
+                                            <a href="{{ route('admingudang.produk.edit', ['id' => $dataItem->id]) }}"
                                                 class="text-secondary me-2">
-                                                <span><i data-feather="eye"></i></span></a>
-
-                                            <a href="{{ route('products.edit', $product->slug) }}"
-                                                class="text-secondary me-2"><span><i data-feather="edit-2"></i></span></a>
-                                            <a href="#!" data-bs-toggle="modal" data-bs-target="#modalDelete"
-                                                class="text-secondary"><i data-feather="trash-2"></i></a>
+                                                <span><i data-feather="edit-2"></i></span>
+                                            </a>
+                                            <a href="#!" data-bs-toggle="modal"
+                                                data-bs-target="#konfirmasiModal{{ $dataItem->id }}"
+                                                class="text-secondary">
+                                                <i data-feather="trash-2"></i>
+                                            </a>
                                         @endif
-
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4">
-                                        <p class="text-center">Tidak ada data</p>
-                                    </td>
-                                </tr>
-                            @endforelse
-
-
+                                <!-- Modal -->
+                                @component('components.confirmation-modal', [
+                                    'modalId' => 'konfirmasiModal' . $dataItem->id,
+                                    'title' => 'Konfirmasi Hapus Produk',
+                                    'message' => 'Apakah anda yakin ingin menghapus produk ini?',
+                                    'url' => route('admingudang.produk.delete', ['id' => $dataItem->id]),
+                                ])
+                                @endcomponent
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -129,14 +160,6 @@
         <!-- / table product -->
 
     </div>
-
-    <!-- Modal -->
-    @component('components.confirmation-modal', [
-        'modalId' => 'modalDelete',
-        'title' => 'Konfirmasi Hapus Produk',
-        'message' => 'Apakah anda yakin ingin menghapus produk ini?',
-    ])
-    @endcomponent
 @endsection
 
 @push('styles')

@@ -3,6 +3,9 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\User;
+use Faker\Factory;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,11 +15,88 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $faker = Factory::create();
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'admingudang',
+            'email'     => "admingudang@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'admingudang'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'manager',
+            'email'     => "manager@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'manager'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'kasir',
+            'email'     => "kasir@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'kasir'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'keuangan',
+            'email'     => "keuangan@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'keuangan'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'investor',
+            'email'     => "investor@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'investor'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'supplier',
+            'email'     => "supplier@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'supplier'
+        ]);
+
+        User::create([
+            'name'      => $faker->name,
+            'username'  => 'user',
+            'email'     => "user@bisamedia.com",
+            'password'  => bcrypt('numart2024'),
+            'phone'     => $faker->phoneNumber,
+            'address'   => $faker->address,
+            'role'      => 'user'
+        ]);
+
+        for ($i=0; $i < 50; $i++) {
+            User::create([
+                'name'      => $faker->name,
+                'username'  => $faker->userName,
+                'email'     => $faker->unique()->safeEmail(),
+                'password'  => bcrypt('numart2024'),
+                'phone'     => $faker->phoneNumber,
+                'address'   => $faker->address,
+                'role'      => 'user'
+            ]);
+        }
     }
 }

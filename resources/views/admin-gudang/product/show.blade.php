@@ -1,6 +1,5 @@
 @extends('layouts.app')
-
-@section('title', 'Milku - Nu Mart')
+@section('title', 'Detail Produk - Nu Mart')
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="d-flex justify-content-start">
@@ -12,27 +11,33 @@
             <div class="card-body">
                 <div class="col-xxl">
 
-                    <!-- / foto produk -->
-                    <div class="row mb-3">
-                        <label class="col-sm-2 fw-semibold text-black" for="imgProduk">Foto Produk</label>
-                        <div class="col-sm-10 col-md-8">
-                            <div class="row">
-                                @foreach ($product->images as $image)
+                    @foreach ($data->fotoProduk as $gambarItem)
+                        <!-- / foto produk -->
+                        <div class="row mb-3">
+                            <label class="col-sm-2 fw-semibold text-black" for="imgProduk">Foto Produk</label>
+                            <div class="col-sm-10 col-md-8">
+                                <div class="row">
                                     <div class="col-6 col-md-3 mb-3">
-                                        <img src="{{ asset('sneat/assets/img/' . $image['path']) }}" class="img-thumbnail"
+                                        <img src="{{ asset('fotoproduk') . '/' . $gambarItem->nama }}" class="img-thumbnail"
                                             style="width: 100%; max-width: 200px; height: auto;">
                                     </div>
-                                @endforeach
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    @endforeach
 
                     <!-- / video produk -->
+                    {{-- @dd(asset('videoproduk') . '/' . $data->video_produk) --}}
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="videoProduk">Vidio Produk</label>
                         <div class="col-sm-10 col-md-8">
-                            <iframe src="{{ asset('sneat') }}/assets/{{ $product->video }}" width="100%" height="315"
-                                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                            @isset($data->video_produk)
+                                <iframe src="{{ asset('videoproduk') . '/' . $data->video_produk }}" width="100%"
+                                    height="315" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                            @else
+                                <h5>Video Tidak Ada</h5>
+                            @endisset
+
 
                         </div>
                     </div>
@@ -41,7 +46,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="name">Nama Produk</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->name }}</p>
+                            <p>{{ $data->nama }}</p>
                         </div>
                     </div>
 
@@ -49,9 +54,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                         <div class="col-sm-10 col-md-8">
-                            <input type="text" class="form-control" id="slug" name="slug"
-                                placeholder="slug generate otomatis" disabled
-                                value="{{ old('slug', $product->slug ?? '') }}">
+                            <p>{{ $data->slug }}</p>
                         </div>
                     </div>
 
@@ -59,7 +62,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->collection }}</p>
+                            <p>{{ isset($data->koleksi) ? $data->koleksi->nama : '-' }}</p>
                         </div>
                     </div>
 
@@ -68,7 +71,10 @@
                         <label class="col-sm-2 fw-semibold text-black" for="barcode">Barcode</label>
                         <div class="col-sm-10 col-md-8">
                             <div class="input-group">
-                                <p>{{ $product->barcode }}</p>
+                                <p>{{ $data->barcode }}</p>
+                                <img src='https://public-api.qr-code-generator.com/v1/create/free?image_format=SVG&image_width=500&foreground_color=%23000000&frame_color=%23000000&frame_name=no-frame&qr_code_logo=&qr_code_pattern=
+                                &qr_code_text={{ $data->barcode }}'
+                                    rel="nofollow" alt="qr code" width="400" height="400">
                             </div>
                         </div>
                     </div>
@@ -85,7 +91,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="supplier">Pemasok</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ $product->supplier }}</p>
+                            <p>{{ $data->user->name }}</p>
                         </div>
                     </div>
 
@@ -93,110 +99,52 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
                         <div class="col-sm-10 col-md-8">
-
-                            {!! $product->description !!}
-
+                            {!! $data->deskripsi !!}
                         </div>
                     </div>
-
                     <!-- Variasi Produk -->
-                    @if (!@empty($product->variants))
-                        <!-- Jika variasi produk ada (Tabel Varian) -->
-                        <div class="row mb-3" id="variantTableContainer">
-                            <div class="col-sm-10 col-md-10">
-                                <div class="card">
-                                    <div class="card-header d-flex justify-content-between items-center">
-                                        <h5>Varian</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="table-responsive text-nowrap">
-                                            <table class="table table-striped" id="dynamicTable">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Warna</th>
-                                                        <th>Ukuran</th>
-                                                        <th>Harga Beli</th>
-                                                        <th>Harga Jual</th>
-                                                        <th>Stok</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <!-- varian -->
-                                                    <tr>
-                                                        <td rowspan="3">Merah</td>
-                                                        <td>M</td>
-                                                        <td>Rp 500.000</td>
-                                                        <td>Rp. 600.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>L</td>
-                                                        <td>Rp 600.000</td>
-                                                        <td>Rp. 700.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>XL</td>
-                                                        <td>Rp 700.000</td>
-                                                        <td>Rp. 800.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                    <!-- varian -->
-                                                    <tr>
-                                                        <td rowspan="3">Biru</td>
-                                                        <td>M</td>
-                                                        <td>Rp 500.000</td>
-                                                        <td>Rp. 600.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>L</td>
-                                                        <td>Rp 600.000</td>
-                                                        <td>Rp. 700.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>XL</td>
-                                                        <td>Rp 700.000</td>
-                                                        <td>Rp. 800.000</td>
-                                                        <td>50</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
+                    <!-- Jika variasi produk ada (Tabel Varian) -->
+                    <div class="row mb-3" id="variantTableContainer">
+                        <div class="col-sm-10 col-md-10">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between items-center">
+                                    <h5>Varian</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-striped" id="dynamicTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Warna</th>
+                                                    <th>Ukuran</th>
+                                                    <th>Harga Beli</th>
+                                                    <th>Harga Jual</th>
+                                                    <th>Stok</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- varian -->
+                                                @foreach ($data->variasi as $dataItem)
+                                                    @foreach ($dataItem->subVariasi as $subVariasi)
+                                                        <tr>
+                                                            @if ($loop->first)
+                                                                <td rowspan="{{ $dataItem->subVariasi->count() }}">
+                                                                    {{ $dataItem->nama }}</td>
+                                                            @endif
+                                                            <td>{{ $subVariasi->nama }}</td>
+                                                            <td>{{ $subVariasi->harga_beli }}</td>
+                                                            <td>{{ $subVariasi->harga_jual }}</td>
+                                                            <td>{{ $subVariasi->stok }}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endforeach
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    @else
-                        <!-- Stok jika varian tidak ada -->
-                        <div class="row mb-3" id="priceInputContainer">
-                            <label class="col-sm-2 fw-semibold text-black" for="variant">Stok</label>
-                            <div class="col-sm-10 col-md-8 d-flex gap-2">
-                                <div class="col-sm-6 col-md-6">
-                                    <p>{{ $product->stock_minimum }}</p>
-                                </div>
-                                <div class="col-sm-6 col-md-6">
-                                    <p>{{ $product->stock }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Harga jika varian tidak ada -->
-                        <div class="row mb-3" id="priceInputContainer">
-                            <label class="col-sm-2 fw-semibold text-black" for="variant">Harga</label>
-                            <div class="col-sm-10 col-md-8 d-flex gap-2">
-                                <div class="col-sm-6 col-md-6">
-                                    <input type="text" class="form-control" name="selling_price" placeholder="Harga Jual"
-                                        value="{{ old('selling_price') ? $product->selling_price : '' }}">
-                                </div>
-                                <div class="col-sm-6 col-md-6">
-                                    <input type="text" class="form-control" name="purchase_price"
-                                        placeholder="Harga Beli"
-                                        value="{{ old('purchase_price') ? $product->purchase_price : '' }}">
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+                    </div>
 
                     <!-- / ukuran produk -->
                     <div class="row mb-5">
@@ -205,28 +153,28 @@
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="number" class="form-control" placeholder="weight"
-                                        aria-describedby="weight" value="{{ $product->weight }}" disabled>
+                                        aria-describedby="weight" value="{{ $data->berat }}" disabled>
                                     <span id="weight" class="input-group-text cursor-pointer">kg</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="number" class="form-control" placeholder="length"
-                                        aria-describedby="length" value="{{ $product->length }}" disabled>
+                                        aria-describedby="length" value="{{ $data->panjang }}" disabled>
                                     <span id="length" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="width"
-                                        aria-describedby="width" value="{{ $product->width }}" disabled>
+                                    <input type="text" class="form-control" placeholder="width" aria-describedby="width"
+                                        value="{{ $data->lebar }}" disabled>
                                     <span id="width" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
                                     <input type="text" class="form-control" placeholder="height"
-                                        aria-describedby="height" value="{{ $product->weight }}" disabled>
+                                        aria-describedby="height" value="{{ $data->tinggi }}" disabled>
                                     <span id="height" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
@@ -237,7 +185,7 @@
                     <!-- / button submit dan cancel -->
                     <div class="row mb-3">
                         <div class="col-sm-12 col-md-12 d-flex  justify-content-end">
-                            <a href="{{ route('products.index') }}" type="button"
+                            <a href="{{ route('admingudang.produk') }}" type="button"
                                 class="btn btn-outline-dark">kembali</a>
                         </div>
                     </div>

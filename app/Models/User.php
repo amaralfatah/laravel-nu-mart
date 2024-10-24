@@ -15,4 +15,8 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, HasUuids;
 
     protected $guarded = [];
+
+    public static function edit($email, $data) {
+        return User::where('email', $email)->update($data);
+    }
 }

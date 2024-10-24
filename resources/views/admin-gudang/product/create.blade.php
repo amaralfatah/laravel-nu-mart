@@ -9,12 +9,15 @@
             <p class="mb-0">Masukan detail informasi produk</p>
         </div>
         <hr>
-
-        @include('components.alert', [
-            'type' => 'danger',
-            'message' => 'Waduhhh isi semua bro!',
-        ])
-        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" id="multi-step-form">
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                @include('components.alert', [
+                    'type' => 'danger',
+                    'message' => $error,
+                ])
+            @endforeach
+        @endif
+        <form action="{{ route('admingudang.produk.post') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @include('admin-gudang.product.partials.form-control')
         </form>
@@ -43,6 +46,12 @@
     <script>
         const quill = new Quill('#description', {
             theme: 'snow'
+        });
+
+        // Update the hidden input field when the content changes
+        quill.on('text-change', function() {
+            const html = quill.root.innerHTML;
+            document.getElementById('quill_html').value = html;
         });
     </script>
 
@@ -112,6 +121,18 @@
     <!-- vendor -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
+        function generateSlug() {
+            const input = document.getElementById('nama_produk').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug').value = slug;
+        }
+
         $(document).ready(function() {
             const tambahVarianRepeater = document.getElementById('tambah_varian_repeater');
             const tableVarianFromRepeater = document.getElementById('table_varian_from_repeater');
@@ -325,6 +346,28 @@
                 oFormData.forEach(function(field, index) {
                     console.log(`Field name: ${field.name}, Field value: ${field.value}`);
                 });
+            });
+        });
+
+        $(document).ready(function() {
+            // Fungsi untuk menghapus titik dari input harga dan mengubahnya menjadi decimal sebelum submit
+            function removeDotsFromPrices() {
+                $('.rupiah-input').each(function() {
+                    let value = $(this).val().replace(/\./g, '');
+
+                    // Ubah nilai menjadi desimal (decimal)
+                    value = parseFloat(value); // Ubah ke float (bisa digunakan untuk decimal)
+                    if (!isNaN(value)) {
+                        $(this).val(value.toFixed(2));
+                    } else {
+                        $(this).val('');
+                    }
+                });
+            }
+
+            // Panggil fungsi ini sebelum form dikirim
+            $('form').on('submit', function() {
+                removeDotsFromPrices();
             });
         });
     </script>

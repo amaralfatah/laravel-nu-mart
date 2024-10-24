@@ -10,9 +10,11 @@
         </div>
         <hr>
 
-        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admingudang.produk.update', ['id' => $data->id]) }}" method="POST"
+            enctype="multipart/form-data">
             @csrf
-            @include('admin-gudang.product.partials.form-control')
+            @method('PUT')
+            @include('admin-gudang.product.partials.edit-form')
         </form>
     </div>
 @endsection
@@ -102,11 +104,109 @@
 
         });
     </script>
-
     <!-- / dynamic input variant -->
     <!-- vendor -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
     <script>
+        // WAHYU
+        function generateSlug() {
+            const input = document.getElementById('nama_produk').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug').value = slug;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listener untuk tombol edit
+            document.querySelectorAll('.btn-edit').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    // Ambil baris tempat tombol ini berada
+                    let row = this.closest('tr');
+
+                    // Ambil data dari input di baris tersebut
+                    let variasiId = row.querySelector('#variasi_id').value;
+                    let variasiNama = row.querySelector('#variasi_nama').value;
+                    let subVariasiId = row.querySelector('#subVariasi_id').value;
+                    let subVariasiNama = row.querySelector('#subVariasi_nama').value;
+                    let hargaBeli = row.querySelector('#subVariasi_harga_beli').value;
+                    let hargaJual = row.querySelector('#subVariasi_harga_jual').value;
+                    let stok = row.querySelector('#subVariasi_stok').value;
+
+                    // Data to send
+                    let data = {
+                        _token: '{{ csrf_token() }}',
+                        nama_varian: variasiNama,
+                        nama_sub_varian: subVariasiNama,
+                        harga_jual: hargaJual,
+                        harga_beli: hargaBeli,
+                        stok: stok
+                    };
+
+                    // Kirim request dengan fetch
+                    fetch(`{{ url('admingudang/management-produk/produk/edit/json/`+variasiId+`/`+subVariasiId+`') }}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify(data) // Send the data as JSON
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Tampilkan notifikasi sukses
+                                Toastify({
+                                    text: data.message,
+                                    duration: 3000,
+                                    close: true,
+                                    gravity: "top",
+                                    position: "right",
+                                    backgroundColor: "#4fbe87",
+                                }).showToast();
+
+                                // Optional: Reload table tanpa refresh halaman
+                                reloadTable();
+                            } else {
+                                // Tampilkan pesan kesalahan
+                                Toastify({
+                                    text: data.message,
+                                    duration: 3000,
+                                    close: true,
+                                    gravity: "top",
+                                    position: "right",
+                                    backgroundColor: "#f3616d",
+                                }).showToast();
+                            }
+                        })
+                        .catch(error => {
+                            // Tampilkan notifikasi error
+                            Toastify({
+                                text: "Gagal memperbarui data.",
+                                duration: 3000,
+                                close: true,
+                                gravity: "top",
+                                position: "right",
+                                backgroundColor: "#f3616d",
+                            }).showToast();
+                        });
+                });
+            });
+        });
+
+
+        // Fungsi untuk me-reload tabel (jika diperlukan)
+        function reloadTable() {
+            // Tambahkan logika untuk me-reload tabel di sini
+            // Misalnya dengan memuat ulang data dari server dan memperbarui DOM tabel
+        }
+
+        // END WAHYU
+
         $(document).ready(function() {
             const tambahVarianRepeater = document.getElementById('tambah_varian_repeater');
             const tableVarianFromRepeater = document.getElementById('table_varian_from_repeater');
@@ -218,7 +318,7 @@
                 if (hasMultipleVariants) {
                     headerRow += `<th>${variant2Name}</th>`;
                 }
-                headerRow += '<th>Harga Jual</th><th>Harga Beli</th><th>Stok</th></tr>';
+                headerRow += '<th>Harga Jual</th> <th > Harga Beli </th><th > Stok </th> </tr > ';
                 tableHead.append(headerRow);
 
                 if (hasMultipleVariants) {
@@ -240,11 +340,14 @@
                                 .val() || `Sub Varian 2-${index2 + 1}`;
                             const uniqueId = `variant_${index1}_${index2}`;
                             row += `
-                    <td>${subVariantName2}</td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                </tr>`;
+                            <td>${subVariantName2}</td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}"
+                                    name="selling_price_${uniqueId}" value="0"></td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price"
+                                    id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                            <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}"
+                                    value="0"></td>
+                            </tr>`;
                             tableBody.append(row);
                         });
                     });
@@ -256,12 +359,15 @@
                             `Sub Varian ${index + 1}`;
                         const uniqueId = `variant_${index}`;
                         const row = `
-                <tr>
-                    <td>${subVariantName}</td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input selling-price" id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
-                    <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price" id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
-                    <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}" value="0"></td>
-                </tr>`;
+                        <tr>
+                            <td>${subVariantName}</td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input selling-price"
+                                    id="selling_price_${uniqueId}" name="selling_price_${uniqueId}" value="0"></td>
+                            <td><input type="text" class="form-control form-control-sm rupiah-input purchase-price"
+                                    id="purchase_price_${uniqueId}" name="purchase_price_${uniqueId}" value="0"></td>
+                            <td><input type="number" class="form-control form-control-sm stock" id="stock_${uniqueId}" name="stock_${uniqueId}"
+                                    value="0"></td>
+                        </tr>`;
                         tableBody.append(row);
                     });
                 }
@@ -300,9 +406,6 @@
                     this.value = splitValue[1] !== undefined ? rupiah + ',' + splitValue[1] : rupiah;
                 });
             }
-
-
-
 
             // Event untuk memperbarui tabel ketika input berubah
             $(document).on('blur', '[name^="outer-group"]', function() {

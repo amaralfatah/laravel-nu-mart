@@ -1,5 +1,8 @@
 @extends('layouts.auth')
 @section('title', 'Login - Nu Mart')
+@php
+    $rememberDeviceDecoded = isset($rememberDevice) ? json_decode($rememberDevice) : null;
+@endphp
 
 @section('content')
     <!-- Login -->
@@ -24,10 +27,18 @@
 
                 <form id="formAuthentication" class="mb-3" action="{{ route('login.process') }}" method="POST">
                     @csrf
+                    @if ($errors->any())
+                        <div class="alert alert-danger mt-3">
+                            @foreach ($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    @endif
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="email" name="email" placeholder="Masukan email"
-                            autofocus />
+                        <input type="text" class="form-control" id="email" name="email"
+                            value="{{ $rememberDeviceDecoded ? $rememberDeviceDecoded->email : '' }}"
+                            placeholder="Masukan email" autofocus />
                     </div>
                     <div class="form-password-toggle mb-3">
                         <div class="d-flex justify-content-between">
@@ -38,6 +49,7 @@
                         </div>
                         <div class="input-group input-group-merge">
                             <input type="password" id="password" class="form-control" name="password"
+                                value="{{ $rememberDeviceDecoded ? $rememberDeviceDecoded->password : '' }}"
                                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                 aria-describedby="password" />
                             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
@@ -45,16 +57,17 @@
                     </div>
                     <div class="mb-3">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="remember-me" />
+                            <input class="form-check-input" type="checkbox" value="1" name="remember_device"
+                                {{ $rememberDevice ? 'checked' : '' }} />
                             <label class="form-check-label" for="remember-me"> Ingat Saya </label>
                         </div>
                     </div>
                     <div class="mb-3">
                         <button class="btn btn-primary-custom d-grid w-100" type="submit">Masuk</button>
                     </div>
-                    <p class="text-center fw-light ">Belum mempunyai akun? <a href="{{ route('register.index') }}"
+                    {{-- <p class="text-center fw-light ">Belum mempunyai akun? <a href="{{ route('register.index') }}"
                             class="fw-bold text-primary-custom">Daftar</a>
-                    </p>
+                    </p> --}}
                 </form>
             </div>
         </div>

@@ -8,18 +8,34 @@
             <h3 class="fw-bold fs-1 text-black">Koleksi</h3>
 
             @if (Request::is('admin*'))
-                <span class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
-                    data-bs-toggle="modal" data-bs-target="#modalEdit">
+                <button class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold"
+                    data-bs-toggle="modal" data-bs-target="#addModal">
                     <i data-feather="plus" class="me-2"></i>
                     Tambah Koleksi
-                </span>
+                </button>
             @endif
-
         </div>
 
+        @if (session('success'))
+            <div class="mt-4">
+                @component('components.alert', [
+                    'type' => 'success',
+                    'message' => session('success'),
+                ])
+                @endcomponent
+            </div>
+        @endif
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                @include('components.alert', [
+                    'type' => 'danger',
+                    'message' => $error,
+                ])
+            @endforeach
+        @endif
         <!-- / table product -->
         <div class="card mt-4">
-            <div class="card-body">
+            <div class="card-body mt-3">
                 <div class="table-responsive text-nowrap">
                     <table class="table-striped table" id="myTable">
                         <thead>
@@ -27,44 +43,46 @@
                                 <th>Koleksi</th>
                                 <th>Slug</th>
                                 <th>Produk</th>
-                                @if (Request::is('admin*'))
-                                    <th></th>
+                                @if (Auth::user()->role == 'admingudang')
+                                    <th>Action</th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-
-                            @forelse ($collections as $collection)
+                            @foreach ($collections as $dataItem)
                                 <tr>
                                     <td>
-                                        <img src="{{ asset('sneat') }}/assets/img/{{ $collection['image'] }}"
+                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->icon }}"
                                             alt="gambar produk" class="rounded-circle" width="35px">
-                                        <span>{{ $collection['name'] }}</span>
+                                        <span>{{ $dataItem->nama }}</span>
                                     </td>
-                                    <td><span>{{ $collection['slug'] }}</span></td>
-                                    <td><span>{{ $collection['total_product'] }}</span></td>
-
-                                    @if (Request::is('admin*'))
+                                    <td><span>{{ $dataItem->nama }}</span></td>
+                                    <td><span>{{ $dataItem->product->count() }} Produk</span></td>
+                                    @if (Auth::user()->role == 'admingudang')
                                         <td>
-                                            <span data-bs-toggle="modal" data-bs-target="#modalEdit"><i
-                                                    data-feather="edit-2"></i></span>
-                                            <span data-bs-toggle="modal" data-bs-target="#basicModal"><i
-                                                    data-feather="trash-2"></i></span>
+                                            <a href="#" style="color: inherit">
+                                                <span data-bs-toggle="modal" data-bs-target="#modalEdit{{ $dataItem->id }}">
+                                                    <i data-feather="edit-2"></i>
+                                                </span>
+                                            </a>
+                                            <a href="#" style="color: inherit">
+                                                <span data-bs-toggle="modal" data-bs-target="#basicModal">
+                                                    <i data-feather="trash-2"></i>
+                                                </span>
+                                            </a>
                                         </td>
                                     @endif
-                                    {{-- modal --}}
+                                    {{-- modal edit --}}
                                     @include('admin-gudang.collection.partials.modal-edit-form-control')
-                                    @include('admin-gudang.collection.partials.modal-add-form-control')
+                                    @component('components.confirmation-modal', [
+                                        'modalId' => 'basicModal',
+                                        'title' => 'Konfirmasi Hapus Koleksi',
+                                        'message' => 'Apakah anda yakin ingin menghapus koleksi ini?',
+                                        'url' => route('admingudang.koleksi.delete', ['id' => $dataItem->id]),
+                                    ])
+                                    @endcomponent
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4">
-                                        <p class="text-center">Tidak ada data</p>
-                                    </td>
-                                </tr>
-                            @endforelse
-
-
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -74,13 +92,9 @@
         <!-- / table product -->
 
     </div>
-    <!-- modal -->
-    @component('components.confirmation-modal', [
-        'modalId' => 'basicModal',
-        'title' => 'Konfirmasi Hapus Koleksi',
-        'message' => 'Apakah anda yakin ingin menghapus koleksi ini?',
-    ])
-    @endcomponent
+    <!-- modal tambah -->
+    @include('admin-gudang.collection.partials.modal-add-form-control')
+
 @endsection
 
 @push('styles')
@@ -97,5 +111,30 @@
         var table = $('#myTable').DataTable({
             theme: 'bootstrap-5',
         });
+
+        function generateSlug() {
+            const input = document.getElementById('nama').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug').value = slug;
+
+        }
+
+        function generateSlugTambah() {
+            const input = document.getElementById('nama_').value;
+            const slug = input
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .substring(0, 20);
+            document.getElementById('slug_').value = slug;
+        }
     </script>
 @endpush

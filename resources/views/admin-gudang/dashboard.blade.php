@@ -7,7 +7,7 @@
 
         <!-- / statistik -->
         <div class="row g-6 mb-5">
-            <h3 class="fw-bold fs-1 text-black">Selamat datang kembali, Fahmy</h3>
+            <h3 class="fw-bold fs-1 text-black">Selamat datang, {{ Auth::user()->name }}</h3>
             <div class="col-md-12 col-lg-4 mb-3">
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column">
@@ -75,44 +75,29 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            @php
-                                $no = 1;
-
-                            @endphp
-                            @forelse ($bestSellings as $bestSelling)
-                                <tr>
-                                    <td>{{ $no++ }}</td>
-                                    <td>
-                                        <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                            <div class="avatar-wrapper">
-                                                <div class="avatar avatar-sm me-3"><img
-                                                        src="{{ asset('sneat') }}/assets/img/avatars/{{ $bestSelling->imgProduct }}"
-                                                        alt="product-Wooden Chair" class="rounded-2"></div>
-                                            </div>
-                                            <div class="d-flex flex-column">
-                                                <h6 class="text-heading mb-0">{{ $bestSelling->nameProduct }}</h6>
-                                            </div>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar avatar-sm me-3"><img
+                                                    src="{{ asset('sneat') }}/assets/img/avatars/1.png"
+                                                    alt="product-Wooden Chair" class="rounded-2"></div>
                                         </div>
-                                    </td>
-                                    <td>
-                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $bestSelling->imgProfile }}"
-                                            alt="foto profil pemasok" class="rounded-circle" width="35px">
-                                        <span>{{ $bestSelling->supplier }}</span>
-                                    </td>
-                                    <td class="text-start"> <!-- Tambahkan text-start disini -->
-                                        <span>{{ $bestSelling->sold }}</span>
-                                    </td>
-
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4">
-                                        <p class="text-center">Tidak ada data</p>
-                                    </td>
-                                </tr>
-                            @endforelse
-
-
+                                        <div class="d-flex flex-column">
+                                            <h6 class="text-heading mb-0">data</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <img src="{{ asset('sneat') }}/assets/img/avatars/5.png" alt="foto profil pemasok"
+                                        class="rounded-circle" width="35px">
+                                    <span>suplier</span>
+                                </td>
+                                <td class="text-start"> <!-- Tambahkan text-start disini -->
+                                    <span>suplier</span>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

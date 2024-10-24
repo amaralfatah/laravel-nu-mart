@@ -17,12 +17,28 @@
                     <h3 class="fw-bold mb-2">Atur ulang kata sandi</h4>
                         <p class="mb-4">Harap gunakan kombinasi huruf kapital, angka dan simbol</p>
                 </div>
-                <form id="formAuthentication" class="mb-3" action="{{ route('resetPassword.process') }}" method="POST">
+                <form id="formAuthentication" class="mb-3" action="{{ route('resetPassword.process', $token) }}" method="POST">
                     @csrf
+                    @if (Session::has('message'))
+                        @component('components.alert', [
+                            'message'   =>  Session::get('message'),
+                            'type'      => 'success'
+                        ]);
+                        @endcomponent
+                    @endif
+                    @if ($errors->any())
+                        @foreach ($errors->all() as $error)
+                            @component('components.alert', [
+                                'message'   =>  $error,
+                                'type'      => 'danger'
+                            ]);
+                            @endcomponent
+                        @endforeach
+                    @endif
                     <div class="form-password-toggle mb-3">
                         <label class="form-label" for="password">Kata Sandi Baru</label>
                         <div class="input-group input-group-merge">
-                            <input type="password" id="password" class="form-control" name="password"
+                            <input type="password" value="{{ old('password') }}" id="password" class="form-control" name="password"
                                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                 aria-describedby="password" />
                             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
@@ -31,7 +47,7 @@
                     <div class="form-password-toggle mb-3">
                         <label class="form-label" for="password-confirm">Konfirmasi Kata Sandi </label>
                         <div class="input-group input-group-merge">
-                            <input type="password" id="password-confirm" class="form-control" name="password-confirm"
+                            <input type="password" value="{{ old('password-confirm') }}" id="password-confirm" class="form-control" name="password-confirm"
                                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                 aria-describedby="password-confirm" />
                             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>

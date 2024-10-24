@@ -7,7 +7,7 @@
 
         <!-- / statistik -->
         <div class="row g-6 mb-3">
-            <h3 class="fw-bold fs-1 text-black">Selamat datang kembali, Fahmy</h3>
+            <h3 class="fw-bold fs-1 text-black">Selamat datang kembali, {{ Auth::user()->name }}</h3>
             <div class="col-md-12 col-lg-6 mb-3">
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column">
@@ -120,7 +120,6 @@
 @push('scripts')
     <!-- Page JS -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/charts/chart.js"></script>
-
 
     <!-- chart produk terjual -->
     <script>

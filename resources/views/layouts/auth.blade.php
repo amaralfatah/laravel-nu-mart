@@ -5,6 +5,7 @@
 @include('layouts.sections.style')
 
 <body>
+    @include('sweetalert::alert')
     <!-- Content -->
     <div class="container-xxl">
         <div class="authentication-wrapper authentication-basic container-p-y">

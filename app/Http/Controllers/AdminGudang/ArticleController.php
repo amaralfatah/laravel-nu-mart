@@ -3,63 +3,97 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pengaturan\KontenModel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ArticleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function get()
     {
-        return view('admin-gudang.articles.index');
+        $konten = KontenModel::all();
+        return view('admin-gudang.articles.index', compact('konten'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // TAMBAH DATA
     public function create()
     {
         return view('admin-gudang.articles.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function post(Request $request)
     {
-        //
+
+        $data = $request->validate([
+            'kategori' => 'required|string|max:255',
+            'judul_artikel' => 'required|string|max:255',
+            'slug' => 'required|string|unique:konten,slug|max:255',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'video_artikel' => 'nullable|string|max:255',
+            'deskripsi' => 'nullable|string',
+        ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $thumbnailPath = $request->file('thumbnail')->store('thumbnail', 'public');
+            $data['thumbnail'] = $thumbnailPath;
+        }
+
+        KontenModel::create($data);
+        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil ditambahkan!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+
+
+
+    // EDIT DATA
+    public function edit($id)
     {
-        return view('admin-gudang.articles.show');
+        $konten = KontenModel::findOrFail($id);
+
+        return view('admin-gudang.articles.edit', compact('konten'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        return view('admin-gudang.articles.edit');
+
+
+        $data = $request->validate([
+            'kategori' => 'required|string|max:255',
+            'judul_artikel' => 'required|string|max:255',
+            'slug' => 'required|string|max:255|unique:konten,slug,' . $id,
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'video_artikel' => 'nullable|string|max:255',
+            'deskripsi' => 'nullable',
+        ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $thumbnailPath = $request->file('thumbnail')->store('thumbnail', 'public');
+            $data['thumbnail'] = $thumbnailPath;
+        }
+
+        KontenModel::where('id', $id)->update($data);
+
+        return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil diupdate!');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+
+    public function delete($id)
     {
-        //
+        $konten = KontenModel::find($id);
+
+        if ($konten) {
+            $konten->delete();
+            return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil dihapus!');
+        } else {
+            return redirect()->route('admingudang.pengaturan.konten')->with('error', 'Konten tidak ditemukan!');
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+
+    // TAMPILKAN DETAIL
+    public function show($id)
     {
-        //
+        $konten = KontenModel::findOrFail($id);
+        return view('admin-gudang.articles.show', compact('konten'));
     }
 }

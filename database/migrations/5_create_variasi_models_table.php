@@ -11,13 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
+        Schema::create('variasi_models', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->foreignUuid('produk_id')->references('id')->on('produk_models')->onDelete('cascade');
+            $table->string('nama')->default('single-varian');
             $table->timestamps();
         });
     }
@@ -27,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('variasi_models');
     }
 };

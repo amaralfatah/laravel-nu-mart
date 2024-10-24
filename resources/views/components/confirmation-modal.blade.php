@@ -12,8 +12,11 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary-custom"
-                    id="{{ $modalId }}ConfirmButton">Konfirmasi</button>
+                <form action="{{ $url }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-primary">Konfirmasi</button>
+                </form>
             </div>
         </div>
     </div>

@@ -8,7 +8,7 @@
                     width="500" class="img-fluid" data-app-light-img="illustrations/page-misc-error-light.png"
                     data-app-dark-img="illustrations/page-misc-error-dark.png">
             </div>
-            <a href="{{ url()->previous() }}" class="btn btn-primary-custom">Kembali</a>
+            <a href="{{ route('login.index') }}" class="btn btn-primary-custom">Kembali</a>
         </div>
     </div>
 @endsection

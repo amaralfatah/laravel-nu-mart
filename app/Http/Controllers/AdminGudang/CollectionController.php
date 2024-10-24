@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\KoleksiModel;
 use Illuminate\Http\Request;
 
 class CollectionController extends Controller
@@ -12,87 +13,56 @@ class CollectionController extends Controller
      */
     public function index()
     {
-        // collection dummy
-        $collections = collect([
-            [
-                'id' => 1,
-                'name' => 'Elektronik',
-                'slug' => 'elektronik',
-                'image' => 'avatars/1.png',
-                'total_product' => 100,
-            ],
-            [
-                'id' => 2,
-                'name' => 'Pakaian Pria',
-                'slug' => 'pakaian-pria',
-                'image' => 'avatars/5.png',
-                'total_product' => 22,
-            ],
-            [
-                'id' => 3,
-                'name' => 'Pakaian Wanita',
-                'slug' => 'pakaian-wanita',
-                'image' => 'avatars/6.png',
-                'total_product' => 450,
-            ],
-            [
-                'id' => 4,
-                'name' => 'Peralatan dapur',
-                'slug' => 'peralatan-dapur',
-                'image' => 'avatars/7.png',
-                'total_product' => 230,
-            ],
-        ]);
         return view('admin-gudang.collection.index', [
-            'collections' => $collections
+            'collections' => KoleksiModel::showData()
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+
+    public function update(Request $request, $id) {
+        $request->validate([
+            'nama'  => 'required|min:3|max:100',
+            'slug'  => 'required|min:3|max:100',
+            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $data = $request->except(['_token', 'icon', 'old_icon']);
+        if ($request->hasFile('icon')) {
+            if ($request->has('old_icon') && $request->old_icon !== 'default.jpg') {
+                @unlink(public_path('sneat/assets/img/avatars/' . $request->old_icon));
+            }
+            $filename = $request->file('icon')->hashName();
+            $request->file('icon')->move(public_path('sneat/assets/img/avatars'), $filename);
+            $data['icon'] = $filename;
+        }
+
+        if (KoleksiModel::editData($data, $id)) {
+            return redirect()->back()->with('success', 'Data Berhasil Dirubah!');
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+    public function post(Request $request) {
+        $request->validate([
+            'nama'  => 'required|min:3|max:100',
+            'slug'  => 'required|min:3|max:100',
+            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $data = $request->except(['_token', 'icon']);
+        if ($request->hasFile('icon')) {
+            $filename = $request->file('icon')->hashName();
+            $request->file('icon')->move(public_path('sneat/assets/img/avatars'), $filename);
+            $data['icon'] = $filename;
+        }
+
+        if (KoleksiModel::tambahData($data)) {
+            return redirect()->back()->with('success', 'Data Berhasil Ditambahkan!');
+        }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+    public function delete($id) {
+        if (KoleksiModel::hapusData($id)) {
+            return redirect()->back()->with('success', 'Data Berhasil Dihapus');
+        }
     }
 }
