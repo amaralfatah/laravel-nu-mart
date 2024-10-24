@@ -3,20 +3,19 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\ProdukModel;
 
 class ProductController extends Controller
 {
-    public function index()
-    {
-        // return view('user.promo.index');
-    }
 
-    public function show()
+    public function show($slug)
     {
         $this->storeLastRouteCart();
         $this->storeLastRouteCheckout();
 
-        return view('user.product.show');
+        return view('user.product.show', [
+            'data'  => ProdukModel::showDataBySlug($slug)
+        ]);
     }
 
     public function storeLastRouteCart()

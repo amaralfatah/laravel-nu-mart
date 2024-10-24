@@ -4,10 +4,10 @@
             <img class="bg-cover rounded-top" src="{{ $imageUrl }}" alt="Foto Produk"
                 style="height: 180px; object-fit: cover; width: 100%;" />
         </a>
-        <button class="btn p-0 border-0 position-absolute top-0 end-0 m-2" style="z-index: 10;"
+        {{-- <button class="btn p-0 border-0 position-absolute top-0 end-0 m-2" style="z-index: 10;"
             onclick="toggleFavorite(this)">
             <i class="bi {{ $isFavorite ? 'bi-heart-fill' : 'bi-heart' }} fs-3 text-danger"></i>
-        </button>
+        </button> --}}
     </div>
     <div class="p-3">
         <span class="product-title d-block text-truncate fs-6 text-dark fw-bold">
@@ -19,13 +19,13 @@
                 Rp{{ number_format($originalPrice, 2, ',', '.') }}
             </span>
         </p>
-        <div class="d-flex align-items-center gap-1">
+        {{-- <div class="d-flex align-items-center gap-1">
             <img src="{{ asset('affan/icons/star-circle.svg') }}" alt="Star" style="width: 18px;" />
             <span class="fs-6 text-muted">
                 {{ number_format($rating, 1) }}
                 <small>({{ $ratingCount }})</small>
             </span>
-        </div>
+        </div> --}}
     </div>
 </div>
 

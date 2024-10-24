@@ -17,7 +17,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\AccountController as UserAccountController;
 use App\Http\Controllers\User\PaymentController as UserPaymentController;
 use App\Http\Controllers\User\CollectionController as UserCollectionController;
-use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\Dashboard\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\CartController as UserCartController;
 use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
@@ -31,7 +31,6 @@ use App\Http\Controllers\User\TransactionController as UserTransactionController
 use Illuminate\Support\Facades\Route;
 
 Route::get('api/wilayah', [ApiController::class, 'getWilayah'])->name('api.wilayah');
-
 Route::middleware('sesiFalse')->group(function () {
     Route::get('/login', [LoginController::class, 'index'])->name('login.index');
     Route::post('/auth', [LoginController::class, 'handleLogin'])->name('login.process');
@@ -48,9 +47,29 @@ Route::middleware('sesiFalse')->group(function () {
 // Mobile
 Route::middleware('mobileApps')->group(function () {
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
+    Route::prefix('produk')->group(function () {
+        Route::get('/detail/{slug}', [UserProductController::class, 'show'])->name('user.products.show');
+    });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
 });
 // end mobile
+
+Route::middleware('role:user')->group(function () {
+    Route::prefix('transactions')->group(function () {
+        Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
+        Route::get('/track-orders', [UserTransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+        Route::get('/return-orders', [UserTransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
+        Route::get('/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
+        Route::get('/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
+    });
+    Route::prefix('account')->group(function () {
+        Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
+        Route::get('/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+        Route::get('/settings', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
+        Route::get('/settings/edit-passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
+        Route::get('/settings/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
+    });
+});
 
 Route::middleware('role:admingudang')->group(function () {
     Route::prefix('admingudang')->group(function () {
@@ -145,32 +164,13 @@ Route::middleware('role:investor')->group(function () {});
 
 Route::middleware('role:supplier')->group(function () {});
 
-Route::middleware('role:user')->group(function () {
-    // TRANSACTION
-    Route::prefix('transactions')->group(function () {
-        Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
-        Route::get('/track-orders', [UserTransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
-        Route::get('/return-orders', [UserTransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
-        Route::get('/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
-        Route::get('/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
-    });
-    // END TRANSACTION
-    Route::prefix('account')->group(function () {
-        Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
-        Route::get('/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
-        Route::get('/settings', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
-        Route::get('/settings/edit-passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
-        Route::get('/settings/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
-    });
-});
-
 Route::get('logout', [LoginController::class, 'handleLogout']);
 
 // ============================================================================
  // DASHBOARD
  Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
  Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
- Route::get('/products/show', [UserProductController::class, 'show'])->name('user.products.show');
+
  Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
  Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
  Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');

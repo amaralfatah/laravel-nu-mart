@@ -22,8 +22,6 @@
                 <a href="{{ route('user.carts') }}" class="text-dark">
                     <i class="bi bi-cart ms-3"></i>
                 </a>
-                <a href="#" class="bi bi-list ms-3 text-dark" id="affanNavbarToggler"
-                    style="font-size: 1.2rem"></a>
             </div>
         </div>
     </div>

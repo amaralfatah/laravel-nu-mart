@@ -52,46 +52,19 @@
                     style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
                     <div class="d-inline-flex ">
                         <!-- Item 1 - Fashion -->
-                        <a href="{{ route('user.collections') }}" class="mx-2 text-center">
-                            <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
-                                style="width: 55px; height: 55px;">
-                                <img src="http://127.0.0.1:8000/sneat/assets/img/avatars/default.jpg" alt="gambar produk"
-                                    class="rounded" width="35px">
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 12px;">Fashion</span>
-                        </a>
-                        <!-- Item 2 - Fitness -->
-                        <a href="{{ route('user.collections') }}" class="mx-2 text-center">
-                            <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
-                                style="width: 55px; height: 55px;">
-                                <i class="bi bi-heart text-primary" style="font-size: 24px;"></i>
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 12px;">Fitness</span>
-                        </a>
-                        <!-- Item 3 - Living -->
-                        <a href="{{ route('user.collections') }}" class="mx-2 text-center">
-                            <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
-                                style="width: 55px; height: 55px;">
-                                <i class="bi bi-house text-primary" style="font-size: 24px;"></i>
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 12px;">Living</span>
-                        </a>
-                        <!-- Item 4 - Games -->
-                        <a href="{{ route('user.collections') }}" class="mx-2 text-center">
-                            <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
-                                style="width: 55px; height: 55px;">
-                                <i class="bi bi-controller text-primary" style="font-size: 24px;"></i>
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 12px;">Games</span>
-                        </a>
-                        <!-- Additional items -->
-                        <a href="{{ route('user.collections') }}" class="mx-2 text-center">
-                            <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
-                                style="width: 55px; height: 55px;">
-                                <i class="bi bi-pencil text-primary" style="font-size: 24px;"></i>
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 12px;">Stationery</span>
-                        </a>
+                        @php
+                            $categories = \App\Models\Admingudang\koleksiModel::all();
+                        @endphp
+                        @foreach ($categories as $categoryItem)
+                            <a href="" class="mx-2 text-center">
+                                <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                                    style="width: 55px; height: 55px;">
+                                    <img src="http://127.0.0.1:8000/sneat/assets/img/avatars/{{ $categoryItem->icon }}"
+                                        alt="{{ $categoryItem->icon }}" class="rounded" width="35px">
+                                </div>
+                                <span class="mt-1 text-muted" style="font-size: 12px;">{{ $categoryItem->nama }}</span>
+                            </a>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -140,15 +113,19 @@
                 <h5 class="fs-6 fw-bold">Rekomendasi Untukmu</h5>
                 <div class="top-products-area mt-3">
                     <div class="row g-3">
-                        @for ($i = 1; $i <= 8; $i++)
+                        @php
+                            $products = \App\Models\Admingudang\ProdukModel::showData();
+                        @endphp
+                        @foreach ($products as $productsItem)
                             <div class="col-6 col-sm-6 col-lg-3">
-                                <x-user-product-card id="{{ 'produk' . $i }}" title="Nama Produk {{ $i + 1 }}"
-                                    salePrice="{{ rand(5000, 15000) }}" originalPrice="{{ rand(10000, 20000) }}"
-                                    rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
-                                    imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
-                                    link="{{ route('user.products.show') }}" :isFavorite="true" />
+                                <x-user-product-card id="{{ $productsItem->id }}" title="{{ $productsItem->nama }}"
+                                    salePrice="{{ $productsItem->variasi[0]->subVariasi[0]->harga_jual }}"
+                                    originalPrice="{{ 0 }}" rating="{{ rand(45, 50) / 10 }}"
+                                    ratingCount="{{ rand(50, 200) }}"
+                                    imageUrl="{{ asset('fotoproduk/' . $productsItem->fotoproduk[0]->nama) }}"
+                                    link="{{ route('user.products.show', [$productsItem->slug]) }}" :isFavorite="true" />
                             </div>
-                        @endfor
+                        @endforeach
                     </div>
                 </div>
             </div>

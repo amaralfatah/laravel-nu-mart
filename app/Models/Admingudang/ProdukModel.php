@@ -35,6 +35,10 @@ class ProdukModel extends Model
 
     }
 
+    public static function showDataBySlug($slug) {
+        return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->where('slug', $slug)->latest()->get();
+    }
+
     public static function tambahData($data) {
         return ProdukModel::create($data);
     }
