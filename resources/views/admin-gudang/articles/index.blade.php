@@ -40,7 +40,7 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            @forelse ($konten as $item)
+                            @foreach ($konten as $item)
                                 <tr>
                                     <td>
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
@@ -74,11 +74,7 @@
                                         </a>
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4" class="text-center">Tidak ada artikel yang tersedia.</td>
-                                </tr>
-                            @endforelse
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

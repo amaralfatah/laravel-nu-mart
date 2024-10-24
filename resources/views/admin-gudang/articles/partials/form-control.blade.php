@@ -4,7 +4,8 @@
         <div class="card-body">
             <!-- / nama produk -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="title">Judul Artikel</label>
+                <label class="col-sm-2 fw-semibold text-black" for="title">
+                    Judul Artikel <span class="text-danger">*</span></label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="title" name="judul_artikel"
                         placeholder="Masukan nama produk" value="{{ old('title') }}" oninput="generateSlug()">
@@ -13,7 +14,8 @@
 
             <!-- / generate slug -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
+                <label class="col-sm-2 fw-semibold text-black" for="slug">Slug <span
+                        class="text-danger">*</span></label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="slug" name="slug"
                         placeholder="slug generate otomatis" readonly value="{{ old('slug') }}">
@@ -23,7 +25,8 @@
 
             <!-- / foto produk -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="thumbnail">Thumbnail</label>
+                <label class="col-sm-2 fw-semibold text-black" for="thumbnail">Gambar Konten <span
+                        class="text-danger">*</span></label>
                 <div class="col-sm-10 col-md-8">
                     <input name="thumbnail" type="file" class="form-control" id="thumbnailInput" required />
                 </div>
@@ -32,7 +35,9 @@
 
             <!-- / url video youtube -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="url_youtube">Video Artikel</label>
+                <label class="col-sm-2 fw-semibold text-black" for="url_youtube">
+                    Video Artikel
+                </label>
                 <div class="col-sm-10 col-md-8">
                     <input type="text" class="form-control" id="url_youtube" name="video_artikel"
                         placeholder="Masukan url vidio youtube " value="{{ old('url_youtube') }}">
@@ -41,7 +46,9 @@
 
             <!-- / pilih kategori -->
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="category">Kategori</label>
+                <label class="col-sm-2 fw-semibold text-black" for="category">
+                    Pilih Kategori <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
                     <select class="form-select js-example-basic-single" id="category" name="kategori">
                         <option disabled selected value="">Pilih Kategori</option>
@@ -60,7 +67,9 @@
             </div>
 
             <div class="row mb-3">
-                <label class="col-sm-2 fw-semibold text-black" for="description">Deskripsi Produk</label>
+                <label class="col-sm-2 fw-semibold text-black" for="description">
+                    Deskripsi Produk <span class="text-danger">*</span>
+                </label>
                 <div class="col-sm-10 col-md-8">
                     <div id="description">
                     </div>

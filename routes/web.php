@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -27,6 +28,7 @@ Route::middleware('sesiFalse')->group(function () {
 
 Route::middleware('role:admingudang')->group(function () {
     Route::prefix('admingudang')->group(function () {
+        Route::get('profile/{id}', [ProfileController::class, 'index']);
         Route::get('dashboard', [DashboardController::class, 'index'])->name('admingudang.dashboard');
         Route::prefix('management-produk')->group(function () {
             Route::prefix('produk')->group(function () {
@@ -90,6 +92,7 @@ Route::middleware('role:manager')->group(function () {
 
 Route::middleware('role:kasir')->group(function () {
     Route::prefix('kasir')->group(function () {
+        Route::get('profile/{id}', [ProfileController::class, 'index']);
         Route::get('dashboard', [KasirDashboardController::class, '__invoke'])->name('kasir.dashboard');
     });
 });

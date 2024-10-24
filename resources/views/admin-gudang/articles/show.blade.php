@@ -41,7 +41,7 @@
                     class="fw-semibold text-primary">{{ ucfirst($konten->kategori) . ' - ' . $konten->created_at->format('d F Y') }}</small>
                 <h1 class="fw-bold text-black">{{ $konten->judul_artikel }}</h1>
 
-                <p>{{ $konten->deskripsi }}</p>
+                <p>{!! $konten->deskripsi !!}</p>
 
                 @if ($konten->video_artikel)
                     @php
@@ -61,11 +61,7 @@
                         <p>Video tidak dapat ditampilkan. URL tidak valid.</p>
                     @endif
                 @endif
-
-                <br />
-                <br />
-
-                <span class="badge rounded-pill bg-label-like-custom">100 Suka</span>
+                <span class="badge rounded-pill bg-label-like-custom mt-3">100 Suka</span>
                 <span class="badge rounded-pill bg-label-comment-custom">89 Komentar</span>
                 <span class="badge rounded-pill bg-label-share-custom">20 Dibagikan</span>
             </div>

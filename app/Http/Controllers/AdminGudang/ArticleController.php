@@ -23,8 +23,6 @@ class ArticleController extends Controller
 
     public function post(Request $request)
     {
-        // dd($request->all());
-        Log::info('Request received.', ['request' => $request->all()]);
 
         $data = $request->validate([
             'kategori' => 'required|string|max:255',
@@ -34,20 +32,13 @@ class ArticleController extends Controller
             'video_artikel' => 'nullable|string|max:255',
             'deskripsi' => 'nullable|string',
         ]);
-        Log::info('Validation passed.', ['data' => $data]);
 
         if ($request->hasFile('thumbnail')) {
             $thumbnailPath = $request->file('thumbnail')->store('thumbnail', 'public');
             $data['thumbnail'] = $thumbnailPath;
-            Log::info('Thumbnail uploaded.', ['path' => $thumbnailPath]);
-        } else {
-            Log::info('No thumbnail uploaded.');
         }
 
         KontenModel::create($data);
-        Log::info('Data saved to database.', ['data' => $data]);
-
-        Log::info('Redirecting with success message.');
         return redirect()->route('admingudang.pengaturan.konten')->with('success', 'Konten berhasil ditambahkan!');
     }
 

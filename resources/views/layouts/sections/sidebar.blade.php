@@ -414,8 +414,11 @@
             <i data-feather="log-out"></i>
         </a>
         <ul class="dropdown-menu text-small shadow m-0" aria-labelledby="dropdownUser2" style="">
-
-            <li><a class="dropdown-item" href="">My Profile</a></li>
+            <li>
+                <a class="dropdown-item" href="{{ url(Auth::user()->role . '/profile/' . Auth::user()->id) }}">
+                    My Profile
+                </a>
+            </li>
             <li>
                 <hr class="dropdown-divider">
             </li>
