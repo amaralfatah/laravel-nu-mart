@@ -2,6 +2,22 @@
 @section('title', 'Register - Nu Mart')
 
 @section('content')
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
     <!-- Login -->
     <div class="authentication-inner">
         <!-- Register -->
@@ -22,25 +38,26 @@
                         <p class="mb-4">Silahkan daftar terlebih dahulu</p>
                 </div>
 
-                <form id="formAuthentication" class="mb-3" action="{{ route('register.process') }}" method="POST">
+                <form id="formAuthentication" class="mb-3" action="{{ route('register.proccess') }}" method="POST">
                     @csrf
                     <div class="mb-3">
-                        <div class="col">
-                            <div class="d-flex flex-fill gap-2">
-                                <div class="col-md-6">
-                                    <label class="form-label" for="first_name">Nama Awal</label>
-                                    <input type="text" id="first_name" class="form-control" placeholder="John" autofocus>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label" for="last_name">Nama Akhir</label>
-                                    <input type="text" id="last_name" class="form-control" placeholder="Doe">
-                                </div>
-                            </div>
-                        </div>
+                        <label class="form-label" for="name">Nama</label>
+                        <input type="text" id="name" class="form-control" name="name" placeholder="John"
+                            autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" class="form-control" name="username" placeholder="john28"
+                            autofocus>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
                         <input type="text" class="form-control" id="email" name="email"
+                            placeholder="Masukan email" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Nomor Telpon</label>
+                        <input type="text" class="form-control" id="phone" name="phone"
                             placeholder="Masukan email" />
                     </div>
                     <div class="form-password-toggle mb-3">
