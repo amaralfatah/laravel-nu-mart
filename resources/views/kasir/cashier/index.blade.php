@@ -16,10 +16,14 @@
                         <div class="col-sm-8 col-md-6 me-2">
                             <select class="form-select js-example-templating" name="supplier">
                                 <option disabled selected> cari...</option>
-                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/2.jpg">
-                                    Macbook Pro Max 20</option>
-                                <option value="Reza Arab" data-image="{{ asset('sneat') }}/assets/img/elements/3.jpg"> Sapu
-                                    Lidi</option>
+                                @php
+                                    $products = \App\Models\Admingudang\ProdukModel::showData();
+                                @endphp
+                                @foreach ($products as $productsItem)
+                                    <option value="{{ $productsItem->id }}"
+                                        data-image="{{ asset('fotoproduk') }}/{{ $productsItem->fotoProduk->value('nama') }}">
+                                        {{ $productsItem->nama }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <!-- / scan -->
@@ -51,38 +55,6 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            <!-- product -->
-                            {{-- <tr>
-                                <td></td>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/2.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Wooden Chair</h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Elektronik</td>
-                                <td>
-                                    <select class="form-select js-example-templating" name="supplier">
-                                        <option disabled selected> Pilih variasi</option>
-                                        <option value="Reza Arab"> Merah</option>
-                                        <option value="Dedy Corbuzer"> Biru</option>
-                                    </select>
-                                </td>
-                                <td>
-                                    <input type="number" name="qty" value="1" class="form-control">
-                                </td>
-                                <td>Rp. 1.000.000</td>
-                                <td>Rp. 1.000.000</td>
-                                <td><a href="#!" class="text-decoration-none link-secondary"> <span><i
-                                                data-feather="trash-2"></i></span></td>
-                            </tr> --}}
-
                         </tbody>
                     </table>
                 </div>
@@ -289,13 +261,16 @@
                         '<h6 class="text-heading mb-0">' + data.text + '</h6>' +
                         '</div>' +
                         '</div>', // Kolom produk dengan gambar
-                        'Kategori', // Dummy kategori (ubah sesuai kebutuhan)
+                        'Kategori',
                         '<select class="form-select"><option>Pilih variasi</option><option>Merah - M</option><option>Merah - L</option><option>Merah - XL</option></select>', // Dropdown variasi
                         '<input type="number" name="qty" value="1" class="form-control">', // Kuantitas
                         'Rp. 1.000.000', // Harga (dummy)
                         'Rp. 1.000.000', // Total Harga (dummy)
                         '<a href="#!" class="text-decoration-none link-secondary delete-row"><i data-feather="trash-2"></i></a>' // Tombol hapus
-                    ]).draw(false).node(); // Simpan baris node untuk manipulasi selanjutnya
+                    ]).draw(false).node();
+
+                    return console.log(rowNode);
+
 
                     // Update feather icons (icon dalam tabel)
                     feather.replace();

@@ -8,7 +8,10 @@ use App\Http\Controllers\AdminGudang\SettingStoreController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
+use App\Http\Controllers\Kasir\OrderController;
+use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -94,6 +97,18 @@ Route::middleware('role:kasir')->group(function () {
     Route::prefix('kasir')->group(function () {
         Route::get('profile/{id}', [ProfileController::class, 'index']);
         Route::get('dashboard', [KasirDashboardController::class, '__invoke'])->name('kasir.dashboard');
+        Route::prefix('management-pesanan')->group(function () {
+            Route::prefix('pesanan-masuk')->group(function () {
+                route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
+            });
+            Route::prefix('pos')->group(function () {
+                route::get('/', [CashierController::class, 'get'])->name('kasir.management-pesanan.pos.get');
+
+            });
+        });
+        Route::prefix('laporan-keuangan')->group(function () {
+            Route::get('/', [SalesReportController::class, 'get'])->name('kasir.laporan-keuangan.get');
+        });
     });
 });
 

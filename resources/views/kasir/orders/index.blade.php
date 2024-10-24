@@ -94,6 +94,7 @@
         'modalId' => 'confirmationSent',
         'title' => 'Konfirmasi Pengiriman',
         'message' => 'Apakah anda yakin ingin mengirim pesanan ini?',
+        'url' => '',
     ])
     @endcomponent
 @endsection
