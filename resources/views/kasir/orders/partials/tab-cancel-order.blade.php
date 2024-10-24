@@ -38,7 +38,7 @@
                            <span>Layla</span>
                        </td>
                        <td>
-                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                           <a href="" class="text-black fw-bold me-3">Detail</a>
                        </td>
                    </tr>
 
@@ -67,7 +67,7 @@
                            <span>Alucard</span>
                        </td>
                        <td>
-                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                           <a href="" class="text-black fw-bold me-3">Detail</a>
                        </td>
                    </tr>
 
@@ -98,7 +98,7 @@
                            <span>Lancelot</span>
                        </td>
                        <td>
-                           <a href="{{ route('orders.show', 1) }}" class="text-black fw-bold me-3">Detail</a>
+                           <a href="" class="text-black fw-bold me-3">Detail</a>
                        </td>
                    </tr>
 

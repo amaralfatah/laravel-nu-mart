@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class SalesReportController extends Controller
 {
-    public function index()
+    public function get()
     {
         return view('kasir.sales-report.index');
     }

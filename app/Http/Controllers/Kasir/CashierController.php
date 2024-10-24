@@ -7,11 +7,7 @@ use Illuminate\Http\Request;
 
 class CashierController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
+    public function get() {
         return view('kasir.cashier.index');
     }
 }

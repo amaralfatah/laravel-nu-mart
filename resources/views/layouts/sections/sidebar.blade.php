@@ -128,20 +128,19 @@
             <!-- Dashboard -->
 
             <!-- Manajemen Pesanan -->
-            <li
-                class="menu-item {{ Request::is('cashier/orders*') || Request::is('cashier/cashier*') ? 'active open' : '' }}">
+            <li class="menu-item {{ Request::is('kasir/management-pesanan*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="monitor" class="menu-icon"></i>
                     <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
                 </a>
                 <ul class="menu-sub">
-                    <li class="menu-item {{ Request::is('cashier/orders*') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('kasir/management-pesanan/pesanan-masuk*') ? 'active' : '' }}">
+                        <a href="{{ route('kasir.management-pesanan.pesanan-masuk.get') }}" class="menu-link">
                             <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('cashier/cashier*') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('kasir/management-pesanan/pos*') ? 'active' : '' }}">
+                        <a href="{{ route('kasir.management-pesanan.pos.get') }}" class="menu-link">
                             <div data-i18n="POS">POS</div>
                         </a>
                     </li>
@@ -150,8 +149,8 @@
             <!-- Manajemen Pesanan -->
 
             <!-- laporan penjualan -->
-            <li class="menu-item {{ Request::is('cashier/sales-report') ? 'active' : false }}">
-                <a href="" class="menu-link">
+            <li class="menu-item {{ Request::is('kasir/laporan-keuangan') ? 'active' : false }}">
+                <a href="{{ route('kasir.laporan-keuangan.get') }}" class="menu-link">
                     <i data-feather="file-text" class="menu-icon"></i>
                     <div data-i18n="Analytics">Laporan Penjualan</div>
                 </a>
