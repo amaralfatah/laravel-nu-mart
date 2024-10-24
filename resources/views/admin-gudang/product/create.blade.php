@@ -348,5 +348,27 @@
                 });
             });
         });
+
+        $(document).ready(function() {
+            // Fungsi untuk menghapus titik dari input harga dan mengubahnya menjadi decimal sebelum submit
+            function removeDotsFromPrices() {
+                $('.rupiah-input').each(function() {
+                    let value = $(this).val().replace(/\./g, '');
+
+                    // Ubah nilai menjadi desimal (decimal)
+                    value = parseFloat(value); // Ubah ke float (bisa digunakan untuk decimal)
+                    if (!isNaN(value)) {
+                        $(this).val(value.toFixed(2));
+                    } else {
+                        $(this).val('');
+                    }
+                });
+            }
+
+            // Panggil fungsi ini sebelum form dikirim
+            $('form').on('submit', function() {
+                removeDotsFromPrices();
+            });
+        });
     </script>
 @endpush
