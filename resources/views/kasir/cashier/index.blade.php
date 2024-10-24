@@ -46,7 +46,8 @@
                                 <th><input type="checkbox" id="select-all" /></th>
                                 <th>Produk</th>
                                 <th>Koleksi</th>
-                                <th>Variasi</th>
+                                <th>Variasi 1</th>
+                                <th>Variasi 2</th>
                                 <th>Kuantitas</th>
                                 <th>Harga</th>
                                 <th>Total Harga</th>
@@ -245,46 +246,142 @@
 
                 // Event listener ketika sebuah item dipilih dari dropdown Select2
                 $('.js-example-templating').on('select2:select', function(e) {
+                    var id_produk = e.params.data.id;
                     var data = e.params.data;
-                    var image = $(data.element).data(
-                        'image'); // Ambil gambar dari atribut data-image
+                    var image = $(data.element).data('image');
+                    var produk_fetch = fetch(
+                            `{{ url('kasir/management-pesanan/pos/api/produk/` + id_produk + `') }}`
+                        )
+                        .then((response) => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then((data) => {
+                            console.log('Data Produk:',
+                                data); // Log data produk untuk debugging
 
-                    // Tambahkan baris baru ke tabel
-                    var rowNode = table.row.add([
-                        '<input type="checkbox" />', // Kolom checkbox
-                        '<div class="d-flex justify-content-start align-items-center text-nowrap">' +
-                        '<div class="avatar-wrapper">' +
-                        '<div class="avatar avatar-sm me-3"><img src="' + image +
-                        '" class="rounded-2" width="35px"></div>' +
-                        '</div>' +
-                        '<div class="d-flex flex-column">' +
-                        '<h6 class="text-heading mb-0">' + data.text + '</h6>' +
-                        '</div>' +
-                        '</div>', // Kolom produk dengan gambar
-                        'Kategori',
-                        '<select class="form-select"><option>Pilih variasi</option><option>Merah - M</option><option>Merah - L</option><option>Merah - XL</option></select>', // Dropdown variasi
-                        '<input type="number" name="qty" value="1" class="form-control">', // Kuantitas
-                        'Rp. 1.000.000', // Harga (dummy)
-                        'Rp. 1.000.000', // Total Harga (dummy)
-                        '<a href="#!" class="text-decoration-none link-secondary delete-row"><i data-feather="trash-2"></i></a>' // Tombol hapus
-                    ]).draw(false).node();
+                            // Buat opsi variasi
+                            let variasiOptions =
+                                '<select class="form-select" id="variasi-select"><option selected disabled>Pilih variasi</option>';
 
-                    return console.log(rowNode);
+                            // Iterasi melalui setiap variasi
+                            data.variasi.forEach((variasi) => {
+                                variasiOptions += '<option value="' + variasi.id +
+                                    '" data-sub-variasi=\'' + JSON.stringify(variasi
+                                        .sub_variasi) + '\'>' + variasi.nama +
+                                    '</option>';
+                            });
+
+                            variasiOptions += '</select>';
+
+                            // Variabel untuk menampung sub-variasi select
+                            let subVariasiSelect =
+                                '<select class="form-select mt-2" id="sub-variasi-select"><option selected disabled>Pilih sub-variasi</option></select>';
+
+                            // Menambahkan baris baru ke DataTable
+                            var rowNode = table.row.add([
+                                '<input type="checkbox" />', // Kolom checkbox
+                                '<div class="d-flex justify-content-start align-items-center text-nowrap">' +
+                                '<div class="avatar-wrapper">' +
+                                '<div class="avatar avatar-sm me-3"><img src="' +
+                                image + '" class="rounded-2" width="35px"></div>' +
+                                '</div>' +
+                                '<div class="d-flex flex-column">' +
+                                '<h6 class="text-heading mb-0">' + data.nama + '</h6>' +
+                                '</div>' +
+                                '</div>',
+                                data.nama, // Nama produk
+                                variasiOptions, // Select variasi
+                                subVariasiSelect, // Select sub-variasi
+                                '<input type="number" name="qty" value="1" class="form-control" min="1">', // Kuantitas
+                                '-', // Harga (dummy)
+                                '-', // Total Harga (dummy)
+                                '<a href="#!" class="text-decoration-none link-secondary delete-row"><i data-feather="trash-2"></i></a>' // Tombol hapus
+                            ]).draw(false).node();
+
+                            // Gantikan ikon dengan Feather icons
+                            feather.replace();
+
+                            // Event listener untuk menghapus baris
+                            $(rowNode).find('.delete-row').on('click', function(e) {
+                                e.preventDefault();
+                                // Hapus baris dari DataTable
+                                table.row($(this).parents('tr')).remove().draw();
+                            });
+
+                            // Event listener untuk variasi select
+                            $(rowNode).find('#variasi-select').on('change', function() {
+                                let selectedOption = $(this).find('option:selected');
+                                let subVariasi = selectedOption.data('sub-variasi');
+                                let subVariasiSelect = $(rowNode).find(
+                                    '#sub-variasi-select');
+
+                                // Kosongkan sub-variasi select
+                                subVariasiSelect.empty().append(
+                                    '<option selected disabled>Pilih sub-variasi</option>'
+                                );
+
+                                if (Array.isArray(subVariasi)) {
+                                    subVariasi.forEach((sub) => {
+                                        subVariasiSelect.append(
+                                            '<option value="' + sub.id +
+                                            '" data-harga-jual="' + sub
+                                            .harga_jual + '">' + sub.nama +
+                                            '</option>');
+                                    });
+                                } else {
+                                    console.warn(
+                                        'SubVariasi tidak ditemukan atau bukan array untuk variasi:',
+                                        selectedOption.text());
+                                }
+                            });
+
+                            // Event listener untuk sub-variasi select
+                            $(rowNode).find('#sub-variasi-select').on('change', function() {
+                                let selectedOption = $(this).find('option:selected');
+                                let hargaJual = selectedOption.data('harga-jual');
+
+                                // Update harga di kolom harga
+                                $(rowNode).find('td:eq(6)').html(parseFloat(
+                                    hargaJual).toLocaleString('id-ID', {
+                                    style: 'currency',
+                                    currency: 'IDR'
+                                }));
+                                // Hitung dan update total harga
+                                updateTotalHarga(rowNode);
+                            });
+
+                            // Event listener untuk kuantitas input
+                            $(rowNode).find('input[name="qty"]').on('input', function() {
+                                updateTotalHarga(rowNode);
+                            });
+
+                            // Fungsi untuk memperbarui total harga
+                            function updateTotalHarga(rowNode) {
+                                let qty = $(rowNode).find('input[name="qty"]').val();
+                                let hargaJual = $(rowNode).find(
+                                    '#sub-variasi-select option:selected').data(
+                                    'harga-jual') || 0; // Ambil harga dari sub-variasi
+                                let totalHarga = hargaJual * qty;
+                                $(rowNode).find('td:eq(7)').html(parseFloat(totalHarga)
+                                    .toLocaleString('id-ID', {
+                                        style: 'currency',
+                                        currency: 'IDR'
+                                    }));
+                            }
+                        })
+                        .catch((error) => {
+                            console.error('There was a problem with the fetch operation:',
+                                error);
+                        });
 
 
-                    // Update feather icons (icon dalam tabel)
-                    feather.replace();
 
-                    // Tambahkan event listener untuk tombol hapus
-                    $(rowNode).find('.delete-row').on('click', function(e) {
-                        e.preventDefault();
-                        // Hapus baris dari DataTable
-                        table.row($(this).parents('tr')).remove().draw();
-                    });
+
                 });
             });
-
-
         });
     </script>
 

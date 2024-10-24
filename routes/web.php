@@ -107,8 +107,10 @@ Route::middleware('role:kasir')->group(function () {
                 route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
             });
             Route::prefix('pos')->group(function () {
-                route::get('/', [CashierController::class, 'get'])->name('kasir.management-pesanan.pos.get');
-
+                Route::prefix('api')->group(function () {
+                    Route::get('produk/{id}', [CashierController::class, 'produk']);
+                });
+                Route::get('/', [CashierController::class, 'get'])->name('kasir.management-pesanan.pos.get');
             });
         });
         Route::prefix('laporan-keuangan')->group(function () {

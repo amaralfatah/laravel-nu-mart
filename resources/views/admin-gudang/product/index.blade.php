@@ -86,8 +86,8 @@
                                     });
                                     $minStok = $subVariasi->min('stok');
                                     $maxStok = $subVariasi->max('stok');
-                                    $harga_jual = $subVariasi->min('harga_jual');
-                                    $harga_beli = $subVariasi->min('harga_beli');
+                                    $minHarga = $subVariasi->min('harga_beli');
+                                    $maxHarga = $subVariasi->max('harga_beli');
                                 @endphp
                                 <tr>
                                     <td>
@@ -114,14 +114,14 @@
                                     </td>
                                     <td>
                                         <span>
-                                            {{ \Illuminate\Support\Number::currency($harga_jual, 'IDR', 'id') }}
+                                            {{ 'Rp. ' . $minHarga }}
                                             -
-                                            {{ \Illuminate\Support\Number::currency($harga_beli, 'IDR', 'id') }}
+                                            {{ 'Rp. ' . $maxHarga }}
                                         </span>
                                     </td>
                                     <td>
                                         <span>
-                                            {{ $minStok }} - {{ $maxStok }}
+                                            {{ $minStok }} - {{ $maxStok }} Unit
                                         </span>
                                     </td>
                                     <td>
