@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\user\AddressController;
 use App\Services\CountryService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class AccountController extends Controller
@@ -128,6 +129,42 @@ class AccountController extends Controller
     public function editPassword()
     {
         return view('user.account.edit-password');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        try {
+            $request->validate([
+                'current_password' => 'required',
+                'new_password' => 'required|string|min:8|confirmed',
+                'new_password_confirmation' => 'required'
+            ], [
+                'current_password.required' => 'Password saat ini harus diisi',
+                'new_password.required' => 'Password baru harus diisi',
+                'new_password.min' => 'Password baru minimal 8 karakter',
+                'new_password.confirmed' => 'Konfirmasi password tidak cocok',
+                'new_password_confirmation.required' => 'Konfirmasi password harus diisi'
+            ]);
+
+            $user = Auth::user();
+
+            if (!Hash::check($request->current_password, $user->password)) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['current_password' => 'Password saat ini tidak sesuai'])
+                    ->with('error', 'Password saat ini tidak sesuai');
+            }
+
+            $user->update(['password' => Hash::make($request->new_password)]);
+
+            return redirect()
+                ->route('user.accounts.password.edit')
+                ->with('success', 'Password berhasil diperbarui');
+        } catch (\Exception $e) {
+            return back()
+                ->withInput()
+                ->with('error', 'Terjadi kesalahan saat memperbarui password. Silakan coba lagi.');
+        }
     }
 
     public function editBankAccount()
