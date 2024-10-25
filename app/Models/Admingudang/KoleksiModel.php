@@ -19,7 +19,11 @@ class KoleksiModel extends Model
         if ($id) {
             return KoleksiModel::with('product')->find($id);
         }
-        return KoleksiModel::with('product')->latest()->get();
+        return KoleksiModel::with('product.variasi.subVariasi','product.fotoProduk', 'product.user')->latest()->get();
+    }
+
+    public static function showDataBySlug($slug) {
+        return KoleksiModel::with('product.variasi.subVariasi','product.fotoProduk', 'product.user')->where('slug', $slug)->latest()->get();
     }
 
     public static function tambahData($data) {

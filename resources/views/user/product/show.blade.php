@@ -33,14 +33,13 @@
                                 return $variasi->subVariasi;
                             });
 
-                            $minHarga = $subVariasi->min('harga_beli');
-                            $maxHarga = $subVariasi->max('harga_beli');
+                            $minHarga = $subVariasi->min('harga_jual');
+                            $maxHarga = $subVariasi->max('harga_jual');
                         @endphp
-
-                        {{-- <span class="text-muted me-2"
-                            style="text-decoration: line-through; font-size: 14px">{{ number_format($minHarga) }}</span> --}}
+                        <span class="text-muted me-2"
+                            style="text-decoration: line-through; font-size: 14px">{{ (new \App\Services\PublicService())->formatRupiah($maxHarga) }}</span>
                         <span
-                            class="fs-5 text-dark fw-bold">{{ formatRupiah($minHarga) . ' - ' . formatRupiah($maxHarga) }}</span>
+                            class="fs-5 text-dark fw-bold">{{ (new \App\Services\PublicService())->formatRupiah($minHarga) . ' - ' . (new \App\Services\PublicService())->formatRupiah($maxHarga) }}</span>
                     </div>
                     {{-- <div class="d-flex align-items-center gap-2">
                         <span class="text-muted" style="font-size: 12px">1,2RB Terjual</span>
@@ -127,7 +126,7 @@
                     <span class="fw-bold text-dark">Detail Produk</span>
                     <div class="row mt-2">
                         <div class="col-4 small text-muted">Koleksi</div>
-                        <div class="col-8 small text-primary fw-bold">Fashion</div>
+                        <div class="col-8 small text-primary fw-bold">{{ $dataItem->koleksi->nama }}</div>
                     </div>
                 </div>
 
@@ -135,12 +134,7 @@
                 <div class="col mt-3">
                     <span class="fw-bold text-dark">Deskripsi Produk</span>
                     <p id="product-description" class="small text-muted mt-1">
-                        Boba etiam ut bulla tea est potus dilectus singulari
-                        compositione saporum et textuum, quae in Taiwan annis 1980 orta
-                        sunt...
-                        <a href="#" id="read-more-link" class="text-primary fw-bold"
-                            onclick="toggleDescription(event)">Baca
-                            Selengkapnya</a>
+                        {!! $dataItem->deskripsi !!}
                     </p>
                 </div>
 
@@ -163,15 +157,21 @@
                 <div class="mt-4">
                     <h5 class="fs-6">Rekomendasi Untukmu</h5>
                     <div class="row g-2 mt-3">
-                        @for ($i = 1; $i <= 8; $i++)
-                            <div class="col-6 col-sm-6 col-lg-3">
-                                <x-user-product-card id="" title="Nama Produk {{ $i + 1 }}"
-                                    salePrice="{{ rand(5000, 15000) }}" originalPrice="{{ rand(10000, 20000) }}"
-                                    rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
-                                    imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}" link=""
-                                    :isFavorite="true" />
-                            </div>
-                        @endfor
+                        @php
+                            $koleksi = \App\Models\Admingudang\KoleksiModel::showDataBySlug($dataItem->koleksi->slug);
+                        @endphp
+                        @foreach ($koleksi as $koleksiItem)
+                            @foreach ($koleksiItem->product as $productsItem)
+                                <div class="col-6 col-sm-6 col-lg-3">
+                                    <x-user-product-card id="{{ $productsItem->id }}" title="{{ $productsItem->nama }}"
+                                        salePrice="{{ $productsItem->variasi[0]->subVariasi[0]->harga_jual }}"
+                                        originalPrice="{{ 0 }}" rating="{{ rand(45, 50) / 10 }}"
+                                        ratingCount="{{ rand(50, 200) }}"
+                                        imageUrl="{{ asset('fotoproduk/' . $productsItem->fotoproduk[0]->nama) }}"
+                                        link="{{ route('user.products.show', $productsItem->slug) }}" :isFavorite="true" />
+                                </div>
+                            @endforeach
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -203,138 +203,154 @@
                 </div>
             </div>
         </div>
-    @endforeach
 
-    <!-- Modal -->
+        <!-- Modal -->
 
-    <!-- Modal Checkout -->
-    <x-user-modal-bottom title="Nama Produk" id="checkoutModal">
-        <form action="{{ route('user.checkouts') }}">
-            <div class="d-flex align-items-center mb-3">
-                <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
-                <span class="text-muted ms-auto">Rp 125.000</span>
-            </div>
-
-            <hr />
-
-            <!-- Pilihan Warna -->
-            @for ($i = 0; $i <= 1; $i++)
-                <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
-                <div class="d-flex gap-2 mt-3 flex-wrap">
-                    @for ($y = 0; $y <= 2; $y++)
-                        <span class="badge rounded-pill bg-light text-dark py-2 px-3"
-                            data-value="subVariantCheckout{{ $y }}">subV-{{ $y }}</span>
-                    @endfor
+        <!-- Modal Checkout -->
+        <x-user-modal-bottom title="Nama Produk" id="checkoutModal">
+            <form action="{{ route('user.checkouts') }}">
+                <div class="d-flex align-items-center mb-3">
+                    <strong class="text-dark" style="font-size: 16px">Merah-S</strong>
+                    <span class="text-muted ms-auto">Rp 125.000</span>
                 </div>
-                <input type="hidden" name="selectedVariantCheckout{{ $i }}"
-                    id="selectedVariantCheckout{{ $i }}">
 
                 <hr />
-            @endfor
 
-            <!-- Jumlah Produk -->
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="fw-bold" style="font-size: 14px">Jumlah</span>
-                <div class="d-flex align-items-center">
-                    <a href="#"
-                        class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                        onclick="decrement(event, 'checkout')" style="width: 32px; height: 32px">
-                        -
-                    </a>
-                    <span class="mx-3" id="productQuantityCheckout">1</span>
-                    <a href="#"
-                        class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                        onclick="increment(event, 'checkout')" style="width: 32px; height: 32px">
-                        +
-                    </a>
-                </div>
-                <input type="hidden" name="quantity" id="quantityInputCheckout" value="1">
-            </div>
+                <!-- Pilihan Warna -->
+                @for ($i = 0; $i <= 1; $i++)
+                    <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
+                    <div class="d-flex gap-2 mt-3 flex-wrap">
+                        @for ($y = 0; $y <= 2; $y++)
+                            <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                                data-value="subVariantCheckout{{ $y }}">subV-{{ $y }}</span>
+                        @endfor
+                    </div>
+                    <input type="hidden" name="selectedVariantCheckout{{ $i }}"
+                        id="selectedVariantCheckout{{ $i }}">
 
-            <hr />
-
-            <button type="submit" class="btn btn-primary rounded-lg w-100 py-2 mt-3" onclick="submitForm('checkout')">
-                Beli Sekarang
-            </button>
-
-        </form>
-    </x-user-modal-bottom>
-
-    <!-- Modal Cart -->
-    <x-user-modal-bottom title="Keranjang" id="cartModal">
-        <form action="#">
-            <div class="d-flex align-items-center mb-3">
-                <strong class="text-dark" style="font-size: 16px">Keranjang Anda</strong>
-                <span class="text-muted ms-auto">Total: Rp 250.000</span>
-            </div>
-
-            <hr />
-
-            <!-- Pilihan Warna -->
-            @for ($i = 0; $i <= 1; $i++)
-                <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
-                <div class="d-flex gap-2 mt-3 flex-wrap">
-                    @for ($y = 0; $y <= 2; $y++)
-                        <span class="badge rounded-pill bg-light text-dark py-2 px-3"
-                            data-value="subVariantCart{{ $y }}">subV-{{ $y }}</span>
-                    @endfor
-                </div>
-                <input type="hidden" name="selectedVariantCart{{ $i }}"
-                    id="selectedVariantCart{{ $i }}">
-
-                <hr />
-            @endfor
-
-            <!-- Jumlah Produk -->
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="fw-bold" style="font-size: 14px">Jumlah</span>
-                <div class="d-flex align-items-center">
-                    <a href="#"
-                        class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                        onclick="decrement(event, 'cart')" style="width: 32px; height: 32px">
-                        -
-                    </a>
-                    <span class="mx-3" id="productQuantityCart">1</span>
-                    <a href="#"
-                        class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
-                        onclick="increment(event, 'cart')" style="width: 32px; height: 32px">
-                        +
-                    </a>
-                </div>
-                <input type="hidden" name="quantity" id="quantityInputCart" value="1">
-            </div>
-
-            <hr />
-
-            <button type="button" class="btn btn-primary rounded-lg w-100 py-2 mt-3" onclick="submitForm('cart')">
-                Tambah ke Keranjang
-            </button>
-
-        </form>
-    </x-user-modal-bottom>
-
-    <!-- Modal Variant -->
-    <x-user-modal-bottom title="Pilih Variants" id="variantModal">
-        <div class="d-flex align-items-center mb-3">
-            <strong class="text-dark" style="font-size: 16px">Pilih Variants</strong>
-        </div>
-
-        <hr />
-
-        <!-- Pilihan Warna -->
-        @for ($i = 0; $i <= 1; $i++)
-            <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
-            <div class="d-flex gap-2 mt-3 flex-wrap">
-                @for ($y = 0; $y <= 2; $y++)
-                    <span class="badge rounded-pill bg-light text-dark py-2 px-3"
-                        data-value="subVariant{{ $y }}">subV-{{ $y }}</span>
+                    <hr />
                 @endfor
+
+                <!-- Jumlah Produk -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+                    <div class="d-flex align-items-center">
+                        <a href="#"
+                            class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                            onclick="decrement(event, 'checkout')" style="width: 32px; height: 32px">
+                            -
+                        </a>
+                        <span class="mx-3" id="productQuantityCheckout">1</span>
+                        <a href="#"
+                            class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                            onclick="increment(event, 'checkout')" style="width: 32px; height: 32px">
+                            +
+                        </a>
+                    </div>
+                    <input type="hidden" name="quantity" id="quantityInputCheckout" value="1">
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-primary rounded-lg w-100 py-2 mt-3"
+                    onclick="submitForm('checkout')">
+                    Beli Sekarang
+                </button>
+
+            </form>
+        </x-user-modal-bottom>
+
+        <!-- Modal Cart -->
+        <x-user-modal-bottom title="Keranjang" id="cartModal">
+            <form action="#">
+                <div class="d-flex align-items-center mb-3">
+                    <strong class="text-dark" style="font-size: 16px">Keranjang Anda</strong>
+                    <span class="text-muted ms-auto">Total: Rp 250.000</span>
+                </div>
+
+                <hr />
+
+                <!-- Pilihan Warna -->
+                @for ($i = 0; $i <= 1; $i++)
+                    <span class="fw-bold" style="font-size: 14px">Variants {{ $i }}</span>
+                    <div class="d-flex gap-2 mt-3 flex-wrap">
+                        @for ($y = 0; $y <= 2; $y++)
+                            <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                                data-value="subVariantCart{{ $y }}">subV-{{ $y }}</span>
+                        @endfor
+                    </div>
+                    <input type="hidden" name="selectedVariantCart{{ $i }}"
+                        id="selectedVariantCart{{ $i }}">
+
+                    <hr />
+                @endfor
+
+                <!-- Jumlah Produk -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold" style="font-size: 14px">Jumlah</span>
+                    <div class="d-flex align-items-center">
+                        <a href="#"
+                            class="btn custom-btn-secondary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                            onclick="decrement(event, 'cart')" style="width: 32px; height: 32px">
+                            -
+                        </a>
+                        <span class="mx-3" id="productQuantityCart">1</span>
+                        <a href="#"
+                            class="btn btn-primary border rounded-lg p-1 d-flex justify-content-center align-items-center"
+                            onclick="increment(event, 'cart')" style="width: 32px; height: 32px">
+                            +
+                        </a>
+                    </div>
+                    <input type="hidden" name="quantity" id="quantityInputCart" value="1">
+                </div>
+
+                <hr />
+
+                <button type="button" class="btn btn-primary rounded-lg w-100 py-2 mt-3" onclick="submitForm('cart')">
+                    Tambah ke Keranjang
+                </button>
+
+            </form>
+        </x-user-modal-bottom>
+
+        <!-- Modal Variant -->
+        <x-user-modal-bottom title="Pilih Variants" id="variantModal">
+            <div class="d-flex align-items-center mb-3">
+                <strong class="text-dark" style="font-size: 16px">Pilih Variants</strong>
             </div>
-            <input type="hidden" name="selectedVariant{{ $i }}" id="selectedVariant{{ $i }}">
 
             <hr />
-        @endfor
-    </x-user-modal-bottom>
+
+            <!-- Pilihan Warna -->
+            <span class="fw-bold" style="font-size: 14px">Variants 1</span>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+                <span class="badge rounded-pill bg-light text-dark py-2 px-3" data-value="subVariant1">Sub Varian</span>
+            </div>
+            <input type="" name="selectedVariant0" id="selectedVariant0">
+            <hr />
+
+            <span class="fw-bold" style="font-size: 14px">Variants 2</span>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+                <span class="badge rounded-pill bg-light text-dark py-2 px-3" data-value="subVariant1">Sub Varian 1</span>
+                <span class="badge rounded-pill bg-light text-dark py-2 px-3" data-value="subVariant2">Sub Varian 2</span>
+            </div>
+            <input type="" name="selectedVariant1" id="selectedVariant1">
+            <hr />
+
+            {{-- @for ($i = 0; $i <= 1; $i++)
+                <span class="fw-bold" style="font-size: 14px">Variants 11</span>
+                <div class="d-flex gap-2 mt-3 flex-wrap">
+                    @for ($y = 0; $y <= 2; $y++)
+                        <span class="badge rounded-pill bg-light text-dark py-2 px-3"
+                            data-value="subVariant{{ $y }}">subV-{{ $y }}</span>
+                    @endfor
+                </div>
+                <input type="" name="selectedVariant{{ $i }}"
+                    id="selectedVariant{{ $i }}">
+                <hr />
+            @endfor --}}
+        </x-user-modal-bottom>
+    @endforeach
 
     <x-user-modal-bottom title="Informasi Ongkir" id="shippingCostModal">
         <div class="d-flex flex-column gap-3">
@@ -369,29 +385,6 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous">
-    </script>
-    {{-- descripton --}}
-    <script>
-        function toggleDescription(event) {
-            event.preventDefault(); // Mencegah reload halaman
-
-            const description = document.getElementById("product-description");
-            const link = document.getElementById("read-more-link");
-
-            const fullText =
-                `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt. Boba refert ad pilas masticas tapiocas in fundo potus inventas, quae typice lacte tea nigro sapiuntur. Boba phaenomenon culturalem globalem facta est, et diversas variae saporum, colorum, et formatorum hodie invenitur...`;
-            const shortText =
-                `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt...`;
-
-            // Mengecek apakah teks saat ini adalah ringkasan atau lengkap
-            if (link.textContent === "Baca Selengkapnya") {
-                description.innerHTML =
-                    `${fullText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Tutup</a>`;
-            } else {
-                description.innerHTML =
-                    `${shortText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Baca Selengkapnya</a>`;
-            }
-        }
     </script>
 
     <script>

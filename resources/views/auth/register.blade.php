@@ -3,21 +3,6 @@
 
 @section('content')
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    @if (session('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
-        </div>
-    @endif
     <!-- Login -->
     <div class="authentication-inner">
         <!-- Register -->
@@ -32,13 +17,28 @@
                         </span>
                     </a>
                 </div>
+
+                @if (session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
                 <!-- /Logo -->
                 <div class="text-center">
                     <h3 class="fw-bold mb-2">Selamat Datang</h4>
                         <p class="mb-4">Silahkan daftar terlebih dahulu</p>
                 </div>
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-                <form id="formAuthentication" class="mb-3" action="{{ route('register.proccess') }}" method="POST">
+                <form id="formAuthentication" class="mb-3" action="{{ route('register.process') }}" method="POST">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label" for="name">Nama</label>
