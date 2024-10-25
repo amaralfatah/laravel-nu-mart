@@ -37,7 +37,7 @@ Route::middleware('sesiFalse')->group(function () {
     Route::post('/auth', [LoginController::class, 'handleLogin'])->name('login.process');
     Route::prefix('register')->group(function () {
         Route::get('/', [RegisterController::class, 'index'])->name('register.index');
-        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.proccess');
+        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.process');
     });
     Route::prefix('lupa-password')->group(function () {
         Route::get('/', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
@@ -172,12 +172,12 @@ Route::middleware('role:supplier')->group(function () {});
 Route::get('logout', [LoginController::class, 'handleLogout']);
 
 // ============================================================================
- // DASHBOARD
- Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
- Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
- Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
- Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
- Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
+// DASHBOARD
+Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
+Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
+Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
+Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
+Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
 
 // addresses
 Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
