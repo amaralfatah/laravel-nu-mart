@@ -127,7 +127,7 @@
                     <span class="fw-bold text-dark">Detail Produk</span>
                     <div class="row mt-2">
                         <div class="col-4 small text-muted">Koleksi</div>
-                        <div class="col-8 small text-primary fw-bold">Fashion</div>
+                        <div class="col-8 small text-primary fw-bold">{{ $dataItem->koleksi->nama }}</div>
                     </div>
                 </div>
 

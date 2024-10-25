@@ -51,6 +51,7 @@ Route::middleware('sesiFalse')->group(function () {
 
 // Mobile
 Route::middleware('mobileApps')->group(function () {
+    // DASHBOARD
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
         Route::get('/detail/{slug}', [UserProductController::class, 'show'])->name('user.products.show');
