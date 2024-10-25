@@ -114,21 +114,17 @@
 
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-                <i class="fas fa-check-circle me-2"></i>
                 {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
         @if ($errors->any())
             <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-                <i class="fas fa-exclamation-circle me-2"></i>
                 <ul class="mb-0 ps-3">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
@@ -143,7 +139,6 @@
                         src="{{ $user->profile_picture ? asset('storage/profile_pictures/' . $user->profile_picture) : asset('sneat/assets/img/avatars/default.jpg') }}"
                         alt="Profile Picture">
                     <div class="change-photo-overlay">
-                        {{-- <i class="fas fa-camera me-2"></i> --}}
                         <span class="fs-12px text-white">Ubah Foto</span>
                     </div>
                 </div>
@@ -154,12 +149,6 @@
                 <label class="form-label" for="name">Nama Lengkap</label>
                 <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"
                     value="{{ old('name', $user->name) }}" required>
-                <div class="floating-feedback valid">
-                    <i class="fas fa-check-circle text-success"></i>
-                </div>
-                <div class="floating-feedback invalid">
-                    <i class="fas fa-times-circle text-danger"></i>
-                </div>
                 @error('name')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -169,12 +158,6 @@
                 <label class="form-label" for="username">Username</label>
                 <input type="text" class="form-control @error('username') is-invalid @enderror" id="username"
                     name="username" value="{{ old('username', $user->username) }}" required>
-                <div class="floating-feedback valid">
-                    <i class="fas fa-check-circle text-success"></i>
-                </div>
-                <div class="floating-feedback invalid">
-                    <i class="fas fa-times-circle text-danger"></i>
-                </div>
                 @error('username')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -184,12 +167,6 @@
                 <label class="form-label" for="email">Email</label>
                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
                     name="email" value="{{ old('email', $user->email) }}" required>
-                <div class="floating-feedback valid">
-                    <i class="fas fa-check-circle text-success"></i>
-                </div>
-                <div class="floating-feedback invalid">
-                    <i class="fas fa-times-circle text-danger"></i>
-                </div>
                 @error('email')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -199,12 +176,6 @@
                 <label class="form-label" for="phone">No. Telepon</label>
                 <input type="tel" class="form-control @error('phone') is-invalid @enderror" id="phone"
                     name="phone" value="{{ old('phone', $user->phone) }}" required>
-                <div class="floating-feedback valid">
-                    <i class="fas fa-check-circle text-success"></i>
-                </div>
-                <div class="floating-feedback invalid">
-                    <i class="fas fa-times-circle text-danger"></i>
-                </div>
                 @error('phone')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
