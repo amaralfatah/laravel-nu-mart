@@ -56,7 +56,7 @@
                                             alt="gambar produk" class="rounded-circle" width="35px">
                                         <span>{{ $dataItem->nama }}</span>
                                     </td>
-                                    <td><span>{{ $dataItem->nama }}</span></td>
+                                    <td><span>{{ $dataItem->slug }}</span></td>
                                     <td><span>{{ $dataItem->product->count() }} Produk</span></td>
                                     @if (Auth::user()->role == 'admingudang')
                                         <td>

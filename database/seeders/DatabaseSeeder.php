@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
             'role'      => 'user'
         ]);
 
-        for ($i=0; $i < 50; $i++) {
+        for ($i = 0; $i < 10; $i++) {
             User::create([
                 'name'      => $faker->name,
                 'username'  => $faker->userName,
@@ -98,5 +98,10 @@ class DatabaseSeeder extends Seeder
                 'role'      => 'user'
             ]);
         }
+
+        $this->call([
+            ContentSeeder::class,
+            KoleksiSeeder::class
+        ]);
     }
 }

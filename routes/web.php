@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminGudang\ArticleController;
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
@@ -7,15 +8,40 @@ use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\AdminGudang\SettingStoreController;
+use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Kasir\CashierController;
+use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
+use App\Http\Controllers\Kasir\OrderController;
+use App\Http\Controllers\Kasir\SalesReportController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\User\AccountController as UserAccountController;
+use App\Http\Controllers\User\PaymentController as UserPaymentController;
+use App\Http\Controllers\User\Dashboard\CollectionController as UserCollectionController;
+use App\Http\Controllers\User\Dashboard\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\CartController as UserCartController;
+use App\Http\Controllers\User\CheckoutController as UserCheckoutController;
+use App\Http\Controllers\User\AddressController as UserAddressController;
+use App\Http\Controllers\User\ContentController as UserContentController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
+use App\Http\Controllers\User\FavoriteController as UserFavoriteController;
+use App\Http\Controllers\User\PromoController as UserPromoController;
+use App\Http\Controllers\User\ReviewController as UserReviewController;
+use App\Http\Controllers\User\TransactionController as UserTransactionController;
 use Illuminate\Support\Facades\Route;
 
-
+Route::get('api/wilayah', [ApiController::class, 'getWilayah'])->name('api.wilayah');
 Route::middleware('sesiFalse')->group(function () {
-    Route::get('/', [LoginController::class, 'index'])->name('login.index');
-    Route::post('/', [LoginController::class, 'handleLogin'])->name('login.process');
+    Route::get('/login', [LoginController::class, 'index'])->name('login.index');
+    Route::post('/auth', [LoginController::class, 'handleLogin'])->name('login.process');
+    Route::prefix('register')->group(function () {
+        Route::get('/', [RegisterController::class, 'index'])->name('register.index');
+        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.process');
+    });
     Route::prefix('lupa-password')->group(function () {
         Route::get('/', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
         Route::post('/', [ForgotPasswordController::class, 'handleForgotPassword'])->name('forgotPassword.process');
@@ -26,8 +52,45 @@ Route::middleware('sesiFalse')->group(function () {
     });
 });
 
+// Mobile
+Route::middleware('mobileApps')->group(function () {
+    // DASHBOARD
+    Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
+    Route::prefix('produk')->group(function () {
+        Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
+        Route::get('koleksi/{slug}', [UserCollectionController::class, 'index'])->name('user.collections.show');
+    });
+    Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
+});
+// end mobile
+
+Route::middleware('role:user')->group(function () {
+    Route::prefix('transactions')->group(function () {
+        Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
+        Route::get('/track-orders', [UserTransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
+        Route::get('/return-orders', [UserTransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
+        Route::get('/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
+        Route::get('/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
+    });
+    Route::prefix('account')->group(function () {
+        Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
+        Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+        Route::put('/accounts/update', [UserAccountController::class, 'update'])->name('user.accounts.update');
+        Route::prefix('settings')->group(function () {
+            Route::get('/', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
+            Route::get('/passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.password.edit');
+            Route::put('/passwords', [UserAccountController::class, 'updatePassword'])->name('user.accounts.password.update');
+            Route::get('/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.bank.edit');
+        });
+    });
+});
+
 Route::middleware('role:admingudang')->group(function () {
     Route::prefix('admingudang')->group(function () {
+
+        Route::get('profile/{id}', [ProfileController::class, 'index'])->name('admingudang.profile.index');
+        Route::put('profile/{id}', [ProfileController::class, 'update'])->name('admingudang.profile.update');
+
         Route::get('dashboard', [DashboardController::class, 'index'])->name('admingudang.dashboard');
         Route::prefix('management-produk')->group(function () {
             Route::prefix('produk')->group(function () {
@@ -41,10 +104,7 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::prefix('edit')->group(function () {
                     Route::get('{id}', [ProductController::class, 'edit'])->name('admingudang.produk.edit');
                     Route::put('{id}', [ProductController::class, 'update'])->name('admingudang.produk.update');
-                    Route::prefix('varian-json')->group(function () {
-                        Route::put('{id}', [ProductController::class, 'varianJsonPut'])->name('admingudang.produk.varian-json.put');
-                        Route::delete('{id}', [ProductController::class, 'varianJsonDelete'])->name('admingudang.produk.varian-json.delete');
-                    });
+                    Route::put('json/{varian_id}/{subVarian_id}', [ProductController::class, 'varianJsonPut']);
                 });
             });
             Route::prefix('koleksi')->group(function () {
@@ -59,12 +119,21 @@ Route::middleware('role:admingudang')->group(function () {
                 //
             });
             Route::prefix('konten')->group(function () {
-                //
+                Route::get('/', [ArticleController::class, 'get'])->name('admingudang.pengaturan.konten');
+                Route::prefix('tambah')->group(function () {
+                    Route::get('/', [ArticleController::class, 'create'])->name('admingudang.pengaturan.konten.tambah');
+                    Route::post('/', [ArticleController::class, 'post'])->name('admingudang.pengaturan.konten.post');
+                });
+                Route::prefix('edit')->group(function () {
+                    Route::get('{id}', [ArticleController::class, 'edit'])->name('admingudang.pengaturan.konten.edit');
+                    Route::put('{id}', [ArticleController::class, 'update'])->name('admingudang.pengaturan.konten.update');
+                });
+                Route::get('{id}', [ArticleController::class, 'show'])->name('admingudang.pengaturan.konten.show');
+                Route::delete('{id}', [ArticleController::class, 'delete'])->name('admingudang.pengaturan.konten.delete');
             });
             Route::prefix('banner-promosi')->group(function () {
                 //
             });
-            // AMAR
             Route::prefix('toko')->group(function () {
                 Route::get('/', [SettingStoreController::class, 'get'])->name('admingudang.pengaturan.toko');
                 Route::post('/', [SettingStoreController::class, 'post'])->name('admingudang.pengaturan.toko.post');
@@ -95,7 +164,28 @@ Route::middleware('role:admin')->group(function () {});
 
 Route::middleware('role:manager')->group(function () {});
 
-Route::middleware('role:kasir')->group(function () {});
+Route::middleware('role:kasir')->group(function () {
+    Route::prefix('kasir')->group(function () {
+        Route::get('profile/{id}', [ProfileController::class, 'index'])->name('kasir.profile.index');
+        Route::put('profile/{id}', [ProfileController::class, 'update'])->name('kasir.profile.update');
+
+        Route::get('dashboard', [KasirDashboardController::class, '__invoke'])->name('kasir.dashboard');
+        Route::prefix('management-pesanan')->group(function () {
+            Route::prefix('pesanan-masuk')->group(function () {
+                route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
+            });
+            Route::prefix('pos')->group(function () {
+                Route::prefix('api')->group(function () {
+                    Route::get('produk/{id}', [CashierController::class, 'produk']);
+                });
+                Route::get('/', [CashierController::class, 'get'])->name('kasir.management-pesanan.pos.get');
+            });
+        });
+        Route::prefix('laporan-keuangan')->group(function () {
+            Route::get('/', [SalesReportController::class, 'get'])->name('kasir.laporan-keuangan.get');
+        });
+    });
+});
 
 Route::middleware('role:keuangan')->group(function () {});
 
@@ -103,6 +193,29 @@ Route::middleware('role:investor')->group(function () {});
 
 Route::middleware('role:supplier')->group(function () {});
 
-Route::middleware('role:user')->group(function () {});
-
 Route::get('logout', [LoginController::class, 'handleLogout']);
+
+// ============================================================================
+// DASHBOARD
+Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
+Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
+Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
+Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
+Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
+
+// addresses
+Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
+Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
+Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+
+// payment
+Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+
+// Notification
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
+
+// Favorite
+Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
+
+ // END DASHBOARD

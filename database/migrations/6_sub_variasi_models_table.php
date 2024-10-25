@@ -16,9 +16,9 @@ return new class extends Migration
             $table->foreignUuid('variasi_id')->references('id')->on('variasi_models')->onDelete('cascade');
             $table->string('nama')->default('single-variant');
             $table->string('stok')->default('0')->nullable();
+            $table->string('stok_minimal')->default('5')->nullable();
             $table->string('harga_jual')->default('0')->nullable();
             $table->string('harga_beli')->default('0')->nullable();
-            $table->string('stok_minimal')->default('5')->nullable();
             $table->timestamps();
         });
     }

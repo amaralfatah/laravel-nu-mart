@@ -14,4 +14,8 @@ class FotoProdukModel extends Model
     public static function tambahData($data) {
         return FotoProdukModel::create($data);
     }
+
+    public static function updateData($id, $data) {
+        return FotoProdukModel::where('produk_id', $id)->update($data);
+    }
 }

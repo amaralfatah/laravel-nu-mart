@@ -6,6 +6,7 @@ use App\Models\Admingudang\FotoProdukModel;
 use App\Models\Admingudang\ProdukModel;
 use App\Models\Admingudang\SubVariasiModel;
 use App\Models\Admingudang\VariasiModel;
+use Illuminate\Support\Facades\Request;
 
 class AdminGudangServices
 {
@@ -31,31 +32,22 @@ class AdminGudangServices
     }
 
 
+<<<<<<< HEAD
     public function multipleVariant($data)
     {
         // Mengambil input dari request
+=======
+    public function multipleVariant($data) {
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         $data = $data;
-
-        // Ambil outer-group
         $outerGroup = $data['outer-group'];
 
-        // Hasil akhir untuk menampung varian dengan sub-varian gabungan
         $result = [];
-
-        // Loop untuk outer-group pertama (contoh: 'Warna')
         foreach ($outerGroup[0]['inner-group'] as $indexWarna => $subVarianWarna) {
-            // Ambil nama sub-varian warna
             $namaSubVarianWarna = $subVarianWarna['nama_sub_varian'];
-
-            // Array untuk menampung sub-varian ukuran
             $subVarianUkuranArray = [];
-
-            // Loop untuk outer-group kedua (contoh: 'Ukuran')
             foreach ($outerGroup[1]['inner-group'] as $indexUkuran => $subVarianUkuran) {
-                // Ambil nama sub-varian ukuran
                 $namaSubVarianUkuran = $subVarianUkuran['nama_sub_varian'];
-
-                // Menyusun array sub-varian ukuran dengan harga dan stok
                 $subVarianUkuranArray[] = [
                     'nama' => $namaSubVarianUkuran,
                     'harga_jual' => $data["selling_price_variant_{$indexWarna}_{$indexUkuran}"],
@@ -64,20 +56,22 @@ class AdminGudangServices
                 ];
             }
 
-            // Menyusun array untuk sub-varian warna dengan ukuran
             $result[] = [
                 'nama' => $namaSubVarianWarna,
                 'inner-group' => $subVarianUkuranArray
             ];
         }
 
-        // Menampilkan hasil data yang sudah dimodifikasi
         return $result;
     }
 
+<<<<<<< HEAD
 
     public function storeProduk($produk, $foto_produk, $variasi, $subVariasi)
     {
+=======
+    public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         $produk                     = ProdukModel::tambahData($produk);
         $foto_produk['produk_id']   = $produk->id;
 
@@ -100,4 +94,25 @@ class AdminGudangServices
 
         return true;
     }
+<<<<<<< HEAD
+=======
+
+    public function JsonUpdate($varian_id, $subVarian_id, $data) {
+        try {
+            if (VariasiModel::find($varian_id)->update(['nama' => $data['nama_varian']])) {
+                SubVariasiModel::find($subVarian_id)->update([
+                    'nama'          => $data['nama_sub_varian'],
+                    'harga_jual'    => $data['harga_jual'],
+                    'harga_beli'    => $data['harga_beli'],
+                    'stok'          => $data['stok'],
+                ]);
+                return response()->json(['success' => true, 'message' => 'Data Berhasil diupdate!'], 200);
+            };
+            return response()->json(['success' => false, 'message' => 'Data gagal diupdate!'], 500);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
+    }
+
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
 }

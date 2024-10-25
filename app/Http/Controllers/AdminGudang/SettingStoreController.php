@@ -4,8 +4,8 @@ namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Admingudang\TokoModel;
-use App\Models\Admingudang\RekeningModel;
+use App\Models\Pengaturan\TokoModel;
+use App\Models\Pengaturan\RekeningModel;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;

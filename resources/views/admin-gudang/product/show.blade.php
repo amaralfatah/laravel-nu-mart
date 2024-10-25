@@ -54,8 +54,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="slug">Slug</label>
                         <div class="col-sm-10 col-md-8">
-                            <input type="text" class="form-control" id="slug" name="slug"
-                                placeholder="slug generate otomatis" disabled value="{{ $data->slug }}">
+                            <p>{{ $data->slug }}</p>
                         </div>
                     </div>
 
@@ -63,7 +62,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 fw-semibold text-black" for="collection">Koleksi</label>
                         <div class="col-sm-10 col-md-8">
-                            <p>{{ isset($data->koleksi) ? $data->koleksi->name : '-' }}</p>
+                            <p>{{ isset($data->koleksi) ? $data->koleksi->nama : '-' }}</p>
                         </div>
                     </div>
 
@@ -167,8 +166,8 @@
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="width"
-                                        aria-describedby="width" value="{{ $data->lebar }}" disabled>
+                                    <input type="text" class="form-control" placeholder="width" aria-describedby="width"
+                                        value="{{ $data->lebar }}" disabled>
                                     <span id="width" class="input-group-text cursor-pointer">cm</span>
                                 </div>
                             </div>
