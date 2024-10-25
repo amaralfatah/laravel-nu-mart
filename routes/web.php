@@ -69,7 +69,8 @@ Route::middleware('role:user')->group(function () {
     });
     Route::prefix('account')->group(function () {
         Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
-        Route::get('/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+        route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+        Route::put('/accounts/update', [UserAccountController::class, 'update'])->name('user.accounts.update');
         Route::get('/settings', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
         Route::get('/settings/edit-passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
         Route::get('/settings/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
