@@ -3,216 +3,300 @@
 
 @push('styles')
     <style>
-        /* Styling for profile picture */
-        .profile-picture img {
+        .profile-picture-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .profile-picture {
+            position: relative;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
         }
 
-        .change-photo-text {
-            margin-top: 10px;
-        }
-
-        .input-group-text img {
-            margin-right: 5px;
-        }
-
-        /* Styling for select options with flag */
-        select.flag-select {
-            appearance: none;
-            background-color: white;
-            border: 1px solid #ced4da;
-            padding: 0.375rem 2.25rem 0.375rem 0.75rem;
-            background-repeat: no-repeat;
-            background-position: right 0.75rem center;
-            background-size: 16px 16px;
+        .profile-picture img {
             width: 100%;
-            border-radius: 0.25rem;
+            height: 100%;
+            object-fit: cover;
         }
 
-        /* Styling tambahan untuk select2 */
-        .select2-container--default .select2-selection--single {
-            height: 38px;
-            border-radius: 0.25rem;
-            border-color: #ced4da;
+        .change-photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-picture-container:hover .change-photo-overlay {
+            opacity: 1;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #6610f2;
+            box-shadow: 0 0 0 0.2rem rgba(102, 16, 242, 0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344767;
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-feedback {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+        }
+
+        .form-control.is-valid~.floating-feedback.valid,
+        .form-control.is-invalid~.floating-feedback.invalid {
+            display: block;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading-indicator {
+            display: none;
+            margin-left: 8px;
+        }
+
+        .form-submitting .loading-indicator {
+            display: inline-block;
         }
     </style>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 @endpush
 
 @section('content')
-
     <x-user-header-back-title title="Profil Saya" href="{{ route('user.accounts') }}" />
 
-    <div class="container custom-container p-3">
-        <!-- Profile Picture -->
-        <div class="d-flex justify-content-center align-items-center flex-column mb-3">
-            <div class="profile-picture">
-                <img id="profileImage" src="{{ asset('affan/img/bg-img/19.png') }}" alt="Profile Picture">
-            </div>
-            <div class="change-photo-text">
-                <input type="file" id="photoInput" accept="image/*" style="display:none;">
-                <a href="#" class="text-primary fw-bold" id="changePhotoBtn">Ubah Foto Profil</a>
-            </div>
-        </div>
+    <div class="container custom-container">
 
-        <!-- Form Start -->
-        <form action="#" method="POST" id="profileForm" class="mt-4">
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <ul class="mb-0 ps-3">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('user.accounts.update') }}" method="POST" id="profileForm" enctype="multipart/form-data"
+            class="needs-validation" novalidate>
+            @method('PUT')
             @csrf
 
-            <!-- First Name and Last Name -->
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label text-dark fw-bold" for="first_name">Nama Awal</label>
-                    <input type="text" class="form-control" id="first_name" name="first_name" placeholder="Nama Awal"
-                        required>
+            <div class="profile-picture-container mb-4">
+                <div class="profile-picture">
+                    <img id="profileImage"
+                        src="{{ $user->profile_picture ? asset('storage/profile_pictures/' . $user->profile_picture) : asset('sneat/assets/img/avatars/default.jpg') }}"
+                        alt="Profile Picture">
+                    <div class="change-photo-overlay">
+                        <span class="fs-12px text-white">Ubah Foto</span>
+                    </div>
                 </div>
-
-                <div class="col-md-6 mb-3">
-                    <label class="form-label text-dark fw-bold" for="last_name">Nama Akhir</label>
-                    <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Nama Akhir"
-                        required>
-                </div>
+                <input type="file" id="photoInput" name="profile_picture" accept="image/*" class="d-none">
             </div>
 
-            <!-- Email -->
-            <div class="mb-3">
-                <label class="form-label text-dark fw-bold" for="email">Email</label>
-                <input type="email" class="form-control" id="email" name="email"
-                    placeholder="cody.fisher45@example.com" required>
+            <div class="form-group">
+                <label class="form-label" for="name">Nama Lengkap</label>
+                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"
+                    value="{{ old('name', $user->name) }}" required>
+                @error('name')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <!-- Date of Birth -->
-            <div class="mb-3">
-                <label class="form-label text-dark fw-bold" for="dob">Tanggal Lahir</label>
-                <input type="date" class="form-control" id="dob" name="dob" value="1990-07-12" required>
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" class="form-control @error('username') is-invalid @enderror" id="username"
+                    name="username" value="{{ old('username', $user->username) }}" required>
+                @error('username')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <!-- Gender -->
-            <div class="mb-3">
-                <label class="form-label text-dark fw-bold" for="gender">Jenis Kelamin</label>
-                <select class="form-select" id="gender" name="gender" required>
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                </select>
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
+                    name="email" value="{{ old('email', $user->email) }}" required>
+                @error('email')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <!-- Country and Phone Number -->
-            <div class="mb-3">
-                <label class="form-label text-dark fw-bold" for="country">Negara</label>
-                <select class="form-select flag-select" id="country" name="country">
-                    <option></option>
-                    @foreach ($countries as $country)
-                        @php
-                            $iddRoot = isset($country['idd']['root']) ? $country['idd']['root'] : '';
-                            $iddSuffix = isset($country['idd']['suffixes'][0]) ? $country['idd']['suffixes'][0] : '';
-                            $countryCode = $iddRoot . $iddSuffix;
-                        @endphp
-                        <option value="{{ $country['cca2'] }}" data-flag="{{ $country['flags']['png'] }}"
-                            data-code="{{ $countryCode }}">
-                            {{ $country['name']['common'] }}
-                        </option>
-                    @endforeach
-                </select>
+            <div class="form-group">
+                <label class="form-label" for="phone">No. Telepon</label>
+                <input type="tel" class="form-control @error('phone') is-invalid @enderror" id="phone"
+                    name="phone" value="{{ old('phone', $user->phone) }}" required>
+                @error('phone')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-
-            <div class="mb-3">
-                <label class="form-label text-dark fw-bold" for="phone">No. Handphone</label>
-                <div class="input-group">
-                    <span class="input-group-text">
-                        <img id="countryFlag"
-                            src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
-                            alt="Country Flag" width="20">
-                    </span>
-                    <input type="tel" class="form-control" id="phone" name="phone"
-                        placeholder="+1 234 453 231 506" required>
-                </div>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="mb-3">
-                <button type="submit" class="btn btn-primary w-100">Simpan Perubahan</button>
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <span class="text-white">Simpan Perubahan</span>
+                    <div class="spinner-border spinner-border-sm loading-indicator" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </button>
             </div>
         </form>
-        <!-- Form End -->
-
     </div>
-
 @endsection
 
 @push('scripts')
     <script>
-        document.getElementById('changePhotoBtn').addEventListener('click', function() {
-            document.getElementById('photoInput').click();
-        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('profileForm');
+            const photoInput = document.getElementById('photoInput');
+            const profileImage = document.getElementById('profileImage');
+            const pictureContainer = document.querySelector('.profile-picture-container');
 
-        document.getElementById('photoInput').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('profileImage').src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Change phone number placeholder and flag based on selected country
-        function updatePhoneAndFlag() {
-            const selectedOption = $('#country').find(':selected');
-            const countryCode = selectedOption.data('code');
-            const countryFlag = selectedOption.data('flag');
-
-            if (countryCode && countryFlag) {
-                document.getElementById('phone').placeholder = countryCode + " 123 456 789";
-                document.getElementById('countryFlag').src = countryFlag;
-            }
-        }
-
-        // Select2 initialization and event handler
-        $(document).ready(function() {
-            $('#country').select2({
-                placeholder: 'Pilih negara',
-                allowClear: true
+            // Profile picture upload handling
+            pictureContainer.addEventListener('click', function() {
+                photoInput.click();
             });
 
-            // Trigger the update when the selection changes
-            $('#country').on('change', function() {
-                updatePhoneAndFlag();
+            photoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // File size validation (2MB)
+                    if (file.size > 2 * 1024 * 1024) {
+                        showToast('error', 'Ukuran file terlalu besar. Maksimal 2MB.');
+                        this.value = '';
+                        return;
+                    }
+
+                    // File type validation
+                    const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif'];
+                    if (!validTypes.includes(file.type)) {
+                        showToast('error', 'Tipe file tidak valid. Gunakan JPG, PNG, atau GIF.');
+                        this.value = '';
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profileImage.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
             });
 
-            // Initial load if there's a pre-selected country
-            updatePhoneAndFlag();
-        });
+            // Real-time form validation
+            const inputs = form.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    validateInput(this);
+                });
+                input.addEventListener('blur', function() {
+                    validateInput(this);
+                });
+            });
 
-        // Simple form validation
-        document.getElementById('profileForm').addEventListener('submit', function(e) {
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
+            // Form submission handling
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
 
-            if (!validateEmail(email)) {
-                e.preventDefault();
-                alert('Email tidak valid!');
-            } else if (!validatePhone(phone)) {
-                e.preventDefault();
-                alert('Nomor handphone tidak valid!');
+                if (!validateForm()) {
+                    showToast('error', 'Mohon periksa kembali data yang dimasukkan');
+                    return;
+                }
+
+                // Add loading state
+                this.classList.add('form-submitting');
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.disabled = true;
+
+                // Submit form
+                this.submit();
+            });
+
+            // Validation functions
+            function validateInput(input) {
+                const value = input.value.trim();
+                let isValid = true;
+
+                switch (input.id) {
+                    case 'email':
+                        isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                        break;
+                    case 'phone':
+                        isValid = /^\+?\d{1,3}?\d{1,14}$/.test(value);
+                        break;
+                    default:
+                        isValid = value.length > 0;
+                }
+
+                input.classList.remove('is-valid', 'is-invalid');
+                input.classList.add(isValid ? 'is-valid' : 'is-invalid');
+                return isValid;
+            }
+
+            function validateForm() {
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (!validateInput(input)) {
+                        isValid = false;
+                    }
+                });
+                return isValid;
+            }
+
+            // Toast notification function
+            function showToast(type, message) {
+                // You can implement your preferred toast notification here
+                alert(message); // Fallback to alert if no toast library is available
             }
         });
-
-        function validateEmail(email) {
-            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
-        }
-
-        function validatePhone(phone) {
-            const re = /^\+?\d{1,3}?\d{1,14}$/;
-            return re.test(phone);
-        }
     </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 @endpush

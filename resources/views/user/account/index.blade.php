@@ -89,7 +89,7 @@
             </a>
 
             <!-- Keluar -->
-            <a href="#" class="text-decoration-none">
+            <a href="/logout" class="text-decoration-none">
                 <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                     <div class="d-flex align-items-center text-danger">
                         <i class="bi bi-power me-3" style="font-size: 1.5rem;"></i>

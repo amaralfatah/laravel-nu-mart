@@ -37,7 +37,7 @@ Route::middleware('sesiFalse')->group(function () {
     Route::post('/auth', [LoginController::class, 'handleLogin'])->name('login.process');
     Route::prefix('register')->group(function () {
         Route::get('/', [RegisterController::class, 'index'])->name('register.index');
-        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.proccess');
+        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.process');
     });
     Route::prefix('lupa-password')->group(function () {
         Route::get('/', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
@@ -71,10 +71,14 @@ Route::middleware('role:user')->group(function () {
     });
     Route::prefix('account')->group(function () {
         Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
-        Route::get('/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
-        Route::get('/settings', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
-        Route::get('/settings/edit-passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.edit-passwords');
-        Route::get('/settings/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.edit-bank-accounts');
+        Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
+        Route::put('/accounts/update', [UserAccountController::class, 'update'])->name('user.accounts.update');
+        Route::prefix('settings')->group(function () {
+            Route::get('/', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
+            Route::get('/passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.password.edit');
+            Route::put('/passwords', [UserAccountController::class, 'updatePassword'])->name('user.accounts.password.update');
+            Route::get('/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.bank.edit');
+        });
     });
 });
 
@@ -174,12 +178,12 @@ Route::middleware('role:supplier')->group(function () {});
 Route::get('logout', [LoginController::class, 'handleLogout']);
 
 // ============================================================================
- // DASHBOARD
- Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
- Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
- Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
- Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
- Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
+// DASHBOARD
+Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
+Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
+Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
+Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
+Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
 
 // addresses
 Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');

@@ -9,7 +9,7 @@
 <div class="container custom-container">
     <div class="d-flex flex-column">
         <!-- Profil Saya -->
-        <a href="{{ route('user.accounts.edit-passwords') }}" class="text-decoration-none text-dark border-bottom">
+        <a href="{{ route('user.accounts.password.edit') }}" class="text-decoration-none text-dark border-bottom">
             <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                 <div class="d-flex align-items-center">
                     <i class="bi bi-lock me-3 text-dark" style="font-size: 1.5rem;"></i>
@@ -30,8 +30,8 @@
             </li>
         </a>
 
-        <!-- Keranjang -->
-        <a href="{{ route('user.accounts.edit-bank-accounts') }}" class="text-decoration-none text-dark border-bottom">
+        <!-- Bank -->
+        <a href="{{ route('user.accounts.bank.edit') }}" class="text-decoration-none text-dark border-bottom">
             <li class=" d-flex justify-content-between align-items-center py-3 hover-effect">
                 <div class="d-flex align-items-center">
                     <i class="bi bi-credit-card me-3 text-dark" style="font-size: 1.5rem;"></i>
