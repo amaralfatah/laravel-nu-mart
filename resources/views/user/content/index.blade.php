@@ -60,7 +60,9 @@
                                 <div class="col-md-4">
                                     @if ($artikel->video_artikel)
                                         @php
-                                            $youtubeLink = getYouTubeVideoLink($artikel->video_artikel);
+                                            $youtubeLink = (new \App\Services\PublicService())->getYouTubeVideoLink(
+                                                $artikel->video_artikel,
+                                            );
                                         @endphp
                                         <iframe width="100%" height="185" src="{{ $youtubeLink }}"
                                             title="YouTube video player" frameborder="0"

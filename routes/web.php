@@ -17,7 +17,7 @@ use App\Http\Controllers\Kasir\SalesReportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\AccountController as UserAccountController;
 use App\Http\Controllers\User\PaymentController as UserPaymentController;
-use App\Http\Controllers\User\CollectionController as UserCollectionController;
+use App\Http\Controllers\User\Dashboard\CollectionController as UserCollectionController;
 use App\Http\Controllers\User\Dashboard\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\CartController as UserCartController;
@@ -54,7 +54,8 @@ Route::middleware('mobileApps')->group(function () {
     // DASHBOARD
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
-        Route::get('/detail/{slug}', [UserProductController::class, 'show'])->name('user.products.show');
+        Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
+        Route::get('koleksi/{slug}', [UserCollectionController::class, 'index'])->name('user.collections.show');
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
 });

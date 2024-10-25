@@ -56,7 +56,8 @@
                             $categories = \App\Models\Admingudang\koleksiModel::all();
                         @endphp
                         @foreach ($categories as $categoryItem)
-                            <a href="" class="mx-2 text-center">
+                            <a href="{{ route('user.collections.show', ['slug' => $categoryItem->slug]) }}"
+                                class="mx-2 text-center">
                                 <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
                                     style="width: 55px; height: 55px;">
                                     <img src="http://127.0.0.1:8000/sneat/assets/img/avatars/{{ $categoryItem->icon }}"
@@ -143,7 +144,9 @@
                                 <div class="col-md-4">
                                     @if ($artikel->video_artikel)
                                         @php
-                                            $youtubeLink = getYouTubeVideoLink($artikel->video_artikel);
+                                            $youtubeLink = (new \App\Services\PublicService())->getYouTubeVideoLink(
+                                                $artikel->video_artikel,
+                                            );
                                         @endphp
                                         <iframe width="100%" height="185" src="{{ $youtubeLink }}"
                                             title="YouTube video player" frameborder="0"

@@ -1,13 +1,13 @@
 <?php
 
-if (!function_exists('formatRupiah')) {
-    function formatRupiah($number)
-    {
+namespace App\Services;
+
+class PublicService
+{
+    function formatRupiah($number) {
         return 'Rp ' . number_format($number, 0, ',', '.');
     }
-}
 
-if (!function_exists('getYouTubeVideoLink')) {
     function getYouTubeVideoLink($url)
     {
         if (empty($url)) return null;
@@ -42,4 +42,5 @@ if (!function_exists('getYouTubeVideoLink')) {
 
         return null;
     }
+
 }

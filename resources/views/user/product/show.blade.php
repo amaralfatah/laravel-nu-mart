@@ -40,7 +40,7 @@
                         {{-- <span class="text-muted me-2"
                             style="text-decoration: line-through; font-size: 14px">{{ number_format($minHarga) }}</span> --}}
                         <span
-                            class="fs-5 text-dark fw-bold">{{ formatRupiah($minHarga) . ' - ' . formatRupiah($maxHarga) }}</span>
+                            class="fs-5 text-dark fw-bold">{{ (new \App\Services\PublicService())->formatRupiah($minHarga) . ' - ' . (new \App\Services\PublicService())->formatRupiah($maxHarga) }}</span>
                     </div>
                     {{-- <div class="d-flex align-items-center gap-2">
                         <span class="text-muted" style="font-size: 12px">1,2RB Terjual</span>
@@ -135,12 +135,7 @@
                 <div class="col mt-3">
                     <span class="fw-bold text-dark">Deskripsi Produk</span>
                     <p id="product-description" class="small text-muted mt-1">
-                        Boba etiam ut bulla tea est potus dilectus singulari
-                        compositione saporum et textuum, quae in Taiwan annis 1980 orta
-                        sunt...
-                        <a href="#" id="read-more-link" class="text-primary fw-bold"
-                            onclick="toggleDescription(event)">Baca
-                            Selengkapnya</a>
+                        {!! $dataItem->deskripsi !!}
                     </p>
                 </div>
 
@@ -163,15 +158,21 @@
                 <div class="mt-4">
                     <h5 class="fs-6">Rekomendasi Untukmu</h5>
                     <div class="row g-2 mt-3">
-                        @for ($i = 1; $i <= 8; $i++)
-                            <div class="col-6 col-sm-6 col-lg-3">
-                                <x-user-product-card id="" title="Nama Produk {{ $i + 1 }}"
-                                    salePrice="{{ rand(5000, 15000) }}" originalPrice="{{ rand(10000, 20000) }}"
-                                    rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
-                                    imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}" link=""
-                                    :isFavorite="true" />
-                            </div>
-                        @endfor
+                        @php
+                            $koleksi = \App\Models\Admingudang\KoleksiModel::showData();
+                        @endphp
+                        @foreach ($koleksi as $koleksiItem)
+                            @foreach ($koleksiItem->product as $productsItem)
+                                <div class="col-6 col-sm-6 col-lg-3">
+                                    <x-user-product-card id="{{ $productsItem->id }}" title="{{ $productsItem->nama }}"
+                                        salePrice="{{ $productsItem->variasi[0]->subVariasi[0]->harga_jual }}"
+                                        originalPrice="{{ 0 }}" rating="{{ rand(45, 50) / 10 }}"
+                                        ratingCount="{{ rand(50, 200) }}"
+                                        imageUrl="{{ asset('fotoproduk/' . $productsItem->fotoproduk[0]->nama) }}"
+                                        link="{{ route('user.products.show', $productsItem->slug) }}" :isFavorite="true" />
+                                </div>
+                            @endforeach
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -369,29 +370,6 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous">
-    </script>
-    {{-- descripton --}}
-    <script>
-        function toggleDescription(event) {
-            event.preventDefault(); // Mencegah reload halaman
-
-            const description = document.getElementById("product-description");
-            const link = document.getElementById("read-more-link");
-
-            const fullText =
-                `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt. Boba refert ad pilas masticas tapiocas in fundo potus inventas, quae typice lacte tea nigro sapiuntur. Boba phaenomenon culturalem globalem facta est, et diversas variae saporum, colorum, et formatorum hodie invenitur...`;
-            const shortText =
-                `Boba etiam ut bulla tea est potus dilectus singulari compositione saporum et textuum, quae in Taiwan annis 1980 orta sunt...`;
-
-            // Mengecek apakah teks saat ini adalah ringkasan atau lengkap
-            if (link.textContent === "Baca Selengkapnya") {
-                description.innerHTML =
-                    `${fullText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Tutup</a>`;
-            } else {
-                description.innerHTML =
-                    `${shortText} <a href="#" id="read-more-link" class="text-primary fw-bold" onclick="toggleDescription(event)">Baca Selengkapnya</a>`;
-            }
-        }
     </script>
 
     <script>
