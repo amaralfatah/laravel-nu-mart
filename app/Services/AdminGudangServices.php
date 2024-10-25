@@ -32,13 +32,8 @@ class AdminGudangServices
     }
 
 
-<<<<<<< HEAD
     public function multipleVariant($data)
     {
-        // Mengambil input dari request
-=======
-    public function multipleVariant($data) {
->>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         $data = $data;
         $outerGroup = $data['outer-group'];
 
@@ -65,13 +60,8 @@ class AdminGudangServices
         return $result;
     }
 
-<<<<<<< HEAD
-
     public function storeProduk($produk, $foto_produk, $variasi, $subVariasi)
     {
-=======
-    public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
->>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         $produk                     = ProdukModel::tambahData($produk);
         $foto_produk['produk_id']   = $produk->id;
 
@@ -94,10 +84,9 @@ class AdminGudangServices
 
         return true;
     }
-<<<<<<< HEAD
-=======
 
-    public function JsonUpdate($varian_id, $subVarian_id, $data) {
+    public function JsonUpdate($varian_id, $subVarian_id, $data)
+    {
         try {
             if (VariasiModel::find($varian_id)->update(['nama' => $data['nama_varian']])) {
                 SubVariasiModel::find($subVarian_id)->update([
@@ -113,6 +102,4 @@ class AdminGudangServices
             return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
         }
     }
-
->>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
 }
