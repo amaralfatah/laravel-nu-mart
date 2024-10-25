@@ -37,23 +37,16 @@ class ProdukModel extends Model
         if ($id) {
             return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->find($id);
         }
-<<<<<<< HEAD
-        return ProdukModel::with(['variasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
+        return ProdukModel::with(['variasi.subVariasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
+    }
+
+    public static function showDataBySlug($slug)
+    {
+        return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->where('slug', $slug)->latest()->get();
     }
 
     public static function tambahData($data)
     {
-=======
-        return ProdukModel::with(['variasi.subVariasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
-
-    }
-
-    public static function showDataBySlug($slug) {
-        return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->where('slug', $slug)->latest()->get();
-    }
-
-    public static function tambahData($data) {
->>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         return ProdukModel::create($data);
     }
 
