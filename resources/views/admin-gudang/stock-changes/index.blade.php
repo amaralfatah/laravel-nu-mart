@@ -23,7 +23,6 @@
                 @if (Request::is('admingudang*'))
                     <div>
                         <!-- alert -->
-
                         @if ($errors->any())
                             @foreach ($errors->all() as $error)
                                 @include('components.alert', [
@@ -87,6 +86,7 @@
                         <thead>
                             <tr>
                                 <th>Produk</th>
+                                <th>Variasi</th>
                                 <th>Alasan</th>
                                 <th>Status</th>
                                 <th>Kuantitas</th>
@@ -101,7 +101,7 @@
                                         <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="avatar-wrapper">
                                                 <div class="avatar avatar-sm me-3"><img
-                                                        src="{{ asset('sneat') }}/assets/img/elements/3.jpg"
+                                                        src="{{ asset('fotoproduk/' . $item->fotoProduk[0]->nama) }}"
                                                         alt="product-Wooden Chair" class="rounded-2"></div>
                                             </div>
                                             <div class="d-flex flex-column">
@@ -110,6 +110,7 @@
                                         </div>
 
                                     </td>
+                                    <td>{{ $item->variasi->nama }} - {{ $item->subvariasi->nama }}</td>
                                     <td>{{ $item->alasan }}</td>
                                     <td><span
                                             class="badge {{ $item->status === 'Dikembalikan' ? ' bg-label-order-finish-custom' : ' bg-label-order-sent-custom' }}">{{ $item->status }}</span>
@@ -197,6 +198,106 @@
                 });
             }
 
+            // Fungsi untuk memuat varian berdasarkan produk
+            function loadProductVariants(productId, $variantSelect) {
+                var url = '{{ route('get-variant-by-product', ':productId') }}';
+                url = url.replace(':productId', productId);
+
+                // Reset dan disable variant select sementara loading
+                $variantSelect.prop('disabled', true);
+
+                // AJAX request untuk mendapatkan varian dari produk
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        // Kosongkan dropdown varian
+                        $variantSelect.empty();
+                        $variantSelect.append(
+                            '<option value="" disabled selected>Pilih Varian</option>');
+
+                        // Tambahkan opsi varian baru
+                        if (response && response.length > 0) {
+                            $.each(response, function(index, variant) {
+                                $variantSelect.append($('<option>', {
+                                    value: variant.id,
+                                    text: variant.nama,
+                                    'data-type': 'variant'
+                                }));
+                            });
+                        } else {
+                            $variantSelect.append(
+                                '<option value="" disabled>Tidak ada varian tersedia</option>');
+                        }
+
+                        // Enable kembali variant select
+                        $variantSelect.prop('disabled', false);
+
+                        // Re-inisialisasi select2
+                        initializeSelect2($variantSelect);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error loading product variants:", error);
+                        $variantSelect.empty()
+                            .append(
+                                '<option value="" disabled selected>Error loading variants</option>');
+                        $variantSelect.prop('disabled', false);
+                    }
+                });
+            }
+
+            // Fungsi untuk memuat subvarian berdasarkan varian
+            function loadVariantSubVariants(variantId, $subVariantSelect) {
+                var url = '{{ route('get-sub-variant-by-variant', ':variantId') }}';
+                url = url.replace(':variantId', variantId);
+
+                // Reset dan disable subvariant select sementara loading
+                $subVariantSelect.prop('disabled', true);
+
+                // AJAX request untuk mendapatkan subvarian dari varian
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        // Kosongkan dropdown subvarian
+                        $subVariantSelect.empty();
+                        $subVariantSelect.append(
+                            '<option value="" disabled selected>Pilih Subvarian</option>');
+
+                        // Tambahkan opsi subvarian baru
+                        if (response && response.length > 0) {
+                            $.each(response, function(index, subvariant) {
+                                $subVariantSelect.append($('<option>', {
+                                    value: subvariant.id,
+                                    text: subvariant.nama,
+                                    'data-type': 'subvariant'
+                                }));
+                            });
+                        } else {
+                            $subVariantSelect.append(
+                                '<option value="" disabled>Tidak ada subvarian tersedia</option>');
+                        }
+
+                        // Enable kembali subvariant select
+                        $subVariantSelect.prop('disabled', false);
+
+                        // Re-inisialisasi select2
+                        initializeSelect2($subVariantSelect);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error loading variant subvariants:", error);
+                        $subVariantSelect.empty()
+                            .append(
+                                '<option value="" disabled selected>Error loading subvariants</option>'
+                            );
+                        $subVariantSelect.prop('disabled', false);
+                    }
+                });
+            }
+
+
             // Fungsi untuk inisialisasi Select2
             function initializeSelect2($element) {
                 $element.select2({
@@ -229,6 +330,41 @@
                     }
                 });
             }
+
+            // Fungsi untuk menangani perubahan produk dan memuat varian
+            function handleProductChange() {
+                $(document).on('change', '[name*="[produk_id]"]', function() {
+                    var $productSelect = $(this);
+                    var $variantSelect = $productSelect.closest('[data-repeater-item]').find(
+                        '[name*="[varian_id]"]');
+                    var selectedProduct = $productSelect.val();
+
+                    if (selectedProduct) {
+                        loadProductVariants(selectedProduct, $variantSelect);
+                    } else {
+                        $variantSelect.empty().append(
+                            '<option value="" disabled selected>Pilih produk terlebih dahulu</option>');
+                    }
+                });
+            }
+
+            // Fungsi untuk menangani perubahan varian dan memuat sub-varian
+            function handleVariantChange() {
+                $(document).on('change', '[name*="[varian_id]"]', function() {
+                    var $variantSelect = $(this);
+                    var $subVariantSelect = $variantSelect.closest('[data-repeater-item]').find(
+                        '[name*="[sub_varian_id]"]');
+                    var selectedVariant = $variantSelect.val();
+
+                    if (selectedVariant) {
+                        loadVariantSubVariants(selectedVariant, $subVariantSelect);
+                    } else {
+                        $subVariantSelect.empty().append(
+                            '<option value="" disabled selected>Pilih varian terlebih dahulu</option>');
+                    }
+                });
+            }
+
 
             // Helper functions untuk format select2 dengan gambar
             function formatState(state) {
@@ -289,6 +425,9 @@
 
             // Pasang event handler untuk supplier change
             handleSupplierChange();
+            handleProductChange();
+            handleVariantChange();
+
         });
     </script>
 

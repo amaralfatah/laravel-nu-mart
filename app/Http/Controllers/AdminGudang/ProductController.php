@@ -31,7 +31,7 @@ class ProductController extends Controller
 
     public function post(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $request->validate([
             'foto_produk'   => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'nama'          => 'required',
@@ -73,15 +73,10 @@ class ProductController extends Controller
         $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
         $foto_produk['nama']    = $hasName;
 
-<<<<<<< HEAD
-        if ($request->filled('harga_jual', 'harga_beli', 'stok')) {
-            $variasi            = [
-=======
         // Variasi dan Sub variasi
-        if ($request->filled('harga_jual','harga_beli','stok')) {
+        if ($request->filled('harga_jual', 'harga_beli', 'stok')) {
             $variasi    = ['nama' => $request->nama];
             $subVariasi =
->>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201
                 [
                     [
                         'stok'  => $request->stok,

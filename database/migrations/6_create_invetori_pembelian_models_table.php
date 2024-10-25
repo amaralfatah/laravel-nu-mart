@@ -16,7 +16,6 @@ return new class extends Migration
             // Kolom user_id dan produk_id harus nullable agar bisa di-set null
             $table->foreignUuid('user_id')->nullable()->references('id')->on('users')->nullOnDelete();
             $table->foreignUuid('produk_id')->nullable()->references('id')->on('produk_models')->nullOnDelete();
-
             $table->string('invoice');
             $table->date('tanggal_pembelian');
             $table->date('tanggal_jatuh_tempo');

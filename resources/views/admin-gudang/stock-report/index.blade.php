@@ -14,10 +14,6 @@
 
                 @if (Request::is('admin*'))
                     <div>
-                        <!-- alert -->
-                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                        @endcomponent
-
                         <!-- modal -->
                         @component('components.confirmation-modal', [
                             'message' => 'Apakah yakin menghapus laporan stok ini?',
@@ -25,7 +21,6 @@
                             'title' => 'Konfirmasi Hapus Laporan Stok',
                         ])
                         @endcomponent
-                        @include('admin-gudang.stock-report.partials.modal-add-form-control')
                     </div>
                 @endif
 
@@ -79,112 +74,71 @@
                         </thead>
                         <tbody class="table-border-bottom-0">
                             <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
+                            @foreach ($stockReports as $stockReport)
+                                <tr>
+                                    <td>
+                                        <div class="d-flex justify-content-start align-items-center text-nowrap">
+                                            <div class="avatar-wrapper">
+                                                <div class="avatar avatar-sm me-3"><img
+                                                        src="{{ asset('fotoproduk') }}/{{ $stockReport->fotoProduk[0]->nama }}"
+                                                        alt="product-Wooden Chair" class="rounded-2"></div>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <h6 class="text-heading mb-0">{{ $stockReport->nama }}</h6>
+                                            </div>
                                         </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Macbook Pro M1</h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Makanan</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Ipin</span>
-                                </td>
-                                <td>10</td>
-                                <td>63</td>
-                                <td>Rp. 1.000.000</td>
-                                <td>Rp. 1500.000</td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-stock-report.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                    @endif
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td>{{ $stockReport->koleksi->nama }}</td>
+                                    <td>
+                                        <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
+                                            class="rounded-circle" width="35px">
+                                        <span>{{ $stockReport->user->name }}</span>
+                                    </td>
+                                    <td>5</td>
 
-                            <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Asus ROG 11 </h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Makanan</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Ipin</span>
-                                </td>
-                                <td>10</td>
-                                <td>63</td>
-                                <td>Rp. 1.000.000</td>
-                                <td>Rp. 1500.000</td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-stock-report.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                    @endif
-                                </td>
-                            </tr>
-                            <!-- product -->
-                            <tr>
-                                <td>
-                                    <div class="d-flex justify-content-start align-items-center text-nowrap">
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar avatar-sm me-3"><img
-                                                    src="{{ asset('sneat') }}/assets/img/elements/1.jpg"
-                                                    alt="product-Wooden Chair" class="rounded-2"></div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <h6 class="text-heading mb-0">Macbook Pro M2</h6>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Makanan</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Upin</span>
-                                </td>
-                                <td>10</td>
-                                <td>63</td>
-                                <td>Rp. 1.000.000</td>
-                                <td>Rp. 1500.000</td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-stock-report.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('stock-report.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                    @endif
-                                </td>
-                            </tr>
+                                    @php
+                                        // Mengambil semua stok, harga jual, dan harga beli dari subVariasi di setiap variasi
+                                        $allStocks = $stockReport->variasi->flatMap(function ($variasi) {
+                                            return $variasi->subVariasi->pluck('stok');
+                                        });
 
+                                        $allSellingPrices = $stockReport->variasi->flatMap(function ($variasi) {
+                                            return $variasi->subVariasi->pluck('harga_jual');
+                                        });
+
+                                        $allPurchasePrices = $stockReport->variasi->flatMap(function ($variasi) {
+                                            return $variasi->subVariasi->pluck('harga_beli');
+                                        });
+
+                                        // Mengambil stok, harga jual, dan harga beli minimum dan maksimum dari semua subVariasi
+                                        $minStock = $allStocks->min();
+                                        $maxStock = $allStocks->max();
+
+                                        $minSellingPrice = $allSellingPrices->min();
+                                        $maxSellingPrice = $allSellingPrices->max();
+
+                                        $minPurchasePrice = $allPurchasePrices->min();
+                                        $maxPurchasePrice = $allPurchasePrices->max();
+                                    @endphp
+                                    <!-- Menampilkan hasilnya -->
+                                    <td>{{ $minStock }} - {{ $maxStock }}</td>
+                                    <td>Rp. {{ number_format($minSellingPrice, 0, ',', '.') }} - Rp.
+                                        {{ number_format($maxSellingPrice, 0, ',', '.') }}</td>
+                                    <td>Rp. {{ number_format($minPurchasePrice, 0, ',', '.') }} - Rp.
+                                        {{ number_format($maxPurchasePrice, 0, ',', '.') }}</td>
+                                    <td>
+                                        @if (Request::is('manager*'))
+                                            <a href="{{ route('management-stock-report.show', 2) }}"
+                                                class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                        @endif
+                                        @if (Request::is('admin*'))
+                                            <a href="{{ route('laporan-stok.show', $stockReport->id) }}"
+                                                class="text-secondary cursor-pointer"><span><i
+                                                        data-feather="eye"></i></span></a>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
 
                         </tbody>
                     </table>

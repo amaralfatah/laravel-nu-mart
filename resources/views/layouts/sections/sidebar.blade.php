@@ -58,7 +58,7 @@
 
             <!-- Manajemen Inventori -->
             <li
-                class="menu-item {{ Request::is('admingudang/pembelian-pemasok*') || Request::is('admingudang/stock-report*') || Request::is('admingudang/penyesuaian-stok') ? 'active open' : '' }}">
+                class="menu-item {{ Request::is('admingudang/pembelian-pemasok*') || Request::is('admingudang/laporan-stok*') || Request::is('admingudang/penyesuaian-stok') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="box" class="menu-icon"></i>
                     <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>

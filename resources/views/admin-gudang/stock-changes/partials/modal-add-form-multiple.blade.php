@@ -36,7 +36,23 @@
                                             id="form-repeater-1-2">
                                             <option disabled selected>Pilih Produk</option>
                                         </select>
+                                    </div>
 
+                                    <!--  varian produk -->
+                                    <div class="mb-6 col-md-3 col-6 mb-0">
+                                        <label class="form-label" for="form-repeater-1-2">Varian</label>
+                                        <select class="form-select js-example-templating productSelect"
+                                            name="varian_id">
+                                            <option disabled selected>Pilih Varian</option>
+                                        </select>
+                                    </div>
+                                    <!--  sub varian produk -->
+                                    <div class="mb-6 col-md-3 col-6 mb-0">
+                                        <label class="form-label" for="form-repeater-1-2">Sub-Varian</label>
+                                        <select class="form-select js-example-templating productSelect"
+                                            name="sub_varian_id">
+                                            <option disabled selected>Pilih Sub Varian</option>
+                                        </select>
                                     </div>
 
                                     <!-- alasan -->
@@ -62,7 +78,7 @@
                                     </div>
 
                                     <!-- kuantitas -->
-                                    <div class="mb-6 col-md-1 col-6 mb-0">
+                                    <div class="mb-6 col-md-2 col-6 mb-0">
                                         <label class="form-label" for="form-repeater-1-3">Kuantitas</label>
                                         <input type="number" class="form-control" value="1" name="kuantitas">
                                     </div>

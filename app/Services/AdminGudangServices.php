@@ -9,11 +9,6 @@ use App\Models\Admingudang\VariasiModel;
 
 class AdminGudangServices
 {
-<<<<<<< HEAD
-    function getPriceAndStockData($request, $outerIndex, $innerIndex = null)
-    {
-        // Handle fetching price, purchase price, and stock dynamically
-=======
     function singleVariant($data)
     {
         $outerGroup = $data['outer-group'];
@@ -27,7 +22,6 @@ class AdminGudangServices
             ];
         }
 
->>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201
         return [
             [
                 'nama' => $outerGroup[0]['nama_varian'],
@@ -36,15 +30,9 @@ class AdminGudangServices
         ];
     }
 
-<<<<<<< HEAD
-    function processVariants($request, $produkID)
-    {
-        $data = [];
-        $outerGroup = $request->input('outer-group');
-=======
->>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201
 
-    public function multipleVariant($data) {
+    public function multipleVariant($data)
+    {
         // Mengambil input dari request
         $data = $data;
 
@@ -87,13 +75,9 @@ class AdminGudangServices
         return $result;
     }
 
-<<<<<<< HEAD
-    public function storeProduk($foto_produk, $variasi, $produkID)
-    {
-        $foto_produk['produk_id'] = $produkID->id;
-=======
 
-    public function storeProduk($produk, $foto_produk, $variasi, $subVariasi) {
+    public function storeProduk($produk, $foto_produk, $variasi, $subVariasi)
+    {
         $produk                     = ProdukModel::tambahData($produk);
         $foto_produk['produk_id']   = $produk->id;
 
@@ -112,18 +96,8 @@ class AdminGudangServices
         }
 
         SubVariasiModel::TambahDataArray($subVariasiData);
->>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201
         FotoProdukModel::tambahData($foto_produk);
 
         return true;
     }
-
-<<<<<<< HEAD
-    public function getProductsBySupplier($userId)
-    {
-        $products = ProdukModel::where('user_id', $userId)->get();
-        return $products;
-    }
-=======
->>>>>>> 027400f7d58640d61b0fb44726f5b359b8d23201
 }

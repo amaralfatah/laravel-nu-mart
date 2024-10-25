@@ -74,15 +74,20 @@ Route::middleware('role:admingudang')->group(function () {
             });
         });
 
+        // Fahmy
         // inventori pembelian ke pemasok
         Route::resource('pembelian-pemasok', BuyingSuppliesController::class);
         Route::get('/get-products-by-supplier/{id}', [BuyingSuppliesController::class, 'getProductBySupplier'])->name('get-products-by-supplier');
+        Route::get('/get-variant-by-product/{id}', [BuyingSuppliesController::class, 'getVariantByProduct'])->name('get-variant-by-product');
+        Route::get('/get-sub-variant-by-variant/{id}', [BuyingSuppliesController::class, 'getSubVariantByVariant'])->name('get-sub-variant-by-variant');
+        Route::get('/get-prices-by-subvariant/{id}', [BuyingSuppliesController::class, 'getPricesBySubvariant'])->name('get-prices-by-subvariant');
 
         // laporan stok
         Route::resource('laporan-stok', StockReportController::class)->except(['edit', 'create']);
 
+
         // histori perubahan stok
-        Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store']);
+        Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store', 'update']);
     });
 });
 
