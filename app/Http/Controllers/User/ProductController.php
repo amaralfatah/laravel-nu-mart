@@ -8,13 +8,13 @@ use App\Models\Admingudang\ProdukModel;
 class ProductController extends Controller
 {
 
-    public function show($slug)
+    public function show($data)
     {
         $this->storeLastRouteCart();
         $this->storeLastRouteCheckout();
 
         return view('user.product.show', [
-            'data'  => ProdukModel::showDataBySlug($slug)
+            'data'  => ProdukModel::showDataBySlug($data)
         ]);
     }
 

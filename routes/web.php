@@ -9,6 +9,7 @@ use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
@@ -34,6 +35,10 @@ Route::get('api/wilayah', [ApiController::class, 'getWilayah'])->name('api.wilay
 Route::middleware('sesiFalse')->group(function () {
     Route::get('/login', [LoginController::class, 'index'])->name('login.index');
     Route::post('/auth', [LoginController::class, 'handleLogin'])->name('login.process');
+    Route::prefix('register')->group(function () {
+        Route::get('/', [RegisterController::class, 'index'])->name('register.index');
+        Route::post('/', [RegisterController::class, 'handleRegister'])->name('register.proccess');
+    });
     Route::prefix('lupa-password')->group(function () {
         Route::get('/', [ForgotPasswordController::class, 'index'])->name('forgotPassword.index');
         Route::post('/', [ForgotPasswordController::class, 'handleForgotPassword'])->name('forgotPassword.process');
@@ -170,25 +175,23 @@ Route::get('logout', [LoginController::class, 'handleLogout']);
  // DASHBOARD
  Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
  Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
-
  Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
  Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
  Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
 
- // addresses
- Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
- Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
- Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+// addresses
+Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
+Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
+Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 
- // payment
- Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
- Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+// payment
+Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
 
- // Notification
- Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
+// Notification
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
 
- // Favorite
- Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
+// Favorite
+Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
 
  // END DASHBOARD
-

@@ -123,7 +123,7 @@
                                     originalPrice="{{ 0 }}" rating="{{ rand(45, 50) / 10 }}"
                                     ratingCount="{{ rand(50, 200) }}"
                                     imageUrl="{{ asset('fotoproduk/' . $productsItem->fotoproduk[0]->nama) }}"
-                                    link="{{ route('user.products.show', [$productsItem->slug]) }}" :isFavorite="true" />
+                                    link="{{ route('user.products.show', $productsItem->slug) }}" :isFavorite="true" />
                             </div>
                         @endforeach
                     </div>
@@ -134,97 +134,73 @@
             <div class="row mb-4 mt-4">
                 <h5 class="fs-6 fw-bold">Info Terbaru</h5>
                 <div class="col-12 mt-3">
-                    @for ($i = 0; $i < 1; $i++)
+                    @php
+                        $konten = \App\Models\Pengaturan\KontenModel::limit(2)->get();
+                    @endphp
+                    @forelse($konten as $artikel)
                         <div class="card mb-3">
                             <div class="row g-0">
                                 <div class="col-md-4">
-                                    <img src="{{ asset('affan/img/bg-img/' . rand(1, 28) . '.jpg') }}"
-                                        class="img-fluid rounded-start w-100" alt="Content Image"
-                                        style="height: 180px; object-fit:cover;">
+                                    @if ($artikel->video_artikel)
+                                        @php
+                                            $youtubeLink = getYouTubeVideoLink($artikel->video_artikel);
+                                        @endphp
+                                        <iframe width="100%" height="185" src="{{ $youtubeLink }}"
+                                            title="YouTube video player" frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                        </iframe>
+                                    @else
+                                        <img src="{{ $artikel->thumbnail ? asset('storage/' . $artikel->thumbnail) : asset('affan/img/bg-img/2.jpg') }}"
+                                            class="img-fluid rounded-start w-100" alt="{{ $artikel->judul_artikel }}"
+                                            style="height: 180px; object-fit:cover;">
+                                    @endif
                                 </div>
                                 <div class="col-md-8">
                                     <div class="card-body">
-                                        <!-- Author and Date -->
                                         <p class="card-text text-muted">
-                                            <small class="text-muted">Olivia Rhye • 20 Jan 2024</small>
+                                            <small class="text-muted">
+                                                {{ $artikel->kategori }} • {{ $artikel->created_at->format('d M Y') }}
+                                            </small>
                                         </p>
-                                        <!-- Title -->
-                                        <h5 class="card-title">UX review presentations</h5>
-                                        <!-- Description -->
-                                        <p class="card-text">
-                                            How do you create compelling presentations that wow your colleagues?
-                                            <span class="read-more-content">
-                                                In this article, we will explore some tips and tricks to make your
-                                                presentations
-                                                more impactful...
-                                            </span>
-                                            <span class="read-more-btn">Baca selengkapnya</span>
-                                        </p>
-                                        <!-- Interaction Buttons -->
-                                        <div class="d-flex align-items-center gap-2">
+                                        <h5 class="card-title">{{ $artikel->judul_artikel }}</h5>
+                                        <div class="card-text article-content">
+                                            <div class="content-text">
+                                                <span class="truncated-text">
+                                                    {{ Str::words(strip_tags($artikel->deskripsi), 20, '') }}
+                                                </span>
+                                                @if (str_word_count(strip_tags($artikel->deskripsi)) > 20)
+                                                    <span class="read-more-content">
+                                                        {{ substr(strip_tags($artikel->deskripsi), strlen(Str::words(strip_tags($artikel->deskripsi), 20, ''))) }}
+                                                    </span>
+                                                    <span class="read-more-btn">...baca selengkapnya</span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 mt-2">
                                             <span class="badge bg-light-purple px-2"
                                                 style="border-radius: 20px; background-color: #f7f3ff; color:#6941C6;">
-                                                110 Suka
+                                                {{ random_int(50, 200) }} Suka
                                             </span>
                                             <span class="badge bg-light-blue px-2"
                                                 style="border-radius: 20px; background-color: #edf2ff; color:#3538CD;">
-                                                89 Komentar
+                                                {{ random_int(20, 100) }} Komentar
                                             </span>
                                             <span class="badge bg-light-red px-2"
                                                 style="border-radius: 20px; background-color: #fef3f2; color:#C11574;">
-                                                12 Dibagikan
+                                                {{ random_int(5, 30) }} Dibagikan
                                             </span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="card mt-3 mb-3">
-                            <div class="row g-0">
-                                <div class="col-md-4">
-                                    <iframe width="100%" height="185"
-                                        src="https://www.youtube.com/embed/ly36kn0ug4k?si=tBpjqhAOXUxLsZVs"
-                                        title="YouTube video player" frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="card-body">
-                                        <!-- Author and Date -->
-                                        <p class="card-text text-muted">
-                                            <small class="text-muted">Olivia Rhye • 20 Jan 2024</small>
-                                        </p>
-                                        <!-- Title -->
-                                        <h5 class="card-title">UX review presentations</h5>
-                                        <!-- Description -->
-                                        <p class="card-text">
-                                            How do you create compelling presentations that wow your colleagues?
-                                            <span class="read-more-content">
-                                                In this article, we will explore some tips and tricks to make your
-                                                presentations more impactful...
-                                            </span>
-                                            <span class="read-more-btn">Baca selengkapnya</span>
-                                        </p>
-                                        <!-- Interaction Buttons -->
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-light-purple px-2"
-                                                style="border-radius: 20px; background-color: #f7f3ff; color:#6941C6;">
-                                                110 Suka
-                                            </span>
-                                            <span class="badge bg-light-blue px-2"
-                                                style="border-radius: 20px; background-color: #edf2ff; color:#3538CD;">
-                                                89 Komentar
-                                            </span>
-                                            <span class="badge bg-light-red px-2"
-                                                style="border-radius: 20px; background-color: #fef3f2; color:#C11574;">
-                                                12 Dibagikan
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                    @empty
+                        <div class="text-center py-5">
+                            <h4>Tidak ada konten tersedia</h4>
+                            <p class="text-muted">Silakan coba lagi nanti</p>
                         </div>
-                    @endfor
+                    @endforelse
                 </div>
             </div>
         </div>

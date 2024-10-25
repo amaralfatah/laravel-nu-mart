@@ -5,11 +5,16 @@
 @endphp
 
 @section('content')
+
+
+
     <!-- Login -->
     <div class="authentication-inner">
         <!-- Register -->
         <div class="card">
             <div class="card-body">
+
+
                 <!-- Logo -->
                 <div class="app-brand justify-content-center">
                     <a href="index.html" class="app-brand-link gap-2">
@@ -21,8 +26,13 @@
                 </div>
                 <!-- /Logo -->
                 <div class="text-center">
-                    <h3 class="fw-bold mb-2">Selamat Datang Kembali</h4>
-                        <p class="mb-4">Silahkan Masuk Ke Akun Anda</p>
+                    @if (session('success'))
+                        <h3 class="fw-bold mb-2 text-primary">{{ session('success') }}</h3>
+                    @else
+                        <h3 class="fw-bold mb-2">Selamat Datang Kembali</h3>
+                    @endif
+
+                    <p class="mb-4">Silahkan Masuk Ke Akun Anda</p>
                 </div>
 
                 <form id="formAuthentication" class="mb-3" action="{{ route('login.process') }}" method="POST">
@@ -73,7 +83,8 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <button class="btn btn-danger d-grid w-75 mx-auto" type="submit">Buat Akun</button>
+                        <a href="{{ route('register.index') }}" class="btn btn-danger d-grid w-75 mx-auto"
+                            type="submit">Buat Akun</a>
                     </div>
                     <p class="text-center fw-light ">
                         <a href="{{ url('/') }}" class="fw-bold text-primary-custom" style="color: grey">Lewati</a>
