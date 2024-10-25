@@ -1,49 +1,37 @@
 @extends('user.layouts.sub-app') @section('title', 'Koleksi') @push('styles')
-<link rel="stylesheet" href="{{ asset('affan/css/custom.css') }}" />
+<link href="{{ asset('affan/css/custom.css') }}" rel="stylesheet" />
 @endpush @push('head-scripts')
 @endpush @section('content')
 
-<x-user-header-main-with-back action="#" href="{{ route('user.dashboard') }}" />
+<x-user-header-main-with-back href="{{ route('user.dashboard') }}" action="#" />
 
+@php
+    // dd($data);
+@endphp
 <div class="mt-5">
-    <div class="container custom-container">
+    <div class="custom-container container">
         <div class="d-flex flex-column mt-2">
-            <h5 class="fs-5">Koleksi</h5>
-            <ul class="nav nav-tabs mt-2 border-0" id="kategoriTab" role="tablist">
-                @foreach (['fashion' => 'Fashion', 'fitness' => 'Fitness', 'living' => 'Living', 'games' => 'Games'] as $id => $label)
-                    <li class="nav-item">
-                        <a class="nav-link {{ $loop->first ? 'active' : '' }}" id="{{ $id }}-tab"
-                            data-toggle="tab" href="#{{ $id }}" role="tab"
-                            aria-controls="{{ $id }}"
-                            aria-selected="{{ $loop->first ? 'true' : 'false' }}">{{ $label }}</a>
-                    </li>
-                @endforeach
-            </ul>
-
-            <div class="tab-content py-3" id="kategoriTabContent">
-                @foreach (['fashion' => 'p1.jpg', 'fitness' => 'p2.jpg', 'living' => 'p3.jpg', 'games' => 'p4.jpg'] as $category => $image)
-                    <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="{{ $category }}"
-                        role="tabpanel" aria-labelledby="{{ $category }}-tab">
-                        <div class="top-products-area">
-                            <div class="container">
-                                <div class="row g-3">
-                                    @for ($i = 1; $i <= 8; $i++)
-                                        <div class="col-6 col-sm-6 col-lg-3">
-                                            <x-user-product-card id="{{ 'produk' . $i }}"
-                                                title="Nama Produk {{ $i + 1 }}"
-                                                salePrice="{{ rand(5000, 15000) }}"
-                                                originalPrice="{{ rand(10000, 20000) }}"
-                                                rating="{{ rand(45, 50) / 10 }}" ratingCount="{{ rand(50, 200) }}"
-                                                imageUrl="{{ asset('affan/img/bg-img/p' . rand(1, 6) . '.jpg') }}"
-                                                link="{ }}" :isFavorite="true" />
-                                        </div>
-                                    @endfor
-                                </div>
+            <h5 class="fs-5 mb-3">Koleksi {{ $data->first()->nama }}</h5>
+            @if ($data->isNotEmpty())
+                <div class="row">
+                    @foreach ($data as $koleksi)
+                        @forelse ($koleksi->product as $produk)
+                            <div class="col-6 col-sm-6 col-lg-3 mb-4">
+                                <x-user-product-card id="{{ $produk->id }}" title="{{ $produk->nama }}"
+                                    salePrice="{{ $produk->variasi[0]->subVariasi[0]->harga_jual ?? 0 }}"
+                                    originalPrice="0" rating="{{ number_format(rand(45, 50) / 10, 1) }}"
+                                    ratingCount="{{ rand(50, 200) }}"
+                                    imageUrl="{{ asset('fotoproduk/' . ($produk->fotoproduk[0]->nama ?? 'default.jpg')) }}"
+                                    link="{{ route('user.products.show', $produk->slug) }}" :isFavorite="true" />
                             </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+                        @empty
+                            <div class="col-12">
+                                <div class="alert alert-info">Tidak ada produk tersedia.</div>
+                            </div>
+                        @endforelse
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
 </div>
