@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\ProdukModel;
+use App\Models\PenyesuaianStokModel;
 use Illuminate\Http\Request;
 
 class StockReportController extends Controller
@@ -12,7 +14,12 @@ class StockReportController extends Controller
      */
     public function index()
     {
-        return view('admin-gudang.stock-report.index');
+        $stockReports = ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->get();
+        // dd($stockReports);
+
+        return view('admin-gudang.stock-report.index', [
+            'stockReports' => $stockReports
+        ]);
     }
 
 
@@ -29,7 +36,11 @@ class StockReportController extends Controller
      */
     public function show(string $id)
     {
-        return view('admin-gudang.stock-report.show');
+        $historyPerubahan = PenyesuaianStokModel::with('produk', 'variasi')->where('produk_id', $id)->latest()->get();
+        // dd($historyPerubahan);
+        return view('admin-gudang.stock-report.show', [
+            'historyPerubahan' => $historyPerubahan
+        ]);
     }
 
 
@@ -38,7 +49,7 @@ class StockReportController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        // dd($request->all());
     }
 
     /**

@@ -6,8 +6,8 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Histori Pembelian</h3>
 
-            @if (Request::is('admin*'))
-                <a href="{{ route('buying-supplies.create') }}"
+            @if (Request::is('admingudang*'))
+                <a href="{{ route('pembelian-pemasok.create') }}"
                     class="btn btn-primary-custom btn-sm d-flex justify-content-center align-items-center fw-bold">
                     <i data-feather="plus" class="me-2"></i>
                     Tambah Order Pembelian
@@ -21,7 +21,7 @@
             <div class="card-body">
 
                 <!-- alert -->
-                @if (Request::is('admin*'))
+                @if (Request::is('admingudang*'))
                     <div>
                         @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
                         @endcomponent
@@ -87,13 +87,13 @@
                                 <td><span class="badge bg-label-order-process-custom">Proses</span></td>
                                 <td>
                                     @if (Request::is('manager*'))
-                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
                                             class="text-secondary"><span><i data-feather="eye"></i></span></a>
                                     @endif
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                    @if (Request::is('admingudang*'))
+                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
                                                     data-feather="eye"></i></span></a>
-                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
+                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
                                                 data-feather="trash-2"></i></span>
@@ -112,13 +112,13 @@
                                 <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
                                     @if (Request::is('manager*'))
-                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
                                             class="text-secondary"><span><i data-feather="eye"></i></span></a>
                                     @endif
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                    @if (Request::is('admingudang*'))
+                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
                                                     data-feather="eye"></i></span></a>
-                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
+                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
                                                 data-feather="trash-2"></i></span>
@@ -137,14 +137,14 @@
                                 <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
                                 <td>
                                     @if (Request::is('manager*'))
-                                        <a href="{{ route('management-buying-supplies.show', 2) }}"
+                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
                                             class="text-secondary"><span><i data-feather="eye"></i></span></a>
                                     @endif
 
-                                    @if (Request::is('admin*'))
-                                        <a href="{{ route('buying-supplies.show', 2) }}" class="text-secondary"><span><i
+                                    @if (Request::is('admingudang*'))
+                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
                                                     data-feather="eye"></i></span></a>
-                                        <a href="{{ route('buying-supplies.edit', 2) }}" class="text-secondary"><span><i
+                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
                                                     data-feather="edit-2"></i></span></a>
                                         <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
                                                 data-feather="trash-2"></i></span>

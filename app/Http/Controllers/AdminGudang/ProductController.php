@@ -31,7 +31,10 @@ class ProductController extends Controller
 
     public function post(Request $request)
     {
+<<<<<<< HEAD
+=======
 
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
         // dd($request->all());
         $request->validate([
             'foto_produk'   => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -211,7 +214,11 @@ class ProductController extends Controller
 
 
     // Varian JSON
+<<<<<<< HEAD
+    public function varianJsonPut($id, Request $request)
+=======
     public function varianJsonPut($varian_id, $subVarian_id, Request $request)
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
     {
         $request->validate([
             'nama_varian'   => 'required',
@@ -222,4 +229,15 @@ class ProductController extends Controller
         ]);
         return $this->adminGudang->JsonUpdate($varian_id, $subVarian_id, $request->except(['_token']));
     }
+<<<<<<< HEAD
+
+    public function varianJsonDelete($id)
+    {
+        if (VariasiModel::find($id)->delete()) {
+            return response()->json(['success' => true, 'message' => 'Variasi deleted successfully']);
+        }
+        return response()->json(['success' => false, 'message' => 'Variasi not found']);
+    }
+=======
+>>>>>>> eb45382ca942936c85a81a585c7e690f98b82bd5
 }

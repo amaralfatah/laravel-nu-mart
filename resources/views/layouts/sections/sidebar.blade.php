@@ -58,25 +58,25 @@
 
             <!-- Manajemen Inventori -->
             <li
-                class="menu-item {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') || Request::is('admin/stock-changes') ? 'active open' : '' }}">
+                class="menu-item {{ Request::is('admingudang/pembelian-pemasok*') || Request::is('admingudang/laporan-stok*') || Request::is('admingudang/penyesuaian-stok') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i data-feather="box" class="menu-icon"></i>
                     <div data-i18n="Manajemen Inventori">Manajemen Inventori</div>
                 </a>
                 <ul
-                    class="menu-sub {{ Request::is('admin/buying-supplies*') || Request::is('admin/stock-report*') ? 'open' : '' }}">
-                    <li class="menu-item {{ Request::is('admin/buying-supplies*') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    class="menu-sub {{ Request::is('admingudang/pembelian-pemasok*') || Request::is('admingudang/laporan-stok*') || Request::is('admingudang/penyesuaian-stok*') ? 'open' : '' }}">
+                    <li class="menu-item {{ Request::is('admingudang/pembelian-pemasok*') ? 'active' : '' }}">
+                        <a href="{{ route('pembelian-pemasok.index') }}" class="menu-link">
                             <div data-i18n="Pembelian">Pembelian</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admin/stock-changes') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/penyesuaian-stok') ? 'active' : '' }}">
+                        <a href="{{ route('penyesuaian-stok.index') }}" class="menu-link">
                             <div data-i18n="Histori Perubahan stok">Histori Perubahan stok</div>
                         </a>
                     </li>
-                    <li class="menu-item {{ Request::is('admin/stock-report*') ? 'active' : '' }}">
-                        <a href="" class="menu-link">
+                    <li class="menu-item {{ Request::is('admingudang/laporan-stok*') ? 'active' : '' }}">
+                        <a href="{{ route('laporan-stok.index') }}" class="menu-link">
                             <div data-i18n="Laporan stok">Laporan Stok</div>
                         </a>
                     </li>
