@@ -259,7 +259,6 @@
 
             </form>
         </x-user-modal-bottom>
-
         <!-- Modal Cart -->
         <x-user-modal-bottom title="Keranjang" id="cartModal">
             <form action="#">
@@ -281,7 +280,6 @@
                     </div>
                     <input type="hidden" name="selectedVariantCart{{ $i }}"
                         id="selectedVariantCart{{ $i }}">
-
                     <hr />
                 @endfor
 
