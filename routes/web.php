@@ -6,8 +6,8 @@ use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockChangeController;
-use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\AdminGudang\SettingStoreController;
+use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -51,8 +51,8 @@ Route::middleware('sesiFalse')->group(function () {
         });
     });
 });
-
 // Mobile
+
 Route::middleware('mobileApps')->group(function () {
     // DASHBOARD
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
@@ -62,8 +62,9 @@ Route::middleware('mobileApps')->group(function () {
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
 });
-// end mobile
 
+
+// end mobile
 Route::middleware('role:user')->group(function () {
     Route::prefix('transactions')->group(function () {
         Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
@@ -85,9 +86,9 @@ Route::middleware('role:user')->group(function () {
     });
 });
 
+
 Route::middleware('role:admingudang')->group(function () {
     Route::prefix('admingudang')->group(function () {
-
         Route::get('profile/{id}', [ProfileController::class, 'index'])->name('admingudang.profile.index');
         Route::put('profile/{id}', [ProfileController::class, 'update'])->name('admingudang.profile.update');
 
@@ -113,6 +114,18 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::put('{id}', [CollectionController::class, 'update'])->name('admingudang.koleksi.update');
                 Route::delete('{id}', [CollectionController::class, 'delete'])->name('admingudang.koleksi.delete');
             });
+        });
+        Route::prefix('manajemen-inventori')->group(function () {
+            // Fahmy
+            Route::prefix('pembelian')->group(function () {
+                Route::resource('pembelian-pemasok', BuyingSuppliesController::class);
+                Route::get('/get-products-by-supplier/{id}', [BuyingSuppliesController::class, 'getProductBySupplier'])->name('get-products-by-supplier');
+                Route::get('/get-variant-by-product/{id}', [BuyingSuppliesController::class, 'getVariantByProduct'])->name('get-variant-by-product');
+                Route::get('/get-sub-variant-by-variant/{id}', [BuyingSuppliesController::class, 'getSubVariantByVariant'])->name('get-sub-variant-by-variant');
+                Route::get('/get-prices-by-subvariant/{id}', [BuyingSuppliesController::class, 'getPricesBySubvariant'])->name('get-prices-by-subvariant');
+            });
+            Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store', 'update']);
+            Route::resource('laporan-stok', StockReportController::class)->except(['edit', 'create']);
         });
         Route::prefix('pengaturan')->group(function () {
             Route::prefix('diskon')->group(function () {
@@ -142,21 +155,6 @@ Route::middleware('role:admingudang')->group(function () {
                 route::delete('/rekening/{id}', [SettingStoreController::class, 'deleteRekening'])->name('admingudang.pengaturan.toko.rekening.delete');
             });
         });
-
-        // Fahmy
-        // inventori pembelian ke pemasok
-        Route::resource('pembelian-pemasok', BuyingSuppliesController::class);
-        Route::get('/get-products-by-supplier/{id}', [BuyingSuppliesController::class, 'getProductBySupplier'])->name('get-products-by-supplier');
-        Route::get('/get-variant-by-product/{id}', [BuyingSuppliesController::class, 'getVariantByProduct'])->name('get-variant-by-product');
-        Route::get('/get-sub-variant-by-variant/{id}', [BuyingSuppliesController::class, 'getSubVariantByVariant'])->name('get-sub-variant-by-variant');
-        Route::get('/get-prices-by-subvariant/{id}', [BuyingSuppliesController::class, 'getPricesBySubvariant'])->name('get-prices-by-subvariant');
-
-        // laporan stok
-        Route::resource('laporan-stok', StockReportController::class)->except(['edit', 'create']);
-
-
-        // histori perubahan stok
-        Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store', 'update']);
     });
 });
 
@@ -194,6 +192,7 @@ Route::middleware('role:investor')->group(function () {});
 Route::middleware('role:supplier')->group(function () {});
 
 Route::get('logout', [LoginController::class, 'handleLogout']);
+
 
 // ============================================================================
 // DASHBOARD
