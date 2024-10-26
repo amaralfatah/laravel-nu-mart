@@ -73,6 +73,11 @@ Route::middleware('role:user')->group(function () {
         Route::get('/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
         Route::get('/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
     });
+    Route::prefix('checkout')->group(function () {
+        // payment
+        Route::get('/aa', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+        Route::get('/', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+    });
     Route::prefix('account')->group(function () {
         Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
         Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
@@ -207,9 +212,7 @@ Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.ad
 Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
 Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 
-// payment
-Route::get('/payments/waiting', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
-Route::get('/payments/procedures', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+
 
 // Notification
 Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
