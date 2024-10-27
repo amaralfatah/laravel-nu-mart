@@ -203,8 +203,8 @@
                                 <div class="variant-option">
                                     <input class="btn-check sub-variant"
                                         id="sub_variasi_{{ $variasiItem->id }}_{{ $subVariasiItem->id }}"
-                                        name="sub_variant_{{ $variasiItem->id }}"
                                         id_sub_variasi="{{ $subVariasiItem->id }}"
+                                        name="sub_variant_{{ $variasiItem->id }}"
                                         data-main-variant="{{ $variasiItem->nama }}"
                                         data-name="{{ $subVariasiItem->nama }}"
                                         data-price="{{ $subVariasiItem->harga_jual }}" type="radio"
@@ -240,14 +240,14 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div id="dataTombol" class="row g-2 mt-4 d-none">
+                <div class="row g-2 d-none mt-4" id="dataTombol">
                     <div class="col-6">
                         <button class="btn btn-outline-primary w-100" type="submit" onclick="handleSubmit('cart')">
                             + Keranjang
                         </button>
                     </div>
                     <div class="col-6">
-                        <a href="" onclick="handleSubmit('checkout')" class="btn btn-primary w-100">
+                        <a class="btn btn-primary w-100" href="" onclick="handleSubmit('checkout')">
                             Beli Sekarang
                         </a>
                     </div>
@@ -376,19 +376,22 @@
             });
 
             // Handle sub-variant (size) selection
+            // Handle sub-variant (size) selection
             subVariants.forEach(input => {
                 input.addEventListener('change', function() {
-
                     selectedSubVariant = this.dataset.name;
                     currentPrice = parseFloat(this.dataset.price);
-                    // Update both sections
-                    console.log(this.dataset);
-                    console.log("BABAYO");
+
+                    // Log the selected subvariant ID
+                    const subvariantId = this.getAttribute('id_sub_variasi');
+                    id_subvarian = subvariantId;
+
+                    // Update displays
                     updateSelectedVariantText();
                     updateDisplay();
-                    // Update main price display (Section B) with single price when sub-variant is selected
-                    mainPriceStrike.textContent = formatRupiah(currentPrice *
-                        1.2); // Example markup, adjust as needed
+
+                    // Update main price display (Section B) with single price
+                    mainPriceStrike.textContent = formatRupiah(currentPrice * 1.2);
                     mainPriceRange.textContent = formatRupiah(currentPrice);
                 });
             });
@@ -452,6 +455,8 @@
                 console.log('Selected variant:', selectedMainVariant);
                 console.log('Selected sub-variant:', selectedSubVariant);
                 console.log('Total price:', currentPrice * parseInt(quantityInput.value));
+                console.log('Id SubVariant:', id_subvarian);
+                console.log('quantiti_belanja:', quantiti_belanja);
             }
         });
     </script>
