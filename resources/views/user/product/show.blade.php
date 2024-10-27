@@ -15,6 +15,7 @@
             $minHarga = $subVariasi->min('harga_jual');
             $maxHarga = $subVariasi->max('harga_jual');
         @endphp
+
         <div class="page-content-wrapper">
             <div class="d-flex flex-column container gap-3 bg-white py-1 pb-5">
                 <!-- Product Carousel -->
@@ -177,9 +178,6 @@
                                     name="main_variant" data-name="{{ $variasiItem->nama }}" type="radio"
                                     value="{{ $variasiItem->id }}" required>
                                 <label class="btn btn-light" for="variasi_{{ $variasiItem->id }}">
-                                    {{-- <img class="rounded" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                                        alt="{{ $variasiItem->nama }}"
-                                        style="width: 32px; height: 32px; object-fit: cover;"> --}}
                                     <span>{{ $variasiItem->nama }}</span>
                                 </label>
                             </div>
@@ -206,6 +204,7 @@
                                     <input class="btn-check sub-variant"
                                         id="sub_variasi_{{ $variasiItem->id }}_{{ $subVariasiItem->id }}"
                                         name="sub_variant_{{ $variasiItem->id }}"
+                                        id_sub_variasi="{{ $subVariasiItem->id }}"
                                         data-main-variant="{{ $variasiItem->nama }}"
                                         data-name="{{ $subVariasiItem->nama }}"
                                         data-price="{{ $subVariasiItem->harga_jual }}" type="radio"
@@ -248,13 +247,9 @@
                         </button>
                     </div>
                     <div class="col-6">
-                        <a href="{{ route('user.checkouts') }}" class="btn btn-primary w-100">
+                        <a href="" onclick="handleSubmit('checkout')" class="btn btn-primary w-100">
                             Beli Sekarang
                         </a>
-                        {{-- <a href="{{ route('user.checkouts') }}" class="btn btn-primary w-100" type="submit"
-                            onclick="handleSubmit('checkout')">
-                            Beli Sekarang
-                        </a> --}}
                     </div>
                 </div>
             </form>
@@ -318,6 +313,9 @@
             let selectedSubVariant = null;
             let currentPrice = 0;
 
+            let id_subvarian = null;
+            let quantiti_belanja = null;
+
             // Format price in Rupiah
             function formatRupiah(price) {
                 return new Intl.NumberFormat('id-ID', {
@@ -332,6 +330,7 @@
             mainVariants.forEach(input => {
                 input.addEventListener('change', function() {
                     const variantId = this.value;
+
                     selectedMainVariant = this.dataset.name;
 
                     // Hide all sub-variant sections first
@@ -341,6 +340,7 @@
 
                     // Show selected variant's sub-variants
                     const subVariantSection = document.getElementById(`sub_variant_${variantId}`);
+
                     if (subVariantSection) {
                         subVariantSection.style.display = 'block';
                     }
@@ -351,6 +351,7 @@
 
                     subVariants.forEach(subVariant => {
                         if (subVariant.name === `sub_variant_${variantId}`) {
+
                             subVariant.disabled = false;
                             const price = parseFloat(subVariant.dataset.price);
                             minPrice = Math.min(minPrice, price);
@@ -377,13 +378,14 @@
             // Handle sub-variant (size) selection
             subVariants.forEach(input => {
                 input.addEventListener('change', function() {
+
                     selectedSubVariant = this.dataset.name;
                     currentPrice = parseFloat(this.dataset.price);
-
                     // Update both sections
+                    console.log(this.dataset);
+                    console.log("BABAYO");
                     updateSelectedVariantText();
                     updateDisplay();
-
                     // Update main price display (Section B) with single price when sub-variant is selected
                     mainPriceStrike.textContent = formatRupiah(currentPrice *
                         1.2); // Example markup, adjust as needed
@@ -411,6 +413,11 @@
                 const quantity = parseInt(quantityInput.value);
                 const totalPrice = currentPrice * quantity;
                 modalSelectedPrice.textContent = formatRupiah(totalPrice);
+                quantiti_belanja = quantity;
+            }
+
+            function buttonSumbit(id, quantiti) {
+                console.log(id, quantiti);
             }
 
             // Update quantity
@@ -424,6 +431,7 @@
                 quantityInput.value = quantity;
                 quantityDisplay.textContent = quantity;
                 updateDisplay();
+
             }
 
             // Form submission

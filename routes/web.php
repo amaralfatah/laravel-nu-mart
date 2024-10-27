@@ -14,6 +14,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Controller;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
@@ -34,6 +35,8 @@ use App\Http\Controllers\User\PromoController as UserPromoController;
 use App\Http\Controllers\User\ReviewController as UserReviewController;
 use App\Http\Controllers\User\TransactionController as UserTransactionController;
 use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('api/wilayah', [ApiController::class, 'getWilayah'])->name('api.wilayah');
 Route::middleware('sesiFalse')->group(function () {
@@ -59,6 +62,7 @@ Route::middleware('mobileApps')->group(function () {
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
         Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
+        Route::post('tes', [UserProductController::class, 'tes'])->name('user.products.tes');
         Route::get('koleksi/{slug}', [UserCollectionController::class, 'index'])->name('user.collections.show');
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
@@ -89,7 +93,7 @@ Route::middleware('role:user')->group(function () {
             });
             Route::prefix('addresses')->group(function () {
                 Route::get('/', [UserAddressController::class, 'index'])->name('user.addresses');
-                Route::put('fetch/{id}', [UserAddressController::class, 'fetch'])->name('user.addresses.fetch');
+                Route::put('fetch/{id}', [UserAddressController::class, 'fetch']);
                 Route::prefix('add')->group(function () {
                     Route::get('/', [UserAddressController::class, 'create'])->name('user.addresses.add');
                     Route::post('/', [UserAddressController::class, 'store'])->name('user.addresses.store');

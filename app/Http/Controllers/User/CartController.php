@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
 class CartController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $lastRoute = Session::get('last_route_cart', 'user.dashboard');
         $this->storeLastRouteCheckout();
@@ -25,9 +26,12 @@ class CartController extends Controller
         }
     }
 
+    public function tes(Request $request) {
+        dd($request->all());
+    }
+
     public function storeLastRouteCheckout()
     {
-        // Simpan route terakhir
         app(CheckoutController::class)->storeLastRoute();
     }
 }
