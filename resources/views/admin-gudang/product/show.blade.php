@@ -72,9 +72,9 @@
                         <div class="col-sm-10 col-md-8">
                             <div class="input-group">
                                 <p>{{ $data->barcode }}</p>
-                                <img src='https://public-api.qr-code-generator.com/v1/create/free?image_format=SVG&image_width=500&foreground_color=%23000000&frame_color=%23000000&frame_name=no-frame&qr_code_logo=&qr_code_pattern=
-                                &qr_code_text={{ $data->barcode }}'
-                                    rel="nofollow" alt="qr code" width="400" height="400">
+                                <img class="mt-5"
+                                    src="https://barcode.tec-it.com/barcode.ashx?data={{ $data->barcode }}&translate-esc=on"
+                                    rel="nofollow" alt="qr code" width="400">
                             </div>
                         </div>
                     </div>
