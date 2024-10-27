@@ -12,6 +12,18 @@ class AlamatUserModel extends Model
     use HasFactory, HasUuids;
     protected $guarded = [];
 
+    public static function boot()
+    {
+        parent::boot();
+        static::saving(function ($model) {
+            // Jika is_active adalah true, set yang lain menjadi false
+            if ($model->is_active) {
+                self::where('user_id', $model->user_id)
+                    ->where('id', '!=', $model->id) // Mengecualikan baris ini (jika ada)
+                    ->update(['is_active' => false]);
+            }
+        });
+    }
 
     public function user() {
         return $this->belongsTo(User::class, 'user_id');

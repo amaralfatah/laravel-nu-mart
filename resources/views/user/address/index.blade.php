@@ -82,36 +82,35 @@
             @endcomponent
         @endif
         @foreach ($alamat_user as $dataItem)
-            <div
-                class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}">
-                <a id="fetchPutAddress" href="javascript:void(0)">
-                    <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
+            <div onclick="fetchPutAddress({{ json_encode($dataItem->id) }})"
+                class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}"
+                style="cursor: pointer;">
+                <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
 
-                    <!-- Section Data -->
-                    <h6 class="fw-bold">{{ $dataItem->label_alamat }}</h6>
-                    <h5 class="fw-bold">{{ $dataItem->nama }}</h5>
-                    <p class="mb-1">{{ $dataItem->hp }}</p>
-                    <p class="text-muted small">
-                        {{ $dataItem->alamat }}, {{ $dataItem->kecamatan }}, {{ $dataItem->kabupaten }},
-                        {{ $dataItem->provinsi }}
-                    </p>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-geo-alt text-primary me-2"></i>
-                        <span class="text-primary">Sudah Pinpoint</span>
-                    </div>
+                <!-- Section Data -->
+                <h6 class="fw-bold">{{ $dataItem->label_alamat }}</h6>
+                <h5 class="fw-bold">{{ $dataItem->nama }}</h5>
+                <p class="mb-1">{{ $dataItem->hp }}</p>
+                <p class="text-muted small">
+                    {{ $dataItem->alamat }}, {{ $dataItem->kecamatan }}, {{ $dataItem->kabupaten }},
+                    {{ $dataItem->provinsi }}
+                </p>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                    <span class="text-primary">Sudah Pinpoint</span>
+                </div>
 
-                    <!-- Section Button -->
-                    <div class="d-flex align-items-center mt-2" style="height: 36px">
-                        <a href="{{ route('user.addresses.edit') }}"
-                            class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
-                            Ubah Alamat
-                        </a>
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
-                            class="delete-icon ms-2 h-100 p-2">
-                            <i class="bi bi-trash"></i>
-                        </a>
-                    </div>
-                </a>
+                <!-- Section Button -->
+                <div class="d-flex align-items-center mt-2" style="height: 36px">
+                    <a href="{{ route('user.addresses.edit') }}"
+                        class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
+                        Ubah Alamat
+                    </a>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
+                        class="delete-icon ms-2 h-100 p-2">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
 
                 <!-- Icon Check (di lapisan paling atas) -->
             </div>
@@ -151,11 +150,18 @@
             }
         }
 
-        function fetchPutAddress() {
-            document.getElementById('fetchPutAddress').addEventListener('click', function() {
-                console.log('di klik');
-            });
+        function fetchPutAddress(id) {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            fetch(`{{ url('account/settings/addresses/fetch/`+id+`') }}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                }).then(response => response.json())
+                .then(data => {
+                    location.reload();
+                })
         }
-        document.addEventListener("DOMContentLoaded", fetchPutAddress);
     </script>
 @endpush

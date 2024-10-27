@@ -7,7 +7,6 @@ use App\Models\Admingudang\ProdukModel;
 
 class ProductController extends Controller
 {
-
     public function show($data)
     {
         $this->storeLastRouteCart();
