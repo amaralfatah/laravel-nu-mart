@@ -88,118 +88,137 @@
 <x-user-header-back-title title="Pemesanan" href="{{ url('/') }}" />
 {{-- <x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" /> --}}
 
-
-<div class="container custom-container">
-    <!-- Address Section -->
-    <a href="{{ route('user.addresses') }}" class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg">
-        <i class="bi bi-geo-alt-fill text-primary me-2 fs-4"></i>
-        <div class="d-flex flex-column">
-            <div class="d-flex flex-row">
-                <span class="badge bg-primary text-white me-2">Rumah</span>
-                <span class="fw-bold">Emina Cantik</span>
+@if (isset($_GET['product']))
+    <div class="container custom-container">
+        @php
+            $alamat = \App\Models\User\AlamatUserModel::where('user_id', Auth::user()->id)
+                ->where('is_active', true)
+                ->get();
+        @endphp
+        <!-- Address Section -->
+        <a href="{{ route('user.addresses') }}"
+            class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg">
+            <i class="bi bi-geo-alt-fill text-primary me-2 fs-4"></i>
+            <div class="d-flex flex-column">
+                <div class="d-flex flex-row">
+                    <span class="badge bg-primary text-white me-2">{{ $alamat->value('label_alamat') }}</span>
+                    <span class="fw-bold">{{ $alamat->value('nama') }}</span>
+                </div>
+                <div class="text-muted small truncate">
+                    {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
+                </div>
             </div>
-            <div class="text-muted small truncate">
-                925 S Chugach St #APT 10, Alas alaldlj sada
+            <div class="ms-auto text-muted">
+                <i class="bi bi-chevron-right fs-5"></i>
+            </div>
+        </a>
+        <!-- PRODUK -->
+        <span class="fs-5 fw-bold text-dark">List Pesanan</span>
+        @php
+            $produk = \App\Models\Admingudang\ProdukModel::where('id', $_GET['product'])->get();
+            $fotoProduk = \App\Models\Admingudang\FotoprodukModel::where('produk_id', $_GET['product'])->get();
+            $varian = \App\Models\Admingudang\VariasiModel::where('id', $_GET['variant'])->get();
+            $subVarian = \App\Models\Admingudang\SubVariasiModel::where('id', $_GET['subVariant'])->get();
+        @endphp
+        <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg mt-3">
+            <!-- Item Section -->
+            <div class="d-flex align-items-center rounded">
+                <img src="{{ asset('fotoProduk') }}/{{ $fotoProduk->value('nama') }}" alt="$fotoProduk->value('nama')"
+                    class="product-img me-3 rounded" style="width: 80px; height: 80px; object-fit: cover" />
+                <div>
+                    <span class="fw-bold">{{ $produk->value('nama') }}</span><br />
+                    <small class="text-muted">{{ $varian->value('nama') }} -
+                        {{ $subVarian->value('nama') }}</small><br />
+                    <span class="text-primary fw-bold">{{ $_GET['qty'] }} x
+                        Rp {{ number_format($subVarian->value('harga_jual'), 0, ',', '.') }}</span>
+                </div>
             </div>
         </div>
-        <div class="ms-auto text-muted">
-            <i class="bi bi-chevron-right fs-5"></i>
-        </div>
-    </a>
+        <!-- END PRODUK -->
 
-    <!-- PRODUK -->
-    <span class="fs-5 fw-bold text-dark">List Pesanan</span>
-    <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg mt-3">
-        <!-- Item Section -->
-        <div class="d-flex align-items-center rounded">
-            <img src="{{ asset('affan/img/bg-img/p2.jpg') }}" alt="Product Image" class="product-img me-3 rounded"
-                style="width: 80px; height: 80px; object-fit: cover" />
+        <!-- Shipping Method Section -->
+        <div class="d-flex flex-column align-items-center mb-4 p-3 border rounded-lg gap-2">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal"
+                class="d-flex align-items-center w-100">
+                <i class="bi bi-truck me-2 fs-4"></i>
+                <div>
+                    <span class="fw-bold">JNT Express (Rp 0)</span><br />
+                    <small class="text-muted">Estimasi tiba 6-9 Okt</small>
+                </div>
+                <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
+            </a>
+            <hr class="w-100">
+            <!-- Note to Seller Section -->
+            <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal"
+                class="d-flex align-items-center w-100">
+                <i class="bi bi-pencil-square me-2 fs-4"></i>
+                <div>
+                    <span class="fw-bold">Catatan Untuk Penjual</span><br />
+                    <small class="text-muted truncate">jangan salah warna mas</small>
+                </div>
+                <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
+            </a>
+        </div>
+
+        <!-- Voucher Section -->
+        <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"
+            class="d-flex align-items-center mb-4 p-3 border bg-soft-green rounded-lg">
+            <!-- jika kupon belum dipakai -->
+            <i class="bi bi-percent text-primary me-2 fs-4"></i>
+            <!-- jika kupon sudah dipakai -->
+            <!-- <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i> -->
+
             <div>
-                <span class="fw-bold">Bluetooth Headphone</span><br />
-                <small class="text-muted">Size: XL</small><br />
-                <span class="text-primary fw-bold">1 x $40.50</span>
-            </div>
-        </div>
-    </div>
-    <!-- END PRODUK -->
-
-    <!-- Shipping Method Section -->
-    <div class="d-flex flex-column align-items-center mb-4 p-3 border rounded-lg gap-2">
-        <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal" class="d-flex align-items-center w-100">
-            <i class="bi bi-truck me-2 fs-4"></i>
-            <div>
-                <span class="fw-bold">JNT Express (Rp 0)</span><br />
-                <small class="text-muted">Estimasi tiba 6-9 Okt</small>
+                <span class="fw-bold text-dark">Tersedia 1 kupon/voucher</span><br />
+                <small class="text-muted">Bisa hemat hingga Rp 36.000</small>
             </div>
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
-        <hr class="w-100">
-        <!-- Note to Seller Section -->
-        <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal" class="d-flex align-items-center w-100">
-            <i class="bi bi-pencil-square me-2 fs-4"></i>
+
+        <!-- Payment Method Section -->
+        <a href="#" data-bs-toggle="modal" data-bs-target="#paymentModal"
+            class="d-flex align-items-center mb-4 p-3 border rounded-lg">
+            <i class="bi bi-credit-card me-2 fs-4"></i>
             <div>
-                <span class="fw-bold">Catatan Untuk Penjual</span><br />
-                <small class="text-muted truncate">jangan salah warna mas</small>
+                <span class="fw-bold">Metode Pembayaran</span><br />
+                <small class="text-muted">Transfer Bank - Bank BRI</small>
             </div>
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
-    </div>
 
-    <!-- Voucher Section -->
-    <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"
-        class="d-flex align-items-center mb-4 p-3 border bg-soft-green rounded-lg">
-        <!-- jika kupon belum dipakai -->
-        <i class="bi bi-percent text-primary me-2 fs-4"></i>
-        <!-- jika kupon sudah dipakai -->
-        <!-- <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i> -->
+        <!-- Payment Summary -->
+        <div class="p-3 border rounded mb-4 border rounded-lg">
+            <h5 class="fw-bold text-primary mb-3">Rincian Pembayaran</h5>
+            <div class="d-flex justify-content-between">
+                <span>Total Harga (3 barang)</span>
+                <span>Rp 7.000</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span>Total Diskon</span>
+                <span>Rp 7.000</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span>Total Ongkos Kirim</span>
+                <span>Rp 7.000</span>
+            </div>
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total Tagihan</span>
+                <span>Rp 7.000</span>
+            </div>
+        </div>
 
-        <div>
-            <span class="fw-bold text-dark">Tersedia 1 kupon/voucher</span><br />
-            <small class="text-muted">Bisa hemat hingga Rp 36.000</small>
-        </div>
-        <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
-    </a>
-
-    <!-- Payment Method Section -->
-    <a href="#" data-bs-toggle="modal" data-bs-target="#paymentModal"
-        class="d-flex align-items-center mb-4 p-3 border rounded-lg">
-        <i class="bi bi-credit-card me-2 fs-4"></i>
-        <div>
-            <span class="fw-bold">Metode Pembayaran</span><br />
-            <small class="text-muted">Transfer Bank - Bank BRI</small>
-        </div>
-        <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
-    </a>
-
-    <!-- Payment Summary -->
-    <div class="p-3 border rounded mb-4 border rounded-lg">
-        <h5 class="fw-bold text-primary mb-3">Rincian Pembayaran</h5>
-        <div class="d-flex justify-content-between">
-            <span>Total Harga (3 barang)</span>
-            <span>Rp 7.000</span>
-        </div>
-        <div class="d-flex justify-content-between">
-            <span>Total Diskon</span>
-            <span>Rp 7.000</span>
-        </div>
-        <div class="d-flex justify-content-between">
-            <span>Total Ongkos Kirim</span>
-            <span>Rp 7.000</span>
-        </div>
-        <div class="d-flex justify-content-between fw-bold">
-            <span>Total Tagihan</span>
-            <span>Rp 7.000</span>
+        <!-- Pay Button -->
+        <div class="text-center">
+            <a href="{{ route('user.payments.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg">
+                Bayar Sekarang
+            </a>
         </div>
     </div>
-
-    <!-- Pay Button -->
-    <div class="text-center">
-        <a href="{{ route('user.payments.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg">
-            Bayar Sekarang
-        </a>
-    </div>
-</div>
-
+@else
+    <script>
+        window.location.href = "{{ url('404') }}";
+    </script>
+@endif
 
 <x-user-modal-bottom title="Pilih Voucher" id="voucherModal">
     <!-- Body Content -->
@@ -279,8 +298,8 @@
             <div class="d-flex align-items-center">
                 <input type="radio" id="paypal" name="payment_method" value="paypal"
                     class="form-check-input me-2">
-                <img src="{{ asset('affan/img/bg-img/p4.jpg') }}" alt="PayPal" class="payment-logo rounded-lg me-2"
-                    style="object-fit: cover;">
+                <img src="{{ asset('affan/img/bg-img/p4.jpg') }}" alt="PayPal"
+                    class="payment-logo rounded-lg me-2" style="object-fit: cover;">
                 <div>
                     <span class="fw-bold">PayPal</span><br>
                     <small class="text-muted">0101010101010101</small>
