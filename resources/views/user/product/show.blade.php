@@ -242,12 +242,12 @@
                 <!-- Action Buttons -->
                 <div class="row g-2 d-none mt-4" id="dataTombol">
                     <div class="col-6">
-                        <button class="btn btn-outline-primary w-100" type="submit" onclick="handleSubmit('cart')">
+                        <button class="btn btn-outline-primary w-100" type="submit">
                             + Keranjang
                         </button>
                     </div>
                     <div class="col-6">
-                        <a class="btn btn-primary w-100" href="" onclick="handleSubmit('checkout')">
+                        <a class="btn btn-primary w-100" href="#" onclick="handleSubmit('checkout')">
                             Beli Sekarang
                         </a>
                     </div>
@@ -280,6 +280,8 @@
 
             </div>
         </x-user-modal-bottom>
+
+        <input id="productId" type="hidden" value="{{ $dataItem->id }}">
     @endforeach
 @endsection
 
@@ -294,27 +296,30 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const form = document.getElementById('productForm');
-            // Section A elements
             const modalSelectedPrice = document.querySelector('.text-primary.fw-bold.fs-4');
             const variantText = document.getElementById('selectedVariantText');
-
-
-            // Section B elements
             const mainPriceStrike = document.querySelector('.text-muted.me-2');
             const mainPriceRange = document.querySelector('.fs-5.text-dark.fw-bold');
-
             const quantityInput = document.getElementById('quantityInput');
             const quantityDisplay = document.getElementById('quantityDisplay');
             const mainVariants = document.querySelectorAll('.main-variant');
             const subVariantSections = document.querySelectorAll('.sub-variant-section');
             const subVariants = document.querySelectorAll('.sub-variant');
+            const dataTombol = document.getElementById('dataTombol');
+
+            // Initialize selectedData with product ID from form
+            let selectedData = {
+                productId: form.dataset.id, // Get product ID from form data attribute
+                variantId: null,
+                subVariantId: null,
+                quantity: 1
+            };
+
+            console.log('Initial Product ID:', selectedData.productId); // Debug log
 
             let selectedMainVariant = null;
             let selectedSubVariant = null;
             let currentPrice = 0;
-
-            let id_subvarian = null;
-            let quantiti_belanja = null;
 
             // Format price in Rupiah
             function formatRupiah(price) {
@@ -326,32 +331,56 @@
                 }).format(price);
             }
 
-            // Handle main variant (warna) selection
+            // Update selected variant text and button visibility
+            function updateSelectedVariantText() {
+                if (selectedMainVariant && selectedSubVariant) {
+                    dataTombol.classList.remove('d-none');
+                    variantText.textContent = `${selectedMainVariant} - ${selectedSubVariant}`;
+                } else if (selectedMainVariant) {
+                    dataTombol.classList.add('d-none');
+                    variantText.textContent = `${selectedMainVariant}`;
+                } else {
+                    dataTombol.classList.add('d-none');
+                    variantText.textContent = '-';
+                }
+            }
+
+            // Update price display
+            function updateDisplay() {
+                const totalPrice = currentPrice * selectedData.quantity;
+                modalSelectedPrice.textContent = formatRupiah(totalPrice);
+            }
+
+            // Handle main variant selection
             mainVariants.forEach(input => {
                 input.addEventListener('change', function() {
                     const variantId = this.value;
-
+                    selectedData.variantId = variantId;
                     selectedMainVariant = this.dataset.name;
 
-                    // Hide all sub-variant sections first
+                    // Log selection with product ID
+                    // console.log('Selected Variant:', {
+                    //     productId: document.getElementById('productId').value,
+                    //     variantId: selectedData.variantId,
+                    //     mainVariantName: selectedMainVariant
+                    // });
+
+                    // Reset sub-variants
                     subVariantSections.forEach(section => {
                         section.style.display = 'none';
                     });
 
-                    // Show selected variant's sub-variants
+                    // Show relevant sub-variants
                     const subVariantSection = document.getElementById(`sub_variant_${variantId}`);
-
                     if (subVariantSection) {
                         subVariantSection.style.display = 'block';
                     }
 
-                    // Enable sub-variants for selected main variant and get price range
+                    // Update prices for the selected variant
                     let minPrice = Infinity;
                     let maxPrice = 0;
-
                     subVariants.forEach(subVariant => {
                         if (subVariant.name === `sub_variant_${variantId}`) {
-
                             subVariant.disabled = false;
                             const price = parseFloat(subVariant.dataset.price);
                             minPrice = Math.min(minPrice, price);
@@ -362,68 +391,44 @@
                         }
                     });
 
-                    // Update main price display (Section B) with price range for selected variant
                     if (minPrice !== Infinity && maxPrice !== 0) {
                         mainPriceStrike.textContent = formatRupiah(maxPrice);
                         mainPriceRange.textContent =
                             `${formatRupiah(minPrice)} - ${formatRupiah(maxPrice)}`;
                     }
 
-                    // Reset sub-variant selection
                     selectedSubVariant = null;
                     updateSelectedVariantText();
                 });
             });
 
-            // Handle sub-variant (size) selection
-            // Handle sub-variant (size) selection
+            // Handle sub-variant selection
             subVariants.forEach(input => {
                 input.addEventListener('change', function() {
+                    selectedData.subVariantId = this.getAttribute('id_sub_variasi');
                     selectedSubVariant = this.dataset.name;
                     currentPrice = parseFloat(this.dataset.price);
 
-                    // Log the selected subvariant ID
-                    const subvariantId = this.getAttribute('id_sub_variasi');
-                    id_subvarian = subvariantId;
+                    // Log complete selection
+                    // console.log('Complete Selection:', {
+                    //     productId: document.getElementById('productId').value,
+                    //     variantId: selectedData.variantId,
+                    //     subVariantId: selectedData.subVariantId,
+                    //     quantity: selectedData.quantity,
+                    //     price: currentPrice
+                    // });
 
                     // Update displays
                     updateSelectedVariantText();
                     updateDisplay();
 
-                    // Update main price display (Section B) with single price
+                    // Update main price display
                     mainPriceStrike.textContent = formatRupiah(currentPrice * 1.2);
                     mainPriceRange.textContent = formatRupiah(currentPrice);
                 });
             });
 
-            function updateSelectedVariantText() {
-                const dataTombol = document.getElementById('dataTombol');
-
-                if (selectedMainVariant && selectedSubVariant) {
-                    dataTombol.classList.remove('d-none'); // Use 'd-none' class to control visibility
-                    variantText.textContent = `${selectedMainVariant} - ${selectedSubVariant}`;
-                } else if (selectedMainVariant) {
-                    dataTombol.classList.add('d-none'); // Hide buttons if only main variant is selected
-                    variantText.textContent = `${selectedMainVariant}`;
-                } else {
-                    dataTombol.classList.add('d-none'); // Hide buttons if no variant is selected
-                    variantText.textContent = '-';
-                }
-            }
-
-
-            function updateDisplay() {
-                const quantity = parseInt(quantityInput.value);
-                const totalPrice = currentPrice * quantity;
-                modalSelectedPrice.textContent = formatRupiah(totalPrice);
-                quantiti_belanja = quantity;
-            }
-
-            function buttonSumbit(id, quantiti) {
-                console.log(id, quantiti);
-            }
-
-            // Update quantity
+            // Handle quantity updates
             window.updateQuantity = function(action) {
                 let quantity = parseInt(quantityInput.value);
                 if (action === 'increase' && quantity < 99) {
@@ -431,13 +436,22 @@
                 } else if (action === 'decrease' && quantity > 1) {
                     quantity--;
                 }
+                selectedData.quantity = quantity;
                 quantityInput.value = quantity;
                 quantityDisplay.textContent = quantity;
                 updateDisplay();
 
+                // Log quantity update
+                // console.log('Updated Quantity:', {
+                //     productId: selectedData.productId,
+                //     variantId: selectedData.variantId,
+                //     subVariantId: selectedData.subVariantId,
+                //     quantity: selectedData.quantity,
+                //     currentPrice: currentPrice
+                // });
             }
 
-            // Form submission
+            // Handle form submission
             window.handleSubmit = function(type) {
                 event.preventDefault();
                 if (!form.checkValidity()) {
@@ -445,18 +459,23 @@
                     return;
                 }
 
-                const formData = new FormData(form);
-                formData.append('type', type);
-                formData.append('price', currentPrice * parseInt(quantityInput.value));
-                formData.append('main_variant', selectedMainVariant);
-                formData.append('sub_variant', selectedSubVariant);
+                // Log form submission
 
-                // Add your form submission logic here
-                console.log('Selected variant:', selectedMainVariant);
-                console.log('Selected sub-variant:', selectedSubVariant);
-                console.log('Total price:', currentPrice * parseInt(quantityInput.value));
-                console.log('Id SubVariant:', id_subvarian);
-                console.log('quantiti_belanja:', quantiti_belanja);
+                // console.log('Form Submission:', {
+                //     type: type,
+                //     productId: document.getElementById('productId').value,
+                //     variantId: selectedData.variantId,
+                //     subVariantId: selectedData.subVariantId,
+                //     quantity: selectedData.quantity,
+                //     totalPrice: currentPrice * selectedData.quantity
+                // });
+
+                // You can use this URL for redirection or form submission
+                const checkoutUrl =
+                    `{{ url('/checkout') }}?product=${document.getElementById('productId').value}&variant=${selectedData.variantId}&subVariant=${selectedData.subVariantId}&qty=${selectedData.quantity}`;
+                console.log('Checkout URL:', checkoutUrl);
+
+                return window.location.href = checkoutUrl;
             }
         });
     </script>
