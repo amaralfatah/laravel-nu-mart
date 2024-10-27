@@ -7,9 +7,6 @@
 @section('content')
 
     <x-user-header-main-with-back href="{{ route('user.dashboard') }}" action="#" />
-    @php
-        // dd($data);
-    @endphp
     @foreach ($data as $dataItem)
         @php
             $subVariasi = $dataItem->variasi->flatMap(function ($variasi) {
@@ -244,16 +241,20 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="row g-2 mt-4">
+                <div id="dataTombol" class="row g-2 mt-4 d-none">
                     <div class="col-6">
                         <button class="btn btn-outline-primary w-100" type="submit" onclick="handleSubmit('cart')">
                             + Keranjang
                         </button>
                     </div>
                     <div class="col-6">
-                        <button class="btn btn-primary w-100" type="submit" onclick="handleSubmit('checkout')">
+                        <a href="{{ route('user.checkouts') }}" class="btn btn-primary w-100">
                             Beli Sekarang
-                        </button>
+                        </a>
+                        {{-- <a href="{{ route('user.checkouts') }}" class="btn btn-primary w-100" type="submit"
+                            onclick="handleSubmit('checkout')">
+                            Beli Sekarang
+                        </a> --}}
                     </div>
                 </div>
             </form>
@@ -301,6 +302,7 @@
             // Section A elements
             const modalSelectedPrice = document.querySelector('.text-primary.fw-bold.fs-4');
             const variantText = document.getElementById('selectedVariantText');
+
 
             // Section B elements
             const mainPriceStrike = document.querySelector('.text-muted.me-2');
@@ -390,14 +392,20 @@
             });
 
             function updateSelectedVariantText() {
+                const dataTombol = document.getElementById('dataTombol');
+
                 if (selectedMainVariant && selectedSubVariant) {
+                    dataTombol.classList.remove('d-none'); // Use 'd-none' class to control visibility
                     variantText.textContent = `${selectedMainVariant} - ${selectedSubVariant}`;
                 } else if (selectedMainVariant) {
+                    dataTombol.classList.add('d-none'); // Hide buttons if only main variant is selected
                     variantText.textContent = `${selectedMainVariant}`;
                 } else {
+                    dataTombol.classList.add('d-none'); // Hide buttons if no variant is selected
                     variantText.textContent = '-';
                 }
             }
+
 
             function updateDisplay() {
                 const quantity = parseInt(quantityInput.value);

@@ -6,8 +6,6 @@
 
 @section('content')
 
-
-
     <!-- Login -->
     <div class="authentication-inner">
         <!-- Register -->

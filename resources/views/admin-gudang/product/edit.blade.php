@@ -168,9 +168,6 @@
                                     position: "right",
                                     backgroundColor: "#4fbe87",
                                 }).showToast();
-
-                                // Optional: Reload table tanpa refresh halaman
-                                reloadTable();
                             } else {
                                 // Tampilkan pesan kesalahan
                                 Toastify({
@@ -197,13 +194,6 @@
                 });
             });
         });
-
-
-        // Fungsi untuk me-reload tabel (jika diperlukan)
-        function reloadTable() {
-            // Tambahkan logika untuk me-reload tabel di sini
-            // Misalnya dengan memuat ulang data dari server dan memperbarui DOM tabel
-        }
 
         // END WAHYU
 

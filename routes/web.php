@@ -51,8 +51,8 @@ Route::middleware('sesiFalse')->group(function () {
         });
     });
 });
-// Mobile
 
+// Mobile
 Route::middleware('mobileApps')->group(function () {
     // DASHBOARD
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
@@ -62,9 +62,8 @@ Route::middleware('mobileApps')->group(function () {
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
 });
-
-
 // end mobile
+
 Route::middleware('role:user')->group(function () {
     Route::prefix('transactions')->group(function () {
         Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
@@ -74,9 +73,7 @@ Route::middleware('role:user')->group(function () {
         Route::get('/order-details', [UserTransactionController::class, 'orderDetail'])->name('user.transactions.order-detail');
     });
     Route::prefix('checkout')->group(function () {
-        // payment
-        Route::get('/aa', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
-        Route::get('/', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+        Route::get('/', [UserCheckoutController::class, 'index'])->name('user.checkouts'); // bug last route
     });
     Route::prefix('account')->group(function () {
         Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
@@ -84,9 +81,21 @@ Route::middleware('role:user')->group(function () {
         Route::put('/accounts/update', [UserAccountController::class, 'update'])->name('user.accounts.update');
         Route::prefix('settings')->group(function () {
             Route::get('/', [UserAccountController::class, 'accountSetting'])->name('user.accounts.settings');
-            Route::get('/passwords', [UserAccountController::class, 'editPassword'])->name('user.accounts.password.edit');
-            Route::put('/passwords', [UserAccountController::class, 'updatePassword'])->name('user.accounts.password.update');
-            Route::get('/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.bank.edit');
+            Route::prefix('passwords')->group(function () {
+                Route::get('/', [UserAccountController::class, 'editPassword'])->name('user.accounts.password.edit');
+                Route::put('/', [UserAccountController::class, 'updatePassword'])->name('user.accounts.password.update');
+                Route::get('/edit-bank-accounts', [UserAccountController::class, 'editBankAccount'])->name('user.accounts.bank.edit');
+            });
+            Route::prefix('addresses')->group(function () {
+                Route::get('/', [UserAddressController::class, 'index'])->name('user.addresses');
+                Route::prefix('add')->group(function () {
+                    Route::get('/', [UserAddressController::class, 'create'])->name('user.addresses.add');
+                    Route::post('/', [UserAddressController::class, 'store'])->name('user.addresses.store');
+                    Route::delete('/', [UserAddressController::class, 'store'])->name('user.addresses.delete');
+                });
+                Route::get('/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
+                Route::get('/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+            });
         });
     });
 });
@@ -205,12 +214,6 @@ Route::get('/collections', [UserCollectionController::class, 'index'])->name('us
 Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
 Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
 Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
-Route::get('/checkouts', [UserCheckoutController::class, 'index'])->name('user.checkouts');
-
-// addresses
-Route::get('/addresses', [UserAddressController::class, 'index'])->name('user.addresses');
-Route::get('/addresses/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
-Route::get('/addresses/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
 
 
 
@@ -219,5 +222,8 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])->name
 
 // Favorite
 Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
-
  // END DASHBOARD
+
+  // payment
+  Route::get('/payment', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+  Route::get('/payment-procedure', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');

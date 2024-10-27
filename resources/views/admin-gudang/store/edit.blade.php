@@ -96,7 +96,7 @@
             const provinceName = this.options[this.selectedIndex].text; // Ambil nama provinsi yang dipilih
             document.getElementById('selected_province').value = provinceName;
 
-            fetch(`/admingudang/pengaturan/toko/wilayah?type=regencies&id=${provinceId}`)
+            fetch(`{{ url('admingudang/pengaturan/toko/wilayah') }}?type=regencies&id=` + provinceId + ``)
                 .then(response => response.json())
                 .then(data => {
                     if (data.error) {
@@ -121,7 +121,7 @@
             const regencyName = this.options[this.selectedIndex].text; // Ambil nama kabupaten yang dipilih
             document.getElementById('selected_regency').value = regencyName;
 
-            fetch(`/admingudang/pengaturan/toko/wilayah?type=districts&id=${regencyId}`)
+            fetch(`{{ url('admingudang/pengaturan/toko/wilayah') }}?type=districts&id=` + regencyId + ``)
                 .then(response => response.json())
                 .then(data => {
                     if (data.error) {
@@ -146,7 +146,7 @@
             const districtName = this.options[this.selectedIndex].text; // Ambil nama kecamatan yang dipilih
             document.getElementById('selected_district').value = districtName;
 
-            fetch(`/admingudang/pengaturan/toko/wilayah?type=villages&id=${districtId}`)
+            fetch(`{{ url('admingudang/pengaturan/toko/wilayah') }}?type=villages&id=` + districtId + ``)
                 .then(response => response.json())
                 .then(data => {
                     if (data.error) {

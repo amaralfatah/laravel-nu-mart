@@ -85,7 +85,8 @@
 </style>
 @endpush @section('content')
 
-<x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" />
+<x-user-header-back-title title="Pemesanan" href="{{ url('/') }}" />
+{{-- <x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" /> --}}
 
 
 <div class="container custom-container">

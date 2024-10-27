@@ -62,33 +62,41 @@
 
     <x-user-header-back-title title="Alamat" href="{{ route($lastRoute) }}" />
 
+    <!-- Container -->
     <div class="container custom-container rounded shadow-sm">
         <div class="mb-4 d-flex align-items-center">
             <input type="text" id="searchAddress" class="form-control flex-grow-1" placeholder="Cari Alamat"
                 onkeyup="filterAddress()" />
-            <a class="delete-icon rounded-lg ms-2 p-2 d-flex align-items-center justify-content-center fs-3"
+            <a href="{{ route('user.addresses.add') }}"
+                class="delete-icon rounded-lg ms-2 p-2 d-flex align-items-center justify-content-center fs-3"
                 style="width: 44px; height: 44px">
                 +
             </a>
         </div>
 
-        <form action="#">
-            <div class="address-card p-3 mb-3 border rounded-lg position-relative selected">
+        @if (session('success'))
+            @component('components.alert', [
+                'type' => 'success',
+                'message' => session('success'),
+            ])
+            @endcomponent
+        @endif
+        @foreach ($alamat_user as $dataItem)
+            <div id="activeAddress" class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}">
                 <!-- Icon Check (di lapisan paling atas) -->
                 <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
 
                 <!-- Section Data -->
-                <div onclick="selectAddress(this)" data-address="Rumah Emina Cantik">
-                    <h6 class="fw-bold">Rumah</h6>
-                    <h5 class="fw-bold">Emina Cantik</h5>
-                    <p class="mb-1">08211786537</p>
-                    <p class="text-muted small">
-                        Alamat lengkap, Desa, Kecamatan, Kota, Prov, Kode Pos
-                    </p>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-geo-alt text-primary me-2"></i>
-                        <span class="text-primary">Sudah Pinpoint</span>
-                    </div>
+                <h6 class="fw-bold">{{ $dataItem->label_alamat }}</h6>
+                <h5 class="fw-bold">{{ $dataItem->nama }}</h5>
+                <p class="mb-1">{{ $dataItem->hp }}</p>
+                <p class="text-muted small">
+                    {{ $dataItem->alamat }}, {{ $dataItem->kecamatan }}, {{ $dataItem->kabupaten }},
+                    {{ $dataItem->provinsi }}
+                </p>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                    <span class="text-primary">Sudah Pinpoint</span>
                 </div>
 
                 <!-- Section Button -->
@@ -97,57 +105,25 @@
                         class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
                         Ubah Alamat
                     </a>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
                         class="delete-icon ms-2 h-100 p-2">
                         <i class="bi bi-trash"></i>
                     </a>
                 </div>
             </div>
-            <div class="address-card p-3 mb-3 border rounded-lg position-relative">
-                <!-- Icon Check (di lapisan paling atas) -->
-                <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
-
-                <!-- Section Data -->
-                <div onclick="selectAddress(this)" data-address="Rumah Emina Cantik">
-                    <h6 class="fw-bold">Rumah</h6>
-                    <h5 class="fw-bold">Emina Cantik</h5>
-                    <p class="mb-1">08211786537</p>
-                    <p class="text-muted small">
-                        Alamat lengkap, Desa, Kecamatan, Kota, Prov, Kode Pos
-                    </p>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-geo-alt text-primary me-2"></i>
-                        <span class="text-primary">Sudah Pinpoint</span>
-                    </div>
-                </div>
-
-                <!-- Section Button -->
-                <div class="d-flex align-items-center mt-2" style="height: 36px">
-                    <a href="{{ route('user.addresses.edit') }}"
-                        class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
-                        Ubah Alamat
-                    </a>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
-                        class="delete-icon ms-2 h-100 p-2">
-                        <i class="bi bi-trash"></i>
-                    </a>
-                </div>
-            </div>
-
-
-
-            <div class="text-center">
-                <button class="btn btn-primary w-100 mt-3">Pilih Alamat</button>
-            </div>
-        </form>
+        @endforeach
     </div>
 
-    <x-user-modal-bottom title="Hapus Alamat" id="deleteAddressModal">
+    <x-user-modal-bottom title="Hapus Alamat" id="deleteAddressModal{{ $dataItem->id }}">
         <p>Apakah Anda yakin ingin menghapus alamat ini?</p>
         <hr />
         <div class="d-flex justify-content-end gap-1 mt-3">
             <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-            <button class="btn btn-danger" data-bs-dismiss="modal">Hapus</button>
+            <form action="{{ route('user.addresses.delete', $dataItem->id) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger">Hapus</button>
+            </form>
         </div>
     </x-user-modal-bottom>
 
@@ -156,32 +132,37 @@
 @push('scripts')
     <script>
         function filterAddress() {
-            let input = document.getElementById("searchAddress");
-            let filter = input.value.toLowerCase();
-            let addressCards = document.getElementsByClassName("address-card");
-
-            for (let i = 0; i < addressCards.length; i++) {
-                let address = addressCards[i].getAttribute("data-address").toLowerCase();
-                if (address.includes(filter)) {
-                    addressCards[i].style.display = "";
+            var input, filter, cards, card, i, txtValue;
+            input = document.getElementById("searchAddress");
+            filter = input.value.toUpperCase();
+            cards = document.getElementsByClassName("address-card");
+            for (i = 0; i < cards.length; i++) {
+                card = cards[i];
+                txtValue = card.querySelector("h6").textContent || card.querySelector("h5").textContent;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    card.style.display = "";
                 } else {
-                    addressCards[i].style.display = "none";
+                    card.style.display = "none";
                 }
             }
         }
 
-        function selectAddress(card) {
-            // Mendapatkan parent dari elemen yang diklik
-            let addressCard = card.closest('.address-card');
+        function activeAddress(id) {
+            document.getElementById('activeAddress').addEventListener('click', function() {
+                console.log();
+                
+                fetch(`/user/address/${id}/active`).then(response => response.json()).then(data => {
+                    if (data.error) {
+                        notify(data.error, 'error');
 
-            // Menghapus kelas 'selected' dari semua kartu
-            let addressCards = document.getElementsByClassName("address-card");
-            for (let i = 0; i < addressCards.length; i++) {
-                addressCards[i].classList.remove("selected");
-            }
-
-            // Menambahkan kelas 'selected' ke kartu yang dipilih
-            addressCard.classList.add("selected");
+                    } else {
+                        location.reload();
+                    }
+                })
+            })
         }
+        document.getElementById('activeAddress').addEventListener('click', function() {
+            
+        });
     </script>
 @endpush
