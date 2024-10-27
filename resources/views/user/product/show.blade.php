@@ -242,12 +242,12 @@
                 <!-- Action Buttons -->
                 <div class="row g-2 d-none mt-4" id="dataTombol">
                     <div class="col-6">
-                        <button class="btn btn-outline-primary w-100" type="submit" onclick="handleSubmit('cart')">
+                        <button class="btn btn-outline-primary w-100" type="submit">
                             + Keranjang
                         </button>
                     </div>
                     <div class="col-6">
-                        <a class="btn btn-primary w-100" href="" onclick="handleSubmit('checkout')">
+                        <a class="btn btn-primary w-100" href="#" onclick="handleSubmit('checkout')">
                             Beli Sekarang
                         </a>
                     </div>
@@ -383,8 +383,7 @@
                     currentPrice = parseFloat(this.dataset.price);
 
                     // Log the selected subvariant ID
-                    const subvariantId = this.getAttribute('id_sub_variasi');
-                    id_subvarian = subvariantId;
+                    id_subvarian = this.getAttribute('id_sub_variasi');
 
                     // Update displays
                     updateSelectedVariantText();
@@ -444,19 +443,8 @@
                     form.classList.add('was-validated');
                     return;
                 }
-
-                const formData = new FormData(form);
-                formData.append('type', type);
-                formData.append('price', currentPrice * parseInt(quantityInput.value));
-                formData.append('main_variant', selectedMainVariant);
-                formData.append('sub_variant', selectedSubVariant);
-
-                // Add your form submission logic here
-                console.log('Selected variant:', selectedMainVariant);
-                console.log('Selected sub-variant:', selectedSubVariant);
-                console.log('Total price:', currentPrice * parseInt(quantityInput.value));
-                console.log('Id SubVariant:', id_subvarian);
-                console.log('quantiti_belanja:', quantiti_belanja);
+                return window.location.href =
+                    `/checkout?fetch=${id_subvarian}&qty=${quantiti_belanja}`;
             }
         });
     </script>

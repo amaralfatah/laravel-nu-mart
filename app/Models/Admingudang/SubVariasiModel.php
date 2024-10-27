@@ -11,9 +11,13 @@ class SubVariasiModel extends Model
     use HasFactory, HasUuids;
     protected $guarded = [];
 
+    public function variasi()
+    {
+        return $this->belongsTo(VariasiModel::class, 'variasi_id');
+    }
     public static function showData($id = null) {
         if ($id) {
-            return SubVariasiModel::find($id)->latest()->get();
+            return SubVariasiModel::with('variasi')->find($id)->latest()->get();
         }
         return SubVariasiModel::latest()->get();
     }

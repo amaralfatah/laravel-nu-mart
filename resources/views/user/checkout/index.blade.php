@@ -108,8 +108,8 @@
     </a>
 
     <!-- PRODUK -->
-    <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg">
-        <span class="fs-5 fw-bold text-dark">Produk 1</span>
+    <span class="fs-5 fw-bold text-dark">List Pesanan</span>
+    <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg mt-3">
         <!-- Item Section -->
         <div class="d-flex align-items-center rounded">
             <img src="{{ asset('affan/img/bg-img/p2.jpg') }}" alt="Product Image" class="product-img me-3 rounded"
@@ -120,9 +120,12 @@
                 <span class="text-primary fw-bold">1 x $40.50</span>
             </div>
         </div>
+    </div>
+    <!-- END PRODUK -->
 
-        <!-- Shipping Method Section -->
-        <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal" class="d-flex align-items-center">
+    <!-- Shipping Method Section -->
+    <div class="d-flex flex-column align-items-center mb-4 p-3 border rounded-lg gap-2">
+        <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal" class="d-flex align-items-center w-100">
             <i class="bi bi-truck me-2 fs-4"></i>
             <div>
                 <span class="fw-bold">JNT Express (Rp 0)</span><br />
@@ -130,9 +133,9 @@
             </div>
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
-
+        <hr class="w-100">
         <!-- Note to Seller Section -->
-        <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal" class="d-flex align-items-center">
+        <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal" class="d-flex align-items-center w-100">
             <i class="bi bi-pencil-square me-2 fs-4"></i>
             <div>
                 <span class="fw-bold">Catatan Untuk Penjual</span><br />
@@ -141,8 +144,6 @@
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
     </div>
-
-    <!-- END PRODUK -->
 
     <!-- Voucher Section -->
     <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"
