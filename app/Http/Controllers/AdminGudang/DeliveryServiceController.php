@@ -17,7 +17,7 @@ class DeliveryServiceController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama' => 'required|string|max:255',
+            'nama' => 'required|string|max:255|unique:jasa_pengirimans,nama',
         ]);
 
         DeliveryService::create($request->all());
@@ -25,10 +25,12 @@ class DeliveryServiceController extends Controller
             ->with('success', 'Jasa Pengiriman berhasil ditambahkan.');
     }
 
-    public function update(Request $request, DeliveryService $deliveryService)
+    public function update(Request $request, $jasa_pengiriman)
     {
+        $deliveryService = DeliveryService::findOrFail($jasa_pengiriman);
+
         $request->validate([
-            'nama' => 'required|string|max:255',
+            'nama' => 'required|string|max:255|unique:jasa_pengirimans,nama,' . $jasa_pengiriman,
         ]);
 
         $deliveryService->update($request->all());
@@ -36,9 +38,11 @@ class DeliveryServiceController extends Controller
             ->with('success', 'Jasa Pengiriman berhasil diperbarui.');
     }
 
-    public function destroy(DeliveryService $deliveryService)
+    public function destroy($jasa_pengiriman)
     {
+        $deliveryService = DeliveryService::findOrFail($jasa_pengiriman);
         $deliveryService->delete();
+
         return redirect()->route('jasa-pengiriman.index')
             ->with('success', 'Jasa Pengiriman berhasil dihapus.');
     }
