@@ -82,50 +82,54 @@
             @endcomponent
         @endif
         @foreach ($alamat_user as $dataItem)
-            <div id="activeAddress" class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}">
+            <div
+                class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}">
+                <a id="fetchPutAddress" href="javascript:void(0)">
+                    <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
+
+                    <!-- Section Data -->
+                    <h6 class="fw-bold">{{ $dataItem->label_alamat }}</h6>
+                    <h5 class="fw-bold">{{ $dataItem->nama }}</h5>
+                    <p class="mb-1">{{ $dataItem->hp }}</p>
+                    <p class="text-muted small">
+                        {{ $dataItem->alamat }}, {{ $dataItem->kecamatan }}, {{ $dataItem->kabupaten }},
+                        {{ $dataItem->provinsi }}
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-geo-alt text-primary me-2"></i>
+                        <span class="text-primary">Sudah Pinpoint</span>
+                    </div>
+
+                    <!-- Section Button -->
+                    <div class="d-flex align-items-center mt-2" style="height: 36px">
+                        <a href="{{ route('user.addresses.edit') }}"
+                            class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
+                            Ubah Alamat
+                        </a>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
+                            class="delete-icon ms-2 h-100 p-2">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </a>
+
                 <!-- Icon Check (di lapisan paling atas) -->
-                <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
-
-                <!-- Section Data -->
-                <h6 class="fw-bold">{{ $dataItem->label_alamat }}</h6>
-                <h5 class="fw-bold">{{ $dataItem->nama }}</h5>
-                <p class="mb-1">{{ $dataItem->hp }}</p>
-                <p class="text-muted small">
-                    {{ $dataItem->alamat }}, {{ $dataItem->kecamatan }}, {{ $dataItem->kabupaten }},
-                    {{ $dataItem->provinsi }}
-                </p>
-                <div class="d-flex align-items-center">
-                    <i class="bi bi-geo-alt text-primary me-2"></i>
-                    <span class="text-primary">Sudah Pinpoint</span>
-                </div>
-
-                <!-- Section Button -->
-                <div class="d-flex align-items-center mt-2" style="height: 36px">
-                    <a href="{{ route('user.addresses.edit') }}"
-                        class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
-                        Ubah Alamat
-                    </a>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
-                        class="delete-icon ms-2 h-100 p-2">
-                        <i class="bi bi-trash"></i>
-                    </a>
-                </div>
             </div>
+
+            <x-user-modal-bottom title="Hapus Alamat" id="deleteAddressModal{{ $dataItem->id }}">
+                <p>Apakah Anda yakin ingin menghapus alamat ini?</p>
+                <hr />
+                <div class="d-flex justify-content-end gap-1 mt-3">
+                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <form action="{{ route('user.addresses.delete', $dataItem->id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Hapus</button>
+                    </form>
+                </div>
+            </x-user-modal-bottom>
         @endforeach
     </div>
-
-    <x-user-modal-bottom title="Hapus Alamat" id="deleteAddressModal{{ $dataItem->id }}">
-        <p>Apakah Anda yakin ingin menghapus alamat ini?</p>
-        <hr />
-        <div class="d-flex justify-content-end gap-1 mt-3">
-            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-            <form action="{{ route('user.addresses.delete', $dataItem->id) }}" method="POST">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger">Hapus</button>
-            </form>
-        </div>
-    </x-user-modal-bottom>
 
 @endsection
 
@@ -147,22 +151,11 @@
             }
         }
 
-        function activeAddress(id) {
-            document.getElementById('activeAddress').addEventListener('click', function() {
-                console.log();
-                
-                fetch(`/user/address/${id}/active`).then(response => response.json()).then(data => {
-                    if (data.error) {
-                        notify(data.error, 'error');
-
-                    } else {
-                        location.reload();
-                    }
-                })
-            })
+        function fetchPutAddress() {
+            document.getElementById('fetchPutAddress').addEventListener('click', function() {
+                console.log('di klik');
+            });
         }
-        document.getElementById('activeAddress').addEventListener('click', function() {
-            
-        });
+        document.addEventListener("DOMContentLoaded", fetchPutAddress);
     </script>
 @endpush

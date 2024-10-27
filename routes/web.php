@@ -76,7 +76,7 @@ Route::middleware('role:user')->group(function () {
         Route::get('/', [UserCheckoutController::class, 'index'])->name('user.checkouts'); // bug last route
     });
     Route::prefix('account')->group(function () {
-        Route::get('', [UserAccountController::class, 'index'])->name('user.accounts');
+        Route::get('/', [UserAccountController::class, 'index'])->name('user.accounts');
         Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
         Route::put('/accounts/update', [UserAccountController::class, 'update'])->name('user.accounts.update');
         Route::prefix('settings')->group(function () {
@@ -88,6 +88,7 @@ Route::middleware('role:user')->group(function () {
             });
             Route::prefix('addresses')->group(function () {
                 Route::get('/', [UserAddressController::class, 'index'])->name('user.addresses');
+                Route::put('fetch/{id}', [UserAddressController::class, 'fetch'])->name('user.addresses.fetch');
                 Route::prefix('add')->group(function () {
                     Route::get('/', [UserAddressController::class, 'create'])->name('user.addresses.add');
                     Route::post('/', [UserAddressController::class, 'store'])->name('user.addresses.store');

@@ -117,6 +117,15 @@ class AddressController extends Controller
         return view('user.address.edit-map');
     }
 
+    public function fetch($id) {
+        try {
+            AlamatUserModel::find($id)->update(['is_active' => true]);
+            return response()->json(['success' => true, 'message' => 'Data Berhasil diupdate!'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
+    }
+
     public function storeLastRoute()
     {
         // Simpan nama route saat ini ke dalam session jika sesuai
