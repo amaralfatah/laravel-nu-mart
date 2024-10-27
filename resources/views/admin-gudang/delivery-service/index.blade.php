@@ -1,71 +1,50 @@
-{{-- admin-gudang/store/edit --}}
-
 @extends('layouts.app')
-@section('title', 'Jasa Pengiriman - Nu Mart')
+@section('title', 'Jasa Pengiriman')
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
-        <div class="d-flex justify-content-between">
+        <div class="d-flex justify-content-between align-items-center">
             <h3 class="fw-bold fs-1 text-black">Jasa Pengiriman</h3>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#addModal" type="button">
+                <i class="bi bi-plus-lg"></i> Tambah Jasa Pengiriman
+            </button>
         </div>
 
-        <!-- / alert -->
+        <!-- Alert Section -->
         @if (session('success'))
-            @component('components.alert', ['type' => 'success', 'message' => session('success')])
-            @endcomponent
-        @elseif(session('error'))
-            @component('components.alert', ['type' => 'danger', 'message' => session('error')])
-            @endcomponent
-        @elseif($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button class="close" data-dismiss="alert" type="button" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
         @endif
 
-        <!-- / form pembelian -->
+        <!-- Table Section -->
         <div class="card mt-4">
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table-striped table" id="datatables">
                         <thead>
                             <tr>
-                                <th>Judul Artikel</th>
-                                <th>Kategori</th>
+                                <th>No</th>
+                                <th>Nama Jasa</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="table-border-bottom-0">
-
+                        <tbody>
                             @forelse($deliveryServices as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->nama }}</td>
                                     <td>
-                                        <a class="text-secondary fw-bold me-3"
-                                            href="{{ route('admingudang.pengaturan.konten.edit', ['id' => $item->id]) }}">
-                                            <i class="me-2" data-feather="edit-2"></i>
-                                        </a>
-                                        <a class="text-secondary fw-bold" data-bs-toggle="modal"
-                                            data-bs-target="#confirmationModal" href="#"
-                                            onclick="setDeleteUrl('{{ route('admingudang.pengaturan.konten.delete', ['id' => $item->id]) }}')">
-                                            <i class="me-2" data-feather="trash-2"></i>
-                                        </a>
-
-                                        <a class="btn btn-sm btn-warning"
-                                            href="{{ route('jasa-pengiriman.update', $item->id) }}">Update</a>
-
-                                        <form class="d-inline" action="{{ route('jasa-pengiriman.destroy', $item->id) }}"
-                                            method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="btn btn-sm btn-danger" type="submit"
-                                                onclick="return confirm('Yakin ingin menghapus?')">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                        <button class="btn btn-warning btn-sm" data-toggle="modal" data-target="#editModal"
+                                            onclick="editItem('{{ $item->id }}', '{{ $item->nama }}')">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#deleteModal"
+                                            onclick="deleteItem('{{ $item->id }}', '{{ $item->nama }}')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
                                     </td>
                                 </tr>
                             @empty
@@ -80,23 +59,127 @@
         </div>
     </div>
 
+    <!-- Add Modal -->
+    <div class="modal fade" id="addModal" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="{{ route('jasa-pengiriman.store') }}" method="POST">
+                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addModalLabel">Tambah Jasa Pengiriman</h5>
+                        <button class="close" data-dismiss="modal" type="button" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="nama">Nama Jasa Pengiriman</label>
+                            <input class="form-control @error('nama') is-invalid @enderror" id="nama" name="nama"
+                                type="text" required>
+                            @error('nama')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-dismiss="modal" type="button">Batal</button>
+                        <button class="btn btn-primary" type="submit">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true"
+        tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="editForm" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editModalLabel">Edit Jasa Pengiriman</h5>
+                        <button class="close" data-dismiss="modal" type="button" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="edit_nama">Nama Jasa Pengiriman</label>
+                            <input class="form-control @error('nama') is-invalid @enderror" id="edit_nama" name="nama"
+                                type="text" required>
+                            @error('nama')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-dismiss="modal" type="button">Batal</button>
+                        <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal fade" id="deleteModal" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true"
+        tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="deleteForm" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Hapus Jasa Pengiriman</h5>
+                        <button class="close" data-dismiss="modal" type="button" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Apakah Anda yakin ingin menghapus jasa pengiriman:</p>
+                        <p class="font-weight-bold" id="delete_nama"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-dismiss="modal" type="button">Batal</button>
+                        <button class="btn btn-danger" type="submit">Hapus</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('styles')
-    <link href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables.bootstrap5.css" rel="stylesheet">
-    <link href="{{ asset('sneat') }}/assets/vendor/libs/datatables/responsive.bootstrap5.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endpush
 
 @push('scripts')
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatables-bootstrap5.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js"></script>
 
     <script>
         $(document).ready(function() {
             $('#datatables').DataTable();
         });
 
-        function setDeleteUrl(url) {
-            $('#confirmationModal form').attr('action', url);
+        function editItem(id, nama) {
+            document.getElementById('edit_nama').value = nama;
+            document.getElementById('editForm').action = `/admingudang/pengaturan/jasa-pengiriman/${id}`;
+        }
+
+        function deleteItem(id, nama) {
+            document.getElementById('delete_nama').textContent = nama;
+            document.getElementById('deleteForm').action = `/admingudang/pengaturan/jasa-pengiriman/${id}`;
         }
     </script>
 @endpush
