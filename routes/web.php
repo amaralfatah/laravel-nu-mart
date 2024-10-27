@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminGudang\ArticleController;
 use App\Http\Controllers\AdminGudang\BuyingSuppliesController;
 use App\Http\Controllers\AdminGudang\CollectionController;
 use App\Http\Controllers\AdminGudang\DashboardController;
+use App\Http\Controllers\AdminGudang\DeliveryServiceController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\SettingStoreController;
@@ -169,6 +170,7 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::get('/wilayah', [SettingStoreController::class, 'getWilayah'])->name('admingudang.pengaturan.toko.wilayah');
                 route::delete('/rekening/{id}', [SettingStoreController::class, 'deleteRekening'])->name('admingudang.pengaturan.toko.rekening.delete');
             });
+            Route::resource('jasa-pengiriman', DeliveryServiceController::class)->except(['edit', 'create', 'show']);
         });
     });
 });
@@ -223,8 +225,8 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])->name
 
 // Favorite
 Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
- // END DASHBOARD
+// END DASHBOARD
 
-  // payment
-  Route::get('/payment', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
-  Route::get('/payment-procedure', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+// payment
+Route::get('/payment', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
+Route::get('/payment-procedure', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
