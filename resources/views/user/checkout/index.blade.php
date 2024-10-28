@@ -459,7 +459,7 @@
             discount_price: null,
             final_price: totalPrice, // Assuming no discount applied
             payment_method: document.getElementById('pembayaranInput').value,
-            status: 'm_konfirmasi',
+            status: 'dikemas',
             shipping_method: 'JNT Express',
             type: 'online',
             // Order item

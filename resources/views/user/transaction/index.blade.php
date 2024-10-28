@@ -95,7 +95,7 @@
                 <!-- Tab Content dikemas -->
                 <div id="tab-dikemas" class="tab-content border-0">
                     @php
-                        $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'm_konfirmasi');
+                        $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'dikemas');
                     @endphp
 
                     @forelse ($packagingOrders as $dataItem)

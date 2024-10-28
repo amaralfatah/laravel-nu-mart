@@ -13,7 +13,8 @@ use RealRashid\SweetAlert\Facades\Alert;
 class CheckoutController extends Controller
 {
     protected $userService;
-    public function __construct(UserService $userService) {
+    public function __construct(UserService $userService)
+    {
         $this->userService = $userService;
     }
     public function index(Request $request)
@@ -24,7 +25,8 @@ class CheckoutController extends Controller
         return view('user.checkout.index', compact('lastRoute'));
     }
 
-    public function post(Request $request) {
+    public function post(Request $request)
+    {
         try {
             $order = [
                 'user_id' => Auth::user()->id,
@@ -34,7 +36,7 @@ class CheckoutController extends Controller
                 'final_price' => $request->final_price,
                 'payment_method' => $request->payment_method,
                 'shipping_method' => $request->shipping_method,
-                'status'        => 'm_konfirmasi',
+                'status'        => 'dikemas',
                 'type'          => $request->type,
             ];
 

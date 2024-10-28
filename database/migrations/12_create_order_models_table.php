@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('shipping_method')->nullable();
             $table->enum('status', [
                 'belum_bayar',
+                'menunggu_konfirmasi',
                 'dikemas',
                 'dikirim',
                 'selesai',
