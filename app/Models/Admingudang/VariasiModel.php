@@ -15,6 +15,10 @@ class VariasiModel extends Model
         return $this->hasMany(SubVariasiModel::class, 'variasi_id');
     }
 
+    public function produk() {
+        return $this->belongsTo(ProdukModel::class, 'produk_id');
+    }
+
     public static function TambahDataArray(array $variasi)
     {
         foreach ($variasi as $item) {

@@ -79,6 +79,7 @@ Route::middleware('role:user')->group(function () {
     });
     Route::prefix('checkout')->group(function () {
         Route::get('/', [UserCheckoutController::class, 'index'])->name('user.checkouts'); // bug last route
+        Route::post('/post', [UserCheckoutController::class, 'post']);
     });
     Route::prefix('account')->group(function () {
         Route::get('/', [UserAccountController::class, 'index'])->name('user.accounts');

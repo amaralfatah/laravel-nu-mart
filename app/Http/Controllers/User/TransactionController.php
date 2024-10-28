@@ -4,6 +4,8 @@ namespace App\Http\Controllers\User;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\User\OrderModel;
+use Illuminate\Support\Facades\Auth;
 
 class TransactionController extends Controller
 {
@@ -12,7 +14,9 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        return view('user.transaction.index');
+        return view('user.transaction.index', [
+            'data' => OrderModel::showByidUser(Auth::user()->id)
+        ]);
     }
 
     /**
@@ -42,9 +46,14 @@ class TransactionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Request $request, $id)
     {
-        //
+        try {
+            OrderModel::find($id)->update($request);
+            return response()->json(['success' => true, 'message' => 'Success', 'data' => $request->all()], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
     }
 
     /**

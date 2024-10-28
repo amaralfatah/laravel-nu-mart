@@ -3,7 +3,7 @@
         <div class="modal-content rounded-top-lg">
             <!-- Header Modal -->
             <div class="modal-header ">
-                <span class="modal-title fw-bold fs-5  " id="modalLabel">
+                <span class="modal-title fw-bold fs-5" id="modalLabel">
                     {{ $title }}
                 </span>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
