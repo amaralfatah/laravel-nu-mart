@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\Kasir;
 
 use App\Http\Controllers\Controller;
+use App\Models\User\OrderModel;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
 
-    public function get() {
-        return view('kasir.orders.index');
+    public function get()
+    {
+        $orders = OrderModel::all();
+        return view('kasir.orders.index', compact('orders'));
     }
     /**
      * Display a listing of the resource.
@@ -54,9 +57,24 @@ class OrderController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        try {
+            // Validate request
+            $request->validate([
+                'order_id' => 'required|exists:order_models,id',
+                'status' => 'required|in:dikemas,dikirim,selesai'
+            ]);
+
+            // Find and update the order
+            $order = OrderModel::findOrFail($request->order_id);
+            $order->status = $request->status;
+            $order->save();
+
+            return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal mengubah status pesanan');
+        }
     }
 
     /**

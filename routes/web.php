@@ -72,6 +72,7 @@ Route::middleware('mobileApps')->group(function () {
 Route::middleware('role:user')->group(function () {
     Route::prefix('transactions')->group(function () {
         Route::get('/', [UserTransactionController::class, 'index'])->name('user.transactions');
+        Route::put('/', [OrderController::class, 'update'])->name('user.transactions.update');
         Route::get('/track-orders', [UserTransactionController::class, 'trackOrder'])->name('user.transactions.track-order');
         Route::get('/return-orders', [UserTransactionController::class, 'returnOrder'])->name('user.transactions.return-order');
         Route::get('/return-order-details', [UserTransactionController::class, 'returnOrderDetail'])->name('user.transactions.return-order-detail');
@@ -193,6 +194,7 @@ Route::middleware('role:kasir')->group(function () {
         Route::prefix('management-pesanan')->group(function () {
             Route::prefix('pesanan-masuk')->group(function () {
                 route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
+                route::put('/', [OrderController::class, 'update'])->name('kasir.management-pesanan.pesanan-masuk.update');
             });
             Route::prefix('pos')->group(function () {
                 Route::prefix('api')->group(function () {

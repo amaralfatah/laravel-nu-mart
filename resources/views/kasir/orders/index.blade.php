@@ -6,43 +6,50 @@
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold fs-1 text-black">Pesanan Masuk</h3>
         </div>
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
         <!-- / table product -->
         <div class="col-xl-12">
             <div class="nav-align-top nav-tabs-shadow mb-6">
                 <ul class="nav nav-tabs" role="tablist">
                     <li class="nav-item">
-                        <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#nav-all-order" aria-controls="nav-all-order" aria-selected="true">Semua
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#nav-all-order" type="button"
+                            role="tab" aria-controls="nav-all-order" aria-selected="true">Semua
                             Pesanan</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-waiting-for-confirmation" aria-controls="navs-waiting-for-confirmation"
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-waiting-for-confirmation"
+                            type="button" role="tab" aria-controls="navs-waiting-for-confirmation"
                             aria-selected="false">Menunngu Konfirmasi</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-in-the-process" aria-controls="navs-in-the-process"
-                            aria-selected="false">Diproses</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-in-the-process" type="button"
+                            role="tab" aria-controls="navs-in-the-process" aria-selected="false">Dikemas</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-sent" aria-controls="navs-sent" aria-selected="false">Dikirim</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-sent" type="button"
+                            role="tab" aria-controls="navs-sent" aria-selected="false">Dikirim</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-finish" aria-controls="navs-finish" aria-selected="false">Selesai</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-finish" type="button"
+                            role="tab" aria-controls="navs-finish" aria-selected="false">Selesai</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-return" aria-controls="navs-return"
-                            aria-selected="false">Dikembalikan</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-return" type="button"
+                            role="tab" aria-controls="navs-return" aria-selected="false">Dikembalikan</button>
                     </li>
                     <li class="nav-item">
-                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-                            data-bs-target="#navs-cancel" aria-controls="navs-cancel"
-                            aria-selected="false">Dibatalkan</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#navs-cancel" type="button"
+                            role="tab" aria-controls="navs-cancel" aria-selected="false">Dibatalkan</button>
                     </li>
                 </ul>
                 <div class="tab-content">
@@ -100,7 +107,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.css">
+    <link href="{{ asset('sneat') }}/assets/vendor/libs/datatables/datatable.css" rel="stylesheet">
 @endpush
 
 @push('scripts')
