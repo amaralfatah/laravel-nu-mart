@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('order_models', function (Blueprint $table) {
-           $table->uuid('id')->primary();
+            $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('catatan')->nullable();
             $table->decimal('total_price', 10, 2);
@@ -21,12 +21,18 @@ return new class extends Migration
             $table->string('payment_method')->nullable();
             $table->string('shipping_method')->nullable();
             $table->enum('status', [
-                'm_konfirmasi',
-                'diproses',
+                'belum_bayar',
+                'dikemas',
                 'dikirim',
                 'selesai',
-                'dikembalikan',
-                'dibatalkan'
+                'pengembalian_selesai',
+                'pengembalian_diterima',
+                'pengembalian_ditolak',
+                'pengembalian_pending',
+                'pengembalian_diproses',
+                'pembatalan_pending',
+                'pembatalan_diterima',
+                'pembatalan_ditolak',
             ]);
             $table->enum('type', ['online', 'pos']);
             $table->timestamps();

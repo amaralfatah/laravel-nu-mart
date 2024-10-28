@@ -18,11 +18,13 @@ class OrderModel extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function orderItem() {
+    public function orderItem()
+    {
         return $this->hasMany(OrderItemModel::class, 'order_id');
     }
 
-    public static function showByidUser($id) {
+    public static function showByidUser($id)
+    {
         return OrderModel::with('orderItem.subVarian.variasi.produk.fotoProduk')->where('user_id', $id)->latest()->get();
     }
 }

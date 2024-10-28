@@ -101,7 +101,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ContentSeeder::class,
-            // KoleksiSeeder::class,
+            KoleksiSeeder::class,
             JasapengirimanSeeder::class,
         ]);
     }
