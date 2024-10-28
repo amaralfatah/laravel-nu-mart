@@ -104,7 +104,7 @@
             <div class="tab-content-wrapper border-0">
 
                 <!-- Tab Content belum bayar -->
-                <div class="tab-content border-0" id="tab-belum-bayar">
+                <div class="tab-content active border-0" id="tab-belum-bayar">
                     @php
                         $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'menunggu_konfirmasi');
                     @endphp
@@ -131,20 +131,24 @@
                             </div>
 
                             <div class="p-3">
-                                <!-- Product Info Card -->
-                                <div class="d-flex align-items-center product-info">
-                                    <img class="img-fluid" src="{{ asset('affan/img/bg-img/p2.jpg') }}" alt="Product Image"
-                                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
-                                    <div class="flex-grow-1 product-details ms-3">
-                                        <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
-                                            Premium
-                                            Quality</h6>
-                                        <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant: XL</p>
-                                        <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
-                                                style="color: #333;">Rp
-                                                {{ number_format(70550, 0, ',', '.') }}</span></p>
+                                @foreach ($dataItem->orderItem as $orderItemData)
+                                    <!-- Product Info Card -->
+                                    <div class="d-flex align-items-center product-info">
+                                        <img class="img-fluid"
+                                            src="{{ asset('fotoproduk') }}/{{ $orderItemData->subVarian->variasi->produk->fotoProduk->value('nama') }}"
+                                            alt="Product Image"
+                                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                        <div class="flex-grow-1 product-details ms-3">
+                                            <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
+                                                {{ $orderItemData->product_name }}</h6>
+                                            <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant:
+                                                {{ $orderItemData->variant_name }}</p>
+                                            <p class="mb-0" style="font-size: 0.9rem;">{{ $orderItemData->qty }}x <span
+                                                    class="fw-bold" style="color: #333;">Rp
+                                                    {{ number_format($orderItemData->price, 0, ',', '.') }}</span></p>
+                                        </div>
                                     </div>
-                                </div>
+                                @endforeach
 
                                 <!-- Payment Total and Button -->
                                 <div class="d-flex justify-content-end align-items-center mt-3">
@@ -269,22 +273,24 @@
                                 </div>
                             </div>
                             <div class="p-3">
-                                <!-- Product Info Card -->
-                                <div class="d-flex align-items-center product-info">
-                                    <img class="img-fluid" src="{{ asset('affan/img/bg-img/p4.jpg') }}"
-                                        alt="Product Image"
-                                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
-                                    <div class="flex-grow-1 product-details ms-3">
-                                        <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
-                                        </h6>
-                                        <p class="text-muted mb-1" style="font-size: 0.9rem;">
-                                            Premium
-                                            Quality</p>
-                                        <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
-                                                style="color: #333;">Rp
-                                                {{ number_format($dataItem->final_price, 0, ',', '.') }}</span></p>
+                                @foreach ($dataItem->orderItem as $orderItemData)
+                                    <!-- Product Info Card -->
+                                    <div class="d-flex align-items-center product-info">
+                                        <img class="img-fluid"
+                                            src="{{ asset('fotoproduk') }}/{{ $orderItemData->subVarian->variasi->produk->fotoProduk->value('nama') }}"
+                                            alt="Product Image"
+                                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                        <div class="flex-grow-1 product-details ms-3">
+                                            <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
+                                            </h6>
+                                            <p class="text-muted mb-1" style="font-size: 0.9rem;">
+                                                {{ $orderItemData->product_name }}</p>
+                                            <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
+                                                    style="color: #333;">Rp
+                                                    {{ number_format($dataItem->final_price, 0, ',', '.') }}</span></p>
+                                        </div>
                                     </div>
-                                </div>
+                                @endforeach
 
                                 <!-- status pengiriman -->
                                 <a class="d-flex justify-content-between align-items-center mt-3"
@@ -307,8 +313,8 @@
                                         method="POST">
                                         @csrf
                                         @method('PUT')
-                                        <input name="order_id" type="#" value="{{ $dataItem->id }}">
-                                        <input name="status" type="#" value="selesai">
+                                        <input name="order_id" type="hidden" value="{{ $dataItem->id }}">
+                                        <input name="status" type="hidden" value="selesai">
                                         <button class="btn btn-primary" type="submit">
                                             Pesanan Diterima
                                         </button>
@@ -328,7 +334,7 @@
                 </div>
 
                 <!-- Tab Content selesai -->
-                <div class="tab-content active border-0" id="tab-selesai">
+                <div class="tab-content border-0" id="tab-selesai">
                     @php
                         $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'selesai');
                         // dd($packagingOrders);
@@ -352,25 +358,28 @@
                             </div>
 
                             <div class="p-3">
-                                <!-- Product Info Card -->
-                                <a class="d-flex align-items-center product-info"
-                                    href="{{ route('user.transactions.order-detail') }}">
-                                    <img class="img-fluid" src="{{ asset('affan/img/bg-img/p4.jpg') }}"
-                                        alt="Product Image"
-                                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
-                                    <div class="flex-grow-1 product-details ms-3">
-                                        <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
-                                            {{ $dataItem->orderItem->first()->product_name }}</h6>
-                                        <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant:
-                                            {{ $dataItem->orderItem->first()->variant_name }} -
-                                            {{ $dataItem->orderItem->first()->subvariant_name }}</p>
-                                        <p class="mb-0" style="font-size: 0.9rem;">
-                                            {{ $dataItem->orderItem->first()->qty }}x <span class="fw-bold"
-                                                style="color: #333;">Rp
-                                                {{ number_format($dataItem->orderItem->first()->price, 0, ',', '.') }}</span>
-                                        </p>
-                                    </div>
-                                </a>
+                                @foreach ($dataItem->orderItem as $orderItemData)
+                                    <!-- Product Info Card -->
+                                    <a class="d-flex align-items-center product-info"
+                                        href="{{ route('user.transactions.order-detail') }}">
+                                        <img class="img-fluid"
+                                            src="{{ asset('fotoproduk') }}/{{ $orderItemData->subVarian->variasi->produk->fotoProduk->value('nama') }}"
+                                            alt="Product Image"
+                                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                        <div class="flex-grow-1 product-details ms-3">
+                                            <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
+                                                {{ $dataItem->orderItem->first()->product_name }}</h6>
+                                            <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant:
+                                                {{ $dataItem->orderItem->first()->variant_name }} -
+                                                {{ $dataItem->orderItem->first()->subvariant_name }}</p>
+                                            <p class="mb-0" style="font-size: 0.9rem;">
+                                                {{ $dataItem->orderItem->first()->qty }}x <span class="fw-bold"
+                                                    style="color: #333;">Rp
+                                                    {{ number_format($dataItem->orderItem->first()->price, 0, ',', '.') }}</span>
+                                            </p>
+                                        </div>
+                                    </a>
+                                @endforeach
 
                                 <!-- Payment Total  -->
                                 <div class="d-flex justify-content-between align-items-center mt-3">
@@ -428,20 +437,23 @@
                                 </div>
                             </div>
                             <div class="p-3">
-                                <!-- Product Info Card -->
-                                <div class="d-flex align-items-center product-info">
-                                    <img class="img-fluid" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
-                                        alt="Product Image"
-                                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
-                                    <div class="flex-grow-1 product-details ms-3">
-                                        <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
-                                            Premium Quality</h6>
-                                        <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant: XL</p>
-                                        <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
-                                                style="color: #333;">Rp
-                                                {{ number_format($dataItem->final_price, 0, ',', '.') }}</span></p>
+                                @foreach ($dataItem->orderItem as $orderItemData)
+                                    <!-- Product Info Card -->
+                                    <div class="d-flex align-items-center product-info">
+                                        <img class="img-fluid"
+                                            src="{{ asset('fotoproduk') }}/{{ $orderItemData->subVarian->variasi->produk->fotoProduk->value('nama') }}"
+                                            alt="Product Image"
+                                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                        <div class="flex-grow-1 product-details ms-3">
+                                            <h6 class="mb-1" style="font-size: 1.1rem; color: #333; font-weight: 600;">
+                                                Premium Quality</h6>
+                                            <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant: XL</p>
+                                            <p class="mb-0" style="font-size: 0.9rem;">1x <span class="fw-bold"
+                                                    style="color: #333;">Rp
+                                                    {{ number_format($dataItem->final_price, 0, ',', '.') }}</span></p>
+                                        </div>
                                     </div>
-                                </div>
+                                @endforeach
 
                                 <!-- Payment Total and Button -->
                                 <div class="d-flex justify-content-between align-items-center mt-3">
@@ -493,7 +505,8 @@
                             <div class="p-3">
                                 <!-- Product Info Card -->
                                 <div class="d-flex align-items-center product-info">
-                                    <img class="img-fluid" src="{{ asset('affan/img/bg-img/p1.jpg') }}"
+                                    <img class="img-fluid"
+                                        src="{{ asset('fotoproduk') }}/{{ $orderItemData->subVarian->variasi->produk->fotoProduk->value('nama') }}"
                                         alt="Product Image"
                                         style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
                                     <div class="flex-grow-1 product-details ms-3">

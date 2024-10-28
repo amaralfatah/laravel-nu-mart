@@ -15,7 +15,6 @@
         color: #333;
     }
 
-
     /* selector metode pengiriman */
     .courier-option {
         cursor: pointer;
@@ -41,9 +40,7 @@
         cursor: pointer;
     }
 
-
     /* payment method */
-
     .payment-option {
         border-bottom: 1px solid #e5e5e5;
     }
@@ -85,30 +82,30 @@
 </style>
 @endpush @section('content')
 
-<x-user-header-back-title title="Pemesanan" href="{{ url('/') }}" />
+<x-user-header-back-title href="{{ url('/') }}" title="Pemesanan" />
 {{-- <x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" /> --}}
 
 @if (isset($_GET['product']))
-    <div class="container custom-container">
+    <div class="custom-container container">
         @php
             $alamat = \App\Models\User\AlamatUserModel::where('user_id', Auth::user()->id)
                 ->where('is_active', true)
                 ->get();
         @endphp
         <!-- Address Section -->
-        <a href="{{ route('user.addresses') }}"
-            class="mb-4 p-3 border rounded d-flex align-items-center border rounded-lg">
-            <i class="bi bi-geo-alt-fill text-primary me-2 fs-4"></i>
+        <a class="d-flex align-items-center mb-4 rounded rounded-lg border border p-3"
+            href="{{ route('user.addresses') }}">
+            <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
             <div class="d-flex flex-column">
                 <div class="d-flex flex-row">
-                    <span class="badge bg-primary text-white me-2">{{ $alamat->value('label_alamat') }}</span>
+                    <span class="badge bg-primary me-2 text-white">{{ $alamat->value('label_alamat') }}</span>
                     <span class="fw-bold">{{ $alamat->value('nama') }}</span>
                 </div>
                 <div class="text-muted small truncate">
                     {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
                 </div>
             </div>
-            <div class="ms-auto text-muted">
+            <div class="text-muted ms-auto">
                 <i class="bi bi-chevron-right fs-5"></i>
             </div>
         </a>
@@ -120,11 +117,11 @@
             $varian = \App\Models\Admingudang\VariasiModel::where('id', $_GET['variant'])->get();
             $subVarian = \App\Models\Admingudang\SubVariasiModel::where('id', $_GET['subVariant'])->get();
         @endphp
-        <div class="border p-3 d-flex flex-column border mb-4 gap-4 rounded-lg mt-3">
+        <div class="d-flex flex-column mb-4 mt-3 gap-4 rounded-lg border border p-3">
             <!-- Item Section -->
             <div class="d-flex align-items-center rounded">
-                <img src="{{ asset('fotoProduk') }}/{{ $fotoProduk->value('nama') }}" alt="$fotoProduk->value('nama')"
-                    class="product-img me-3 rounded" style="width: 80px; height: 80px; object-fit: cover" />
+                <img class="product-img me-3 rounded" src="{{ asset('fotoProduk') }}/{{ $fotoProduk->value('nama') }}"
+                    alt="$fotoProduk->value('nama')" style="width: 80px; height: 80px; object-fit: cover" />
                 <div>
                     <span class="fw-bold">{{ $produk->value('nama') }}</span><br />
                     <small class="text-muted">{{ $varian->value('nama') }} -
@@ -137,10 +134,10 @@
         <!-- END PRODUK -->
 
         <!-- Shipping Method Section -->
-        <div class="d-flex flex-column align-items-center mb-4 p-3 border rounded-lg gap-2">
-            <a href="#" data-bs-toggle="modal" data-bs-target="#courierModal"
-                class="d-flex align-items-center w-100">
-                <i class="bi bi-truck me-2 fs-4"></i>
+        <div class="d-flex flex-column align-items-center mb-4 gap-2 rounded-lg border p-3">
+            <a class="d-flex align-items-center w-100" data-bs-toggle="modal" data-bs-target="#courierModal"
+                href="#">
+                <i class="bi bi-truck fs-4 me-2"></i>
                 <div>
                     <span class="fw-bold">JNT Express (Rp 0)</span><br />
                     <small class="text-muted">Estimasi tiba 6-9 Okt</small>
@@ -149,13 +146,13 @@
             </a>
             <hr class="w-100">
             <!-- Note to Seller Section -->
-            <a href="#" data-bs-toggle="modal" data-bs-target="#noteModal"
-                class="d-flex align-items-center w-100">
-                <i class="bi bi-pencil-square me-2 fs-4"></i>
+            <a class="d-flex align-items-center w-100" data-bs-toggle="modal" data-bs-target="#noteModal"
+                href="#">
+                <i class="bi bi-pencil-square fs-4 me-2"></i>
                 <div>
                     <span class="fw-bold">Catatan Untuk Penjual</span><br />
                     {{-- <small class="text-muted truncate">jangan salah warna mas</small> --}}
-                    <input type="text" id="catatan" class="text-muted truncate form-control-plaintext" disabled
+                    <input class="text-muted form-control-plaintext truncate" id="catatan" type="text" disabled
                         placeholder="Catatan Untuk Penjual">
                 </div>
                 <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
@@ -164,12 +161,12 @@
 
         <!-- Voucher Section -->
         {{-- <a href="#" data-bs-toggle="modal" data-bs-target="#voucherModal"class="d-flex align-items-center mb-4 p-3 border bg-soft-green rounded-lg"> --}}
-        <a href="#" data-bs-toggle="modal"
-            data-bs-target="#voucherModal"class="d-flex align-items-center mb-4 p-3 border rounded-lg">
+        <a data-bs-toggle="modal"
+            data-bs-target="#voucherModal"class="d-flex align-items-center mb-4 p-3 border rounded-lg" href="#">
             <!-- jika kupon belum dipakai -->
-            <i class="bi bi-percent text-primary me-2 fs-4"></i>
+            <i class="bi bi-percent text-primary fs-4 me-2"></i>
             <!-- jika kupon sudah dipakai -->
-            <!-- <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i> -->
+            <!-- <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i> -->
 
             <div>
                 <span class="fw-bold text-dark">Pilih Voucher</span><br />
@@ -179,20 +176,20 @@
         </a>
 
         <!-- Payment Method Section -->
-        <a href="#" data-bs-toggle="modal" data-bs-target="#paymentModal"
-            class="d-flex align-items-center mb-4 p-3 border rounded-lg">
-            <i class="bi bi-credit-card me-2 fs-4"></i>
+        <a class="d-flex align-items-center mb-4 rounded-lg border p-3" data-bs-toggle="modal"
+            data-bs-target="#paymentModal" href="#">
+            <i class="bi bi-credit-card fs-4 me-2"></i>
             <div>
                 <span class="fw-bold">Metode Pembayaran</span><br />
-                <input type="text" id="pembayaranInput" class="text-muted truncate form-control-plaintext" disabled
-                    placeholder="Pilih metode pembayaran belanja kamu!" style="cursor: pointer">
+                <input class="text-muted form-control-plaintext truncate" id="pembayaranInput" type="text"
+                    style="cursor: pointer" disabled placeholder="Pilih metode pembayaran belanja kamu!">
                 <small class="text-muted"></small>
             </div>
             <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
         </a>
 
         <!-- Payment Summary -->
-        <div class="p-3 border rounded mb-4 border rounded-lg">
+        <div class="mb-4 rounded rounded-lg border border p-3">
             <h5 class="fw-bold text-primary mb-3">Rincian Pembayaran</h5>
             <div class="d-flex justify-content-between">
                 <span>Total Harga ({{ $_GET['qty'] }} barang)</span>
@@ -216,7 +213,7 @@
         <!-- Pay Button -->
         <div class="text-center">
             {{-- <a href="{{ route('user.payments.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg"> --}}
-            <a onclick="submitForm()" class="btn btn-primary w-100 py-2 fw-light rounded-lg">
+            <a class="btn btn-primary w-100 fw-light rounded-lg py-2" onclick="submitForm()">
                 Bayar Sekarang
             </a>
         </div>
@@ -227,9 +224,8 @@
     </script>
 @endif
 
-
 {{-- modal diskon --}}
-<x-user-modal-bottom title="Pilih Voucher" id="voucherModal">
+<x-user-modal-bottom id="voucherModal" title="Pilih Voucher">
     <!-- Body Content -->
     {{-- <div class="voucher-item border rounded mb-3 p-3">
         <div class="d-flex justify-content-between w-100">
@@ -256,37 +252,37 @@
 
 </x-user-modal-bottom>
 
-<x-user-modal-bottom title="Metode Pengiriman" id="courierModal">
+<x-user-modal-bottom id="courierModal" title="Metode Pengiriman">
     <!-- Body Content -->
     <form action="#" method="#">
         @csrf
         <!-- SiCepat Gokil -->
-        <div class="voucher-item border rounded mb-3 p-3 d-flex justify-content-between align-items-center courier-option"
+        <div class="voucher-item d-flex justify-content-between align-items-center courier-option mb-3 rounded border p-3"
             style="cursor: pointer;">
             <div class="d-flex flex-column">
-                <label for="courier1" class="fw-bold text-dark" style="font-size: 14px; cursor: pointer;">
+                <label class="fw-bold text-dark" for="courier1" style="font-size: 14px; cursor: pointer;">
                     SiCepat Gokil (Rp 65.000)
                 </label>
                 <small class="text-muted">Estimasi tiba 12-14 Okt</small>
             </div>
             <!-- Hidden Radio Button -->
-            <input type="radio" id="courier1" name="courier" value="sicepat_gokil" class="courier-radio"
+            <input class="courier-radio" id="courier1" name="courier" type="radio" value="sicepat_gokil"
                 style="display: none;">
             <!-- Checkmark (Initially hidden) -->
             <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
         </div>
 
         <!-- JNT Gokil -->
-        <div class="voucher-item border rounded mb-3 p-3 d-flex justify-content-between align-items-center courier-option"
+        <div class="voucher-item d-flex justify-content-between align-items-center courier-option mb-3 rounded border p-3"
             style="cursor: pointer;">
             <div class="d-flex flex-column">
-                <label for="courier2" class="fw-bold text-dark" style="font-size: 14px; cursor: pointer;">
+                <label class="fw-bold text-dark" for="courier2" style="font-size: 14px; cursor: pointer;">
                     JNT Gokil (Rp 65.000)
                 </label>
                 <small class="text-muted">Estimasi tiba 12-14 Okt</small>
             </div>
             <!-- Hidden Radio Button -->
-            <input type="radio" id="courier2" name="courier" value="jnt_gokil" class="courier-radio"
+            <input class="courier-radio" id="courier2" name="courier" type="radio" value="jnt_gokil"
                 style="display: none;">
             <!-- Checkmark (Initially hidden) -->
             <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
@@ -294,21 +290,21 @@
 
         <!-- Submit Button -->
         <div class="border-top mt-3">
-            <button type="submit" class="btn btn-primary rounded-lg w-100">Simpan</button>
+            <button class="btn btn-primary w-100 rounded-lg" type="submit">Simpan</button>
         </div>
     </form>
 </x-user-modal-bottom>
 
-
 {{-- Metode pembayaran --}}
-<x-user-modal-bottom title="Metode Pembayaran" id="paymentModal">
+<x-user-modal-bottom id="paymentModal" title="Metode Pembayaran">
     <!-- Body Content -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
-            <input type="radio" id="paypal" name="payment_method" value="paypal"
-                class="form-check-input me-2">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" alt="PayPal"
-                class="payment-logo rounded-lg me-2" style="object-fit: cover;">
+            <input class="form-check-input me-2" id="paypal" name="payment_method" type="radio"
+                value="paypal">
+            <img class="payment-logo me-2 rounded-lg"
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" alt="PayPal"
+                style="object-fit: cover;">
             <div>
                 <span class="fw-bold namaBank">PayPal</span><br>
                 <small class="text-muted nomorBank">366-287-***</small>
@@ -319,10 +315,10 @@
     <!-- Payment Option: Visa -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
-            <input type="radio" id="visa" name="payment_method" value="visa"
-                class="form-check-input me-2">
-            <img src="https://i.ibb.co.com/jkTkWDG/58482363cef1014c0b5e49c1.png" alt="PayPal"
-                class="payment-logo rounded-lg me-2" />
+            <input class="form-check-input me-2" id="visa" name="payment_method" type="radio"
+                value="visa">
+            <img class="payment-logo me-2 rounded-lg" src="https://i.ibb.co.com/jkTkWDG/58482363cef1014c0b5e49c1.png"
+                alt="PayPal" />
             <div>
                 <span class="fw-bold namaBank">Visa</span><br>
                 <small class="text-muted nomorBank">3333-58-****</small>
@@ -333,10 +329,10 @@
     <!-- Payment Option: Dana -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
-            <input type="radio" id="dana" name="payment_method" value="dana"
-                class="form-check-input me-2">
-            <img src="https://i.pinimg.com/originals/2b/1f/11/2b1f11dec29fe28b5137b46fffa0b25f.png" alt="PayPal"
-                class="payment-logo rounded-lg me-2" />
+            <input class="form-check-input me-2" id="dana" name="payment_method" type="radio"
+                value="dana">
+            <img class="payment-logo me-2 rounded-lg"
+                src="https://i.pinimg.com/originals/2b/1f/11/2b1f11dec29fe28b5137b46fffa0b25f.png" alt="PayPal" />
             <div>
                 <span class="fw-bold namaBank">Dana</span><br>
                 <small class="text-muted nomorBank">{{ Auth::user()->phone }}</small>
@@ -347,10 +343,11 @@
     <!-- Payment Option: Gopay -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
-            <input type="radio" id="gopay" name="payment_method" value="gopay"
-                class="form-check-input me-2">
-            <img src="https://static.vecteezy.com/system/resources/thumbnails/028/766/371/small_2x/gopay-payment-icon-symbol-free-png.png"
-                alt="PayPal" class="payment-logo rounded-lg me-2" />
+            <input class="form-check-input me-2" id="gopay" name="payment_method" type="radio"
+                value="gopay">
+            <img class="payment-logo me-2 rounded-lg"
+                src="https://static.vecteezy.com/system/resources/thumbnails/028/766/371/small_2x/gopay-payment-icon-symbol-free-png.png"
+                alt="PayPal" />
             <div>
                 <span class="fw-bold namaBank">Gopay</span><br>
                 <small class="text-muted nomorBank">{{ Auth::user()->phone }}</small>
@@ -361,10 +358,10 @@
     <!-- Payment Option: Gopay -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
-            <input type="radio" id="cod" name="payment_method" value="cod"
-                class="form-check-input me-2">
-            <img src="https://cdn-icons-png.flaticon.com/512/9198/9198191.png" alt="COD"
-                class="payment-logo rounded-lg me-2" />
+            <input class="form-check-input me-2" id="cod" name="payment_method" type="radio"
+                value="cod">
+            <img class="payment-logo me-2 rounded-lg" src="https://cdn-icons-png.flaticon.com/512/9198/9198191.png"
+                alt="COD" />
             <div>
                 <span class="fw-bold namaBank">Cash On Delivery (COD)</span><br>
                 <small class="text-muted nomorBank">Bayar di tempat</small>
@@ -374,14 +371,14 @@
 
     <!-- Submit Button -->
     <div class="mt-4">
-        <button type="submit" onclick="buttonPembayaran()" class="btn btn-success rounded-lg w-100"
-            data-bs-dismiss="modal" aria-label="Close">Pilih</button>
+        <button class="btn btn-success w-100 rounded-lg" data-bs-dismiss="modal" type="submit" aria-label="Close"
+            onclick="buttonPembayaran()">Pilih</button>
     </div>
 
 </x-user-modal-bottom>
 
 {{-- Modal Catatan --}}
-<x-user-modal-bottom title="Masukan Catatan" id="noteModal">
+<x-user-modal-bottom id="noteModal" title="Masukan Catatan">
     <!-- Body Content -->
     <div class="mb-3">
         <textarea class="form-control" id="catatanModal" name="note" rows="4" maxlength="275"
@@ -389,8 +386,8 @@
         <small class="text-muted" id="charCount">275 karakter tersisa</small>
     </div>
     <div class="mt-3">
-        <button type="button" onclick="buttonCatatan()" class="btn btn-primary rounded-lg w-100"
-            data-bs-dismiss="modal" aria-label="Close">Simpan</button>
+        <button class="btn btn-primary w-100 rounded-lg" data-bs-dismiss="modal" type="button" aria-label="Close"
+            onclick="buttonCatatan()">Simpan</button>
     </div>
     </form>
 </x-user-modal-bottom>
@@ -463,6 +460,7 @@
             shipping_method: 'JNT Express',
             type: 'online',
             // Order item
+            product_id: `{{ $produk->value('id') }}`,
             subvariant_id: `{{ $_GET['subVariant'] }}`,
             product_name: `{{ $produk->value('nama') }}`,
             variant_name: `{{ $varian->value('nama') }}`,

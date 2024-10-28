@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('order_item_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('order_id')->references('id')->on('order_models')->onDelete('cascade');
+            $table->foreignUuid('product_id')->references('id')->on('produk_models')->onDelete('cascade');
             $table->foreignUuid('subvariant_id')->references('id')->on('sub_variasi_models')->onDelete('restrict');
             $table->string('product_name');
             $table->string('variant_name');

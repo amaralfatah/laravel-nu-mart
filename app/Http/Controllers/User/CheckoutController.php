@@ -42,6 +42,7 @@ class CheckoutController extends Controller
 
             $order_item = [
                 'subvariant_id' => $request->subvariant_id,
+                'product_id' => $request->product_id,
                 'product_name' => $request->product_name,
                 'variant_name' => $request->variant_name,
                 'subvariant_name' => $request->subVariant_name,
