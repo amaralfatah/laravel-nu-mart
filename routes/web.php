@@ -14,7 +14,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
@@ -62,7 +61,6 @@ Route::middleware('mobileApps')->group(function () {
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
         Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
-        Route::post('tes', [UserProductController::class, 'tes'])->name('user.products.tes');
         Route::get('koleksi/{slug}', [UserCollectionController::class, 'index'])->name('user.collections.show');
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
