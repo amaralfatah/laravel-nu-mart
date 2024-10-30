@@ -11,10 +11,12 @@
             <div class="card-body">
                 <!-- alert -->
                 <!-- / alert -->
-                @if ($errors->any())
+                @if ($errors instanceof \Illuminate\Support\MessageBag && $errors->any())
                     @foreach ($errors->all() as $error)
-                        @component('components.alert', ['type' => 'danger', 'message' => $error])
-                        @endcomponent
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ $error }}
+                            <button class="btn-close" data-bs-dismiss="alert" type="button" aria-label="Close"></button>
+                        </div>
                     @endforeach
                 @endif
 
@@ -31,11 +33,11 @@
 
 @push('styles')
     <!-- / select2 -->
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css">
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css">
+    <link href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2.min.css" rel="stylesheet">
+    <link href="{{ asset('sneat') }}/assets/vendor/libs/select2/select2-bootstrap5-theme.min.css" rel="stylesheet">
 
     <!-- / flatepickr -->
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/flatpickr/flatpickr.css">
+    <link href="{{ asset('sneat') }}/assets/vendor/libs/flatpickr/flatpickr.css" rel="stylesheet">
 @endpush
 
 @push('scripts')
@@ -44,6 +46,22 @@
 
     <!-- / jquery repeater -->
     <script src="{{ asset('sneat') }}/assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
+
+    {{-- / Di bagian scripts --}}
+    <script>
+        $(document).ready(function() {
+            // Inisialisasi flatpickr dengan format yang benar
+            flatpickr("#tanggal_pembelian", {
+                dateFormat: "Y-m-d", // Ubah format ini
+                defaultDate: "{{ old('tanggal_pembelian') ?? $pembelian->tanggal_pembelian }}"
+            });
+
+            flatpickr("#tanggal_jatuh_tempo", {
+                dateFormat: "Y-m-d", // Ubah format ini
+                defaultDate: "{{ old('tanggal_jatuh_tempo') ?? $pembelian->tanggal_jatuh_tempo }}"
+            });
+        });
+    </script>
 
     <script>
         $(document).ready(function() {
@@ -96,7 +114,7 @@
 
             // Modified calculateTotal to preserve existing values
             function calculateTotal($container) {
-                const hargaBeli = parseRupiah($container.find('.hargaInput').val());
+                const hargaBeli = parseInt($container.find('#hargaInput').val());
                 const kuantitas = parseInt($container.find('.kuantitasInput').val()) || 1; // Default to 1
                 const totalHarga = hargaBeli * kuantitas;
 
