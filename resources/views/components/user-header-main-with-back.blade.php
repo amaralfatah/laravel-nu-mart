@@ -3,23 +3,23 @@
         <div class="header-content position-relative d-flex align-items-center justify-content-between">
             <!-- Back Button -->
             <div class="back-button">
-                <a href="{{ $href }}" class="text-dark">
+                <a class="text-dark" href="{{ $href }}">
                     <i class="bi bi-chevron-left"></i>
                 </a>
             </div>
 
             <!-- Search Input -->
-            <form action="{{ $action }}" method="GET" class="input-group ms-3 flex-grow-1">
-                <button type="submit" class="input-group-text border-end-0 bg-white">
+            <form class="input-group flex-grow-1 ms-3" action="{{ $action }}" method="GET">
+                <button class="input-group-text border-end-0 bg-white" type="submit">
                     <i class="bi bi-search"></i>
                 </button>
-                <input type="text" name="query" class="form-control border-start-0" placeholder="Cari"
-                    aria-label="Cari" value="{{ request('query') }}" />
+                <input class="form-control border-start-0" name="query" type="text" value="{{ request('query') }}"
+                    aria-label="Cari" placeholder="Cari" />
             </form>
 
             <!-- Navbar Content -->
             <div class="navbar-content-wrapper d-flex align-items-center">
-                <a href="{{ route('user.carts') }}" class="text-dark">
+                <a class="text-dark" href="{{ route('user.cart.index') }}">
                     <i class="bi bi-cart ms-3"></i>
                 </a>
             </div>

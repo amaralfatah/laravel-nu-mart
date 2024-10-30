@@ -242,7 +242,7 @@
                 <!-- Action Buttons -->
                 <div class="row g-2 d-none mt-4" id="dataTombol">
                     <div class="col-6">
-                        <button class="btn btn-outline-primary w-100" type="submit">
+                        <button class="btn btn-outline-primary w-100" type="button" onclick="handleSubmit('cart')">
                             + Keranjang
                         </button>
                     </div>
@@ -461,23 +461,37 @@
                     return;
                 }
 
-                // Log form submission
+                if (type === 'cart') {
+                    // Create form data for cart submission
+                    const formData = new FormData();
+                    formData.append('product_id', document.getElementById('productId').value);
+                    formData.append('variant_id', selectedData.variantId);
+                    formData.append('sub_variant_id', selectedData.subVariantId);
+                    formData.append('qty', selectedData.quantity);
+                    formData.append('_token', '{{ csrf_token() }}');
 
-                // console.log('Form Submission:', {
-                //     type: type,
-                //     productId: document.getElementById('productId').value,
-                //     variantId: selectedData.variantId,
-                //     subVariantId: selectedData.subVariantId,
-                //     quantity: selectedData.quantity,
-                //     totalPrice: currentPrice * selectedData.quantity
-                // });
-
-                // You can use this URL for redirection or form submission
-                const checkoutUrl =
-                    `{{ url('/checkout') }}?product=${document.getElementById('productId').value}&variant=${selectedData.variantId}&subVariant=${selectedData.subVariantId}&qty=${selectedData.quantity}`;
-                console.log('Checkout URL:', checkoutUrl);
-
-                return window.location.href = checkoutUrl;
+                    // Submit to cart endpoint
+                    fetch('{{ route('user.cart.add') }}', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    }).then(response => {
+                        if (response.ok) {
+                            window.location.reload();
+                        } else {
+                            throw new Error('Failed to add to cart');
+                        }
+                    }).catch(error => {
+                        console.error('Error:', error);
+                        alert('Gagal menambahkan ke keranjang');
+                    });
+                } else if (type === 'checkout') {
+                    const checkoutUrl =
+                        `{{ url('/checkout') }}?product=${document.getElementById('productId').value}&variant=${selectedData.variantId}&subVariant=${selectedData.subVariantId}&qty=${selectedData.quantity}`;
+                    window.location.href = checkoutUrl;
+                }
             }
         });
     </script>

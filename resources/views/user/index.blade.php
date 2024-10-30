@@ -18,52 +18,28 @@
     @endpush @push('head-scripts')
     @endpush @section('content')
 
-    <div class="header-area container">
-        <div class="container">
-            <!-- Header Content -->
-            <div class="header-content header-style-six position-relative d-flex align-items-center justify-content-between">
-                <!-- Search Input -->
-                <div class="input-group flex-grow-1">
-                    <span class="input-group-text border-end-0 bg-white">
-                        <i class="bi bi-search"></i>
-                    </span>
-                    <input type="text" class="form-control border-start-0" placeholder="Cari" aria-label="Cari" />
-                </div>
-
-                <!-- Icon Group -->
-                <div class="d-flex align-items-center ms-3">
-                    <a href="{{ route('user.notifications') }}" class="bi bi-bell text-dark"></a>
-                    <a href="{{ route('user.favorites') }}" class="bi bi-heart text-dark ms-3"></a>
-                    <a href="{{ route('user.carts') }}">
-                        <i class="bi bi-cart text-dark ms-3"></i>
-                    </a>
-                </div>
-            </div>
-            <!-- # Header End-->
-        </div>
-    </div>
-
     <div class="page-content-wrapper">
         <div class="container bg-white">
             <!-- Category Section -->
             <div class="d-flex flex-column pt-4">
                 <h4 class="fs-6 fw-bold">Koleksi</h4>
-                <div class="overflow-auto mt-3"
+                <div class="mt-3 overflow-auto"
                     style="white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
-                    <div class="d-inline-flex ">
+                    <div class="d-inline-flex">
                         <!-- Item 1 - Fashion -->
                         @php
                             $categories = \App\Models\Admingudang\koleksiModel::all();
                         @endphp
                         @foreach ($categories as $categoryItem)
-                            <a href="{{ route('user.collections.show', ['slug' => $categoryItem->slug]) }}"
-                                class="mx-2 text-center">
-                                <div class="d-flex justify-content-center align-items-center rounded-lg bg-soft-green"
+                            <a class="mx-2 text-center"
+                                href="{{ route('user.collections.show', ['slug' => $categoryItem->slug]) }}">
+                                <div class="d-flex justify-content-center align-items-center bg-soft-green rounded-lg"
                                     style="width: 55px; height: 55px;">
-                                    <img src="http://127.0.0.1:8000/sneat/assets/img/avatars/{{ $categoryItem->icon }}"
-                                        alt="{{ $categoryItem->icon }}" class="rounded" width="35px">
+                                    <img class="rounded"
+                                        src="http://127.0.0.1:8000/sneat/assets/img/avatars/{{ $categoryItem->icon }}"
+                                        alt="{{ $categoryItem->icon }}" width="35px">
                                 </div>
-                                <span class="mt-1 text-muted" style="font-size: 12px;">{{ $categoryItem->nama }}</span>
+                                <span class="text-muted mt-1" style="font-size: 12px;">{{ $categoryItem->nama }}</span>
                             </a>
                         @endforeach
                     </div>
@@ -71,39 +47,39 @@
             </div>
 
             <!-- Carousel Section -->
-            <div id="carouselExampleIndicators" class="carousel slide mt-3" data-ride="carousel">
+            <div class="carousel slide mt-3" id="carouselExampleIndicators" data-ride="carousel">
                 <ol class="carousel-indicators">
-                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                    <li class="active" data-target="#carouselExampleIndicators" data-slide-to="0"></li>
                     <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
                     <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
                 </ol>
                 <div class="carousel-inner rounded-lg shadow-sm">
                     <div class="carousel-item active">
                         <a href="{{ route('user.promos') }}">
-                            <img src="{{ asset('affan/img/bg-img/4.jpg') }}" class="d-block w-100" alt="Promo 1"
+                            <img class="d-block w-100" src="{{ asset('affan/img/bg-img/4.jpg') }}" alt="Promo 1"
                                 style="max-height: 150px; object-fit: cover;">
                         </a>
                     </div>
                     <div class="carousel-item">
                         <a href="{{ route('user.promos') }}">
-                            <img src="{{ asset('affan/img/bg-img/5.jpg') }}" class="d-block w-100" alt="Promo 2"
+                            <img class="d-block w-100" src="{{ asset('affan/img/bg-img/5.jpg') }}" alt="Promo 2"
                                 style="max-height: 150px; object-fit: cover;">
                         </a>
                     </div>
                     <div class="carousel-item">
                         <a href="{{ route('user.promos') }}">
-                            <img src="{{ asset('affan/img/bg-img/3.jpg') }}" class="d-block w-100" alt="Promo 3"
+                            <img class="d-block w-100" src="{{ asset('affan/img/bg-img/3.jpg') }}" alt="Promo 3"
                                 style="max-height: 150px; object-fit: cover;">
                         </a>
                     </div>
                 </div>
-                <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators"
-                    data-slide="prev">
+                <button class="carousel-control-prev" data-target="#carouselExampleIndicators" data-slide="prev"
+                    type="button">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="sr-only">Previous</span>
                 </button>
-                <button class="carousel-control-next" type="button" data-target="#carouselExampleIndicators"
-                    data-slide="next">
+                <button class="carousel-control-next" data-target="#carouselExampleIndicators" data-slide="next"
+                    type="button">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </button>
@@ -148,15 +124,15 @@
                                                 $artikel->video_artikel,
                                             );
                                         @endphp
-                                        <iframe width="100%" height="185" src="{{ $youtubeLink }}"
-                                            title="YouTube video player" frameborder="0"
+                                        <iframe src="{{ $youtubeLink }}" title="YouTube video player" width="100%"
+                                            height="185" frameborder="0"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                                         </iframe>
                                     @else
-                                        <img src="{{ $artikel->thumbnail ? asset('storage/' . $artikel->thumbnail) : asset('affan/img/bg-img/2.jpg') }}"
-                                            class="img-fluid rounded-start w-100" alt="{{ $artikel->judul_artikel }}"
-                                            style="height: 180px; object-fit:cover;">
+                                        <img class="img-fluid rounded-start w-100"
+                                            src="{{ $artikel->thumbnail ? asset('storage/' . $artikel->thumbnail) : asset('affan/img/bg-img/2.jpg') }}"
+                                            alt="{{ $artikel->judul_artikel }}" style="height: 180px; object-fit:cover;">
                                     @endif
                                 </div>
                                 <div class="col-md-8">
@@ -180,7 +156,7 @@
                                                 @endif
                                             </div>
                                         </div>
-                                        <div class="d-flex align-items-center gap-2 mt-2">
+                                        <div class="d-flex align-items-center mt-2 gap-2">
                                             <span class="badge bg-light-purple px-2"
                                                 style="border-radius: 20px; background-color: #f7f3ff; color:#6941C6;">
                                                 {{ random_int(50, 200) }} Suka
@@ -199,7 +175,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="text-center py-5">
+                        <div class="py-5 text-center">
                             <h4>Tidak ada konten tersedia</h4>
                             <p class="text-muted">Silakan coba lagi nanti</p>
                         </div>

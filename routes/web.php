@@ -112,6 +112,15 @@ Route::middleware('role:user')->group(function () {
             });
         });
     });
+    Route::prefix('cart')->name('user.cart.')->group(function () {
+        Route::controller(UserCartController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/add', 'addToCart')->name('add');
+            Route::patch('/items/{cartItem}/quantity', 'updateQuantity')->name('update-quantity');
+            Route::delete('/items/{cartItem}', 'removeItem')->name('remove-item');
+            Route::post('/update-selections', 'updateSelections')->name('update-selections');
+        });
+    });
 });
 
 
@@ -231,7 +240,7 @@ Route::get('logout', [LoginController::class, 'handleLogout']);
 Route::get('/collections', [UserCollectionController::class, 'index'])->name('user.collections');
 Route::get('/promos', [UserPromoController::class, 'index'])->name('user.promos');
 Route::get('/buyer-reviews', [UserReviewController::class, 'index'])->name('user.buyer-reviews');
-Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
+
 
 
 
