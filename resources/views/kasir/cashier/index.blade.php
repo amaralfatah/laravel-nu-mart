@@ -164,9 +164,9 @@
                     },
                     targets: 0
                 }],
-                fixedColumns: {
-                    start: 2
-                },
+                // fixedColumns: {
+                //     start: 2
+                // },
                 order: [
                     [1, 'asc']
                 ],

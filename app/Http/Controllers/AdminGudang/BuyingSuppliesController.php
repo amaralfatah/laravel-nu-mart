@@ -80,11 +80,18 @@ class BuyingSuppliesController extends Controller
         try {
             DB::beginTransaction();
 
+            // Hitung total pembelian untuk menentukan nomor urut
+            $count = InvetoriPembelianModel::count() + 1;
+
+            // Format nomor invoice dengan padding nol agar memiliki minimal 3 digit
+            $invoiceNumber = str_pad($count, 5, '0', STR_PAD_LEFT);
+            $invoice = 'INV-' . $invoiceNumber;
+
             // Create purchase header
             $pembelian = InvetoriPembelianModel::create([
-                'id' => Str::uuid(), // Add this since you're using UUID
+                'id' => Str::uuid(),
                 'user_id' => $request->user_id,
-                'invoice' => 'INV-' . Str::random(8), // Made invoice format more readable
+                'invoice' => $invoice,
                 'tanggal_pembelian' => $request->tanggal_pembelian,
                 'tanggal_jatuh_tempo' => $request->tanggal_jatuh_tempo,
                 'deskripsi' => $request->deskripsi,

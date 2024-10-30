@@ -10,13 +10,12 @@
         <div class="card mt-4">
             <div class="card-body">
                 <!-- alert -->
-                <!-- / alert -->
-                @if ($errors instanceof \Illuminate\Support\MessageBag && $errors->any())
+                @if ($errors->any())
                     @foreach ($errors->all() as $error)
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ $error }}
-                            <button class="btn-close" data-bs-dismiss="alert" type="button" aria-label="Close"></button>
-                        </div>
+                        @include('components.alert', [
+                            'type' => 'danger',
+                            'message' => $error,
+                        ])
                     @endforeach
                 @endif
 
@@ -118,7 +117,7 @@
                 const kuantitas = parseInt($container.find('.kuantitasInput').val()) || 1; // Default to 1
                 const totalHarga = hargaBeli * kuantitas;
 
-                $container.find('.hargaInput').val(formatRupiah(hargaBeli));
+                $container.find('#hargaInput').val(formatRupiah(hargaBeli));
                 $container.find('.totalHargaInput').val(formatRupiah(totalHarga));
 
                 calculateGrandTotal();
