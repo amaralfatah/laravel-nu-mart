@@ -86,7 +86,8 @@
             <!-- Manajemen Inventori -->
 
             <!--  Pengaturan -->
-            <li class="menu-item {{ Request::is('admingudang/pengaturan*') ? 'active open' : '' }}">
+            <li
+                class="menu-item {{ Request::is('admingudang/pengaturan*') || Request::is('admingudang/discounts*') || Request::is('admingudang/pengaturan/konten*') || Request::is('admingudang/banners*') || Request::is('admingudang/jasa-pengiriman*') || Request::is('admingudang/tanda-tangan*') ? 'active open' : '' }}">
                 <a class="menu-link menu-toggle" href="javascript:void(0);">
                     <i class="menu-icon" data-feather="settings"></i>
                     <div data-i18n="Pengaturan">Pengaturan</div>
@@ -117,6 +118,11 @@
                             <div data-i18n="Jasa Pengiriman">Jasa Pengiriman</div>
                         </a>
                     </li>
+                    <li class="menu-item {{ Request::is('admingudang/tanda-tangan') ? 'active' : '' }}">
+                        <a class="menu-link" href="{{ route('tanda-tangan.index') }}">
+                            <div data-i18n="Jasa Pengiriman">Tanda Tangan</div>
+                        </a>
+                    </li>
 
                 </ul>
             </li>
@@ -140,7 +146,8 @@
                     <div data-i18n="Manajemen Pesanan">Manajemen Pesanan</div>
                 </a>
                 <ul class="menu-sub">
-                    <li class="menu-item {{ Request::is('kasir/management-pesanan/pesanan-masuk*') ? 'active' : '' }}">
+                    <li
+                        class="menu-item {{ Request::is('kasir/management-pesanan/pesanan-masuk*') ? 'active' : '' }}">
                         <a class="menu-link" href="{{ route('kasir.management-pesanan.pesanan-masuk.get') }}">
                             <div data-i18n="Pesanan Masuk">Pesanan Masuk</div>
                         </a>

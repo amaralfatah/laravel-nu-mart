@@ -25,7 +25,6 @@
             display: inline-block;
         }
 
-
         .address-card.selected {
             background-color: #e6f7ff;
             border-color: #007bff;
@@ -60,16 +59,23 @@
 
 @section('content')
 
-    <x-user-header-back-title title="Alamat" href="{{ route($lastRoute) }}" />
+    @php
+        $lastRoute = Session::get('last_route_address', ['name' => 'user.dashboard', 'parameters' => []]);
+        $redirectUrl =
+            $lastRoute['name'] === 'user.checkouts' && !empty($lastRoute['parameters'])
+                ? route($lastRoute['name']) . '?' . http_build_query($lastRoute['parameters'])
+                : route($lastRoute['name']);
+    @endphp
+
+    <x-user-header-back-title title="Alamat" :href="$redirectUrl" />
 
     <!-- Container -->
-    <div class="container custom-container rounded shadow-sm">
-        <div class="mb-4 d-flex align-items-center">
-            <input type="text" id="searchAddress" class="form-control flex-grow-1" placeholder="Cari Alamat"
+    <div class="custom-container container rounded shadow-sm">
+        <div class="d-flex align-items-center mb-4">
+            <input class="form-control flex-grow-1" id="searchAddress" type="text" placeholder="Cari Alamat"
                 onkeyup="filterAddress()" />
-            <a href="{{ route('user.addresses.add') }}"
-                class="delete-icon rounded-lg ms-2 p-2 d-flex align-items-center justify-content-center fs-3"
-                style="width: 44px; height: 44px">
+            <a class="delete-icon d-flex align-items-center justify-content-center fs-3 ms-2 rounded-lg p-2"
+                href="{{ route('user.addresses.add') }}" style="width: 44px; height: 44px">
                 +
             </a>
         </div>
@@ -82,9 +88,8 @@
             @endcomponent
         @endif
         @foreach ($alamat_user as $dataItem)
-            <div onclick="fetchPutAddress({{ json_encode($dataItem->id) }})"
-                class="address-card p-3 mb-3 border rounded-lg position-relative {{ $dataItem->is_active ? 'selected' : '' }}"
-                style="cursor: pointer;">
+            <div class="address-card position-relative {{ $dataItem->is_active ? 'selected' : '' }} mb-3 rounded-lg border p-3"
+                style="cursor: pointer;" onclick="fetchPutAddress({{ json_encode($dataItem->id) }})">
                 <i class="bi bi-check-circle-fill text-primary check-icon-top fs-1"></i>
 
                 <!-- Section Data -->
@@ -102,12 +107,12 @@
 
                 <!-- Section Button -->
                 <div class="d-flex align-items-center mt-2" style="height: 36px">
-                    <a href="{{ route('user.addresses.edit') }}"
-                        class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center">
+                    <a class="btn btn-outline-primary btn-sm flex-grow-1 d-flex justify-content-center align-content-center"
+                        href="{{ route('user.addresses.edit') }}">
                         Ubah Alamat
                     </a>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#deleteAddressModal{{ $dataItem->id }}"
-                        class="delete-icon ms-2 h-100 p-2">
+                    <a class="delete-icon h-100 ms-2 p-2" data-bs-toggle="modal"
+                        data-bs-target="#deleteAddressModal{{ $dataItem->id }}" href="#">
                         <i class="bi bi-trash"></i>
                     </a>
                 </div>
@@ -115,21 +120,22 @@
                 <!-- Icon Check (di lapisan paling atas) -->
             </div>
 
-            <x-user-modal-bottom title="Hapus Alamat" id="deleteAddressModal{{ $dataItem->id }}">
+            <x-user-modal-bottom id="deleteAddressModal{{ $dataItem->id }}" title="Hapus Alamat">
                 <p>Apakah Anda yakin ingin menghapus alamat ini?</p>
                 <hr />
-                <div class="d-flex justify-content-end gap-1 mt-3">
+                <div class="d-flex justify-content-end mt-3 gap-1">
                     <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                     <form action="{{ route('user.addresses.delete', $dataItem->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger">Hapus</button>
+                        <button class="btn btn-danger" type="submit">Hapus</button>
                     </form>
                 </div>
             </x-user-modal-bottom>
         @endforeach
     </div>
 
+    <div class="modal fade show"></div>
 @endsection
 
 @push('scripts')
@@ -163,5 +169,11 @@
                     location.reload();
                 })
         }
+    </script>
+    <script>
+        document.getElementById('backButton').addEventListener('click', function() {
+            sessionStorage.setItem('needsReload', 'true');
+            window.history.back();
+        });
     </script>
 @endpush

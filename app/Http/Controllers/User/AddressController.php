@@ -16,13 +16,14 @@ class AddressController extends Controller
 
     protected $userService;
 
-    public function __construct(UserService $userService) {
+    public function __construct(UserService $userService)
+    {
         $this->userService = $userService;
     }
     public function index()
     {
         $lastRoute      = Session::get('last_route_address', 'user.dashboard');
-        $alamat_user    = AlamatUserModel::showData(Auth::user()->id); ;
+        $alamat_user    = AlamatUserModel::showData(Auth::user()->id);;
         return view('user.address.index', compact('lastRoute', 'alamat_user'));
     }
 
@@ -117,7 +118,8 @@ class AddressController extends Controller
         return view('user.address.edit-map');
     }
 
-    public function fetch($id) {
+    public function fetch($id)
+    {
         try {
             AlamatUserModel::find($id)->update(['is_active' => true]);
             return response()->json(['success' => true, 'message' => 'Data Berhasil diupdate!'], 200);
@@ -128,10 +130,30 @@ class AddressController extends Controller
 
     public function storeLastRoute()
     {
-        // Simpan nama route saat ini ke dalam session jika sesuai
         $currentRouteName = Route::currentRouteName();
-        if (in_array($currentRouteName, ['user.accounts.settings', 'user.checkouts'])) {
-            Session::put('last_route_address', $currentRouteName);
+        $allowedRoutes = ['user.accounts.settings', 'user.checkouts'];
+
+        if (in_array($currentRouteName, $allowedRoutes)) {
+            // Get the current request
+            $request = request();
+
+            // Store the route name
+            $routeData = [
+                'name' => $currentRouteName,
+                'parameters' => []
+            ];
+
+            // If it's the checkout route, store the query parameters
+            if ($currentRouteName === 'user.checkouts') {
+                $routeData['parameters'] = [
+                    'product' => $request->query('product'),
+                    'variant' => $request->query('variant'),
+                    'subVariant' => $request->query('subVariant'),
+                    'qty' => $request->query('qty')
+                ];
+            }
+
+            Session::put('last_route_address', $routeData);
         }
     }
 }

@@ -103,6 +103,7 @@ class DatabaseSeeder extends Seeder
             ContentSeeder::class,
             KoleksiSeeder::class,
             JasapengirimanSeeder::class,
+            // FotoProdukSeeder::class
         ]);
     }
 }

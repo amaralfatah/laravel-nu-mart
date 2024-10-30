@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGudang\DeliveryServiceController;
 use App\Http\Controllers\AdminGudang\ProductController;
 use App\Http\Controllers\AdminGudang\StockChangeController;
 use App\Http\Controllers\AdminGudang\SettingStoreController;
+use App\Http\Controllers\AdminGudang\SignatureController;
 use App\Http\Controllers\AdminGudang\StockReportController;
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Auth\LoginController;
@@ -143,6 +144,7 @@ Route::middleware('role:admingudang')->group(function () {
                 Route::get('/get-variant-by-product/{id}', [BuyingSuppliesController::class, 'getVariantByProduct'])->name('get-variant-by-product');
                 Route::get('/get-sub-variant-by-variant/{id}', [BuyingSuppliesController::class, 'getSubVariantByVariant'])->name('get-sub-variant-by-variant');
                 Route::get('/get-prices-by-subvariant/{id}', [BuyingSuppliesController::class, 'getPricesBySubvariant'])->name('get-prices-by-subvariant');
+                Route::get('/pembelian-pemasok/{id}/invoice', [BuyingSuppliesController::class, 'invoice'])->name('pembelian-pemasok.invoice');
             });
             Route::resource('penyesuaian-stok', StockChangeController::class)->only(['index', 'store', 'update']);
             Route::resource('laporan-stok', StockReportController::class)->except(['edit', 'create']);
@@ -176,6 +178,7 @@ Route::middleware('role:admingudang')->group(function () {
             });
             Route::resource('jasa-pengiriman', DeliveryServiceController::class)->except(['edit', 'create', 'show']);
         });
+        Route::resource('tanda-tangan', SignatureController::class)->except(['edit', 'create', 'show']);
     });
 });
 

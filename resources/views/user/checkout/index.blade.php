@@ -598,4 +598,12 @@
 
     }
 </script>
+<script>
+    window.addEventListener('load', function() {
+        if (sessionStorage.getItem('needsReload') === 'true') {
+            sessionStorage.removeItem('needsReload');
+            location.reload();
+        }
+    });
+</script>
 @endpush
