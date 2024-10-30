@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Admingudang\KoleksiModel;
-use Faker\Factory;
 use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
 
@@ -14,17 +13,25 @@ class KoleksiSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Factory::create();
-        for ($i = 0; $i < 10; $i++) {
-            $nama = $faker->word;
-            $slug = Str::slug(collect(explode(' ', $nama))->take(15)->join(' '));
+        $koleksi = [
+            'Elektronik',    // Electronics
+            'Pakaian',       // Clothing
+            'Makanan',       // Food
+            'Kecantikan',    // Beauty
+            'Olahraga',      // Sports
+            'Kesehatan',     // Health
+            'Perabotan',     // Furniture
+            'Otomotif',      // Automotive
+            'Pertanian',     // Agriculture
+            'Pendidikan'     // Education
+        ];
 
+        foreach ($koleksi as $nama) {
             KoleksiModel::create([
-                'nama'      => $nama,
-                'icon'      => 'default.jpg',
-                'slug'      => $slug
+                'nama' => $nama,
+                'icon' => 'default.jpg',
+                'slug' => Str::slug($nama)
             ]);
         }
-
     }
 }
