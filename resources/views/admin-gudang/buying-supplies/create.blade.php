@@ -34,10 +34,6 @@
     <!-- / flatepickr -->
     <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/flatpickr/flatpickr.css">
 
-    <!-- / quill -->
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/typography.css" />
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/editor.css" />
-
     {{-- / Dropzone --}}
     <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/dropzone/dropzone.css" />
 @endpush
@@ -121,7 +117,7 @@
                 });
 
                 // Update the grand total display
-                $('.text-black').text('Total: ' + formatRupiahDisplay(grandTotal));
+                $('#total_semuanya').text('Total: ' + formatRupiahDisplay(grandTotal));
                 // Update the hidden input with ONLY the number value
                 // Update the hidden input with clean number value
                 $('input[name="total_semua_harga"]').val(formatRupiah(grandTotal));
@@ -221,9 +217,8 @@
                     type: 'GET',
                     success: function(response) {
                         const $hargaInput = $container.find('.hargaInput');
-
                         // Format harga_beli as Rupiah
-                        const formattedHargaBeli = formatRupiah(response.harga_beli);
+                        const formattedHargaBeli = parseInt(response.harga_beli);
                         $hargaInput.val(formattedHargaBeli);
 
                         // Calculate initial total
@@ -375,19 +370,6 @@
                         dateStr; // Tampilkan dateStr yang sudah diformat
                 }
             });
-        });
-    </script>
-
-    <!-- / quill -->
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/quill/quill.js"></script>
-    <script>
-        const quill = new Quill('#description', {
-            theme: 'snow'
-        });
-        // Update the hidden input field when the content changes
-        quill.on('text-change', function() {
-            const html = quill.root.innerHTML;
-            document.getElementById('quill_html').value = html;
         });
     </script>
 

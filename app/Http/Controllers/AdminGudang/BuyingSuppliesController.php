@@ -3,13 +3,20 @@
 namespace App\Http\Controllers\AdminGudang;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\InventoriProdukPembelian;
+use App\Models\Admingudang\InventoriProdukPembelianModel;
 use App\Models\Admingudang\ProdukModel;
 use App\Models\Admingudang\SubVariasiModel;
+use App\Models\Admingudang\TandaTanganModel;
 use App\Models\Admingudang\VariasiModel;
+use App\Models\InvetoriPembelianModel;
 use App\Models\KoleksiModel;
+use App\Models\Pengaturan\TokoModel;
 use App\Models\User;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class BuyingSuppliesController extends Controller
 {
@@ -24,7 +31,12 @@ class BuyingSuppliesController extends Controller
      */
     public function index()
     {
-        return view('admin-gudang.buying-supplies.index');
+        $pembelian = InvetoriPembelianModel::with('user')->get();
+        // dd($pembelian);
+
+        return view('admin-gudang.buying-supplies.index', [
+            'pembelian' => $pembelian
+        ]);
     }
 
     /**
@@ -33,8 +45,19 @@ class BuyingSuppliesController extends Controller
     public function create()
     {
         $suppliers = User::where('role', 'supplier')->get();
+        $tandaTangan = TandaTanganModel::all();
+
+        // Inisialisasi pembelian sebagai objek model kosong
+        $pembelian = new InvetoriPembelianModel();
+
+        // Cek jika ada data toko, jika tidak buat objek kosong
+        $toko =  new TokoModel();
+
         return view('admin-gudang.buying-supplies.create', [
-            'suppliers' => $suppliers
+            'suppliers' => $suppliers,
+            'tandaTangan' => $tandaTangan,
+            'toko' => $toko,
+            'pembelian' => $pembelian
         ]);
     }
 
@@ -43,7 +66,72 @@ class BuyingSuppliesController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+        $request->validate([
+            "user_id" => 'required',
+            "tanggal_pembelian" => 'required|date',
+            'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pembelian',
+            "deskripsi" => 'nullable',
+            "total_semua_harga" => 'required|numeric',
+            "tanda_tangan" => 'required',
+            'group-a' => 'required|array|min:1',
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            // Create purchase header
+            $pembelian = InvetoriPembelianModel::create([
+                'id' => Str::uuid(), // Add this since you're using UUID
+                'user_id' => $request->user_id,
+                'invoice' => 'INV-' . Str::random(8), // Made invoice format more readable
+                'tanggal_pembelian' => $request->tanggal_pembelian,
+                'tanggal_jatuh_tempo' => $request->tanggal_jatuh_tempo,
+                'deskripsi' => $request->deskripsi,
+                'tanda_tangan' => $request->tanda_tangan,
+                'total_semua_harga' => $request->total_semua_harga,
+                'status' => 'proses',
+            ]);
+
+            // Process purchase details
+            foreach ($request->input('group-a') as $item) {
+                // Validate required fields for each item
+                if (!isset(
+                    $item['produk_id'],
+                    $item['varian_id'],
+                    $item['sub_varian_id'],
+                    $item['kuantitas'],
+                    $item['harga_beli'],
+                    $item['total_harga']
+                )) {
+                    throw new \Exception('Data produk pembelian tidak lengkap');
+                }
+
+                // Create purchase detail
+                InventoriProdukPembelianModel::create([
+                    'id' => Str::uuid(), // Add this since you're using UUID
+                    'inventori_pembelian_id' => $pembelian->id,
+                    'produk_id' => $item['produk_id'],
+                    'varian_id' => $item['varian_id'],
+                    'sub_varian_id' => $item['sub_varian_id'],
+                    'kuantitas' => $item['kuantitas'],
+                    'harga' => $item['harga_beli'],
+                    'total_harga' => $item['total_harga'],
+                ]);
+            }
+
+            DB::commit();
+
+            return redirect()
+                ->route('pembelian-pemasok.index')
+                ->with('success', 'Data pembelian berhasil disimpan');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            dd($e);
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('errors', 'Terjadi kesalahan: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -51,7 +139,22 @@ class BuyingSuppliesController extends Controller
      */
     public function show(string $id)
     {
-        return view('admin-gudang.buying-supplies.show');
+        $pembelian = InvetoriPembelianModel::with([
+            'user',
+            'inventoriProduk',
+            'inventoriProduk.produk',
+            'inventoriProduk.varian',
+            'inventoriProduk.subvarian'
+        ])->findOrFail($id);
+        // dd($pembelian);
+
+        $toko = TokoModel::first();
+
+
+        return view('admin-gudang.buying-supplies.show', [
+            'pembelian' => $pembelian,
+            'toko' => $toko
+        ]);
     }
 
     /**
@@ -59,7 +162,23 @@ class BuyingSuppliesController extends Controller
      */
     public function edit(string $id)
     {
-        return view('admin-gudang.buying-supplies.edit');
+        $suppliers = User::where('role', 'supplier')->get();
+        $tandaTangan = TandaTanganModel::all();
+        $pembelian = InvetoriPembelianModel::with([
+            'user',
+            'inventoriProduk',
+            'inventoriProduk.produk',
+            'inventoriProduk.varian',
+            'inventoriProduk.subvarian'
+        ])->findOrFail($id);
+
+        $toko = TokoModel::first();
+        return view('admin-gudang.buying-supplies.edit', [
+            'suppliers' => $suppliers,
+            'tandaTangan' => $tandaTangan,
+            'toko' => $toko,
+            'pembelian' => $pembelian
+        ]);
     }
 
     /**
@@ -67,8 +186,83 @@ class BuyingSuppliesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            "tanggal_pembelian" => 'required|date',
+            'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pembelian',
+            "deskripsi" => 'nullable',
+            "total_semua_harga" => 'required|numeric',
+            "tanda_tangan" => 'required',
+            'group-a' => 'required|array|min:1',
+            "status" => "required",
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            // Temukan data pembelian berdasarkan ID
+            $pembelian = InvetoriPembelianModel::findOrFail($id);
+            $pembelian->update([
+                'tanggal_pembelian' => $request->tanggal_pembelian,
+                'tanggal_jatuh_tempo' => $request->tanggal_jatuh_tempo,
+                'deskripsi' => $request->deskripsi,
+                'tanda_tangan' => $request->tanda_tangan,
+                'total_semua_harga' => $request->total_semua_harga,
+                'status' => $request->status,
+            ]);
+
+            // Hapus detail pembelian lama
+            InventoriProdukPembelianModel::where('inventori_pembelian_id', $pembelian->id)->delete();
+
+            // Tambahkan detail pembelian baru
+            foreach ($request->input('group-a') as $item) {
+                // Validasi tiap produk dalam pembelian
+                if (!isset(
+                    $item['produk_id'],
+                    $item['varian_id'],
+                    $item['sub_varian_id'],
+                    $item['kuantitas'],
+                    $item['harga_beli'],
+                    $item['total_harga']
+                )) {
+                    throw new \Exception('Data produk pembelian tidak lengkap');
+                }
+
+                // Simpan detail pembelian
+                InventoriProdukPembelianModel::create([
+                    'id' => Str::uuid(),
+                    'inventori_pembelian_id' => $pembelian->id,
+                    'produk_id' => $item['produk_id'],
+                    'varian_id' => $item['varian_id'],
+                    'sub_varian_id' => $item['sub_varian_id'],
+                    'kuantitas' => $item['kuantitas'],
+                    'harga' => $item['harga_beli'],
+                    'total_harga' => $item['total_harga'],
+                ]);
+
+                // Update stok subvarian jika status selesai
+                if ($request->status === 'selesai') {
+                    $subvarian = SubVariasiModel::find($item['sub_varian_id']);
+                    if ($subvarian) {
+                        $subvarian->stok += $item['kuantitas'];
+                        $subvarian->save();
+                    }
+                }
+            }
+
+            DB::commit();
+
+            return redirect()
+                ->route('pembelian-pemasok.index')
+                ->with('success', 'Data pembelian berhasil diperbarui dan stok diperbarui.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('errors', 'Terjadi kesalahan: ' . $e->getMessage());
+        }
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -80,12 +274,27 @@ class BuyingSuppliesController extends Controller
 
     public function invoice(string $id)
     {
-        return view('admin-gudang.buying-supplies.invoice');
+        $pembelian = InvetoriPembelianModel::with([
+            'user',
+            'inventoriProduk',
+            'inventoriProduk.produk',
+            'inventoriProduk.varian',
+            'inventoriProduk.subvarian'
+        ])->findOrFail($id);
+        // dd($pembelian);
+
+        $toko = TokoModel::first();
+
+        return view('admin-gudang.buying-supplies.invoice', [
+            'pembelian' => $pembelian,
+            'toko' => $toko
+        ]);
     }
 
     public function getProductBySupplier($id)
     {
         $products = ProdukModel::where('user_id', $id)->get();
+
         // Return response sebagai JSON
         return response()->json($products);
     }

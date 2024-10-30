@@ -21,11 +21,12 @@
             <div class="card-body">
 
                 <!-- alert -->
-                @if (Request::is('admingudang*'))
-                    <div>
-                        @component('components.alert', ['type' => 'success', 'message' => 'Mainnya hebat!'])
-                        @endcomponent
-                    </div>
+                @if (session('success'))
+                    @component('components.alert', [
+                        'type' => 'success',
+                        'message' => session('success'),
+                    ])
+                    @endcomponent
                 @endif
 
                 <!-- filter -->
@@ -75,84 +76,33 @@
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
-                            <tr>
-                                <td>#2432452534</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/1.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Reza Arab</span>
-                                </td>
-                                <td>Rp. 1.000.000</td>
-                                <td>03-10-2024</td>
-                                <td><span class="badge bg-label-order-process-custom">Proses</span></td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-                                    @if (Request::is('admingudang*'))
-                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="edit-2"></i></span></a>
-                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                                data-feather="trash-2"></i></span>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#24324273736</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/5.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Ayu Tinting</span>
-                                </td>
-                                <td>Rp. 2.500.000</td>
-                                <td>28-09-2024</td>
-                                <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-                                    @if (Request::is('admingudang*'))
-                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="edit-2"></i></span></a>
-                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                                data-feather="trash-2"></i></span>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#24324273736</td>
-                                <td>
-                                    <img src="{{ asset('sneat') }}/assets/img/avatars/5.png" alt="gambar produk"
-                                        class="rounded-circle" width="35px">
-                                    <span>Dedy Corbuzer</span>
-                                </td>
-                                <td>Rp. 4.500.000</td>
-                                <td>30-09-2024</td>
-                                <td><span class="badge bg-label-order-finish-custom">Selesai</span></td>
-                                <td>
-                                    @if (Request::is('manager*'))
-                                        <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
-                                            class="text-secondary"><span><i data-feather="eye"></i></span></a>
-                                    @endif
-
-                                    @if (Request::is('admingudang*'))
-                                        <a href="{{ route('pembelian-pemasok.show', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="eye"></i></span></a>
-                                        <a href="{{ route('pembelian-pemasok.edit', 2) }}" class="text-secondary"><span><i
-                                                    data-feather="edit-2"></i></span></a>
-                                        <span data-bs-toggle="modal" data-bs-target="#basicModal" class="text-secondary"><i
-                                                data-feather="trash-2"></i></span>
-                                    @endif
-                                </td>
-                            </tr>
-                            {{-- modal --}}
-                            @include('admin-gudang.buying-supplies.partials.modal-confirmation')
+                            @foreach ($pembelian as $dataItem)
+                                <tr>
+                                    <td>{{ $dataItem->invoice }}</td>
+                                    <td>
+                                        <img src="{{ asset('sneat') }}/assets/img/avatars/{{ $dataItem->user->profile_picture }}"
+                                            alt="gambar produk" class="rounded-circle" width="35px">
+                                        <span>{{ $dataItem->user->name }}</span>
+                                    </td>
+                                    <td>Rp {{ number_format($dataItem->total_semua_harga, 0, ',', '.') }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($dataItem->tanggal_pembelian)->format('d/M/Y') }}</td>
+                                    <td><span
+                                            class="badge {{ $dataItem->status == 'proses' ? 'bg-label-order-process-custom' : 'bg-label-order-finish-custom' }}">{{ $dataItem->status }}</span>
+                                    </td>
+                                    <td>
+                                        @if (Request::is('manager*'))
+                                            <a href="{{ route('management-pembelian-pemasok.show', 2) }}"
+                                                class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                        @endif
+                                        @if (Request::is('admingudang*'))
+                                            <a href="{{ route('pembelian-pemasok.show', $dataItem->id) }}"
+                                                class="text-secondary"><span><i data-feather="eye"></i></span></a>
+                                            <a href="{{ route('pembelian-pemasok.edit', $dataItem->id) }}"
+                                                class="text-secondary"><span><i data-feather="edit-2"></i></span></a>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

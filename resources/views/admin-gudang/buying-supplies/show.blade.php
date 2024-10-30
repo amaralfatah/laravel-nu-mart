@@ -13,9 +13,9 @@
                 <!-- / print -->
                 <div class="row mb-3">
                     <div class="col-sm-12 col-md-12 d-flex justify-content-end">
-                        <a href="{{ route('buying-supplies.index') }}" type="button"
-                            class="btn btn-secondary me-2">Kembali</a>
-                        <a href="{{ route('buying-supplies.invoice', 2) }}" target="_blank"
+                        <a href="{{ route('pembelian-pemasok.index') }}" type="button"
+                            class="btn btn-outline-dark me-2">Kembali</a>
+                        <a href="{{ route('pembelian-pemasok.invoice', $pembelian->id) }}" target="_blank"
                             class="btn btn-primary-custom"><span><i data-feather="printer"></i></span>
                             Print</a>
                     </div>

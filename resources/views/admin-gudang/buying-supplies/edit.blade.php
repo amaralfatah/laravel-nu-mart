@@ -10,11 +10,20 @@
         <div class="card mt-4">
             <div class="card-body">
                 <!-- alert -->
-                <div>
-                    @component('components.alert', ['type' => 'danger', 'message' => 'Semua form wajib diisi!'])
-                    @endcomponent
-                </div>
-                @include('admin-gudang.buying-supplies.partials.form-control')
+                <!-- / alert -->
+                @if ($errors->any())
+                    @foreach ($errors->all() as $error)
+                        @component('components.alert', ['type' => 'danger', 'message' => $error])
+                        @endcomponent
+                    @endforeach
+                @endif
+
+                <form action="{{ route('pembelian-pemasok.update', $pembelian->id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    @include('admin-gudang.buying-supplies.partials.form-control')
+
+                </form>
             </div>
         </div>
     </div>
@@ -27,10 +36,6 @@
 
     <!-- / flatepickr -->
     <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/flatpickr/flatpickr.css">
-
-    <!-- / quill -->
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/typography.css" />
-    <link rel="stylesheet" href="{{ asset('sneat') }}/assets/vendor/libs/quill/editor.css" />
 @endpush
 
 @push('scripts')
@@ -42,21 +47,254 @@
 
     <script>
         $(document).ready(function() {
-            // Ketika dropdown pemasok berubah
-            $('#supplierSelect').change(function() {
-                var selectedSupplier = $(this).val(); // Ambil nilai pemasok yang dipilih
+            // Store current selections globally with initial values from the form
+            let currentSelections = {
+                supplier: $('#supplierSelect').val(), // Get initial supplier value
+                products: {},
+                variants: {},
+                subvariants: {}
+            };
 
-                // Jika pemasok dipilih, tampilkan form produk pemasok
-                if (selectedSupplier) {
-                    $('#productForm').removeClass('d-none'); // Tampilkan form produk pemasok
-                } else {
-                    $('#productForm').addClass('d-none'); // Sembunyikan form produk pemasok
+            // Initialize existing items' selections
+            function initializeExistingSelections() {
+                $('[data-repeater-item]').each(function() {
+                    const $item = $(this);
+                    const repeaterId = $item.data('repeater-item');
+
+                    currentSelections.products[repeaterId] = $item.find('.productSelect').val();
+                    currentSelections.variants[repeaterId] = $item.find('.variantSelect').val();
+                    currentSelections.subvariants[repeaterId] = $item.find('.subVariantSelect').val();
+
+                    // Initialize price calculations
+                    calculateTotal($item);
+                });
+            }
+
+            // Modified formatRupiah to handle initial values
+            function formatRupiah(number) {
+                if (typeof number === 'string') {
+                    number = parseInt(number.replace(/[^\d]/g, '')) || 0;
                 }
-            });
+                return number.toString();
+            }
 
-            //repeater
+            function formatRupiahDisplay(number) {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(number);
+            }
+
+            function parseRupiah(rupiahString) {
+                if (typeof rupiahString === 'string') {
+                    return parseInt(rupiahString.replace(/[^\d]/g, '')) || 0;
+                }
+                return parseInt(rupiahString) || 0;
+            }
+
+            // Modified calculateTotal to preserve existing values
+            function calculateTotal($container) {
+                const hargaBeli = parseRupiah($container.find('.hargaInput').val());
+                const kuantitas = parseInt($container.find('.kuantitasInput').val()) || 1; // Default to 1
+                const totalHarga = hargaBeli * kuantitas;
+
+                $container.find('.hargaInput').val(formatRupiah(hargaBeli));
+                $container.find('.totalHargaInput').val(formatRupiah(totalHarga));
+
+                calculateGrandTotal();
+            }
+
+            function calculateGrandTotal() {
+                let grandTotal = 0;
+                $('.totalHargaInput').each(function() {
+                    grandTotal += parseRupiah($(this).val());
+                });
+
+                $('#total_semuanya').text('Total: ' + formatRupiahDisplay(grandTotal));
+                $('input[name="total_semua_harga"]').val(formatRupiah(grandTotal));
+                return grandTotal;
+            }
+
+            // Modified loadSupplierProducts to maintain selections
+            function loadSupplierProducts(supplierId) {
+                var url = route('get-products-by-supplier', supplierId);
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function(response) {
+                        $('.productSelect').each(function() {
+                            const $select = $(this);
+                            const currentValue = $select.val();
+                            const $container = $select.closest('[data-repeater-item]');
+                            const repeaterId = $container.data('repeater-item');
+
+                            $select.empty().append('<option disabled>Pilih Produk</option>');
+
+                            $.each(response, function(key, product) {
+                                const $option = $('<option></option>')
+                                    .val(product.id)
+                                    .text(product.nama);
+
+                                if (currentValue && currentValue == product.id) {
+                                    $option.prop('selected', true);
+                                }
+
+                                $select.append($option);
+                            });
+
+                            // Restore selection if it exists
+                            if (currentValue) {
+                                $select.val(currentValue).trigger('change');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Modified loadProductVariants to maintain selections
+            function loadProductVariants(productId, $container) {
+                var url = route('get-variant-by-product', productId);
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function(response) {
+                        const $variantSelect = $container.find('.variantSelect');
+                        const currentValue = $variantSelect.val();
+
+                        $variantSelect.empty().append('<option disabled>Pilih Varian</option>');
+
+                        $.each(response, function(key, variant) {
+                            const $option = $('<option></option>')
+                                .val(variant.id)
+                                .text(variant.nama);
+
+                            if (currentValue && currentValue == variant.id) {
+                                $option.prop('selected', true);
+                            }
+
+                            $variantSelect.append($option);
+                        });
+
+                        // Restore selection if it exists
+                        if (currentValue) {
+                            $variantSelect.val(currentValue).trigger('change');
+                        }
+                    }
+                });
+            }
+
+            // Modified loadSubVariants to maintain selections
+            function loadSubVariants(variantId, $container) {
+                var url = route('get-sub-variant-by-variant', variantId);
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function(response) {
+                        const $subVariantSelect = $container.find('.subVariantSelect');
+                        const currentValue = $subVariantSelect.val();
+
+                        $subVariantSelect.empty().append('<option disabled>Pilih Sub-Varian</option>');
+
+                        $.each(response, function(key, subVariant) {
+                            const $option = $('<option></option>')
+                                .val(subVariant.id)
+                                .text(subVariant.nama);
+
+                            if (currentValue && currentValue == subVariant.id) {
+                                $option.prop('selected', true);
+                            }
+
+                            $subVariantSelect.append($option);
+                        });
+
+                        // Restore selection if it exists
+                        if (currentValue) {
+                            $subVariantSelect.val(currentValue).trigger('change');
+                        }
+                    }
+                });
+            }
+
+            // Modified loadSubVariantPrices to maintain existing prices
+            function loadSubVariantPrices(subVariantId, $container) {
+                var url = route('get-prices-by-subvariant', subVariantId);
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function(response) {
+                        const $hargaInput = $container.find('.hargaInput');
+                        const currentPrice = parseRupiah($hargaInput.val());
+
+                        // Only update price if there isn't one already set
+                        if (!currentPrice) {
+                            $hargaInput.val(formatRupiah(response.harga_beli));
+                        }
+
+                        calculateTotal($container);
+                    }
+                });
+            }
+
+            // Modified bindSelectEvents to handle edit mode
+            function bindSelectEvents($container) {
+                // Product select change event
+                $container.find('.productSelect').change(function() {
+                    const $this = $(this);
+                    const selectedProduct = $this.val();
+                    const $item = $this.closest('[data-repeater-item]');
+                    const repeaterId = $item.data('repeater-item');
+
+                    if (selectedProduct) {
+                        currentSelections.products[repeaterId] = selectedProduct;
+                        loadProductVariants(selectedProduct, $item);
+                    }
+                });
+
+                // Variant select change event
+                $container.find('.variantSelect').change(function() {
+                    const $this = $(this);
+                    const selectedVariant = $this.val();
+                    const $item = $this.closest('[data-repeater-item]');
+                    const repeaterId = $item.data('repeater-item');
+
+                    if (selectedVariant) {
+                        currentSelections.variants[repeaterId] = selectedVariant;
+                        loadSubVariants(selectedVariant, $item);
+                    }
+                });
+
+                // Sub-variant select change event
+                $container.find('.subVariantSelect').change(function() {
+                    const $this = $(this);
+                    const selectedSubVariant = $this.val();
+                    const $item = $this.closest('[data-repeater-item]');
+                    const repeaterId = $item.data('repeater-item');
+
+                    if (selectedSubVariant) {
+                        currentSelections.subvariants[repeaterId] = selectedSubVariant;
+                        loadSubVariantPrices(selectedSubVariant, $item);
+                    }
+                });
+
+                // Quantity change event
+                $container.find('.kuantitasInput').on('input', function() {
+                    calculateTotal($(this).closest('[data-repeater-item]'));
+                });
+
+                // Price input event
+                $container.find('.hargaInput').on('input', function() {
+                    calculateTotal($(this).closest('[data-repeater-item]'));
+                });
+            }
+
+            // Initialize form repeater with edit mode settings
             $('.form-repeater').repeater({
-                initEmpty: true,
                 defaultValues: {
                     'text-input': ''
                 },
@@ -64,95 +302,89 @@
                     selector: '.inner-repeater',
                     isFirstItemUndeletable: true,
                 }],
-
                 show: function() {
-                    $(this).slideDown();
-                    $(this).find('.js-example-templating').select2({
-                        templateResult: formatState, // Format dropdown
-                        templateSelection: formatSelection, // Format opsi yang terpilih
-                        theme: 'bootstrap-5' // Menggunakan tema Bootstrap 5
+                    const $newItem = $(this);
+                    $newItem.slideDown();
+
+                    // Initialize Select2
+                    $newItem.find('.js-example-templating').each(function() {
+                        $(this).select2({
+                            templateResult: formatState,
+                            templateSelection: formatSelection,
+                            theme: 'bootstrap-5'
+                        });
                     });
+
+                    // Load products if supplier is selected
+                    if (currentSelections.supplier) {
+                        loadSupplierProducts(currentSelections.supplier);
+                    }
+
+                    // Set default quantity
+                    if (!$newItem.find('.kuantitasInput').val()) {
+                        $newItem.find('.kuantitasInput').val(1);
+                    }
+
+                    // Bind events
+                    bindSelectEvents($newItem);
                 },
                 hide: function(deleteElement) {
                     $(this).slideUp(deleteElement, function() {
-                        $(this).remove(); // Hapus elemen dari DOM
-                        setTimeout(function() {
-
-                        }, 100); // Beri sedikit jeda untuk memastikan DOM terupdate
+                        $(this).remove();
+                        calculateGrandTotal();
                     });
-
-                },
-                ready: function(setIndexes) {
-
-                    // Atur variabel variantCount
-                },
-
-
+                }
             });
 
-            // select2
-            $(".js-example-templating").select2({
-                templateResult: formatState, // Format dropdown
-                templateSelection: formatSelection, // Format opsi yang terpilih
+            // Initialize Select2
+            $('.js-example-templating').select2({
+                templateResult: formatState,
+                templateSelection: formatSelection,
                 theme: 'bootstrap-5'
             });
 
+            // Format functions for Select2
             function formatState(state) {
-                if (!state.id) {
-                    return state.text; // Jika tidak ada ID, kembalikan teks saja
-                }
-
-                // Cek apakah ada atribut data-image
+                if (!state.id) return state.text;
                 var imageUrl = $(state.element).data('image');
-
-                // Cek apakah opsi adalah produk atau user (misalnya berdasarkan nilai ID atau value)
-                var isProduct = $(state.element).data('type') ===
-                    'product'; // Atur berdasarkan tipe (produk atau user)
-
-                if (imageUrl) {
-                    var $state;
-                    if (isProduct) {
-                        // Jika produk, gunakan gambar kotak
-                        $state = $('<span><img src="' + imageUrl +
-                            '" class="rounded product-image me-2" width="30px" /> ' +
-                            state.text + '</span>');
-                    } else {
-                        // Jika user, gunakan gambar bulat
-                        $state = $('<span><img src="' + imageUrl +
-                            '" class="rounded-circle me-2" width="30px" /> ' + state.text + '</span>');
-                    }
-                } else {
-                    var $state = $('<span>' + state.text + '</span>');
-                }
-
-                return $state;
+                return imageUrl ?
+                    $('<span><img src="' + imageUrl + '" class="rounded product-image me-2" width="30px" /> ' +
+                        state.text + '</span>') :
+                    state.text;
             }
 
             function formatSelection(state) {
-                if (!state.id) {
-                    return state.text; // Jika tidak ada ID (placeholder), tampilkan teks saja
-                }
-
+                if (!state.id) return state.text;
                 var imageUrl = $(state.element).data('image');
-                var isProduct = $(state.element).data('type') ===
-                    'product'; // Atur berdasarkan tipe (produk atau user)
-
-                var $state;
-                if (imageUrl) {
-                    if (isProduct) {
-                        $state = $('<span><img src="' + imageUrl + '" class="rounded me-2" width="30px" />' +
-                            state.text + '</span>');
-                    } else {
-                        $state = $('<span><img src="' + imageUrl + '" class="rounded-circle me-2" width="30px" />' +
-                            state.text + '</span>');
-                    }
-                } else {
-                    $state = $('<span>' + state.text + '</span>');
-                }
-
-                return $state;
+                return imageUrl ?
+                    $('<span><img src="' + imageUrl + '" class="rounded product-image me-2" width="30px" /> ' +
+                        state.text + '</span>') :
+                    state.text;
             }
 
+            // Supplier change handler
+            $('#supplierSelect').change(function() {
+                const selectedSupplier = $(this).val();
+                currentSelections.supplier = selectedSupplier;
+
+                if (selectedSupplier) {
+                    $('#productForm').removeClass('d-none');
+                    loadSupplierProducts(selectedSupplier);
+                } else {
+                    $('#productForm').addClass('d-none');
+                }
+            });
+
+            // Initialize existing selections and calculations
+            initializeExistingSelections();
+
+            // Show product form if supplier is selected
+            if ($('#supplierSelect').val()) {
+                $('#productForm').removeClass('d-none');
+            }
+
+            // Bind events to initial elements
+            bindSelectEvents($('.form-repeater'));
         });
     </script>
 
@@ -169,14 +401,6 @@
                         dateStr; // Tampilkan dateStr yang sudah diformat
                 }
             });
-        });
-    </script>
-
-    <!-- / quill -->
-    <script src="{{ asset('sneat') }}/assets/vendor/libs/quill/quill.js"></script>
-    <script>
-        const quill = new Quill('#description', {
-            theme: 'snow'
         });
     </script>
 @endpush
