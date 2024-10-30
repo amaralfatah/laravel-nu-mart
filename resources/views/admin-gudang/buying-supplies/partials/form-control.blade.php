@@ -224,7 +224,7 @@
         <div class="d-flex flex-column align-items-end">
             <div class="mb-3 text-end">
                 <h5 class="text-black" id="total_semuanya">Total: {{ $pembelian->total_semua_harga }} </h5>
-                <input type="text" name="total_semua_harga" value="{{ $pembelian->total_semua_harga }}"
+                <input type="hidden" name="total_semua_harga" value="{{ $pembelian->total_semua_harga }}"
                     id="total_harga_input">
                 <span id="purchase_date_display">Purwakarta:
                     {{ \Carbon\Carbon::parse($pembelian->tanggal_pembelian)->translatedFormat('d F Y') }}</span>
