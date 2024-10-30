@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\Admingudang\KoleksiModel;
 use App\Models\User;
 use Faker\Factory;
 use Illuminate\Database\Seeder;
@@ -99,9 +100,47 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // koleksi
+        KoleksiModel::create([
+            'nama'      => "Pakaian",
+            'icon'      => 'default.jpg',
+            'slug'      => "pakaian"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "Elektronik",
+            'icon'      => 'default.jpg',
+            'slug'      => "elektronik"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "makanan",
+            'icon'      => 'default.jpg',
+            'slug'      => "makanan"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "Otomotif",
+            'icon'      => 'default.jpg',
+            'slug'      => "otomotif"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "Perabotan",
+            'icon'      => 'default.jpg',
+            'slug'      => "perabotan"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "Kesehatan",
+            'icon'      => 'default.jpg',
+            'slug'      => "kesehatan"
+        ]);
+        KoleksiModel::create([
+            'nama'      => "Buku",
+            'icon'      => 'default.jpg',
+            'slug'      => "buku"
+        ]);
+
+
         $this->call([
             ContentSeeder::class,
-            KoleksiSeeder::class,
+            // KoleksiSeeder::class,
             JasapengirimanSeeder::class,
             // FotoProdukSeeder::class
         ]);

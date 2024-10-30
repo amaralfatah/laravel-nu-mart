@@ -11,19 +11,6 @@
         <div class="card mt-4">
 
             <div class="card-body">
-
-                @if (Request::is('admin*'))
-                    <div>
-                        <!-- modal -->
-                        @component('components.confirmation-modal', [
-                            'message' => 'Apakah yakin menghapus laporan stok ini?',
-                            'modalId' => 'confirmationModal',
-                            'title' => 'Konfirmasi Hapus Laporan Stok',
-                        ])
-                        @endcomponent
-                    </div>
-                @endif
-
                 <!-- / table supplies -->
                 <div class="table-responsive text-nowrap">
                     <!-- filter -->

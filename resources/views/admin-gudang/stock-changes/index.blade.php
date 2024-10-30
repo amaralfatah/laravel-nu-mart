@@ -40,13 +40,6 @@
                             @endcomponent
                         @endif
 
-                        <!-- modal -->
-                        @component('components.confirmation-modal', [
-                            'message' => 'Apakah yakin menghapus laporan stok ini?',
-                            'modalId' => 'confirmationModal',
-                            'title' => 'Konfirmasi Hapus Laporan Stok',
-                        ])
-                        @endcomponent
                         @include('admin-gudang.stock-changes.partials.modal-add-form-multiple')
                     </div>
                 @endif
