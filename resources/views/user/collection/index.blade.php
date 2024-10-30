@@ -9,26 +9,25 @@
     <div class="custom-container container">
         <div class="d-flex flex-column mt-2">
             <h5 class="fs-5 mb-3">Koleksi {{ $data->first()->nama }}</h5>
-            @if ($data->isNotEmpty())
-                <div class="row">
-                    @foreach ($data as $koleksi)
-                        @foreach ($koleksi->product as $produk)
-                            <div class="col-6 col-sm-6 col-lg-3 mb-4">
-                                <x-user-product-card id="{{ $produk->id }}" title="{{ $produk->nama }}"
-                                    salePrice="{{ $produk->variasi->first()->subVariasi->first()->harga_jual ?? 0 }}"
-                                    originalPrice="0" rating="{{ number_format(rand(45, 50) / 10, 1) }}"
-                                    ratingCount="{{ rand(50, 200) }}"
-                                    imageUrl="{{ asset('fotoproduk/' . ($produk->fotoproduk->first()->nama ?? 'default.jpg')) }}"
-                                    link="{{ route('user.products.show', $produk->slug) }}" :isFavorite="true" />
-                            </div>
-                        @endforeach
+            <div class="row">
+                @foreach ($data as $koleksi)
+                    @if ($koleksi->product->count() < 1)
+                        <div class="col-12">
+                            <div class="alert alert-info">Tidak ada produk di koleksi ini.</div>
+                        </div>
+                    @endif
+                    @foreach ($koleksi->product as $produk)
+                        <div class="col-6 col-sm-6 col-lg-3 mb-4">
+                            <x-user-product-card id="{{ $produk->id }}" title="{{ $produk->nama }}"
+                                salePrice="{{ $produk->variasi->first()->subVariasi->first()->harga_jual ?? 0 }}"
+                                originalPrice="0" rating="{{ number_format(rand(45, 50) / 10, 1) }}"
+                                ratingCount="{{ rand(50, 200) }}"
+                                imageUrl="{{ asset('fotoproduk/' . ($produk->fotoproduk->first()->nama ?? 'default.jpg')) }}"
+                                link="{{ route('user.products.show', $produk->slug) }}" :isFavorite="true" />
+                        </div>
                     @endforeach
-                </div>
-            @else
-                <div class="col-12">
-                    <div class="alert alert-info">Tidak ada produk di koleksi ini.</div>
-                </div>
-            @endif
+                @endforeach
+            </div>
         </div>
     </div>
 </div>

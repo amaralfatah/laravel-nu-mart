@@ -27,11 +27,13 @@ class KoleksiSeeder extends Seeder
         ];
 
         foreach ($koleksi as $nama) {
-            KoleksiModel::create([
-                'nama' => $nama,
-                'icon' => 'default.jpg',
-                'slug' => Str::slug($nama)
-            ]);
+            KoleksiModel::firstOrCreate(
+                ['nama' => $nama], // Cek jika ada nama ini
+                [
+                    'icon' => 'default.jpg',
+                    'slug' => Str::slug($nama)
+                ]
+            );
         }
     }
 }
