@@ -17,6 +17,10 @@ class User extends Authenticatable
 
     protected $guarded = [];
 
+    public function alamat() {
+        return $this->hasMany(AlamatUserModel::class, 'user_id');
+    }
+
     public static function edit($email, $data) {
         return User::where('email', $email)->update($data);
     }

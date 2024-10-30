@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Services\AdminGudangServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class BuyingSuppliesController extends Controller
@@ -186,27 +187,30 @@ class BuyingSuppliesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $request->validate([
-            "tanggal_pembelian" => 'required|date',
-            'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pembelian',
-            "deskripsi" => 'nullable',
-            "total_semua_harga" => 'required|numeric',
-            "tanda_tangan" => 'required',
-            'group-a' => 'required|array|min:1',
-            "status" => "required",
-        ]);
-
         try {
             DB::beginTransaction();
 
-            // Temukan data pembelian berdasarkan ID
+            // Validasi input
+            $request->validate([
+                "tanggal_pembelian" => 'required|date',  // Ubah validasi
+                'tanggal_jatuh_tempo' => 'required|date|after_or_equal:tanggal_pembelian',
+                "deskripsi" => 'nullable',
+                "total_semua_harga" => 'required',
+                "tanda_tangan" => 'required',
+                'group-a' => 'required|array|min:1',
+                "status" => "required",
+            ]);
+
+            // Temukan data pembelian
             $pembelian = InvetoriPembelianModel::findOrFail($id);
+
+            // Update tanpa perlu konversi format tanggal
             $pembelian->update([
                 'tanggal_pembelian' => $request->tanggal_pembelian,
                 'tanggal_jatuh_tempo' => $request->tanggal_jatuh_tempo,
-                'deskripsi' => $request->deskripsi,
+                'deskripsi' => trim($request->deskripsi),
                 'tanda_tangan' => $request->tanda_tangan,
-                'total_semua_harga' => $request->total_semua_harga,
+                'total_semua_harga' => str_replace(['Rp', '.', ' '], '', $request->total_semua_harga),
                 'status' => $request->status,
             ]);
 
@@ -215,19 +219,11 @@ class BuyingSuppliesController extends Controller
 
             // Tambahkan detail pembelian baru
             foreach ($request->input('group-a') as $item) {
-                // Validasi tiap produk dalam pembelian
-                if (!isset(
-                    $item['produk_id'],
-                    $item['varian_id'],
-                    $item['sub_varian_id'],
-                    $item['kuantitas'],
-                    $item['harga_beli'],
-                    $item['total_harga']
-                )) {
-                    throw new \Exception('Data produk pembelian tidak lengkap');
-                }
+                // Fix nama field harga_beli
+                $harga_beli = isset($item['harga_beli hargaInput']) ?
+                    str_replace(['Rp', '.', ' '], '', $item['harga_beli hargaInput']) :
+                    str_replace(['Rp', '.', ' '], '', $item['harga_beli']);
 
-                // Simpan detail pembelian
                 InventoriProdukPembelianModel::create([
                     'id' => Str::uuid(),
                     'inventori_pembelian_id' => $pembelian->id,
@@ -235,11 +231,11 @@ class BuyingSuppliesController extends Controller
                     'varian_id' => $item['varian_id'],
                     'sub_varian_id' => $item['sub_varian_id'],
                     'kuantitas' => $item['kuantitas'],
-                    'harga' => $item['harga_beli'],
-                    'total_harga' => $item['total_harga'],
+                    'harga' => $harga_beli,
+                    'total_harga' => str_replace(['Rp', '.', ' '], '', $item['total_harga']),
                 ]);
 
-                // Update stok subvarian jika status selesai
+                // Update stok jika status selesai
                 if ($request->status === 'selesai') {
                     $subvarian = SubVariasiModel::find($item['sub_varian_id']);
                     if ($subvarian) {
@@ -250,16 +246,20 @@ class BuyingSuppliesController extends Controller
             }
 
             DB::commit();
-
             return redirect()
                 ->route('pembelian-pemasok.index')
-                ->with('success', 'Data pembelian berhasil diperbarui dan stok diperbarui.');
+                ->with('success', 'Data pembelian berhasil diperbarui.');
         } catch (\Exception $e) {
             DB::rollBack();
+            Log::error('Error in update:', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('errors', 'Terjadi kesalahan: ' . $e->getMessage());
+                ->withErrors(['error' => 'Terjadi kesalahan: ' . $e->getMessage()]);
         }
     }
 

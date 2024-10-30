@@ -25,6 +25,10 @@ class OrderModel extends Model
 
     public static function showByidUser($id)
     {
-        return OrderModel::with('orderItem.subVarian.variasi.produk.fotoProduk')->where('user_id', $id)->latest()->get();
+        return OrderModel::with('orderItem.subVarian.variasi.produk.fotoProduk', 'user')->where('user_id', $id)->latest()->get();
+    }
+
+    public static function showByID($id) {
+        return OrderModel::with('orderItem.subVarian.variasi.produk.fotoProduk','orderItem.subVarian.variasi.produk.koleksi', 'user.alamat',)->find($id);
     }
 }

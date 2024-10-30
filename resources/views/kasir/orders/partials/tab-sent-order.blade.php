@@ -97,7 +97,8 @@
                         <span>{{ $order->user->name }}</span>
                     </td>
                     <td>
-                        <a class="fw-bold me-3 text-black" href="#">Detail</a>
+                        <a class="fw-bold me-3 text-black"
+                            href="{{ route('kasir.management-pesanan.pesanan-masuk.detail', ['id' => $order->id]) }}">Detail</a>
 
                         @if ($order->status == 'menunggu_konfirmasi')
                             <form class="d-inline"

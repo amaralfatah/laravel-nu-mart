@@ -5,42 +5,40 @@
             <span class="font-bold fs-3"> NU Mart</span>
         </span>
         <span class="font-bold p-2">
-            Non Tunai
+            @if ($data->payment_method == 'Cash On Delivery (COD) - Bayar di tempat')
+                Non Tunai
+            @else
+                Tunai
+            @endif
         </span>
     </div>
     <hr>
     <div class="row mb-2">
         <div class="col-6">
             <strong>
-                INV/20230518/MPL/32400685
-            </strong>
-            <img alt="SiCepat Logo" height="20"
-                src="https://storage.googleapis.com/a1aa/image/xz3YfWkvosw8CiRfOL33QM7zzDgTZDUqSiTwmimPpIlkh9kTA.jpg"
-                width="50" />
+                Belum ada database invoice
+            </strong> <br>
             <span>
-                SiCepat
+                {{ $data->shipping_method }}
             </span>
             <p class="mt-2 mb-0">
                 Berat:
                 <strong>
-                    1 Kg
+                    {{ number_format($data->orderItem->first()->subVarian->variasi->produk->berat, 0, ',', '.') }} KG
                 </strong>
             </p>
             <p>
                 Ongkir:
                 <del>
-                    Rp 76.500
+                    BELUM ADA DATA
                 </del>
             </p>
         </div>
         <div class="col-6">
             <div class="barcode">
-                <img alt="Barcode" height="50" src="{{ asset('assets/images/barcode-resi.svg') }}" width="300" />
-                <div>
-                    <strong>
-                        TKSC-000002Y2RPW
-                    </strong>
-                </div>
+                <img alt="Barcode"
+                    src="https://barcode.tec-it.com/barcode.ashx?data={{ 'api kurir' }}&translate-esc=on"
+                    width="auto" height="120" />
             </div>
         </div>
     </div>
@@ -58,34 +56,36 @@
     </div>
 
     <div class="row mb-3">
-        <div class="col-6">
-            <div>
-                <strong>
-                    Kepada:
-                </strong>
-                <br />
-                <strong>
-                    Aga
-                </strong>
-                <br />
-                SEVEN CAR CARE BATULICIN,
-                Bersujud, Kec. Simpang Empat,
-                Kabupaten Tanah Bumbu, Kalimantan Selatan Tokopedia Note (Dpn Klinik Mandiri)
-                Simpang Empat, Kab. Tanah Bumbu, Kalimantan Selatan, 72213
-                <br>
-                628*******777
+        @foreach ($data->user->alamat->where('is_active', true) as $alamatData)
+            <div class="col-6">
+                <div>
+                    <strong>
+                        Kepada:
+                    </strong>
+                    <br />
+                    <strong>
+                        {{ Str::title($alamatData->nama) }},
+                    </strong>
+                    <br />
+                    {{ Str::title($alamatData->alamat) }}, {{ Str::title($alamatData->kelurahan) }},
+                    {{ Str::title($alamatData->kecamatan) }}, {{ Str::title($alamatData->kabupaten) }},
+                    {{ Str::title($alamatData->provinsi) }}, {{ $alamatData->kode_pos }}
+                    <br>
+                    {{ $alamatData->hp }}
+                </div>
             </div>
-        </div>
+        @endforeach
         <div class="col-6">
             <div>
                 <strong>
                     Dari:
                 </strong>
                 <br />
-                Hailuxry
-                Medan Timur, Kota Medan, Sumatera Utara, 20239
+                {{ Str::title($toko->first()->nama) }}, {{ Str::title($toko->first()->alamat) }},
+                {{ Str::title($toko->first()->kabupaten) }},
+                {{ Str::title($toko->first()->provinsi) }}, {{ $toko->first()->kode_pos }}
                 <br>
-                628*******997
+                {{ $toko->first()->hp }}
             </div>
         </div>
     </div>
@@ -102,17 +102,21 @@
                     Jumlah
                 </th>
             </tr>
-            <tr>
-                <td>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam iusto inventore repudiandae earum
-                </td>
-                <td>
-                    1 Set
-                </td>
-                <td>
-                    1 pc
-                </td>
-            </tr>
+            @foreach ($data->orderItem as $orderItemvalue)
+                <tr>
+                    <td>
+                        {{-- @dd($orderItemvalue) --}}
+                        Kategori {{ $orderItemvalue->subVarian->variasi->produk->koleksi->nama }} <br>
+                        {{ Str::limit(str_replace(substr($orderItemvalue->subVarian->variasi->produk->nama, 3, 5), '****', $orderItemvalue->subVarian->variasi->produk->nama), 50) }}
+                    </td>
+                    <td>
+                        {{ $orderItemvalue->subVarian->variasi->nama }} - {{ $orderItemvalue->subVarian->nama }}
+                    </td>
+                    <td>
+                        {{ $orderItemvalue->qty }} Pcs
+                    </td>
+                </tr>
+            @endforeach
         </table>
     </div>
 </div>
