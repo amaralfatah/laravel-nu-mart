@@ -35,6 +35,7 @@
                                 <th>Total Harga</th>
                                 <th>Pembeli</th>
                                 <th>Kasir</th>
+                                <th>Tipe</th>
                             </tr>
                         </thead>
                         <tbody class="table-border-bottom-0">
@@ -60,6 +61,7 @@
                                 <td>Rp 999.000</td>
                                 <td>Ahmad Fauzi</td>
                                 <td>Lecy</td>
+                                <td>Online</td>
                             </tr>
                             <!-- produk -->
                             <tr>
@@ -83,6 +85,7 @@
                                 <td>Rp 999.000</td>
                                 <td>Wahyu Adi</td>
                                 <td>Lecy</td>
+                                <td>Offline</td>
                             </tr>
                             <!-- produk -->
                             <tr>
@@ -106,6 +109,7 @@
                                 <td>Rp 999.000</td>
                                 <td>Amar</td>
                                 <td>Lecy</td>
+                                <td>Offline</td>
                             </tr>
 
                             {{-- modal --}}
