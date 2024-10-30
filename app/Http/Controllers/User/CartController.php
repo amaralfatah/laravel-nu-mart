@@ -18,8 +18,8 @@ class CartController extends Controller
      */
     public function index(Request $request)
     {
-        $lastRoute = Session::get('last_route_cart', 'user.dashboard');
-        $this->storeLastRouteCheckout();
+        // Store full URL instead of route name for product pages
+        $lastRoute = Session::get('last_route_cart', ['url' => route('user.dashboard')]);
 
         $cart = Cart::with(['items' => function ($query) {
             $query->with(['product.fotoproduk', 'variant', 'subVariant'])
@@ -165,9 +165,20 @@ class CartController extends Controller
      */
     public function storeLastRoute()
     {
+        // Ignore service worker requests
+        if (str_contains(request()->getRequestUri(), 'service-worker.js')) {
+            return;
+        }
+
         $currentRouteName = Route::currentRouteName();
+        $currentPath = request()->path();
+
         if (in_array($currentRouteName, ['user.dashboard', 'user.accounts', 'user.products.show'])) {
-            Session::put('last_route_cart', $currentRouteName);
+            $lastRoute = [
+                'name' => $currentRouteName,
+                'url' => url($currentPath)
+            ];
+            Session::put('last_route_cart', $lastRoute);
         }
     }
 

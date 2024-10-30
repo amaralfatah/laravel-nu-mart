@@ -30,7 +30,7 @@
 
 @section('content')
 
-    <x-user-header-main-with-back href="{{ route($lastRoute) }}" />
+    <x-user-header-main-with-back href="{{ isset($lastRoute['url']) ? $lastRoute['url'] : route('user.dashboard') }}" />
 
     <div class="page-content-wrapper">
         <div class="custom-mobile-container container mb-5 bg-white pb-5 pt-3">
