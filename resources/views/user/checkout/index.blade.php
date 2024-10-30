@@ -98,8 +98,9 @@
             <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
             <div class="d-flex flex-column">
                 <div class="d-flex flex-row">
-                    <span class="badge bg-primary me-2 text-white">{{ $alamat->value('label_alamat') }}</span>
-                    <span class="fw-bold">{{ $alamat->value('nama') }}</span>
+                    <span class="badge bg-primary me-2 text-white"
+                        id="labelAlamat">{{ $alamat->value('label_alamat') }}</span>
+                    <span class="fw-bold" id="namaAlamat">{{ $alamat->value('nama') }}</span>
                 </div>
                 <div class="text-muted small truncate">
                     {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
@@ -139,8 +140,11 @@
                 href="#">
                 <i class="bi bi-truck fs-4 me-2"></i>
                 <div>
-                    <span class="fw-bold">JNT Express (Rp 0)</span><br />
-                    <small class="text-muted">Estimasi tiba 6-9 Okt</small>
+                    <span class="fw-bold">Pilih Pengiriman</span><br />
+                    <small class="text-muted" id="deskripsi" style="display: block">
+                        Dapatkan pengiriman cepat dan gratis
+                    </small>
+                    <small class="text-muted" id="kurirInput" style="display: none"></small>
                 </div>
                 <span class="ms-auto"><i class="bi bi-chevron-right text-muted fs-5"></i></span>
             </a>
@@ -254,45 +258,34 @@
 
 <x-user-modal-bottom id="courierModal" title="Metode Pengiriman">
     <!-- Body Content -->
-    <form action="#" method="#">
-        @csrf
-        <!-- SiCepat Gokil -->
+    @php
+        $kurir = \App\Models\Admingudang\DeliveryService::all();
+    @endphp
+    @foreach ($kurir as $kurirItem)
         <div class="voucher-item d-flex justify-content-between align-items-center courier-option mb-3 rounded border p-3"
             style="cursor: pointer;">
             <div class="d-flex flex-column">
-                <label class="fw-bold text-dark" for="courier1" style="font-size: 14px; cursor: pointer;">
-                    SiCepat Gokil (Rp 65.000)
+                <label class="fw-bold text-dark" for="courier{{ $loop->index }}"
+                    style="font-size: 14px; cursor: pointer;">
+                    {{ $kurirItem->nama }} (Rp 0)
                 </label>
-                <small class="text-muted">Estimasi tiba 12-14 Okt</small>
+                <small class="text-muted">
+                    Estimasi tiba {{ \Carbon\Carbon::now()->format('d') }} -
+                    {{ \Carbon\Carbon::now()->addDays(2)->format('d') }}
+                    {{ \Carbon\Carbon::now()->locale('id_ID')->format('F') }}
+                </small>
             </div>
-            <!-- Hidden Radio Button -->
-            <input class="courier-radio" id="courier1" name="courier" type="radio" value="sicepat_gokil"
-                style="display: none;">
-            <!-- Checkmark (Initially hidden) -->
+            <input class="courier-radio" id="courier{{ $loop->index }}" name="courier" type="radio"
+                value="{{ $kurirItem->nama }}" style="display: none;">
             <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
         </div>
+    @endforeach
 
-        <!-- JNT Gokil -->
-        <div class="voucher-item d-flex justify-content-between align-items-center courier-option mb-3 rounded border p-3"
-            style="cursor: pointer;">
-            <div class="d-flex flex-column">
-                <label class="fw-bold text-dark" for="courier2" style="font-size: 14px; cursor: pointer;">
-                    JNT Gokil (Rp 65.000)
-                </label>
-                <small class="text-muted">Estimasi tiba 12-14 Okt</small>
-            </div>
-            <!-- Hidden Radio Button -->
-            <input class="courier-radio" id="courier2" name="courier" type="radio" value="jnt_gokil"
-                style="display: none;">
-            <!-- Checkmark (Initially hidden) -->
-            <i class="bi bi-check2-circle text-success fs-4 checkmark" style="display: none;"></i>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="border-top mt-3">
-            <button class="btn btn-primary w-100 rounded-lg" type="submit">Simpan</button>
-        </div>
-    </form>
+    <!-- Submit Button -->
+    <div class="border-top mt-3">
+        <button onclick="buttonPengiriman()" class="btn btn-primary w-100 rounded-lg" data-bs-dismiss="modal"
+            type="button" aria-label="Close">Simpan</button>
+    </div>
 </x-user-modal-bottom>
 
 {{-- Metode pembayaran --}}
@@ -371,7 +364,7 @@
 
     <!-- Submit Button -->
     <div class="mt-4">
-        <button class="btn btn-success w-100 rounded-lg" data-bs-dismiss="modal" type="submit" aria-label="Close"
+        <button class="btn btn-success w-100 rounded-lg" data-bs-dismiss="modal" type="button" aria-label="Close"
             onclick="buttonPembayaran()">Pilih</button>
     </div>
 
@@ -417,6 +410,18 @@
         charCount.textContent = `${remaining} karakter tersisa`;
     }
 
+    function buttonPengiriman() {
+        kurirTerpilih = document.querySelector('input[name="courier"]:checked');
+        if (kurirTerpilih) {
+            document.getElementById('kurirInput').textContent = kurirTerpilih.value;
+            document.getElementById('kurirInput').style.display = 'block';
+            document.getElementById('deskripsi').style.display = 'none';
+        } else {
+            document.getElementById('deskripsi').style.display = 'block';
+            document.getElementById('kurirInput').style.display = 'none';
+        }
+    }
+
     function buttonCatatan() {
         catatan = document.getElementById('catatan').value = "";
         catatamanModal = document.getElementById('catatanModal').value;
@@ -445,8 +450,33 @@
 
     function submitForm() {
         const totalPriceElement = document.querySelector('.totalPrice');
-        const totalPrice = totalPriceElement ? totalPriceElement.textContent.replace(/[^0-9]/g, '') :
-            '0';
+        const totalPrice = totalPriceElement ? totalPriceElement.textContent.replace(/[^0-9]/g, '') : '0';
+
+        if (@json($alamat->where('is_active', true)->first()) == null) {
+            Toastify({
+                text: "Silahkan pilih alamat terlebih dahulu!",
+                duration: 3000,
+                close: false,
+                gravity: "top",
+                position: 'center',
+                backgroundColor: "#28a745", // Green color
+                style: {
+                    fontSize: '16px',
+                    fontFamily: 'inherit',
+                    borderRadius: '0.5rem',
+                    maxWidth: '90vw',
+                    margin: '0.5rem',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                }
+            }).showToast();
+
+            setTimeout(() => {
+                window.location.href = `{{ url('account/settings/addresses') }}`;
+            }, 1000);
+        }
 
         const data = {
             // Order
@@ -455,9 +485,9 @@
             total_price: totalPrice, // Dynamic total price
             discount_price: null,
             final_price: totalPrice, // Assuming no discount applied
-            payment_method: document.getElementById('pembayaranInput').value,
+            payment_method: document.getElementById('pembayaranInput').value || null,
             status: 'dikemas',
-            shipping_method: 'JNT Express',
+            shipping_method: document.getElementById('kurirInput').textContent || null,
             type: 'online',
             // Order item
             product_id: `{{ $produk->value('id') }}`,
@@ -470,49 +500,102 @@
             total: totalPrice, // Dynamic total price
         };
 
-        console.log(data);
-
-        fetch(`{{ url('checkout/post') }}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify(data),
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
+        if (data.payment_method == null) {
+            return Toastify({
+                text: "Pilih metode pembayaran belanja kamu!",
+                duration: 3000,
+                close: false,
+                gravity: "top",
+                position: 'center',
+                backgroundColor: "#f3616d",
+                style: {
+                    fontSize: '16px',
+                    fontFamily: 'inherit',
+                    borderRadius: '0.5rem',
+                    maxWidth: '90vw',
+                    margin: '0.5rem',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
                 }
-                return response.json();
-            })
-            .then(responseData => {
-                // Menampilkan notifikasi terlebih dahulu
-                Toastify({
-                    text: "Pembayaran berhasil!",
-                    duration: 3000,
-                    close: true,
-                    gravity: "top", // "top" or "bottom"
-                    position: 'right', // "left", "center" or "right"
-                    backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)",
-                }).showToast();
+            }).showToast();
+        } else if (data.shipping_method == null) {
+            return Toastify({
+                text: "Pilih metode pengiriman!",
+                duration: 3000,
+                close: false,
+                gravity: "top",
+                position: 'center',
+                backgroundColor: "#f3616d",
+                style: {
+                    fontSize: '16px',
+                    fontFamily: 'inherit',
+                    borderRadius: '0.5rem',
+                    maxWidth: '90vw',
+                    margin: '0.5rem',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                }
+            }).showToast();
+        } else {
+            fetch(`{{ url('checkout/post') }}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify(data),
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(responseData => {
+                    // Menampilkan notifikasi terlebih dahulu
+                    Toastify({
+                        text: "Pembayaran berhasil!",
+                        duration: 3000,
+                        close: false,
+                        gravity: "top",
+                        position: window.innerWidth >= 576 ? 'right' :
+                        'center', // "left", "center" or "right"
+                        style: {
+                            fontSize: '16px',
+                            fontFamily: 'inherit',
+                            borderRadius: '0.5rem',
+                            maxWidth: '90vw',
+                            margin: '0.5rem',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                        },
+                        backgroundColor: "#00b09b",
+                    }).showToast();
 
-                // Mengalihkan halaman setelah delay sesuai durasi notifikasi
-                setTimeout(() => {
-                    window.location.href = `{{ url('transactions/') }}`;
-                }, 1000); // 3000 ms = 3 detik
+                    // Mengalihkan halaman setelah delay sesuai durasi notifikasi
+                    setTimeout(() => {
+                        window.location.href = `{{ url('transactions/') }}`;
+                    }, 1000); // 3000 ms = 3 detik
 
-            })
-            .catch(error => {
-                Toastify({
-                    text: "Terjadi kesalahan saat memproses pembayaran.",
-                    duration: 3000,
-                    close: true,
-                    gravity: "top",
-                    position: 'right',
-                    backgroundColor: "linear-gradient(to right, #FF5F6D, #FFC371)",
-                }).showToast();
-            });
+                })
+                .catch(error => {
+                    Toastify({
+                        text: "Terjadi kesalahan saat memproses pembayaran.",
+                        duration: 3000,
+                        close: true,
+                        gravity: "top",
+                        position: 'right',
+                        backgroundColor: "linear-gradient(to right, #FF5F6D, #FFC371)",
+                    }).showToast();
+                });
+        }
+
     }
 </script>
 <script>

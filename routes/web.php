@@ -15,7 +15,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Kasir\CashierController;
 use App\Http\Controllers\Kasir\DashboardController as KasirDashboardController;
 use App\Http\Controllers\Kasir\OrderController;
@@ -63,7 +62,6 @@ Route::middleware('mobileApps')->group(function () {
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
         Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
-        Route::post('tes', [UserProductController::class, 'tes'])->name('user.products.tes');
         Route::get('koleksi/{slug}', [UserCollectionController::class, 'index'])->name('user.collections.show');
     });
     Route::get('/contents', [UserContentController::class, 'index'])->name('user.contents');
@@ -198,6 +196,8 @@ Route::middleware('role:kasir')->group(function () {
             Route::prefix('pesanan-masuk')->group(function () {
                 route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
                 route::put('/', [OrderController::class, 'update'])->name('kasir.management-pesanan.pesanan-masuk.update');
+                Route::get('detail/{id}', [OrderController::class, 'show'])->name('kasir.management-pesanan.pesanan-masuk.detail');
+                Route::get('resi-print/{id}', [OrderController::class, 'resi'])->name('kasir.management-pesanan.pesanan-masuk.resi-print');
             });
             Route::prefix('pos')->group(function () {
                 Route::prefix('api')->group(function () {

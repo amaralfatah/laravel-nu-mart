@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('order_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->string('invoice')->default('0');
             $table->string('catatan')->nullable();
             $table->decimal('total_price', 10, 2);
             $table->decimal('discount_price', 10, 2)->nullable();

@@ -10,7 +10,8 @@
             </div>
             <div class="modal-footer d-flex justify-content-end">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                <a href="{{ route('orders.resi', 1) }}" target="_blank" class="btn btn-primary-custom">Print</a>
+                <a href="{{ route('kasir.management-pesanan.pesanan-masuk.resi-print', ['id' => $data->id]) }}"
+                    target="_blank" class="btn btn-primary-custom">Print</a>
             </div>
         </div>
     </div>
