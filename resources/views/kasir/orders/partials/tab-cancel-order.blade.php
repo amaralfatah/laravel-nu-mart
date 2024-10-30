@@ -87,8 +87,9 @@
                         @endswitch
                     </td>
                     <td>
-                        @if ($order->user->foto)
-                            <img class="rounded-circle" src="{{ asset('storage/' . $order->user->foto) }}"
+                        @if ($order->user->profile_picture)
+                            <img class="rounded-circle"
+                                src="{{ asset('storage/profile_pictures/' . $order->user->profile_picture) }}"
                                 alt="foto {{ $order->user->name }}" width="35px">
                         @else
                             <img class="rounded-circle" src="{{ asset('sneat/assets/img/avatars/1.png') }}"

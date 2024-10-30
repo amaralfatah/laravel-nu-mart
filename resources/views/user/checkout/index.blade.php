@@ -476,6 +476,7 @@
             setTimeout(() => {
                 window.location.href = `{{ url('account/settings/addresses') }}`;
             }, 1000);
+            return;
         }
 
         const data = {

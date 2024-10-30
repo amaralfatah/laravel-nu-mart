@@ -86,53 +86,56 @@
                                 <span class="badge rounded-pill bg-label-secondary">{{ $order->status }}</span>
                         @endswitch
                     </td>
-                    <td>
-                        @if ($order->user->foto)
-                            <img class="rounded-circle" src="{{ asset('storage/' . $order->user->foto) }}"
+                    <<td>
+                        @if ($order->user->profile_picture)
+                            <img class="rounded-circle"
+                                src="{{ asset('storage/profile_pictures/' . $order->user->profile_picture) }}"
                                 alt="foto {{ $order->user->name }}" width="35px">
                         @else
                             <img class="rounded-circle" src="{{ asset('sneat/assets/img/avatars/1.png') }}"
                                 alt="default avatar" width="35px">
                         @endif
                         <span>{{ $order->user->name }}</span>
-                    </td>
-                    <td>
-                        <a class="fw-bold me-3 text-black"
-                            href="{{ route('kasir.management-pesanan.pesanan-masuk.detail', ['id' => $order->id]) }}">Detail</a>
+                        </td>
+                        <td>
+                            <a class="fw-bold me-3 text-black"
+                                href="{{ route('kasir.management-pesanan.pesanan-masuk.detail', ['id' => $order->id]) }}">Detail</a>
 
-                        @if ($order->status == 'menunggu_konfirmasi')
-                            <form class="d-inline"
-                                action="{{ route('kasir.management-pesanan.pesanan-masuk.update') }}" method="POST">
-                                @csrf
-                                @method('PUT')
-                                <input name="order_id" type="hidden" value="{{ $order->id }}">
-                                <input name="status" type="hidden" value="dikemas">
-                                <button class="btn btn-link text-primary-custom fw-bold p-0" type="submit">
-                                    Kemas
-                                </button>
-                            </form>
-                        @endif
+                            @if ($order->status == 'menunggu_konfirmasi')
+                                <form class="d-inline"
+                                    action="{{ route('kasir.management-pesanan.pesanan-masuk.update') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method('PUT')
+                                    <input name="order_id" type="hidden" value="{{ $order->id }}">
+                                    <input name="status" type="hidden" value="dikemas">
+                                    <button class="btn btn-link text-primary-custom fw-bold p-0" type="submit">
+                                        Kemas
+                                    </button>
+                                </form>
+                            @endif
 
-                        @if ($order->status == 'dikemas')
-                            <form class="d-inline"
-                                action="{{ route('kasir.management-pesanan.pesanan-masuk.update') }}" method="POST">
-                                @csrf
-                                @method('PUT')
-                                <input name="order_id" type="hidden" value="{{ $order->id }}">
-                                <input name="status" type="hidden" value="dikirim">
-                                <button class="btn btn-link text-primary-custom fw-bold p-0" type="submit">
-                                    Kirim
-                                </button>
-                            </form>
-                        @endif
+                            @if ($order->status == 'dikemas')
+                                <form class="d-inline"
+                                    action="{{ route('kasir.management-pesanan.pesanan-masuk.update') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method('PUT')
+                                    <input name="order_id" type="hidden" value="{{ $order->id }}">
+                                    <input name="status" type="hidden" value="dikirim">
+                                    <button class="btn btn-link text-primary-custom fw-bold p-0" type="submit">
+                                        Kirim
+                                    </button>
+                                </form>
+                            @endif
 
-                        @if (in_array($order->status, ['pengembalian_pending', 'pengembalian_diproses']))
-                            <a class="text-primary-custom fw-bold" data-bs-toggle="modal"
-                                data-bs-target="#confirmationReturnOrder" data-order-id="{{ $order->id }}"
-                                href="#!">Proses
-                                Pengembalian</a>
-                        @endif
-                    </td>
+                            @if (in_array($order->status, ['pengembalian_pending', 'pengembalian_diproses']))
+                                <a class="text-primary-custom fw-bold" data-bs-toggle="modal"
+                                    data-bs-target="#confirmationReturnOrder" data-order-id="{{ $order->id }}"
+                                    href="#!">Proses
+                                    Pengembalian</a>
+                            @endif
+                        </td>
                 </tr>
             @endif
         @endforeach

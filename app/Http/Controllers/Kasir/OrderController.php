@@ -12,7 +12,7 @@ class OrderController extends Controller
 
     public function get()
     {
-        $orders = OrderModel::all();
+        $orders = OrderModel::showByID();
         return view('kasir.orders.index', compact('orders'));
     }
 
