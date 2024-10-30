@@ -178,7 +178,7 @@ class ProductController extends Controller
             }
             $hasName                = $request->file('foto_produk')->hashName();
             $request->file('foto_produk')->move(public_path('fotoproduk'), $hasName);
-            dump(FotoProdukModel::updateData($id, ['nama' => $hasName]));
+            FotoProdukModel::updateData($id, ['nama' => $hasName]);
         }
 
         if ($request->hasFile('video_produk')) {
