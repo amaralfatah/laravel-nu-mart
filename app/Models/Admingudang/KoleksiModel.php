@@ -23,7 +23,7 @@ class KoleksiModel extends Model
     }
 
     public static function showDataBySlug($slug) {
-        return KoleksiModel::with('product.variasi.subVariasi','product.fotoProduk', 'product.user')->where('slug', $slug)->latest()->get();
+        return KoleksiModel::with('product.variasi.subVariasi','product.fotoProduk', 'product.user')->where('slug', $slug)->get();
     }
 
     public static function tambahData($data) {

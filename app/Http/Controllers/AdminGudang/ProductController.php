@@ -217,8 +217,14 @@ class ProductController extends Controller
             'nama_sub_varian' => 'required',
             'harga_jual'    => 'required',
             'harga_beli'    => 'required',
-            'stok'          => 'required',
+            // 'stok'          => 'required',
         ]);
-        return $this->adminGudang->JsonUpdate($varian_id, $subVarian_id, $request->except(['_token']));
+
+        try {
+            $this->adminGudang->JsonUpdate($varian_id, $subVarian_id, $request->except(['_token']));
+            return response()->json(['status' => 'success', 'message' => 'Data Berhasil Disimpan']);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 'error', 'message' => $th->getMessage()]);
+        }
     }
 }

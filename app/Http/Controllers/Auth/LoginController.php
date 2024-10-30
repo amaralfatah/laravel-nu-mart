@@ -19,11 +19,10 @@ class LoginController extends Controller
     public function handleLogin(Request $request)
     {
         $request->validate([
-            'email'     => 'required|exists:users,email|min:5|max:30',
+            'email'     => 'required|min:5|max:30',
             'password'  => 'required|min:5',
         ], [
             'email.required'    => 'Email wajib diisi',
-            'email.exists'      => 'Email tidak terdaftar',
             'email.min'         => 'Email minimal 5 karakter',
             'email.max'         => 'Email maksimal 30 karakter',
             'password.required' => 'Password wajib diisi',

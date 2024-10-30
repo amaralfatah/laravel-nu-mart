@@ -95,20 +95,22 @@
         <!-- Address Section -->
         <a class="d-flex align-items-center mb-4 rounded rounded-lg border border p-3"
             href="{{ route('user.addresses') }}">
-            <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
-            <div class="d-flex flex-column">
-                <div class="d-flex flex-row">
-                    <span class="badge bg-primary me-2 text-white"
-                        id="labelAlamat">{{ $alamat->value('label_alamat') }}</span>
-                    <span class="fw-bold" id="namaAlamat">{{ $alamat->value('nama') }}</span>
+            @isset($alamat)
+                <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
+                <div class="d-flex flex-column">
+                    <div class="d-flex flex-row">
+                        <span class="badge bg-primary me-2 text-white"
+                            id="labelAlamat">{{ $alamat->value('label_alamat') }}</span>
+                        <span class="fw-bold" id="namaAlamat">{{ $alamat->value('nama') }}</span>
+                    </div>
+                    <div class="text-muted small truncate">
+                        {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
+                    </div>
                 </div>
-                <div class="text-muted small truncate">
-                    {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
+                <div class="text-muted ms-auto">
+                    <i class="bi bi-chevron-right fs-5"></i>
                 </div>
-            </div>
-            <div class="text-muted ms-auto">
-                <i class="bi bi-chevron-right fs-5"></i>
-            </div>
+            @endisset
         </a>
         <!-- PRODUK -->
         <span class="fs-5 fw-bold text-dark">Data Pesanan</span>

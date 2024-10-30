@@ -177,7 +177,7 @@
                                             <th>Variasi 2</th>
                                             <th>Harga Beli</th>
                                             <th>Harga Jual</th>
-                                            <th>Stok</th>
+                                            {{-- <th>Stok</th> --}}
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
@@ -208,10 +208,10 @@
                                                         <input type="text" id="subVariasi_harga_jual"
                                                             value="{{ $subVariasi->harga_jual ?? 0 }}">
                                                     </td>
-                                                    <td>
+                                                    {{-- <td>
                                                         <input type="text" id="subVariasi_stok"
                                                             value="{{ $subVariasi->stok ?? 0 }}">
-                                                    </td>
+                                                    </td> --}}
                                                     <td>
                                                         <button type="button"
                                                             class="btn btn-sm btn-primary btn-edit rounded">

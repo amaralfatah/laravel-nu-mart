@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('koleksi_models', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('nama');
+            $table->string('nama')->unique();
             $table->string('icon')->default('default.jpg');
-            $table->string('slug');
+            $table->string('slug')->unique();
             $table->timestamps();
         });
     }

@@ -24,12 +24,6 @@
                 </div>
                 <!-- /Logo -->
                 <div class="text-center">
-                    @if (session('success'))
-                        <h3 class="fw-bold mb-2 text-primary">{{ session('success') }}</h3>
-                    @else
-                        <h3 class="fw-bold mb-2">Selamat Datang Kembali</h3>
-                    @endif
-
                     <p class="mb-4">Silahkan Masuk Ke Akun Anda</p>
                 </div>
 
@@ -44,9 +38,9 @@
                     @endif
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="email" name="email"
-                            value="{{ $rememberDeviceDecoded ? $rememberDeviceDecoded->email : '' }}"
-                            placeholder="Masukan email" autofocus />
+                        <input type="email" class="form-control" id="email" name="email"
+                            value="{{ $rememberDeviceDecoded ? $rememberDeviceDecoded->email : old('email') }}"
+                            placeholder="Masukan email" autofocus required />
                     </div>
                     <div class="form-password-toggle mb-3">
                         <div class="d-flex justify-content-between">
@@ -59,7 +53,7 @@
                             <input type="password" id="password" class="form-control" name="password"
                                 value="{{ $rememberDeviceDecoded ? $rememberDeviceDecoded->password : '' }}"
                                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                                aria-describedby="password" />
+                                aria-describedby="password" required />
                             <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
                         </div>
                     </div>

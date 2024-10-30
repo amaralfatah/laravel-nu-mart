@@ -135,7 +135,7 @@
                     let subVariasiNama = row.querySelector('#subVariasi_nama').value;
                     let hargaBeli = row.querySelector('#subVariasi_harga_beli').value;
                     let hargaJual = row.querySelector('#subVariasi_harga_jual').value;
-                    let stok = row.querySelector('#subVariasi_stok').value;
+                    // let stok = row.querySelector('#subVariasi_stok').value;
 
                     // Data to send
                     let data = {
@@ -144,7 +144,7 @@
                         nama_sub_varian: subVariasiNama,
                         harga_jual: hargaJual,
                         harga_beli: hargaBeli,
-                        stok: stok
+                        // stok: ''
                     };
 
                     // Kirim request dengan fetch
@@ -158,27 +158,14 @@
                         })
                         .then(response => response.json())
                         .then(data => {
-                            if (data.success) {
-                                // Tampilkan notifikasi sukses
-                                Toastify({
-                                    text: data.message,
-                                    duration: 3000,
-                                    close: true,
-                                    gravity: "top",
-                                    position: "right",
-                                    backgroundColor: "#4fbe87",
-                                }).showToast();
-                            } else {
-                                // Tampilkan pesan kesalahan
-                                Toastify({
-                                    text: data.message,
-                                    duration: 3000,
-                                    close: true,
-                                    gravity: "top",
-                                    position: "right",
-                                    backgroundColor: "#f3616d",
-                                }).showToast();
-                            }
+                            Toastify({
+                                text: data.message,
+                                duration: 3000,
+                                close: true,
+                                gravity: "top",
+                                position: "right",
+                                backgroundColor: "#4fbe87",
+                            }).showToast();
                         })
                         .catch(error => {
                             // Tampilkan notifikasi error

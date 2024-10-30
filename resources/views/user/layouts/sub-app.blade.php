@@ -17,7 +17,8 @@
     <title>@yield('title') - NU Mart</title>
 
     @include('user.layouts.sections.styles') @stack('styles')
-    @stack('head-scripts') @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head-scripts')
+    {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
 </head>
 
 <body>

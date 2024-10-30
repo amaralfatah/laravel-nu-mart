@@ -12,21 +12,21 @@
             @if ($data->isNotEmpty())
                 <div class="row">
                     @foreach ($data as $koleksi)
-                        @forelse ($koleksi->product as $produk)
+                        @foreach ($koleksi->product as $produk)
                             <div class="col-6 col-sm-6 col-lg-3 mb-4">
                                 <x-user-product-card id="{{ $produk->id }}" title="{{ $produk->nama }}"
-                                    salePrice="{{ $produk->variasi[0]->subVariasi[0]->harga_jual ?? 0 }}"
+                                    salePrice="{{ $produk->variasi->first()->subVariasi->first()->harga_jual ?? 0 }}"
                                     originalPrice="0" rating="{{ number_format(rand(45, 50) / 10, 1) }}"
                                     ratingCount="{{ rand(50, 200) }}"
-                                    imageUrl="{{ asset('fotoproduk/' . ($produk->fotoproduk[0]->nama ?? 'default.jpg')) }}"
+                                    imageUrl="{{ asset('fotoproduk/' . ($produk->fotoproduk->first()->nama ?? 'default.jpg')) }}"
                                     link="{{ route('user.products.show', $produk->slug) }}" :isFavorite="true" />
                             </div>
-                        @empty
-                            <div class="col-12">
-                                <div class="alert alert-info">Tidak ada produk tersedia.</div>
-                            </div>
-                        @endforelse
+                        @endforeach
                     @endforeach
+                </div>
+            @else
+                <div class="col-12">
+                    <div class="alert alert-info">Tidak ada produk di koleksi ini.</div>
                 </div>
             @endif
         </div>

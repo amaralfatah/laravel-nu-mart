@@ -21,9 +21,9 @@ class CollectionController extends Controller
 
     public function update(Request $request, $id) {
         $request->validate([
-            'nama'  => 'required|min:3|max:100',
-            'slug'  => 'required|min:3|max:100',
-            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'nama'  => 'required|min:3|max:100|unique:koleksi_models,nama',
+            'slug'  => 'required|min:3|max:100|unique:koleksi_models,slug',
+            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
         ]);
 
         $data = $request->except(['_token', 'icon', 'old_icon']);
@@ -43,9 +43,9 @@ class CollectionController extends Controller
 
     public function post(Request $request) {
         $request->validate([
-            'nama'  => 'required|min:3|max:100',
-            'slug'  => 'required|min:3|max:100',
-            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'nama'  => 'required|min:3|max:100|unique:koleksi_models,nama',
+            'slug'  => 'required|min:3|max:100|unique:koleksi_models,slug',
+            'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
         ]);
 
         $data = $request->except(['_token', 'icon']);
