@@ -4,6 +4,7 @@ namespace App\Models\Admingudang;
 
 use App\Models\PenyesuaianStokModel;
 use App\Models\User;
+use App\Models\User\FavoriteModel;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,17 +33,21 @@ class ProdukModel extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function favorite() {
+        return $this->hasMany(FavoriteModel::class, 'product_id');
+    }
     public static function showData($id = null)
     {
         if ($id) {
-            return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->find($id);
+            return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user', 'favorite')->find($id);
         }
-        return ProdukModel::with(['variasi.subVariasi', 'koleksi', 'fotoProduk', 'user'])->latest()->get();
+        return ProdukModel::with(['variasi.subVariasi', 'koleksi', 'fotoProduk', 'user', 'favorite'])->latest()->get();
     }
 
     public static function showDataBySlug($slug)
     {
-        return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user')->where('slug', $slug)->latest()->get();
+        return ProdukModel::with('variasi.subVariasi', 'koleksi', 'fotoProduk', 'user', 'favorite')->where('slug', $slug)->latest()->get();
     }
 
     public static function tambahData($data)

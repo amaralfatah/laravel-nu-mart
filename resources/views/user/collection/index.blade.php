@@ -5,9 +5,6 @@
 
 <x-user-header-main-with-back href="{{ route('user.dashboard') }}" action="#" />
 
-@php
-    // dd($data);
-@endphp
 <div class="mt-5">
     <div class="custom-container container">
         <div class="d-flex flex-column mt-2">

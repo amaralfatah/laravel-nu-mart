@@ -465,7 +465,7 @@
                     fontFamily: 'inherit',
                     borderRadius: '0.5rem',
                     maxWidth: '90vw',
-                    margin: '0.5rem',
+                    margin: '0.5rem auto',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
@@ -514,7 +514,7 @@
                     fontFamily: 'inherit',
                     borderRadius: '0.5rem',
                     maxWidth: '90vw',
-                    margin: '0.5rem',
+                    margin: '0.5rem auto',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
@@ -534,7 +534,7 @@
                     fontFamily: 'inherit',
                     borderRadius: '0.5rem',
                     maxWidth: '90vw',
-                    margin: '0.5rem',
+                    margin: '0.5rem auto',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
@@ -570,12 +570,12 @@
                             fontFamily: 'inherit',
                             borderRadius: '0.5rem',
                             maxWidth: '90vw',
-                            margin: '0.5rem',
+                            margin: '0.5rem auto',
                             display: 'flex',
                             justifyContent: 'center',
                             alignItems: 'center',
                             minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
-                        },
+                        }
                         backgroundColor: "#00b09b",
                     }).showToast();
 

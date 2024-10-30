@@ -4,6 +4,8 @@ namespace App\Http\Controllers\User;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\User\FavoriteModel;
+use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
@@ -12,15 +14,13 @@ class FavoriteController extends Controller
      */
     public function index()
     {
-        return view('user.favorite.index');
+        return view('user.favorite.index', ['data' => FavoriteModel::showByidUser(Auth::user()->id)->latest()->get()]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
-        //
+
     }
 
     /**
@@ -28,7 +28,17 @@ class FavoriteController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            $request->validate([
+                'user_id'       => 'required|exists:users,id',
+                'product_id'    => 'required|exists:produk_models,id',
+            ]);
+
+            FavoriteModel::create($request->all());
+            return response()->json(['success' => true, 'message' => 'Ditambahkan ke whishlist!'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
     }
 
     /**
@@ -60,6 +70,11 @@ class FavoriteController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        try {
+            FavoriteModel::where('product_id', $id)->delete();
+            return response()->json(['success' => true, 'message' => 'Produk dihapus dari whishlist.'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()], 500);
+        }
     }
 }

@@ -58,7 +58,6 @@ Route::middleware('sesiFalse')->group(function () {
 
 // Mobile
 Route::middleware('mobileApps')->group(function () {
-    // DASHBOARD
     Route::get('/', [UserDashboardController::class, 'index'])->name('user.dashboard');
     Route::prefix('produk')->group(function () {
         Route::get('{slug}', [UserProductController::class, 'show'])->name('user.products.show');
@@ -81,6 +80,11 @@ Route::middleware('role:user')->group(function () {
         Route::get('/', [UserCheckoutController::class, 'index'])->name('user.checkouts'); // bug last route
         Route::post('/post', [UserCheckoutController::class, 'post']);
     });
+    Route::prefix('favorites')->group(function () {
+        Route::get('/', [UserFavoriteController::class, 'index'])->name('user.favorites');
+        Route::post('/', [UserFavoriteController::class, 'store']);
+        Route::delete('{id}', [UserFavoriteController::class, 'destroy']);
+    });
     Route::prefix('account')->group(function () {
         Route::get('/', [UserAccountController::class, 'index'])->name('user.accounts');
         Route::get('/accounts/edit', [UserAccountController::class, 'edit'])->name('user.accounts.edit');
@@ -100,8 +104,11 @@ Route::middleware('role:user')->group(function () {
                     Route::post('/', [UserAddressController::class, 'store'])->name('user.addresses.store');
                     Route::delete('/', [UserAddressController::class, 'store'])->name('user.addresses.delete');
                 });
-                Route::get('/edit', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
-                Route::get('/edit-map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+                Route::prefix('edit')->group(function () {
+                    Route::get('/', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
+                    Route::get('/map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
+                });
+
             });
         });
     });
@@ -182,8 +189,6 @@ Route::middleware('role:admingudang')->group(function () {
     });
 });
 
-Route::middleware('role:admin')->group(function () {});
-
 Route::middleware('role:manager')->group(function () {});
 
 Route::middleware('role:kasir')->group(function () {
@@ -233,8 +238,6 @@ Route::get('/carts', [UserCartController::class, 'index'])->name('user.carts');
 // Notification
 Route::get('/notifications', [UserNotificationController::class, 'index'])->name('user.notifications');
 
-// Favorite
-Route::get('/favorites', [UserFavoriteController::class, 'index'])->name('user.favorites');
 // END DASHBOARD
 
 // payment

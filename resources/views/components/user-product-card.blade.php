@@ -19,6 +19,7 @@
                 Rp{{ number_format($originalPrice, 2, ',', '.') }}
             </span>
         </p>
+        {{-- RATING --}}
         {{-- <div class="d-flex align-items-center gap-1">
             <img src="{{ asset('affan/icons/star-circle.svg') }}" alt="Star" style="width: 18px;" />
             <span class="fs-6 text-muted">
@@ -26,6 +27,7 @@
                 <small>({{ $ratingCount }})</small>
             </span>
         </div> --}}
+        {{-- END RATING --}}
     </div>
 </div>
 
