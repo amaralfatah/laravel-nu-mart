@@ -193,6 +193,8 @@ Route::middleware('role:kasir')->group(function () {
             Route::prefix('pesanan-masuk')->group(function () {
                 route::get('/', [OrderController::class, 'get'])->name('kasir.management-pesanan.pesanan-masuk.get');
                 route::put('/', [OrderController::class, 'update'])->name('kasir.management-pesanan.pesanan-masuk.update');
+                Route::get('detail/{id}', [OrderController::class, 'show'])->name('kasir.management-pesanan.pesanan-masuk.detail');
+                Route::get('resi-print/{id}', [OrderController::class, 'resi'])->name('kasir.management-pesanan.pesanan-masuk.resi-print');
             });
             Route::prefix('pos')->group(function () {
                 Route::prefix('api')->group(function () {

@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('jasa_pengirimans', function (Blueprint $table) {
-            $table->id();
+        Schema::create('delivery_services', function (Blueprint $table) {
+            $table->uuid('id')->primary();
             $table->string('nama');
             $table->timestamps();
         });
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('jasa_pengirimans');
+        Schema::dropIfExists('delivery_services');
     }
 };

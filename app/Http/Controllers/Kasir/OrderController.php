@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Kasir;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pengaturan\TokoModel;
 use App\Models\User\OrderModel;
 use Illuminate\Http\Request;
 
@@ -13,13 +14,6 @@ class OrderController extends Controller
     {
         $orders = OrderModel::all();
         return view('kasir.orders.index', compact('orders'));
-    }
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        return view('kasir.orders.index');
     }
 
     /**
@@ -41,9 +35,11 @@ class OrderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        return view('kasir.orders.show');
+        return view('kasir.orders.show', [
+            'data' => OrderModel::showByID($id)
+        ]);
     }
 
     /**
@@ -65,13 +61,9 @@ class OrderController extends Controller
                 'order_id' => 'required|exists:order_models,id',
                 'status' => 'required|in:dikemas,dikirim,selesai'
             ]);
-
-            // Find and update the order
-            $order = OrderModel::findOrFail($request->order_id);
-            $order->status = $request->status;
-            $order->save();
-
-            return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui');
+            if (OrderModel::find($request->order_id)->update(['status' => $request->status])) {
+                return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui');
+            }
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Gagal mengubah status pesanan');
         }
@@ -85,8 +77,11 @@ class OrderController extends Controller
         //
     }
 
-    public function resi(string $id)
+    public function resi($id)
     {
-        return view('kasir.orders.print-resi');
+        return view('kasir.orders.print-resi', [
+            'data' => OrderModel::showByID($id),
+            'toko' => TokoModel::all()
+        ]);
     }
 }
