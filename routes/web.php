@@ -108,7 +108,6 @@ Route::middleware('role:user')->group(function () {
                     Route::get('/', [UserAddressController::class, 'edit'])->name('user.addresses.edit');
                     Route::get('/map', [UserAddressController::class, 'editMap'])->name('user.addresses.edit-map');
                 });
-
             });
         });
     });
@@ -117,8 +116,7 @@ Route::middleware('role:user')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/add', 'addToCart')->name('add');
             Route::patch('/items/{cartItem}/quantity', 'updateQuantity')->name('update-quantity');
-            Route::delete('/items/{cartItem}', 'removeItem')->name('remove-item');
-            Route::post('/update-selections', 'updateSelections')->name('update-selections');
+            route::delete('/{cartItem}', 'removeItem')->name('remove');
         });
     });
 });

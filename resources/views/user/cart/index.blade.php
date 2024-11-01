@@ -34,6 +34,13 @@
 
     <div class="page-content-wrapper">
         <div class="custom-mobile-container container mb-5 bg-white pb-5 pt-3">
+
+            @if (session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h5 class="fw-bold m-0">Keranjang Belanja</h5>
@@ -52,43 +59,71 @@
 
             <div class="col" style="margin-top: 32px">
                 @forelse($cart->items as $item)
-                    <div class="product-item d-flex align-items-center justify-content-start border-bottom mb-3 p-3">
+                    <div class="product-item d-flex align-items-center justify-content-between border-bottom mb-3 p-3"
+                        style="background-color: #fff; transition: transform 0.2s ease;">
                         <!-- Checkbox -->
-                        <input class="form-check-input product-checkbox mt-1" data-id="{{ $item->id }}" type="checkbox"
-                            style="transform: scale(1.3)" {{ $item->selected ? 'checked' : '' }} onchange="updateTotal()" />
+                        <div class="form-check">
+                            <input class="form-check-input product-checkbox" data-id="{{ $item->id }}" type="checkbox"
+                                style="transform: scale(1.3); border-color: #6c757d; background-color: transparent;"
+                                {{ $item->selected ? 'checked' : '' }} onchange="updateTotal()">
+                        </div>
 
                         <!-- Gambar Produk -->
                         <img class="ms-3 rounded"
                             src="{{ asset('fotoproduk/' . $item->product->fotoproduk->first()->nama) }}"
-                            alt="{{ $item->product->nama }}" style="object-fit: cover; width: 80px; height: 80px" />
+                            alt="{{ $item->product->nama }}" style="object-fit: cover; width: 80px; height: 80px;">
 
                         <!-- Detail Produk -->
                         <div class="flex-grow-1 ms-3">
-                            <p class="fs-6 text-dark mb-0">{{ $item->product->nama }}</p>
-                            <span class="text-muted" style="font-size: 14px">
-                                {{ $item->variant->nama }} - {{ $item->subVariant->nama }}
-                            </span>
+                            <div class="d-flex flex-row">
+                                <div class="flex-grow-1">
+                                    <p class="fs-6 text-dark mb-0" style="font-weight: 500;">{{ $item->product->nama }}</p>
+                                    <span class="text-muted" style="font-size: 14px;">
+                                        {{ $item->variant->nama }} - {{ $item->subVariant->nama }}
+                                    </span>
+                                </div>
+
+                                <!-- Tombol Hapus -->
+                                <div class="dropdown" style="line-height: 1;">
+                                    <button class="btn btn-sm btn-icon" data-bs-toggle="dropdown" type="button"
+                                        aria-expanded="false">
+                                        <i class="bi bi-three-dots-vertical" style="font-size: 18px;"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <form action="{{ route('user.cart.remove', $item) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="dropdown-item text-danger" type="submit">
+                                                    <i class="bi bi-trash me-2"></i>Hapus
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="d-flex justify-content-between align-items-center mt-2">
-                                <p class="fw-bold text-danger fs-14px mb-1">
+                                <p class="text-danger mb-1" style="font-size: 16px; font-weight: 600;">
                                     {{ $item->price }}
                                 </p>
                                 <!-- Tombol Kuantitas -->
-                                <div class="d-flex align-items-center gap-2">
-                                    <button class="btn btn-sm btn-outline-primary"
+                                <div class="d-flex align-items-center rounded border" style="width: fit-content;">
+                                    <button class="btn btn-sm pe-1 ps-2" style="line-height: 1;"
                                         onclick="updateQuantity('{{ $item->id }}', 'decrease')">
-                                        −
+                                        <i class="bi bi-dash text-primary" style="font-size: 16px;"></i>
                                     </button>
-                                    <span class="fw-bold quantity fs-14px" data-id="{{ $item->id }}"
-                                        data-price="{{ $item->price }}">
+                                    <span class="quantity px-2" data-id="{{ $item->id }}"
+                                        data-price="{{ $item->price }}" style="font-size: 16px;">
                                         {{ $item->qty }}
                                     </span>
-                                    <button class="btn btn-sm btn-primary"
+                                    <button class="btn btn-sm pe-2 ps-1" style="line-height: 1;"
                                         onclick="updateQuantity('{{ $item->id }}', 'increase')">
-                                        +
+                                        <i class="bi bi-plus text-primary" style="font-size: 16px;"></i>
                                     </button>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 @empty
                     <div class="py-5 text-center">

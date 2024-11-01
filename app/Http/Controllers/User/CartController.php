@@ -31,9 +31,6 @@ class CartController extends Controller
     }
 
 
-    /**
-     * Add item to cart
-     */
     public function addToCart(Request $request)
     {
         $request->validate([
@@ -46,16 +43,14 @@ class CartController extends Controller
         try {
             $cart = Cart::firstOrCreate(['user_id' => Auth::id()]);
 
-            // Check if item already exists in cart
+            $subVariant = SubVariasiModel::find($request->sub_variant_id);
+            $price = $subVariant->harga_jual;
+
             $existingItem = $cart->items()
                 ->where('product_id', $request->product_id)
                 ->where('variant_id', $request->variant_id)
                 ->where('sub_variant_id', $request->sub_variant_id)
                 ->first();
-
-            // Get price from sub_variant
-            $subVariant = SubVariasiModel::find($request->sub_variant_id);
-            $price = $subVariant->harga_jual;
 
             if ($existingItem) {
                 $existingItem->update([
@@ -77,77 +72,22 @@ class CartController extends Controller
 
             return redirect()->back()->with('success', 'Produk berhasil ditambahkan ke keranjang');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Gagal menambahkan produk ke keranjang');
+            return redirect()->back()->with('error', 'Gagal menambahkan produk ke keranjang. Pesan error: ' . $e->getMessage());
         }
     }
 
-    /**
-     * Update cart item quantity
-     */
     public function updateQuantity(CartItem $cartItem, Request $request)
     {
-        if ($cartItem->cart->user_id !== Auth::id()) {
-            abort(403);
-        }
-
-        $currentQty = $cartItem->qty;
-        $newQty = $request->action === 'increase' ? $currentQty + 1 : $currentQty - 1;
-
-        if ($newQty > 0) {
-            $cartItem->update([
-                'qty' => $newQty,
-                'subtotal' => $newQty * $cartItem->price
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'quantity' => $newQty,
-                'subtotal' => $cartItem->subtotal
-            ]);
-        }
+        $action = $request->action;
+        $success = $cartItem->updateQuantity($action);
 
         return response()->json([
-            'success' => false,
-            'message' => 'Invalid quantity'
+            'success' => $success,
+            'quantity' => $cartItem->qty,
+            'subtotal' => $cartItem->subtotal
         ]);
     }
 
-    public function updateSelections(Request $request)
-    {
-        $selectedItems = explode(',', $request->selected_items);
-
-        // Unselect all items first
-        CartItem::where('cart_id', Auth::user()->cart->id)
-            ->update(['selected' => false]);
-
-        // Then select the chosen ones
-        if (!empty($selectedItems[0])) {
-            CartItem::whereIn('id', $selectedItems)
-                ->update(['selected' => true]);
-        }
-
-        return response()->json(['success' => true]);
-    }
-
-    /**
-     * Toggle item selection
-     */
-    public function toggleSelection(CartItem $cartItem)
-    {
-        if ($cartItem->cart->user_id !== Auth::id()) {
-            abort(403);
-        }
-
-        $cartItem->update([
-            'selected' => !$cartItem->selected
-        ]);
-
-        return redirect()->back();
-    }
-
-    /**
-     * Remove item from cart
-     */
     public function removeItem(CartItem $cartItem)
     {
         if ($cartItem->cart->user_id !== Auth::id()) {
@@ -156,9 +96,9 @@ class CartController extends Controller
 
         $cartItem->delete();
 
-        return redirect()->back()
-            ->with('success', 'Item berhasil dihapus dari keranjang');
+        return redirect()->back()->with('success', 'Item berhasil dihapus dari keranjang');
     }
+
 
     /**
      * Store the current route name in session
