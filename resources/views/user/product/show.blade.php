@@ -453,7 +453,7 @@
                 // });
             }
 
-            // Handle form submission
+            // Update bagian handleSubmit di dalam script
             window.handleSubmit = function(type) {
                 event.preventDefault();
                 if (!form.checkValidity()) {
@@ -488,9 +488,21 @@
                         alert('Gagal menambahkan ke keranjang');
                     });
                 } else if (type === 'checkout') {
-                    const checkoutUrl =
-                        `{{ url('/checkout') }}?product=${document.getElementById('productId').value}&variant=${selectedData.variantId}&subVariant=${selectedData.subVariantId}&qty=${selectedData.quantity}`;
-                    window.location.href = checkoutUrl;
+                    // Format data sesuai dengan format cart
+                    const checkoutData = {
+                        items: [{
+                            product: document.getElementById('productId').value,
+                            variant: selectedData.variantId,
+                            subVariant: selectedData.subVariantId,
+                            qty: selectedData.quantity
+                        }]
+                    };
+
+                    // Encode data untuk URL
+                    const encodedData = encodeURIComponent(JSON.stringify(checkoutData));
+
+                    // Redirect ke halaman checkout dengan format data yang sama seperti cart
+                    window.location.href = `{{ route('user.checkouts') }}?data=${encodedData}`;
                 }
             }
         });

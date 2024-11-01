@@ -78,7 +78,7 @@ Route::middleware('role:user')->group(function () {
     });
     Route::prefix('checkout')->group(function () {
         Route::get('/', [UserCheckoutController::class, 'index'])->name('user.checkouts');
-        Route::post('/post', [UserCheckoutController::class, 'post']);
+        Route::post('/post', [UserCheckoutController::class, 'post'])->name('user.checkouts.post');
     });
     Route::prefix('favorites')->group(function () {
         Route::get('/', [UserFavoriteController::class, 'index'])->name('user.favorites');

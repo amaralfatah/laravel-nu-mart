@@ -85,56 +85,60 @@
 <x-user-header-back-title href="{{ url('/') }}" title="Pemesanan" />
 {{-- <x-user-header-back-title title="Pemesanan" href="{{ route($lastRoute) }}" /> --}}
 
-@if (isset($_GET['product']))
+{{-- Ubah kondisi untuk mengecek keberadaan $items --}}
+@if (isset($items) && count($items) > 0)
     <div class="custom-container container">
         @php
             $alamat = \App\Models\User\AlamatUserModel::where('user_id', Auth::user()->id)
                 ->where('is_active', true)
-                ->get();
+                ->first(); // Ubah get() menjadi first() karena kita hanya butuh satu alamat aktif
         @endphp
+
         <!-- Address Section -->
-        <a class="d-flex align-items-center mb-4 rounded rounded-lg border border p-3"
-            href="{{ route('user.addresses') }}">
-            @isset($alamat)
+        <a class="d-flex align-items-center mb-4 rounded border p-3" href="{{ route('user.addresses') }}">
+            @if ($alamat)
                 <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
                 <div class="d-flex flex-column">
                     <div class="d-flex flex-row">
-                        <span class="badge bg-primary me-2 text-white"
-                            id="labelAlamat">{{ $alamat->value('label_alamat') }}</span>
-                        <span class="fw-bold" id="namaAlamat">{{ $alamat->value('nama') }}</span>
+                        <span class="badge bg-primary me-2">{{ $alamat->label_alamat }}</span>
+                        <span class="fw-bold">{{ $alamat->nama }}</span>
                     </div>
                     <div class="text-muted small truncate">
-                        {{ $alamat->value('alamat') }}, {{ $alamat->value('kabupaten') }}, {{ $alamat->value('provinsi') }}
+                        {{ $alamat->alamat }}, {{ $alamat->kabupaten }}, {{ $alamat->provinsi }}
                     </div>
                 </div>
-                <div class="text-muted ms-auto">
-                    <i class="bi bi-chevron-right fs-5"></i>
+            @else
+                <div class="w-100 text-center">
+                    <p class="mb-2">Anda belum memilih alamat pengiriman</p>
+                    <a class="btn btn-primary" href="{{ route('user.addresses.add') }}">Tambah Alamat</a>
                 </div>
-            @endisset
+            @endif
         </a>
-        <!-- PRODUK -->
-        <span class="fs-5 fw-bold text-dark">Data Pesanan</span>
-        @php
-            $produk = \App\Models\Admingudang\ProdukModel::where('id', $_GET['product'])->get();
-            $fotoProduk = \App\Models\Admingudang\FotoprodukModel::where('produk_id', $_GET['product'])->get();
-            $varian = \App\Models\Admingudang\VariasiModel::where('id', $_GET['variant'])->get();
-            $subVarian = \App\Models\Admingudang\SubVariasiModel::where('id', $_GET['subVariant'])->get();
-        @endphp
-        <div class="d-flex flex-column mb-4 mt-3 gap-4 rounded-lg border border p-3">
-            <!-- Item Section -->
-            <div class="d-flex align-items-center rounded">
-                <img class="product-img me-3 rounded" src="{{ asset('fotoProduk') }}/{{ $fotoProduk->value('nama') }}"
-                    alt="$fotoProduk->value('nama')" style="width: 80px; height: 80px; object-fit: cover" />
-                <div>
-                    <span class="fw-bold">{{ $produk->value('nama') }}</span><br />
-                    <small class="text-muted">{{ $varian->value('nama') }} -
-                        {{ $subVarian->value('nama') }}</small><br />
-                    <span class="text-primary fw-bold">{{ $_GET['qty'] }} x
-                        Rp {{ number_format($subVarian->value('harga_jual'), 0, ',', '.') }}</span>
-                </div>
-            </div>
+
+        <!-- Products Section -->
+        <div class="mb-4">
+            <h5 class="fw-bold mb-3">Data Pesanan</h5>
+            @foreach ($items as $item)
+                @if (isset($item['product']) && isset($item['variant']) && isset($item['subVariant']))
+                    <div class="d-flex align-items-center border-bottom p-3">
+                        <img class="me-3 rounded"
+                            src="{{ asset('fotoproduk/' . $item['product']->fotoproduk->first()->nama) }}"
+                            style="width: 80px; height: 80px; object-fit: cover">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">{{ $item['product']->nama }}</h6>
+                            <p class="text-muted mb-1">
+                                {{ $item['variant']->nama }} - {{ $item['subVariant']->nama }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-primary">{{ $item['qty'] }} x Rp
+                                    {{ number_format($item['price'], 0, ',', '.') }}</span>
+                                <span class="fw-bold">Rp {{ number_format($item['subtotal'], 0, ',', '.') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endforeach
         </div>
-        <!-- END PRODUK -->
 
         <!-- Shipping Method Section -->
         <div class="d-flex flex-column align-items-center mb-4 gap-2 rounded-lg border p-3">
@@ -195,39 +199,35 @@
         </a>
 
         <!-- Payment Summary -->
-        <div class="mb-4 rounded rounded-lg border border p-3">
+        <div class="mb-4 rounded border p-3">
             <h5 class="fw-bold text-primary mb-3">Rincian Pembayaran</h5>
-            <div class="d-flex justify-content-between">
-                <span>Total Harga ({{ $_GET['qty'] }} barang)</span>
-                <span>Rp {{ number_format($subVarian->value('harga_jual') * $_GET['qty'], 0, ',', '.') }}</span>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Total Harga ({{ collect($items)->sum('qty') }} barang)</span>
+                <span>Rp {{ number_format(collect($items)->sum('subtotal'), 0, ',', '.') }}</span>
             </div>
-            <div class="d-flex justify-content-between">
-                <span>Total Diskon</span>
-                <span>Rp 0</span>
-            </div>
-            <div class="d-flex justify-content-between">
+            <div class="d-flex justify-content-between mb-2">
                 <span>Total Ongkos Kirim</span>
                 <span>Rp 0</span>
             </div>
             <div class="d-flex justify-content-between fw-bold">
                 <span>Total Tagihan</span>
-                <span class="totalPrice">Rp
-                    {{ number_format($subVarian->value('harga_jual') * $_GET['qty'], 0, ',', '.') }}</span>
+                <span class="totalPrice">Rp {{ number_format(collect($items)->sum('subtotal'), 0, ',', '.') }}</span>
             </div>
         </div>
 
-        <!-- Pay Button -->
-        <div class="text-center">
-            {{-- <a href="{{ route('user.payments.waiting') }}" class="btn btn-primary w-100 py-2 fw-light rounded-lg"> --}}
-            <a class="btn btn-primary w-100 fw-light rounded-lg py-2" onclick="submitForm()">
-                Bayar Sekarang
-            </a>
-        </div>
+        <!-- Checkout Button -->
+        <button class="btn btn-primary w-100 mb-4 py-2" onclick="submitForm()">
+            Bayar Sekarang
+        </button>
     </div>
 @else
-    <script>
-        window.location.href = "{{ url('404') }}";
-    </script>
+    <div class="container py-5 text-center">
+        <i class="bi bi-cart-x" style="font-size: 3rem;"></i>
+        <p class="mt-3">Tidak ada produk yang dipilih untuk checkout</p>
+        <a class="btn btn-primary mt-2" href="{{ route('user.dashboard') }}">
+            Kembali ke Beranda
+        </a>
+    </div>
 @endif
 
 {{-- modal diskon --}}
@@ -285,8 +285,8 @@
 
     <!-- Submit Button -->
     <div class="border-top mt-3">
-        <button onclick="buttonPengiriman()" class="btn btn-primary w-100 rounded-lg" data-bs-dismiss="modal"
-            type="button" aria-label="Close">Simpan</button>
+        <button class="btn btn-primary w-100 rounded-lg" data-bs-dismiss="modal" type="button" aria-label="Close"
+            onclick="buttonPengiriman()">Simpan</button>
     </div>
 </x-user-modal-bottom>
 
@@ -450,162 +450,137 @@
     }
 
     function submitForm() {
-        const totalPriceElement = document.querySelector('.totalPrice');
-        const totalPrice = totalPriceElement ? totalPriceElement.textContent.replace(/[^0-9]/g, '') : '0';
-
-        if (@json($alamat->where('is_active', true)->first()) == null) {
+        // Validasi alamat
+        if (!@json($alamat)) {
             Toastify({
                 text: "Silahkan pilih alamat terlebih dahulu!",
                 duration: 3000,
-                close: false,
                 gravity: "top",
                 position: 'center',
-                backgroundColor: "#28a745", // Green color
                 style: {
-                    fontSize: '16px',
-                    fontFamily: 'inherit',
-                    borderRadius: '0.5rem',
-                    maxWidth: '90vw',
-                    margin: '0.5rem auto',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                    background: "#f3616d"
                 }
             }).showToast();
-
-            setTimeout(() => {
-                window.location.href = `{{ url('account/settings/addresses') }}`;
-            }, 1000);
             return;
         }
 
-        const data = {
-            // Order
-            user_id: "{{ Auth::user()->id }}",
-            catatan: document.getElementById('catatan').value || 'tidak ada catatan',
-            total_price: totalPrice, // Dynamic total price
-            discount_price: null,
-            final_price: totalPrice, // Assuming no discount applied
-            payment_method: document.getElementById('pembayaranInput').value || null,
-            status: 'dikemas',
-            shipping_method: document.getElementById('kurirInput').textContent || null,
-            type: 'online',
-            // Order item
-            product_id: `{{ $produk->value('id') }}`,
-            subvariant_id: `{{ $_GET['subVariant'] }}`,
-            product_name: `{{ $produk->value('nama') }}`,
-            variant_name: `{{ $varian->value('nama') }}`,
-            subVariant_name: `{{ $subVarian->value('nama') }}`,
-            qty: `{{ $_GET['qty'] }}`,
-            price: `{{ $subVarian->value('harga_jual') }}`,
-            total: totalPrice, // Dynamic total price
-        };
+        // Validasi metode pengiriman dan pembayaran
+        const kurirInput = document.getElementById('kurirInput');
+        const shipping = kurirInput ? kurirInput.textContent : null;
+        const pembayaranInput = document.getElementById('pembayaranInput');
+        const payment = pembayaranInput ? pembayaranInput.value : null;
 
-        if (data.payment_method == null) {
-            return Toastify({
-                text: "Pilih metode pembayaran belanja kamu!",
-                duration: 3000,
-                close: false,
-                gravity: "top",
-                position: 'center',
-                backgroundColor: "#f3616d",
-                style: {
-                    fontSize: '16px',
-                    fontFamily: 'inherit',
-                    borderRadius: '0.5rem',
-                    maxWidth: '90vw',
-                    margin: '0.5rem auto',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
-                }
-            }).showToast();
-        } else if (data.shipping_method == null) {
-            return Toastify({
+        // Debug log
+        console.log('Shipping:', shipping);
+        console.log('Payment:', payment);
+
+        if (!shipping) {
+            Toastify({
                 text: "Pilih metode pengiriman!",
                 duration: 3000,
-                close: false,
                 gravity: "top",
                 position: 'center',
-                backgroundColor: "#f3616d",
                 style: {
-                    fontSize: '16px',
-                    fontFamily: 'inherit',
-                    borderRadius: '0.5rem',
-                    maxWidth: '90vw',
-                    margin: '0.5rem auto',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                    background: "#f3616d"
                 }
             }).showToast();
-        } else {
-            fetch(`{{ url('checkout/post') }}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify(data),
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
-                .then(responseData => {
+            return;
+        }
+
+        if (!payment) {
+            Toastify({
+                text: "Pilih metode pembayaran!",
+                duration: 3000,
+                gravity: "top",
+                position: 'center',
+                style: {
+                    background: "#f3616d"
+                }
+            }).showToast();
+            return;
+        }
+
+        // Persiapkan data untuk checkout
+        const itemsData = @json($items).map(item => ({
+            subVariant: item.subVariant.id,
+            product_id: item.product.id,
+            product_name: item.product.nama,
+            variant_name: item.variant.nama,
+            subvariant_name: item.subVariant.nama,
+            qty: item.qty,
+            price: item.price,
+            total: item.subtotal
+        }));
+
+        const data = {
+            items: itemsData,
+            shipping_method: shipping,
+            payment_method: payment.split(' - ')[0],
+            catatan: document.getElementById('catatan').value || 'tidak ada catatan',
+            total_price: @json(collect($items)->sum('subtotal')),
+            final_price: @json(collect($items)->sum('subtotal')),
+            type: 'online'
+        };
+
+        console.log('Checkout Data:', data); // Debug log
+
+        // Kirim request checkout
+        fetch(`{{ route('user.checkouts.post') }}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json', // Tambahkan ini
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(text => {
+                        try {
+                            // Coba parse sebagai JSON
+                            const json = JSON.parse(text);
+                            throw new Error(json.message || 'Terjadi kesalahan pada server');
+                        } catch (e) {
+                            // Jika bukan JSON, tampilkan error asli
+                            console.error('Response:', text);
+                            throw new Error('Terjadi kesalahan pada server');
+                        }
+                    });
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.success) {
                     Toastify({
                         text: "Pembayaran berhasil!",
                         duration: 3000,
-                        close: false,
                         gravity: "top",
                         position: 'center',
-                        backgroundColor: "#28a745",
                         style: {
-                            fontSize: '16px',
-                            fontFamily: 'inherit',
-                            borderRadius: '0.5rem',
-                            maxWidth: '90vw',
-                            margin: '0.5rem auto',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                            background: "#28a745"
                         }
                     }).showToast();
 
                     setTimeout(() => {
-                        window.location.href = `{{ url('/transaction') }}`;
+                        window.location.href = "{{ route('user.transactions') }}";
                     }, 1000);
-
-                })
-                .catch(error => {
-                    Toastify({
-                        text: error.message,
-                        duration: 3000,
-                        close: false,
-                        gravity: "top",
-                        position: 'center',
-                        backgroundColor: "#f3616d",
-                        style: {
-                            fontSize: '16px',
-                            fontFamily: 'inherit',
-                            borderRadius: '0.5rem',
-                            maxWidth: '90vw',
-                            margin: '0.5rem auto',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
-                        }
-                    }).showToast();
-                });
-
-        }
+                } else {
+                    throw new Error(result.message || 'Terjadi kesalahan');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Toastify({
+                    text: error.message || 'Terjadi kesalahan',
+                    duration: 3000,
+                    gravity: "top",
+                    position: 'center',
+                    style: {
+                        background: "#f3616d"
+                    }
+                }).showToast();
+            });
     }
 </script>
 <script>

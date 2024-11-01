@@ -82,27 +82,32 @@
                 <!-- Tab Content belum bayar -->
                 <div class="tab-content active border-0" id="tab-belum-bayar">
                     @php
-                        $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'menunggu_konfirmasi');
+                        $pendingOrders = $data->filter(function ($dataItem) {
+                            return in_array($dataItem->status, ['belum_bayar', 'menunggu_konfirmasi']);
+                        });
                     @endphp
 
-                    @forelse ($packagingOrders as $dataItem)
+                    @forelse ($pendingOrders as $dataItem)
                         <!-- card item -->
                         <div class="card-product-status mb-3 rounded-lg border">
                             <!-- Payment Information -->
                             <div class="d-flex justify-content-between align-items-center rounded-lg p-3"
                                 style="background-color: #f9f9f9;">
                                 <div class="d-flex align-items-center">
-
                                     <div class="ms-2">
-                                        <span class="fw-bold" style="font-size: 1rem; color: #333;">Dikirim
-                                            sebelum</span>
-                                        <p class="text-muted mb-0" style="font-size: 0.9rem;">08 Okt 2024, 10:35 WIB
+                                        <span class="fw-bold" style="font-size: 1rem; color: #333;">Dikirim sebelum</span>
+                                        <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                                            {{ \Carbon\Carbon::parse($dataItem->created_at)->addDays(1)->format('d M Y, H:i') }}
+                                            WIB
                                         </p>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-row">
-                                    <span class="badge text-warning" style="font-size: 0.85rem;">Sedang
-                                        dikemas</span>
+                                    <span
+                                        class="badge {{ $dataItem->status === 'belum_bayar' ? 'text-danger' : 'text-warning' }}"
+                                        style="font-size: 0.85rem;">
+                                        {{ $dataItem->status === 'belum_bayar' ? 'Belum Bayar' : 'Menunggu Konfirmasi' }}
+                                    </span>
                                 </div>
                             </div>
 
@@ -119,24 +124,37 @@
                                                 {{ $orderItemData->product_name }}</h6>
                                             <p class="text-muted mb-1" style="font-size: 0.9rem;">Variant:
                                                 {{ $orderItemData->variant_name }}</p>
-                                            <p class="mb-0" style="font-size: 0.9rem;">{{ $orderItemData->qty }}x <span
-                                                    class="fw-bold" style="color: #333;">Rp
-                                                    {{ number_format($orderItemData->price, 0, ',', '.') }}</span></p>
+                                            <p class="mb-0" style="font-size: 0.9rem;">{{ $orderItemData->qty }}x
+                                                <span class="fw-bold" style="color: #333;">Rp
+                                                    {{ number_format($orderItemData->price, 0, ',', '.') }}
+                                                </span>
+                                            </p>
                                         </div>
                                     </div>
                                 @endforeach
 
                                 <!-- Payment Total and Button -->
-                                <div class="d-flex justify-content-end align-items-center mt-3">
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="d-flex align-items-center">
+                                        <span class="text-muted me-2" style="font-size: 0.9rem;">
+                                            {{ $dataItem->payment_method }}
+                                        </span>
+                                    </div>
                                     <div class="">
-                                        <p class="text-muted mb-1 text-right" style="font-size: 12px;">Total
-                                            Pembayaran
-                                        </p>
+                                        <p class="text-muted mb-1 text-right" style="font-size: 12px;">Total Pembayaran</p>
                                         <h5 class="fw-bold fs-6 mb-0 text-right">Rp
-                                            {{ number_format(20000, 0, ',', '.') }}
+                                            {{ number_format($dataItem->final_price, 0, ',', '.') }}
                                         </h5>
                                     </div>
                                 </div>
+
+                                @if ($dataItem->status === 'belum_bayar')
+                                    <div class="d-flex justify-content-end mt-3">
+                                        <button class="btn btn-primary btn-sm">
+                                            Bayar Sekarang
+                                        </button>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <!-- # card item -->
@@ -146,7 +164,7 @@
                             <div class="mb-3">
                                 <i class="bi bi-x-circle text-muted" style="font-size: 3rem;"></i>
                             </div>
-                            <p class="text-muted">Belum ada pesanan yang dibatalkan.</p>
+                            <p class="text-muted">Belum ada pesanan yang menunggu pembayaran.</p>
                         </div>
                     @endforelse
                 </div>
