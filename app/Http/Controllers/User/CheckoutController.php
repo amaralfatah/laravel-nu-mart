@@ -51,6 +51,8 @@ class CheckoutController extends Controller
                 'total' => $request->total,
             ];
 
+            $order['invoice'] = $this->userService->generateInvoice($request->type);
+
             return response()->json($this->userService->postCheckout($order, $order_item), 200);
         } catch (\Throwable $th) {
             return response()->json(['success' => false, 'message' => $th->getMessage()], 500);

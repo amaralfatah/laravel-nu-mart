@@ -404,7 +404,6 @@
         });
     });
 
-
     function updateCharacterCount() {
         const textarea = document.getElementById('catatanModal');
         const charCount = document.getElementById('charCount');
@@ -559,14 +558,13 @@
                     return response.json();
                 })
                 .then(responseData => {
-                    // Menampilkan notifikasi terlebih dahulu
                     Toastify({
                         text: "Pembayaran berhasil!",
                         duration: 3000,
                         close: false,
                         gravity: "top",
-                        position: window.innerWidth >= 576 ? 'right' :
-                        'center', // "left", "center" or "right"
+                        position: 'center',
+                        backgroundColor: "#28a745",
                         style: {
                             fontSize: '16px',
                             fontFamily: 'inherit',
@@ -578,27 +576,36 @@
                             alignItems: 'center',
                             minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
                         }
-                        backgroundColor: "#00b09b",
                     }).showToast();
 
-                    // Mengalihkan halaman setelah delay sesuai durasi notifikasi
                     setTimeout(() => {
-                        window.location.href = `{{ url('transactions/') }}`;
-                    }, 1000); // 3000 ms = 3 detik
+                        window.location.href = `{{ url('/transaction') }}`;
+                    }, 1000);
 
                 })
                 .catch(error => {
                     Toastify({
-                        text: "Terjadi kesalahan saat memproses pembayaran.",
+                        text: error.message,
                         duration: 3000,
-                        close: true,
+                        close: false,
                         gravity: "top",
-                        position: 'right',
-                        backgroundColor: "linear-gradient(to right, #FF5F6D, #FFC371)",
+                        position: 'center',
+                        backgroundColor: "#f3616d",
+                        style: {
+                            fontSize: '16px',
+                            fontFamily: 'inherit',
+                            borderRadius: '0.5rem',
+                            maxWidth: '90vw',
+                            margin: '0.5rem auto',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            minWidth: window.innerWidth >= 576 ? '250px' : '90vw'
+                        }
                     }).showToast();
                 });
-        }
 
+        }
     }
 </script>
 <script>

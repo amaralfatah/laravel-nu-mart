@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\User;
 use App\Models\User\OrderItemModel;
 use App\Models\User\OrderModel;
+use Carbon\Carbon;
 
 class UserService
 {
@@ -19,5 +20,16 @@ class UserService
             return response()->json(['success' => false,'message' => $th->getMessage(),], 500);
         }
 
+    }
+
+    public function generateInvoice($type) {
+        $order = new OrderModel();
+        $orderType = $type;
+        $datePart = Carbon::now()->format('dmY');
+        $orderCount = $order->count() + 1;
+
+        $invoiceNumber = "INV/{$orderType}/{$datePart}/" . str_pad($orderCount, 4, "0", STR_PAD_LEFT);
+
+        return $invoiceNumber;
     }
 }

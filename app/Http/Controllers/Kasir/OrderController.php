@@ -12,8 +12,10 @@ class OrderController extends Controller
 
     public function get()
     {
-        $orders = OrderModel::showByID();
-        return view('kasir.orders.index', compact('orders'));
+        return view('kasir.orders.index', [
+            'orders' => OrderModel::showByID(),
+            'toko' => TokoModel::all()
+        ]);
     }
 
     /**
@@ -38,7 +40,8 @@ class OrderController extends Controller
     public function show($id)
     {
         return view('kasir.orders.show', [
-            'data' => OrderModel::showByID($id)
+            'data' => OrderModel::showByID($id),
+            'toko' => TokoModel::all()
         ]);
     }
 
@@ -65,7 +68,7 @@ class OrderController extends Controller
                 return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui');
             }
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Gagal mengubah status pesanan');
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 

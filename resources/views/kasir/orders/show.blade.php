@@ -22,9 +22,11 @@
 
                         </div>
                         <div>
-                            <button type="button" class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#modalResi"><i data-feather="file-text"></i> Lihat
-                                Resi</button>
+                            @if ($toko->count() > 0)
+                                <button type="button" class="btn btn-primary-custom btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modalResi"><i data-feather="file-text"></i> Lihat
+                                    Resi</button>
+                            @endif
                         </div>
                     </div>
                     <div class="table-responsive text-nowrap">
@@ -190,13 +192,27 @@
                         <div class="d-flex justify-content-between">
                             <h6 class="mb-1">Contact info</h6>
                         </div>
-                        @php
-                            $toko = \App\Models\Pengaturan\TokoModel::all();
-                        @endphp
-                        <p class=" mb-1">{{ $toko->first()->nama }}</p>
-                        <p class=" mb-1">{{ $toko->first()->alamat }}</p>
-                        <p class=" mb-1 mt-3">Email: {{ $toko->first()->email }}</p>
-                        <p class=" mb-0">Mobile: {{ $toko->first()->hp }}</p>
+                        @if ($toko->count() > 0)
+                            <p class=" mb-1">{{ $toko->first()->nama }}</p>
+                            <p class=" mb-1">{{ $toko->first()->alamat }}</p>
+                            <p class=" mb-1 mt-3">Email: {{ $toko->first()->email }}</p>
+                            <p class=" mb-0">Mobile: {{ $toko->first()->hp }}</p>
+                        @else
+                            <p class=" mb-1"><b>Data Toko belum tersedia, silahkan hubungi admin gudang.</b></p>
+                            <script>
+                                Toastify({
+                                    text: "Data Toko belum tersedia, silahkan hubungi admin gudang.",
+                                    duration: 10000,
+                                    close: true,
+                                    gravity: "top", // `top` or `bottom`
+                                    position: "right", // `left`, `center` or `right`
+                                    stopOnFocus: true, // Prevents dismissing of toast on hover
+                                    style: {
+                                        background: "linear-gradient(to right, #f3616d, #f3616d)",
+                                    }
+                                }).showToast();
+                            </script>
+                        @endif
                     </div>
                 </div>
 
@@ -226,7 +242,9 @@
     <!-- / Content -->
 
     <!-- modal -->
-    @include('kasir.orders.partials.modal-resi')
+    @if ($data->count() >= 1)
+        @include('kasir.orders.partials.modal-resi')
+    @endif
 @endsection
 
 @push('styles')
