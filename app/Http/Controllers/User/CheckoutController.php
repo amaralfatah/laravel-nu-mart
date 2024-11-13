@@ -277,13 +277,13 @@ class CheckoutController extends Controller
         if ($order->status == "settled") {
             // update status
             $order->status_bayar = $result[0]['status'];
-            $order->status = "menunggu_konfirmasi";
             // return response()->json('payment anda telah berhasil di proses');
             return redirect()->route('user.transactions');
         }
 
 
         $order->status_bayar = $result[0]['status'];
+        $order->status = "menunggu_konfirmasi";
         $order->save();
 
         // return response()->json('success');
