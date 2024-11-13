@@ -275,12 +275,15 @@ class CheckoutController extends Controller
         $order = OrderModel::where('external_id', $id)->firstOrFail();
 
         if ($order->status == "settled") {
-            return response()->json('payment anda telah berhasil di proses');
+            // update status
+            $order->status_bayar = $result[0]['status'];
+            $order->status = "menunggu_konfirmasi";
+            // return response()->json('payment anda telah berhasil di proses');
+            return redirect()->route('user.transactions');
         }
 
-        // update status
+
         $order->status_bayar = $result[0]['status'];
-        $order->status = "menunggu_konfirmasi";
         $order->save();
 
         // return response()->json('success');
