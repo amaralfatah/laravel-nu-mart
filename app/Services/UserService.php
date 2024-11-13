@@ -46,7 +46,8 @@ class UserService
                 'message' => 'Transaksi Berhasil',
                 'data' => [
                     'order_id' => $createdOrder->id,
-                    'invoice' => $createdOrder->invoice
+                    'invoice' => $createdOrder->invoice,
+                    "payment_method" => $createdOrder->payment_method
                 ]
             ];
         } catch (\Exception $e) {

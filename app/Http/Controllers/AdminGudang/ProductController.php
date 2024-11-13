@@ -35,7 +35,7 @@ class ProductController extends Controller
         $request->validate([
             'foto_produk'   => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'nama'          => 'required',
-            'slug'          => 'required|unique:produks,slug',
+            'slug'          => 'required|unique:produk_models,slug',
             'deskripsi'     => 'required',
             'berat'         => 'required',
             'panjang'       => 'required',

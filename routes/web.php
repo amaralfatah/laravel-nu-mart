@@ -250,3 +250,5 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])->name
 // payment
 Route::get('/payment', [UserPaymentController::class, 'waitingPayment'])->name('user.payments.waiting');
 Route::get('/payment-procedure', [UserPaymentController::class, 'paymentProcedure'])->name('user.payments.procedures');
+
+Route::get('/notification/{id}', [UserCheckoutController::class, 'notification'])->name('notification');

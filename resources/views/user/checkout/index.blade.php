@@ -293,48 +293,6 @@
 {{-- Metode pembayaran --}}
 <x-user-modal-bottom id="paymentModal" title="Metode Pembayaran">
     <!-- Body Content -->
-    <div class="payment-option d-flex align-items-center justify-content-between py-3">
-        <div class="d-flex align-items-center">
-            <input class="form-check-input me-2" id="paypal" name="payment_method" type="radio"
-                value="paypal">
-            <img class="payment-logo me-2 rounded-lg"
-                src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" alt="PayPal"
-                style="object-fit: cover;">
-            <div>
-                <span class="fw-bold namaBank">PayPal</span><br>
-                <small class="text-muted nomorBank">366-287-***</small>
-            </div>
-        </div>
-    </div>
-
-    <!-- Payment Option: Visa -->
-    <div class="payment-option d-flex align-items-center justify-content-between py-3">
-        <div class="d-flex align-items-center">
-            <input class="form-check-input me-2" id="visa" name="payment_method" type="radio"
-                value="visa">
-            <img class="payment-logo me-2 rounded-lg" src="https://i.ibb.co.com/jkTkWDG/58482363cef1014c0b5e49c1.png"
-                alt="PayPal" />
-            <div>
-                <span class="fw-bold namaBank">Visa</span><br>
-                <small class="text-muted nomorBank">3333-58-****</small>
-            </div>
-        </div>
-    </div>
-
-    <!-- Payment Option: Dana -->
-    <div class="payment-option d-flex align-items-center justify-content-between py-3">
-        <div class="d-flex align-items-center">
-            <input class="form-check-input me-2" id="dana" name="payment_method" type="radio"
-                value="dana">
-            <img class="payment-logo me-2 rounded-lg"
-                src="https://i.pinimg.com/originals/2b/1f/11/2b1f11dec29fe28b5137b46fffa0b25f.png" alt="PayPal" />
-            <div>
-                <span class="fw-bold namaBank">Dana</span><br>
-                <small class="text-muted nomorBank">{{ Auth::user()->phone }}</small>
-            </div>
-        </div>
-    </div>
-
     <!-- Payment Option: Gopay -->
     <div class="payment-option d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center">
@@ -344,8 +302,8 @@
                 src="https://static.vecteezy.com/system/resources/thumbnails/028/766/371/small_2x/gopay-payment-icon-symbol-free-png.png"
                 alt="PayPal" />
             <div>
-                <span class="fw-bold namaBank">Gopay</span><br>
-                <small class="text-muted nomorBank">{{ Auth::user()->phone }}</small>
+                <span class="fw-bold namaBank">Transfer </span> <br>
+                <small class="text-muted nomorBank">(Dana, Gopay, BCA, BNI, Dan Lainnya)</small>
             </div>
         </div>
     </div>
@@ -522,14 +480,25 @@
             type: 'online'
         };
 
-        console.log('Checkout Data:', data); // Debug log
+        console.log('Checkout Data:', data);
+
+        // // Tampilkan loading
+        // Toastify({
+        //     text: "Memproses pembayaran...",
+        //     duration: 3000,
+        //     gravity: "top",
+        //     position: 'center',
+        //     style: {
+        //         background: "#17a2b8"
+        //     }
+        // }).showToast();
 
         // Kirim request checkout
         fetch(`{{ route('user.checkouts.post') }}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json', // Tambahkan ini
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 },
                 body: JSON.stringify(data)
@@ -538,11 +507,9 @@
                 if (!response.ok) {
                     return response.text().then(text => {
                         try {
-                            // Coba parse sebagai JSON
                             const json = JSON.parse(text);
                             throw new Error(json.message || 'Terjadi kesalahan pada server');
                         } catch (e) {
-                            // Jika bukan JSON, tampilkan error asli
                             console.error('Response:', text);
                             throw new Error('Terjadi kesalahan pada server');
                         }
@@ -552,19 +519,40 @@
             })
             .then(result => {
                 if (result.success) {
-                    Toastify({
-                        text: "Pembayaran berhasil!",
-                        duration: 3000,
-                        gravity: "top",
-                        position: 'center',
-                        style: {
-                            background: "#28a745"
-                        }
-                    }).showToast();
+                    // Jika pembayaran COD
+                    if (payment.includes("Cash On Delivery (COD)")) {
+                        Toastify({
+                            text: "Pesanan berhasil dibuat!",
+                            duration: 3000,
+                            gravity: "top",
+                            position: 'center',
+                            style: {
+                                background: "#28a745"
+                            }
+                        }).showToast();
 
-                    setTimeout(() => {
-                        window.location.href = "{{ route('user.transactions') }}";
-                    }, 1000);
+                        setTimeout(() => {
+                            window.location.href = "{{ route('user.transactions') }}";
+                        }, 1000);
+                    }
+                    // Jika pembayaran via Xendit
+                    else {
+                        Toastify({
+                            text: "Redirecting ke halaman pembayaran...",
+                            duration: 3000,
+                            gravity: "top",
+                            position: 'center',
+                            style: {
+                                background: "#28a745"
+                            }
+                        }).showToast();
+
+                        // Redirect ke Xendit payment URL
+                        setTimeout(() => {
+                            window.location.href = result.data.payment_url;
+                        }, 1000);
+                    }
+
                 } else {
                     throw new Error(result.message || 'Terjadi kesalahan');
                 }

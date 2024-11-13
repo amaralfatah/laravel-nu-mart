@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admingudang\ProdukModel;
 use App\Models\User\Cart;
 use App\Models\User\OrderModel;
 use App\Services\UserService;
@@ -13,6 +14,10 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use RealRashid\SweetAlert\Facades\Alert;
+use Xendit\Configuration;
+use Xendit\Invoice\CreateInvoiceRequest;
+use Xendit\Invoice\InvoiceApi;
+use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
@@ -22,6 +27,7 @@ class CheckoutController extends Controller
     {
         $this->middleware('role:user');
         $this->userService = $userService; // Tambahkan ini
+        Configuration::setXenditKey(env('XENDIT_SECRET_KEY'));
     }
 
     public function index(Request $request)
@@ -114,7 +120,9 @@ class CheckoutController extends Controller
 
     public function post(Request $request)
     {
+
         try {
+
             Log::info('Checkout request received:', $request->all());
 
             // Validate input
@@ -137,8 +145,10 @@ class CheckoutController extends Controller
                 'final_price' => $request->final_price,
                 'payment_method' => $request->payment_method,
                 'shipping_method' => $request->shipping_method,
-                'status' => OrderModel::STATUS_MENUNGGU_KONFIRMASI,
-                'type' => $request->type ?? 'online'
+                'status' => $request->payment_method === "Cash On Delivery (COD)" ?
+                    OrderModel::STATUS_MENUNGGU_KONFIRMASI : "belum_bayar",
+                'type' => $request->type ?? 'online',
+                'status_bayar' => "PENDING",
             ];
 
             // Get order items
@@ -155,9 +165,78 @@ class CheckoutController extends Controller
                 ];
             })->all();
 
-            $result = $this->userService->postCheckout($order, $orderItems);
+            // Create order in database
+            $orderResult = $this->userService->postCheckout($order, $orderItems);
 
-            return response()->json($result);
+            // Only process Xendit payment if not COD
+            if ($request->payment_method !== "Cash On Delivery (COD)") {
+                // Generate item description
+                $itemDescriptions = collect($orderItems)->map(function ($item) {
+                    return "{$item['product_name']} ({$item['variant_name']}) x {$item['qty']}";
+                })->join(', ');
+
+                // Setup Xendit invoice request
+                $apiInstance = new InvoiceApi();
+                $externalId = (string) Str::uuid();
+
+                $create_invoice_request = new CreateInvoiceRequest([
+                    'external_id' => $externalId,
+                    'description' => "Order: " . $itemDescriptions,
+                    'amount' => $request->final_price,
+                    'currency' => 'IDR',
+                    'customer' => [
+                        'given_names' => Auth::user()->name,
+                        'email' => Auth::user()->email,
+                    ],
+                    'success_redirect_url' => env('APP_URL') . '/notification' . '/' . $externalId,
+                    'failure_redirect_url' => env('APP_URL') . '/transactions',
+                    'invoice_duration' => 86400, // 24 hours in seconds
+                    'should_send_email' => true,
+                ]);
+
+                try {
+                    $xenditResult = $apiInstance->createInvoice($create_invoice_request);
+                    // Update order dengan payment_url
+                    // Ambil order yang baru dibuat
+                    $lastOrder = OrderModel::latest()->first();
+
+                    if (!$lastOrder) {
+                        throw new \Exception('Order tidak ditemukan');
+                    }
+
+                    // Update payment_url ke order terakhir
+                    $lastOrder->payment_url = $xenditResult['invoice_url'];
+                    $lastOrder->external_id = $externalId;
+                    $lastOrder->save();
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Order created successfully',
+                        'data' => [
+                            'order' => $orderResult,
+                            'payment_url' => $xenditResult['invoice_url']
+                        ]
+                    ]);
+                } catch (\Exception $xenditError) {
+                    Log::error('Xendit payment error:', [
+                        'message' => $xenditError->getMessage(),
+                        'trace' => $xenditError->getTraceAsString()
+                    ]);
+
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Payment processing failed: ' . $xenditError->getMessage()
+                    ], 422);
+                }
+            }
+
+            // Return response for COD orders
+            return response()->json([
+                'success' => true,
+                'message' => 'Order created successfully',
+                'data' => [
+                    'order' => $orderResult
+                ]
+            ]);
         } catch (\Exception $e) {
             Log::error('Checkout error:', [
                 'message' => $e->getMessage(),
@@ -184,5 +263,27 @@ class CheckoutController extends Controller
     {
         // Simpan route terakhir
         app(AddressController::class)->storeLastRoute();
+    }
+
+    public function notification($id)
+    {
+
+        $apiInstance = new InvoiceApi();
+        $result = $apiInstance->getInvoices(null, $id);
+
+        // getd data
+        $order = OrderModel::where('external_id', $id)->firstOrFail();
+
+        if ($order->status == "settled") {
+            return response()->json('payment anda telah berhasil di proses');
+        }
+
+        // update status
+        $order->status_bayar = $result[0]['status'];
+        $order->status = "menunggu_konfirmasi";
+        $order->save();
+
+        // return response()->json('success');
+        return redirect()->route('user.transactions');
     }
 }

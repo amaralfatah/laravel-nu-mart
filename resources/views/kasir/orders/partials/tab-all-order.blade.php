@@ -8,6 +8,7 @@
                 <th>Total Harga</th>
                 <th>Tanggal</th>
                 <th>Status</th>
+                <th>Pembayaran</th>
                 <th>Pembeli</th>
                 <th>Aksi</th>
             </tr>
@@ -86,6 +87,7 @@
                                 <span class="badge rounded-pill bg-label-secondary">{{ $order->status }}</span>
                         @endswitch
                     </td>
+                    <td>{{ $order->status_bayar }}</td>
                     <td>
                         @if ($order->user->profile_picture)
                             <img class="rounded-circle"

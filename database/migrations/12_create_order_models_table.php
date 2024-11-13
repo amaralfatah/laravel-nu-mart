@@ -36,7 +36,16 @@ return new class extends Migration
                 'pembatalan_diterima',
                 'pembatalan_ditolak',
             ]);
+            $table->enum("status_bayar", [
+                "PAID",
+                "PENDING",
+                "FAILED",
+                "EXPIRED",
+                "SETTLED"
+            ]);
+            $table->string('payment_url')->nullable();
             $table->enum('type', ['online', 'pos']);
+            $table->string('external_id')->nullable();
             $table->timestamps();
         });
     }

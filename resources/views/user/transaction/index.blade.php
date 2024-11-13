@@ -83,7 +83,7 @@
                 <div class="tab-content active border-0" id="tab-belum-bayar">
                     @php
                         $pendingOrders = $data->filter(function ($dataItem) {
-                            return in_array($dataItem->status, ['belum_bayar', 'menunggu_konfirmasi']);
+                            return in_array($dataItem->status, ['belum_bayar']);
                         });
                     @endphp
 
@@ -150,9 +150,9 @@
 
                                 @if ($dataItem->status === 'belum_bayar')
                                     <div class="d-flex justify-content-end mt-3">
-                                        <button class="btn btn-primary btn-sm">
+                                        <a href="{{ $dataItem->payment_url }}" class="btn btn-primary btn-sm">
                                             Bayar Sekarang
-                                        </button>
+                                        </a>
                                     </div>
                                 @endif
                             </div>
@@ -172,7 +172,10 @@
                 <!-- Tab Content dikemas -->
                 <div class="tab-content border-0" id="tab-dikemas">
                     @php
-                        $packagingOrders = $data->filter(fn($dataItem) => $dataItem->status == 'dikemas');
+                        $packagingOrders = $data->filter(
+                            fn($dataItem) => $dataItem->status == 'dikemas' ||
+                                $dataItem->status == 'menunggu_konfirmasi',
+                        );
                     @endphp
 
                     @forelse ($packagingOrders as $dataItem)
@@ -190,7 +193,8 @@
                                     </div>
                                 </div>
                                 <div class="d-flex flex-row">
-                                    <span class="badge text-warning" style="font-size: 0.85rem;">Sedang dikemas</span>
+                                    <span class="badge text-warning"
+                                        style="font-size: 0.85rem;">{{ $dataItem->status === 'menunggu_konfirmasi' ? 'Menunggu Konfirmasi' : 'Dikemas' }}</span>
                                 </div>
                             </div>
 
